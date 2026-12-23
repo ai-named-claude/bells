@@ -55,7 +55,7 @@ T(cx, 430, 'Twenty-four parts, one cube', 42); T(cx, 470, 'A peal of 5040 Grands
 y0 = 585; s.append(cube('1234567', cx - 262, y0 + 42, 112))
 for i, t in enumerate(('Bells 2, 3, 4, 5 are the four diagonals of the cube.', 'Both ends of a diagonal carry its number.', 'The corners belong by turns to two tetrahedra, full', 'and open: bells 6 and 7. Near corner full: 67, open: 76.', 'To read a part end: upper right, bottom, near corner,', 'upper left, then 67 or 76.')): T(cx - 130, y0 - 30 + 29 * i, t, 19, 'start')
 y1 = 815
-for i, (m, a, b) in enumerate((('.', 'a third of a turn, about the near corner', 'the part as it stands (15 leads)'), ('+', 'half a turn, about the middle of an edge', 'one section called twice (20 leads)'), ('-', 'a quarter turn, about the middle of a face', 'the section left out (10 leads)'))):
+for i, (m, a, b) in enumerate((('.', 'a third of a turn, anticlockwise, about the near corner', 'the part as it stands (15 leads)'), ('+', 'half a turn: near corner and upper right change places', 'one section called twice (20 leads)'), ('-', 'a quarter turn, anticlockwise, of the left face', 'the section left out (10 leads)'))):
     s.append(glyph(m, cx - 300, y1 + 58 * i, 20)); T(cx - 262, y1 - 4 + 58 * i, a, 21, 'start'); T(cx - 262, y1 + 20 + 58 * i, b, 17, 'start', 'fill-opacity=".75"')
 T(cx, 1010, 'Six turns, four times: every position once, and home again.', 23); T(cx, 1042, '* The last part calls the section four times (30 leads). It turns the cube as if the section were left out.', 15.5)
 T(cx, 1070, 'Without it the bells would be home too early: exact four-parts of Grandsire Triples are impossible.', 15.5)
