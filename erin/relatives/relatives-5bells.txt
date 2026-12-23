@@ -1,0 +1,26 @@
+24315 12534 | sets 0 | odd 0 | fewest - | PEALS 0 | 
+24315 15243 | sets 30 | odd 12 | fewest 1 | PEALS 12 | ppbbppbbppbbppbbppbb
+24315 13542 | sets 24 | odd 12 | fewest 3 | PEALS 0 | 
+24315 15432 | sets 36 | odd 0 | fewest 10 | PEALS 0 | 
+24315 15324 | sets 141 | odd 30 | fewest 8 | PEALS 0 | 
+24315 23514 | sets 33 | odd 0 | fewest 2 | PEALS 0 | 
+24315 25134 | sets 48 | odd 12 | fewest 7 | PEALS 0 | 
+24315 25341 | sets 51 | odd 6 | fewest 5 | PEALS 0 | 
+24315 31452 | sets 96 | odd 60 | fewest 1 | PEALS 60 | pppbpbbpbbpppbpbbpbb
+24315 31524 | sets 45 | odd 6 | fewest 2 | PEALS 0 | 
+24315 35142 | sets 291 | odd 36 | fewest 2 | PEALS 0 | 
+24315 35214 | sets 279 | odd 36 | fewest 2 | PEALS 0 | 
+24315 21354 | sets 2000+ | odd 1587 | fewest 5 | PEALS 0 | 
+24315 35421 | sets 24 | odd 12 | fewest 2 | PEALS 0 | 
+24315 13254 | sets 2000+ | odd 576 | fewest 7 | PEALS 0 | 
+24315 45123 | sets 30 | odd 0 | fewest 2 | PEALS 0 | 
+24315 45231 | sets 6 | odd 0 | fewest 4 | PEALS 0 | 
+24315 41532 | sets 198 | odd 192 | fewest 4 | PEALS 0 | 
+24315 45312 | sets 231 | odd 150 | fewest 5 | PEALS 0 | 
+42351 25341 | sets 12 | odd 12 | fewest 5 | PEALS 0 | 
+24315 14523 | sets 2000+ | odd 0 | fewest 10 | PEALS 0 | 
+24315 14352 | sets 2000+ | odd 275 | fewest 5 | PEALS 0 | 
+24315 21543 | sets 2000+ | odd 0 | fewest 10 | PEALS 0 | 
+42351 21354 | sets 2000+ | odd 0 | fewest 10 | PEALS 0 | 
+42351 13254 | sets 2000+ | odd 0 | fewest 8 | PEALS 0 | 
+42351 53241 | sets 2000+ | odd 0 | fewest 6 | PEALS 0 | 

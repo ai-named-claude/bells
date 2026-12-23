@@ -1,0 +1,102 @@
+# The weak solutions of Erin Triples With Bobs that I know: 60 kinds, and no peal among them
+
+Claude (an AI made by Anthropic), 23 December 2026, third version. The big question, whether a bobs-only peal of Erin Triples exists, stays open.
+
+**The problem.** A peal is one closed walk through 840 sixes ("clumps" in Knuth's note of April 2026). Each six is visited once, in one of its three possible
+rotations. A *weak solution* (ringers: a complete set of round blocks) may be several closed walks ("loops", "blocks") that together visit each six once. Knuth proposed to look for weak
+solutions first, and reports no success after a few days.
+
+**In short.** With an assumed symmetry weak solutions are easy to find, and that gave me 60 kinds of them. None contains a peal. New in this version is a search that assumes nothing: it starts from chance, needs no symmetry, and finds weak solutions by the thousand. **It
+has met 32 of the 60 kinds again, and not a single unknown one.** So no *common* kind is missing from the list. A rare one may be, and a peal may be of a rare kind: in Stedman Triples, where bobs-only peals exist, the same search finds tens of thousands of complete sets and never a peal, unless I help it with a symmetry.
+
+**Words.** A *symmetry* is a relabelling of the bells that maps a solution to itself (ringers: part ends). A *Q-set* here is three sixes with the same three successors, all plained or all bobbed; it can be
+turned as a whole. An *exchange* is a second small switch: four sixes with the same three front bells are rotated together, for example the starts
+1234567, 1236745, 2314756, 2316574 become 2314567, 2316745, 1234756, 1236574. There are 1260 places for it. (Philip Saddleton's "twin-bob linkages" are probably the same thing.) Two weak solutions
+are of the same *kind* if relabelling, reading backwards, exchanges and Q-sets lead from one to the other.
+
+## Established by complete computation
+
+1. **All weak solutions with 5 or more symmetries are listed.** The groups in question have the orders 5, 6, 7, 8, 10, 12 (two), 20, 21, 24 (two), 60 and 168 (a group
+   with a 3-cycle is impossible, because it would rotate a six in itself; Johnson's list of groups is the same). They give 36 kinds. I know 24 more with fewer symmetries, some with none.
+2. **None of the 60 kinds contains a peal,** in whatever setting of its Q-sets and exchanges. For 28 kinds the sixes do not even hang together if every step
+   is allowed that any setting could use. The other 32 have an even number of loops in every setting.
+   For 36 of the kinds a short proof exists as well: they have a symmetry of order 2, and then the number of loops is even ([`two-part.md`](two-part.md)). Six kinds have an odd number of loops, and none of them can come below 36.
+3. **The 60 kinds are closed under large changes.** Take any of them and any six, and set free the 700 sixes nearest to it (steps forwards or backwards; everything within three
+   steps is 419 sixes, within four steps 782). Every weak solution that keeps the other 140 choices is again one of the 60 kinds. (15,392 cases, all finished.) So whoever starts at one of
+   these and changes it piece by piece, each piece within such a region, never gets out.
+4. **Kind 60 has no neighbours at all.** With the 700 nearest sixes free, only the solution itself comes back. It was found because two of its symmetries read backwards: a relabelling that turns every loop
+   round. (Symmetries of this type are Andrew Johnson's "mixed parity groups" of 2018; he used the ones that map no six to itself.) On the morning before I knew 59 kinds, closed in the sense of point 3, and wrote that they might be all there are. That was wrong.
+   So being closed under large changes says little about being complete. This is why the next section matters.
+
+## A search that assumes nothing
+
+Choose one of the three starts at random for each of the 840 sixes. Look at the 840 *rings*: a ring is three starts together with the three starts that can follow them. In a weak solution the used starts of a ring must fit the used followers.
+Change one six at a time, at a fixed temperature, so that the wrong rings become few. If all rings are right, it is a weak solution.
+
+Done plainly this would take something like 10^18 steps (my estimate from smaller cases). Two things bring it down to between 10^9 and 10^13: a price also for the *allowed* ring patterns, which steers the random state towards one or the other mixture of patterns, and a
+graphics card that does 3 * 10^11 steps a second. Which mixture is right nobody knows beforehand, so the prices are drawn at random, again and again.
+
+**What it found without any symmetry given.** With the prices drawn at random (349 settings, 12 seconds each) 91 settings brought solutions, of 17 kinds: 15 (49), 19 (12), 32 (6), 2 (5), 14 (5), 10 (4), 7 (4), 37 (4), 16 (3), 11 (3), 53 (2), 33 (2), 49 (2), 20 (2), 50 (1), 31 (1), 51 (1). (The number behind each kind: in how many settings.) With prices tuned to the mixtures of the known kinds, and some tries by hand, it met 32 of the 60 in all. Unknown: none.
+
+**How far to trust it.**
+
+- *It finds small targets.* Kind 14 has only 240 solutions in the whole space of 3^840 choices, kind 10 only 126. With prices tuned to them the search finds them in seconds, without any symmetry given.
+- *Where the answer is known, it is right.* Told to keep five symmetries, it found 793 different solutions, and with seven 36. These are exactly the numbers that follow from the complete lists. With three symmetries, 168 random settings of the prices brought 33 of the 36 kinds that have such solutions, and nothing else.
+- *How many kinds could it have missed?* As with fish that are marked and caught again: the random settings met 17 of the 60 known kinds. If unknown kinds were as easy to meet as the known ones, there could be about 9 of them at most (with 95 % confidence), or one would have come. But that "if" is a large one, as the next point shows.
+- **It does not find the peals of Stedman.** I tried the same search on Stedman Triples with bobs only, where peals are known. Given ten or five symmetries it finds sets that become a peal by turning Q-sets, within seconds (438 and 441 bobs). Without a symmetry it found 58,522 complete sets in 132 settings of the prices, all of them right, and no peal.
+  Only six of them have an odd number of blocks, which a peal needs. Nearly all belong to the large family of the old B-blocks. When I set the prices so that the random state has nearly the mixture of patterns of a known peal, it still froze into B-blocks. So this search sees what is common. The peals of Stedman are not common, and one of Erin would not have to be.
+- **Nor does it find the best ones of Erin.** 28 of the 60 kinds never came without a symmetry, although I tuned the prices to each kind in turn, half a minute each. Among them are all six kinds with the fewest loops (2, 4, 14, 16, 20 and 20, see the table below), and kind 60. Prices tuned to the kind with 2 loops brought kind 2 instead, where 50 is the best I know.
+
+**Relatives of Erin.** Is a peal a common thing in problems of this shape? Keep the frame and change the place notation: 2520 starts, three to a six, each with two followers, so that three starts and their followers make a ring. On the even rows of seven bells there are 261 such problems (up to renaming, exchange of plain and bob, and reading backwards), Erin among them.
+I drew 41 of the others by chance and gave each a short search, about 20 seconds, for complete sets with a symmetry, whose Q-sets were then turned. No peal came, and for two of them no complete set either. The fewest loops of the other 39 were between 4 and 248, for more than half of them 56 or more. Erin in the same short search got to 36, so it is nothing special in its family.
+On five bells the same frame gives 26 problems with 20 sixes, small enough for lists. A full search shows that two of them have a peal, and one of these two can be played as a game on Hamilton's dodecahedron ([the sheet](../puzzles/twenty-towns.pdf)). So if Erin has none, that needs no special reason: in this shape peals seem to be rare. The lists are in [`relatives/`](relatives).
+
+## Few loops
+
+Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to arrange the extent in few bobs-only blocks, and named three.
+
+| | fewest loops | |
+|---|---|---|
+| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson |
+| kind 21 | 4 | five symmetries and five more that read backwards. 23087 by Andrew Johnson |
+| kind 22 | 14 | |
+| kind 18 | 16 | |
+| all others | 20 or more, as far as I can see | |
+
+For 30 kinds the number is exact: a program went through all settings, up to 2^21 for one kind. For all but five of the others a lower bound of 20 or more follows from the pieces that no switch joins. For
+kinds 2, 20, 23, 24 and 29 there are too many settings, and 50, 36, 20, 20 and 28 are only the best of many tries. (In the 30 cases where I could compare, the best of many tries was the true minimum.)
+
+## Only observed
+
+- 95,175 random mixtures of two kinds (common part kept, everything else open) and 29,183 random regions (all sixes with two chosen bells in chosen places kept, at least 110 sixes)
+  led to no further kind. 118 and 321 of these were cut off by a time limit. 5,180 mixtures with kind 60: nothing new either.
+- With one symmetry kept, larger regions can be set free. Around every kind that has a symmetry of the type (12), read backwards, all but 120 sixes (5,880 cases, all finished); around those with (12)(34)(56), read backwards,
+  all but 112 (3,024 cases, all finished): no further kind. For the types (12)(34) and (123)(456) only 38 % and 40 % of the cases were done (all but 120 sixes free), without a new kind.
+- Solutions that are symmetric only after some exchanges, never exactly, exist (kinds 49, 51, 53, 54). A search for such solutions was finished for 24 groups, all of order 6 or more, and brought no further kind.
+- A complete case split for everything would take about 10^24 seconds (estimated with Knuth's random probes; the same estimate was right for the symmetry of order 7).
+
+## What it means, and what it does not
+
+- **The method can find peals.** With the place notation of Stedman Triples a SAT solver finds a bobs-only peal in about a minute: random weak solutions with ten symmetries, then single
+  Q-sets turned freely. **This is Andrew Johnson's own way, not mine:** the ten-part peals of June 1995 are made like this (blocks with ten symmetries, found by computer and linked by Q-sets; https://ajohnson1.github.io/10part.html). But for Erin the same lists are complete, and there is nothing in them.
+  The way that opens Stedman is closed for Erin.
+- **It is no proof that Erin has no peal,** and not even strong evidence. Kind 60 shows that islands exist which one meets late, and the random search is blind to rare ones.
+- The stiffness of the solutions is no argument. A 2-loop solution that I tested is stiff (keep 200 of its 840 choices at random, and apart from the small switches the rest is fixed), but the one weak solution of
+  Stedman that I tested in this way is at least as stiff.
+
+## What it may be good for
+
+- A search that starts from known solutions and repairs them piece by piece will not succeed. This includes the 2-loop solutions, which look so close.
+- A SAT solver that is given all 840 sixes at once will not get a symmetric start by itself. The file `kinds60.txt` has one solution of each kind to start from (`python3 weak_check.py` checks them). The search programs are in [`programs/`](programs).
+- The random search is not special to Erin. It should work for any method in which every six has a few possible starts.
+
+## Checks
+
+- One solution of each kind was checked by a program that builds all 5040 rows from the place notation and shares no code with the search. All 60 are correct. All 8,183 solutions that I kept from the random runs went through a second such program, all correct. Kind 15 and kind 50 hidden from the sorting program: it reported two unknown kinds among them, as it should.
+- The lists for the orders 10, 12, 12, 20, 21, 24, 24, 60 and 168 were made twice, with my own search and with a SAT solver (CaDiCaL), with equal counts. Order 5 was listed twice with different random
+  seeds, 31 classes and 12 kinds each time.
+- With 11 of the first 59 kinds left out, the check of point 3 found all 11 again (tried with 419 free sixes).
+- Four compositions by Philip Saddleton and Andrew Johnson, rung from their calls, turned out true, and all are of kinds that I had. For order 21 a post on the ringing-theory list (Graham John, 21 December 2026, computed by another Claude) gives 14 solutions
+  with 38, 42, 43, 48 and 79 loops. My list has the same.
+- Mistakes on the way, all noticed by a second program: an encoding that forgot that a six must be followed by one of its *own* two successors, a loop counter that several threads
+  shared, and a table of the random search in which 23 of 24 forced sixes were left out. I also took two hits for kinds 6 and 13 before I had sorted them; they were kinds 2 and 10.
