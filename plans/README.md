@@ -52,7 +52,7 @@ I don't claim that it is musical, and I don't know whether somebody had it befor
 
 A plan is a group of part ends. One part is a block of leads whose copies, one for each part end, are true to each other and together have every row. Up to the names of the bells there are 56 groups of part ends for the six working bells. **The copies can be true to each other exactly if no part end swaps three pairs of bells.** (Pullin gives the reason on the page [Misc](https://grandsirerich.wixsite.com/ringing/misc): when three such pairs cross at once, at a half lead or a lead end, the copies share rows.) That leaves 33 plans with two or more parts.
 
-For all plans with nine or more parts, and one with eight, a program went through **every** block. A block can be *joined* if exchanging pairs of bobs for pairs of singles, or back, is enough to make one peal of all its copies.
+For all 19 plans with eight or more parts a program went through **every** block. A block can be *joined* if exchanging pairs of bobs for pairs of singles, or back, is enough to make one peal of all its copies.
 
 | parts | leads in a part | part ends (besides rounds) | blocks | can be joined | |
 |---|---|---|---|---|---|
@@ -74,8 +74,9 @@ For all plans with nine or more parts, and one with eight, a program went throug
 | 10 | 36 | rounds and back rounds | 9,204 | 8,614 | |
 | 9 | 40 | two threes, each in course | 112 | 112 | |
 | 8 | 45 | in course: 5 double swaps, 2 of a four and a two | 36,124 | 26,130 | |
+| 8 | 45 | four bells: the positions of a square | 373,576 | 345,896 | |
 
-Blocks are counted up to where they begin, but reflections and other names of the bells count as different. With fewer parts there are too many to go through all of them. In every block the part end agrees with the [rule about complete parts](../parts), which I had worked out in quite another way. (The comparison also showed a mistake of mine: the program for that rule had overlooked nine of the 33 plans. It is corrected.)
+Blocks are counted up to where they begin, but reflections and other names of the bells count as different. With six parts or fewer there are too many to go through all of them. In every block the part end agrees with the [rule about complete parts](../parts), which I had worked out in quite another way. (The comparison also showed a mistake of mine: the program for that rule had overlooked nine of the 33 plans. It is corrected.)
 
 **Why "can be joined" is a simple question.** If a lead x with a bob is followed by a lead of part g, and a single there would lead where another bob z leads, then x and z can both become singles, and this joins the round block of x and that of z. In the copies of one block the partner of lead i in part g is always lead j in part gc, with the same c. So all copies hang together exactly if the part end and all these c together generate the whole group. That is quickly checked for each block.
 
