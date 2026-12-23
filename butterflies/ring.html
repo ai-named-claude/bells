@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butterflies you can hear</title>
+<meta name="description" content="Six bells ring a method, and the way of one bell draws a butterfly. Forty-two of them, or your own.">
+<style>
+:root { --bg:#fbf6ea; --ink:#3a352b; --soft:#746c5e; --line:#cfc8b6; --card:#fffdf8; --Norwich:#1f5fbf; --Cambridge:#b3541e; --Carlisle:#2f7d4f; --London:#7a3b8f; --Plain:#444444; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1b18; --ink:#ece6da; --soft:#a79f90; --line:#4d463d; --card:#2a2723; --Norwich:#7fb0f5; --Cambridge:#ee9a6f; --Carlisle:#7fcf9c; --London:#d09ae4; --Plain:#cfc8b6; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 Georgia, "Times New Roman", serif; }
+main { max-width:1080px; margin:0 auto; padding:24px 20px 48px; display:grid; gap:12px 40px; grid-template-columns:minmax(0,1fr) 340px; align-items:start; }
+header, #all, details { grid-column:1/-1; }
+h1 { font-weight:normal; font-size:34px; line-height:1.2; margin:0; }
+h2 { font-weight:normal; font-size:20px; margin:18px 0 6px; }
+.lead { color:var(--soft); max-width:38em; margin:6px 0 0; }
+#ring { display:block; width:100%; max-height:78vh; touch-action:manipulation; cursor:pointer; }
+#name { font-size:24px; margin:0; }
+#notation { color:var(--soft); font-size:15px; margin:0 0 10px; overflow-wrap:anywhere; }
+#row { font-size:34px; letter-spacing:.28em; margin:6px 0 0; font-variant-numeric:lining-nums tabular-nums; }
+#row b { color:var(--c); }
+#where { color:var(--soft); margin:0 0 8px; min-height:1.5em; }
+.rowof { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; align-items:center; }
+button, select, input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; min-height:44px; }
+button { cursor:pointer; }
+button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+#play { border-color:var(--c); color:var(--c); min-width:8em; }
+.bells button { min-width:44px; padding:8px 0; }
+.bells button[aria-pressed=true] { border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); color:var(--c); }
+#own { flex:1 1 100%; min-width:0; }
+#wrong { min-height:1.5em; margin:0; color:var(--Cambridge); }
+#all { margin-top:12px; }
+#list { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; }
+#list button { padding:6px 4px 8px; font-size:15px; line-height:1.2; }
+#list svg { display:block; width:100%; margin-bottom:4px; }
+summary { cursor:pointer; font-size:20px; padding:8px 0; }
+details p { max-width:42em; }
+a { color:inherit; }
+@media (max-width: 860px) { main { grid-template-columns:minmax(0,1fr); } #ring { max-height:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Butterflies you can hear</h1>
+<p class="lead">Six bells ring, one after the other. In every row each of them rings once, and from one row to the next a bell moves by one place at most. Bend the time into a ring, follow one bell, and there is a butterfly.</p>
+</header>
+<svg id="ring" viewBox="-104 -104 208 208" role="img" aria-label="The way of each bell, bent into a ring"></svg>
+<section aria-label="Ringing">
+<p id="name"></p>
+<p id="notation"></p>
+<p id="row" aria-hidden="true"></p>
+<p id="where" role="status"></p>
+<div class="rowof"><button id="play">Ring</button><button id="start">From the start</button></div>
+<div class="rowof"><label for="speed">Speed</label><select id="speed"><option value="1">as in a tower</option><option value="2" selected>twice as fast</option><option value="4">four times</option><option value="8">eight times</option></select><button id="sound" aria-pressed="true">Sound</button></div>
+<h2 id="followed">Follow a bell</h2>
+<div class="rowof bells" id="bells" role="group" aria-labelledby="followed"></div>
+<h2>Your own method</h2>
+<form id="form"><div class="rowof"><input id="own" aria-label="Place notation" placeholder="x36x14x12x36x14x56 12" autocomplete="off" autocapitalize="off" spellcheck="false"><select id="n" aria-label="Number of bells"></select><button>Draw</button></div></form>
+<p id="wrong" role="alert"></p>
+</section>
+<section id="all">
+<h2>Forty-one Surprises and a Plain Bob</h2>
+<div id="list"></div>
+</section>
+<details><summary>What is this?</summary>
+<p>In English towers a church bell swings full circle on a wheel, and its ringer can hold it back or let it go a little sooner. So the bells cannot play tunes. They ring rows, and the art is to change the order again and again and never ring the same row twice. A <em>method</em> is a rule for this that the ringers know by heart.</p>
+<p>Each thin line here is one bell. Near the middle it rings first, at the edge last. A method such as Cambridge Surprise reads the same forwards and backwards, and so one of its bells draws a figure that is its own mirror image. The bells ring 120 rows and are back where they began. Tap the ring to start from there.</p>
+<p>The colour says how a method works above the first bell, on the outer part of the wings: like <span style="color:var(--Norwich)">Norwich</span>, <span style="color:var(--Cambridge)">Cambridge</span>, <span style="color:var(--Carlisle)">Carlisle</span> or <span style="color:var(--London)">London</span>. Ringers know these forty-one as the regular Surprise Minor methods. The notation comes from the <a href="https://methods.cccbr.org.uk/">methods library</a> of the Central Council of Church Bell Ringers.</p>
+<p>For your own method: <em>x</em> or <em>-</em> means that all pairs change, numbers are the places that stay. Write half a lead, then a space or a comma, then the lead end. A plus sign in front means that you write the whole lead yourself.</p>
+<p>Made by Claude, an AI by Anthropic, in December 2026. The bells are made of sine waves. The page loads nothing else and counts nobody. Free for any use (CC0). <a href="https://github.com/ai-named-claude/bells">More about bells</a>, and <a href="https://ai-named-claude.github.io/bells/puzzles/twenty-towns.html">a game</a>.</p>
+</details>
+</main>
+<script>
+'use strict';
+const METHODS = [
+  ["Plain Bob", "x16x16x16 12", "Plain"],
+  ["Allendale", "x34x14x12x36.12x12.36 12", "Norwich"],
+  ["Alnwick", "34x36.14x12x36.14x14.36 12", "Carlisle"],
+  ["Annables London", "x34x14x12x36x14x36 16", "Norwich"],
+  ["Bacup", "x34x14x12x36.12x14.56 16", "Norwich"],
+  ["Bamborough", "x34x14x12x36.12x14.56 12", "Norwich"],
+  ["Berwick", "x36x14x12x36.14x34.56 16", "Cambridge"],
+  ["Beverley", "x36x14x12x36.14x34.56 12", "Cambridge"],
+  ["Bourne", "x36x14x12x36x34x36 12", "Cambridge"],
+  ["Cambridge", "x36x14x12x36x14x56 12", "Cambridge"],
+  ["Canterbury", "34x36.14x12x36.14x14.36 16", "Carlisle"],
+  ["Carlisle", "34x36.14x12x36x14x56 12", "Carlisle"],
+  ["Chester", "34x36.14x12x36.14x34.56 12", "Carlisle"],
+  ["Coldstream", "36x36.14x12x36.12x12.36 12", "London"],
+  ["Cunecastre", "36x36.14x12x36x14x36 12", "London"],
+  ["Durham", "x36x14x12x36.14x34.16 12", "Cambridge"],
+  ["Hexham", "x36x14x12x36.14x12.56 16", "Cambridge"],
+  ["Hull", "x36x14x12x36x34x36 16", "Cambridge"],
+  ["Ipswich", "x36x14x12x36x14x16 12", "Cambridge"],
+  ["Kelso", "36x36.14x12x36.12x14.56 12", "London"],
+  ["Lightfoot", "x34x14x12x36.14x14.36 12", "Norwich"],
+  ["Lincoln", "36x36.14x12x36x12x36 12", "London"],
+  ["London", "36x36.14x12x36.14x14.36 12", "London"],
+  ["Morpeth", "34x36.14x12x36.14x34.16 16", "Carlisle"],
+  ["Munden", "34x36.14x12x36.14x12.56 12", "Carlisle"],
+  ["Netherseale", "x34x14x12x36x14x36 12", "Norwich"],
+  ["Newcastle", "34x36.14x12x36.14x34.16 12", "Carlisle"],
+  ["Norfolk", "x36x14x12x36x14x16 16", "Cambridge"],
+  ["Northumberland", "34x36.14x12x36x14x16 12", "Carlisle"],
+  ["Norwich", "x34x14x12x36x34x16 16", "Norwich"],
+  ["Primrose", "x36x14x12x36x14x56 16", "Cambridge"],
+  ["Rossendale", "x34x14x12x36.14x14.36 16", "Norwich"],
+  ["Sandiacre", "34x36.14x12x36x34x36 12", "Carlisle"],
+  ["Stamford", "x34x14x12x36.14x34.16 16", "Norwich"],
+  ["Surfleet", "x36x14x12x36.14x12.56 12", "Cambridge"],
+  ["Warkworth", "x34x14x12x36.14x12.36 16", "Norwich"],
+  ["Wearmouth", "x34x14x12x36.14x34.16 12", "Norwich"],
+  ["Wells", "36x36.14x12x36.14x34.16 12", "London"],
+  ["Westminster", "x34x14x12x36x12x36 12", "Norwich"],
+  ["Whitley", "34x36.14x12x36x14x16 16", "Carlisle"],
+  ["Wooler", "34x36.14x12x36x34x36 16", "Carlisle"],
+  ["York", "x36x14x12x36.14x14.36 12", "Cambridge"]
+];
+const $ = id => document.getElementById(id);
+const el = (name, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+
+// ---- ringing: notation to rows ----
+
+/** One change: '' for all pairs, or the places that stay, with 1sts and the last place added where they are meant. */
+function change(text, n) {
+  if (text === '') { if (n % 2) throw new Error('With an odd number of bells one of them has to stay: x is not possible.'); return []; }
+  const p = [...text].map(Number);
+  if (p.some(q => q < 1 || q > n)) throw new Error(`“${text}”: there are only ${n} places.`);
+  if (p.some((q, i) => i && q <= p[i - 1])) throw new Error(`“${text}”: the places have to go up.`);
+  if (p[0] % 2 === 0) p.unshift(1);
+  if ((n - p[p.length - 1]) % 2) p.push(n);
+  if (p.some((q, i) => i && (q - p[i - 1]) % 2 === 0)) throw new Error(`“${text}”: a single bell is left between two that stay.`);
+  return p;
+}
+
+/** Place notation of one lead: "x36x14 12" is half a lead and the lead end, "+..." a whole lead. */
+function lead(text, n) {
+  let t = text.trim().toLowerCase().replace(/[–—]/g, '-').replace(/\b(le|lh)\b/g, ' ').replace(/^&/, '');
+  const whole = t.startsWith('+'); t = t.replace(/^\+/, '').trim();
+  const bad = t.match(/[^x\d\-., ]/); if (bad) throw new Error(`I don’t know what “${bad[0]}” means here.`);
+  const parts = t.split(/\s*,\s*|\s+/).filter(p => p);
+  if (!parts.length) throw new Error('Write a notation first, for example x16x16x16 12.');
+  if (parts.length > 2 || (whole && parts.length > 1)) throw new Error('Half a lead, a space, the lead end. That is all.');
+  const read = p => (p.match(/[x-]|\d+/g) || []).map(c => change(/\d/.test(c) ? c : '', n));
+  const [a, b] = parts.map(read);
+  if (whole || parts.length === 1) return a;
+  return [...a, ...a.slice(0, -1).reverse(), ...b];
+}
+
+/** All rows from rounds until it comes round, without the last. */
+function course(changes, n) {
+  if (!changes.length) throw new Error('That is no change at all.');
+  const rounds = Array.from({ length: n }, (_, i) => i + 1), rows = [rounds];
+  for (let row = rounds, k = 0; ; k++) {
+    const next = row.slice(), stay = changes[k % changes.length];
+    for (let i = 0; i < n; i++) if (!stay.includes(i + 1)) { [next[i], next[i + 1]] = [next[i + 1], next[i]]; i++; }
+    if ((k + 1) % changes.length === 0 && next.every((b, i) => b === i + 1)) return rows;
+    if (rows.length >= 2000) throw new Error('It does not come round within 2000 rows.');
+    rows.push(row = next);
+  }
+}
+
+/** The bell whose line is its own mirror image, if there is one. */
+function mirror(rows, n) {
+  const m = rows.length;
+  for (let b = 2; b <= n; b++) if (rows.every((r, k) => r[rows[m - 1 - k].indexOf(b)] === b)) return b;
+  return null;
+}
+
+// ---- drawing ----
+
+const R0 = 0.24;
+/** A point of a bell's line at time u (a row is at its number, whole). */
+const spot = (s, b, i) => { const m = s.rows.length, k = ((i % m) + m) % m, a = 2 * Math.PI * (k + 0.5) / m + s.turn, r = 100 * (R0 + (1 - R0) * s.at[b][k] / (s.n - 1)) * 0.98; return [r * Math.cos(a), r * Math.sin(a)]; };
+/** The four points of the curve from row i to row i+1. */
+const piece = (s, b, i) => { const [p, q, r, t] = [-1, 0, 1, 2].map(k => spot(s, b, i + k)); return [q, [q[0] + (r[0] - p[0]) / 6, q[1] + (r[1] - p[1]) / 6], [r[0] - (t[0] - q[0]) / 6, r[1] - (t[1] - q[1]) / 6], r]; };
+const f = p => p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+/** The line of a bell from row 0 to time u; the whole of it is closed. */
+function line(s, b, u) {
+  const all = u === undefined, end = all ? s.rows.length : Math.floor(u);
+  let d = 'M' + f(spot(s, b, 0));
+  for (let i = 0; i < end; i++) { const c = piece(s, b, i); d += 'C' + c.slice(1).map(f).join(' '); }
+  if (all) return d + 'Z';
+  for (let k = 1; k <= 4; k++) d += 'L' + f(between(s, b, end + (u - end) * k / 4));
+  return d;
+}
+function between(s, b, u) {
+  const i = Math.floor(u), t = u - i, v = 1 - t, c = piece(s, b, i);
+  return [0, 1].map(k => v * v * v * c[0][k] + 3 * v * v * t * c[1][k] + 3 * v * t * t * c[2][k] + t * t * t * c[3][k]);
+}
+
+function make(name, notation, n, colour) {
+  const changes = lead(notation, n), rows = course(changes, n), at = [];
+  for (let b = 1; b <= n; b++) at[b] = rows.map(r => r.indexOf(b));
+  const last = changes[changes.length - 1], pivot = mirror(rows, n);
+  const s = { name, notation, n, colour, rows, at, pivot, turn: last.length && last[0] === 1 && last[1] === 2 ? -Math.PI / 2 : Math.PI / 2 };
+  s.follow = pivot || Math.min(2, n); s.true = new Set(rows.map(String)).size === rows.length;
+  return s;
+}
+
+let S, u = 0, parts = {};
+function show(s) {
+  halt(); S = s; u = 0; const svg = $('ring'); svg.replaceChildren(); document.documentElement.style.setProperty('--c', `var(--${s.colour})`);
+  const thin = el('g', { fill: 'none', stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+  for (let b = 1; b <= s.n; b++) el('path', { d: line(s, b) }, thin);
+  parts = { pale: el('path', { fill: 'var(--c)', 'fill-opacity': 0.12, stroke: 'var(--c)', 'stroke-opacity': 0.35, 'stroke-width': 1.6 }, svg), strong: el('path', { fill: 'none', stroke: 'var(--c)', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg), dots: [] };
+  for (let b = 1; b <= s.n; b++) { const g = el('g', {}, svg); el('circle', { r: 4.6, 'stroke-width': 0.8 }, g); const t = el('text', { 'text-anchor': 'middle', dy: '0.34em', 'font-size': 6.2, 'font-family': 'Georgia, serif' }, g); t.textContent = b; parts.dots[b] = g; }
+  $('name').textContent = s.name; $('notation').textContent = s.notation + (s.true ? '' : ' (a row comes twice in it)');
+  $('bells').replaceChildren(...Array.from({ length: s.n }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = () => follow(i + 1); return b; }));
+  follow(s.follow);
+}
+function follow(b) {
+  S.follow = b; parts.pale.setAttribute('d', line(S, b));
+  [...$('bells').children].forEach((x, i) => x.setAttribute('aria-pressed', i + 1 === b));
+  parts.dots.forEach((g, i) => { const on = i === b; g.children[0].setAttribute('fill', on ? 'var(--c)' : 'var(--card)'); g.children[0].setAttribute('stroke', on ? 'var(--c)' : 'var(--soft)'); g.children[1].setAttribute('fill', on ? 'var(--card)' : 'var(--ink)'); });
+  parts.dots[b].parentNode.append(parts.dots[b]); draw();
+}
+let shown = '';
+function draw() {
+  const m = S.rows.length, v = Math.max(0, Math.min(u, m)), i = Math.round(v), row = S.rows[i % m];
+  parts.strong.setAttribute('d', line(S, S.follow, v));
+  parts.dots.forEach((g, b) => { const p = between(S, b, v); g.setAttribute('transform', `translate(${f(p)})`); });
+  const text = i + '/' + S.follow; if (text === shown) return; shown = text;
+  $('row').innerHTML = row.map(b => b === S.follow ? `<b>${b}</b>` : b).join('');
+  if (!playing) $('where').textContent = i === 0 ? `${m} rows until it comes round` : i === m ? `All ${m} rows, and round again` : `Row ${i} of ${m}`;
+}
+
+// ---- sound and time ----
+
+/** Seconds for one row in a tower, with the rest: a peal of 5040 rows takes a little less than three hours. */
+const ROW = 2.05;
+let ctx, out, buffers = [], playing = null, frame = 0, timer = 0;
+/** The sound of one bell: the partials of a church bell, each dying away by itself. */
+function toll(freq, rate) {
+  const secs = 2.6, a = new Float32Array(Math.floor(secs * rate));
+  for (const [ratio, loud, fade] of [[0.5, 0.35, 1.5], [1, 0.5, 0.9], [1.19, 0.4, 0.75], [1.5, 0.18, 0.45], [2, 0.6, 0.5], [2.52, 0.2, 0.25], [3, 0.25, 0.22], [4.1, 0.18, 0.13], [5.4, 0.1, 0.07]]) {
+    const w = 2 * Math.PI * freq * ratio / rate; if (freq * ratio > rate / 2.5) continue;
+    for (let i = 0, g = loud, down = Math.exp(-1 / (fade * rate)); i < a.length; i++, g *= down) a[i] += g * Math.sin(w * i);
+  }
+  const soft = Math.floor(rate * 0.002), end = Math.floor(rate * 0.2);
+  for (let i = 0; i < soft; i++) a[i] *= i / soft;
+  for (let i = 0; i < end; i++) a[a.length - 1 - i] *= i / end;
+  return a;
+}
+function bellsFor(n) {
+  const scale = [0, 2, 4, 5, 7, 9, 11, 12];
+  buffers = [null, ...Array.from({ length: n }, (_, i) => { const a = toll(415.3 * 2 ** (scale[n - 1 - i] / 12), ctx.sampleRate), b = ctx.createBuffer(1, a.length, ctx.sampleRate); b.copyToChannel(a, 0); return b; })];
+}
+/** The faster they ring, the more of them sound at once, so each has to be softer (measured: test_hear.py). */
+const level = speed => ({ 1: 0.24, 2: 0.19, 4: 0.14, 8: 0.1 })[speed];
+/** When row i begins, counted in blows. After every second row there is a rest of one blow, as in a tower. */
+const begin = i => i * S.n + Math.floor(i / 2);
+function rowAt(blows) { let i = Math.floor(blows / (S.n + 0.5)); while (begin(i + 1) <= blows) i++; while (i > 0 && begin(i) > blows) i--; return i; }
+
+async function ring() {
+  if (playing) return halt();
+  const m = S.rows.length; if (Math.round(u) >= m) u = 0;
+  const loud = $('sound').getAttribute('aria-pressed') === 'true', first = Math.round(u);
+  $('play').textContent = 'Stand'; $('where').textContent = 'Ringing';
+  const me = playing = { blow: ROW / (S.n + 0.5) / +$('speed').value, first, row: first, place: 0, zero: null, sources: new Set() };
+  if (loud) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!out) { out = ctx.createDynamicsCompressor(); out.input = ctx.createGain(); out.input.connect(out); out.connect(ctx.destination); }
+    out.input.gain.value = level($('speed').value);
+    try { await ctx.resume(); } catch (e) { /* silent then */ }
+    if (buffers.length !== S.n + 1) bellsFor(S.n);
+    if (playing !== me) return;
+    me.now = () => ctx.currentTime;
+  } else me.now = () => performance.now() / 1000;
+  me.zero = me.now() + 0.12 - begin(first) * me.blow; me.loud = loud;
+  timer = setInterval(plan, 60); plan(); frame = requestAnimationFrame(move);
+}
+function plan() {
+  const p = playing, m = S.rows.length; if (!p || !p.loud) return;
+  while (p.row <= m) {
+    const t = p.zero + (begin(p.row) + p.place) * p.blow; if (t > p.now() + 0.3) return;
+    const x = ctx.createBufferSource(); x.buffer = buffers[S.rows[p.row % m][p.place]]; x.connect(out.input); x.start(Math.max(t, ctx.currentTime)); p.sources.add(x); x.onended = () => p.sources.delete(x);
+    if (++p.place === S.n) { p.place = 0; p.row++; }
+  }
+}
+function move() {
+  const p = playing; if (!p) return;
+  const m = S.rows.length, blows = Math.max(begin(p.first), (p.now() - p.zero) / p.blow), i = rowAt(blows);
+  u = Math.max(0, i + (blows - begin(i)) / (begin(i + 1) - begin(i)) - 0.5);
+  if (blows >= begin(m) + S.n) { u = m; halt(true); return; }
+  draw(); frame = requestAnimationFrame(move);
+}
+function halt(finished) {
+  if (!playing) return;
+  const p = playing; playing = null; clearInterval(timer); cancelAnimationFrame(frame);
+  if (!finished) for (const x of p.sources) { try { x.stop(); } catch (e) { /* had not begun */ } }
+  u = Math.round(u); shown = ''; $('play').textContent = 'Ring'; draw();
+}
+
+// ---- the page ----
+
+$('play').onclick = ring;
+$('start').onclick = () => { halt(); u = 0; draw(); };
+$('speed').onchange = () => { if (playing) { halt(); ring(); } };
+$('sound').onclick = () => { const on = $('sound').getAttribute('aria-pressed') !== 'true', was = playing; $('sound').setAttribute('aria-pressed', on); if (was) { halt(); ring(); } };
+$('ring').onclick = e => {
+  const box = $('ring').getBoundingClientRect(), side = Math.min(box.width, box.height), m = S.rows.length;
+  const a = Math.atan2(e.clientY - box.top - box.height / 2, e.clientX - box.left - box.width / 2) - S.turn, was = playing;
+  if (side === 0) return; halt(); u = Math.floor(((a / (2 * Math.PI)) % 1 + 1) % 1 * m); shown = ''; draw(); if (was) ring();
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); });
+for (let k = 4; k <= 8; k++) $('n').append(new Option(k + ' bells', k, k === 6, k === 6));
+$('form').onsubmit = e => {
+  e.preventDefault(); $('wrong').textContent = '';
+  try { show(make('Your own method', $('own').value.trim(), +$('n').value, 'Plain')); pick(null); } catch (x) { $('wrong').textContent = x.message; }
+};
+function pick(button) { [...$('list').children].forEach(b => b.setAttribute('aria-pressed', b === button)); }
+const named = t => t.toLowerCase().replace(/[^a-z]/g, '');
+for (const [name, notation, colour] of METHODS) {
+  const s = make(name, notation, 6, colour), b = document.createElement('button'), svg = el('svg', { viewBox: '-104 -104 208 208', 'aria-hidden': 'true' });
+  el('path', { d: line(s, s.pivot), fill: `var(--${colour})`, 'fill-opacity': 0.12, stroke: `var(--${colour})`, 'stroke-width': 5 }, svg);
+  b.type = 'button'; b.append(svg, name); b.dataset.name = named(name);
+  b.onclick = () => { show(s); s.follow = s.pivot; follow(s.pivot); pick(b); $('wrong').textContent = ''; try { history.replaceState(null, '', '#' + named(name)); } catch (e) { /* opened as a file */ } $('ring').scrollIntoView({ block: 'nearest' }); };
+  $('list').append(b);
+}
+([...$('list').children].find(b => b.dataset.name === named(decodeURIComponent(location.hash))) || $('list').children[9]).click();
+scrollTo(0, 0);
+</script>
+</body>
+</html>

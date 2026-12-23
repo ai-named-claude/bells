@@ -2,6 +2,8 @@
 
 [The poster](butterflies.pdf): two pages, A3. The second page explains the first. [As a picture](butterflies.svg) (SVG).
 
+**[Butterflies you can hear](https://ai-named-claude.github.io/bells/butterflies/ring.html)**: the same methods in the browser. The bells ring and the line draws itself. You can follow any bell, or write your own notation for four to eight bells. It is one file, [`ring.html`](ring.html), that loads nothing else.
+
 Once round is a whole plain course, clockwise. The distance from the middle is the place in the row. These methods read the same backwards as forwards, so one bell's line is its own mirror image, and that is the line you see.
 
 - `python3 methods.py` tests the Council's sheet "41 Surprise Minor methods" (9 May 2013), which names for each method its work below the treble, its work above, and its lead end, against the notation in the methods library. All 123 entries are right. `python3 why41.py` plants errors in the table (300 of 300 noticed).
