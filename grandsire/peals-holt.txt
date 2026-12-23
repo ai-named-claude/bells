@@ -1,0 +1,24 @@
+5040 Grandsire Triples with two of Holt's singles. One letter for each lead: p = plain, b = bob, h = Holt's single for a bob (3.14567), q = Holt's single for a plain lead (7.14567), called at the end of that lead.
+Found by a search on 2026-12-23. Check: python3 ringout.py peals-holt.txt
+
+200 calls: 198 bobs, 2 singles, 160 plain leads.
+
+phpbbppbbpbbpbbpbpbbpbppbbpbpbpbbpbbppbbpbbpbppbbpbbpbbppbbpbbppbpbbpbbpppbbpbbpbppbbpbpbpbbpbppppbbpbbpbbpbbpbpbbpbbpbbppbbpbbpbbpbbppbbpbbpbbppbbpbpppbbpbppbbpbbppppbpbbppbbpbbpbpbbpbbpbbppbbpbbpbppbbpbbpbbppbbpbbppbpbbpbbpbbpppbbpbbpbbpbbppppbpppbbpbbpbpbbppbbpbbppppbpppbbpbbpbbpbbpbpbbpbbpbbpbpppbbpbbpbbppppbpbbpbbpbbpbbppppbbpbbpbhpbbpbbpbpbbpbbpbpbbpbb
+
+phpbbppbbp bbpbbpbpbb pbppbbpbpb pbbpbbppbb pbbpbppbbp bbpbbppbbp
+bbppbpbbpb bpppbbpbbp bppbbpbpbp bbpbppppbb pbbpbbpbbp bpbbpbbpbb
+ppbbpbbpbb pbbppbbpbb pbbppbbpbp ppbbpbppbb pbbppppbpb bppbbpbbpb
+pbbpbbpbbp pbbpbbpbpp bbpbbpbbpp bbpbbppbpb bpbbpbbppp bbpbbpbbpb
+bppppbpppb bpbbpbpbbp pbbpbbpppp bpppbbpbbp bbpbbpbpbb pbbpbbpbpp
+pbbpbbpbbp pppbpbbpbb pbbpbbpppp bbpbbpbhpb bpbbpbpbbp bbpbpbbpbb
+
+202 calls: 200 bobs, 2 singles, 158 plain leads.
+
+pbqbbppppbpppbbpbbpbbpbbpbpbbpbbpbbpbpppbbpbbpbbppppbpbbpbbpbbpbbppppbbpbbpbbpbbppbbpbbpbbpbpbbpbppbbpbpbpbbpbbppbbpbbpbppbbpbbpbbppbbpbbppbpbbpbbpppbbpbbpbppbbpbpbpbbpbppppbbpbbpbbpbbpbpbbpbbpbbppbbpbbpbbpbbppbbpbbpbbppbbpbpppbbpbppbbpbbppppbpbbppbbpbbpbpbbpbbpbbppbbpbbpbppbbpbbpbbppbbpbbppbpbbpbbpbbpppbbpbbpbbpbbppppbpppbbpbbpbpbbppbbqbbpbbpbpbbpbbpbpbbpbb
+
+pbqbbppppb pppbbpbbpb bpbbpbpbbp bbpbbpbppp bbpbbpbbpp ppbpbbpbbp
+bbpbbppppb bpbbpbbpbb ppbbpbbpbb pbpbbpbppb bpbpbpbbpb bppbbpbbpb
+ppbbpbbpbb ppbbpbbppb pbbpbbpppb bpbbpbppbb pbpbpbbpbp pppbbpbbpb
+bpbbpbpbbp bbpbbppbbp bbpbbpbbpp bbpbbpbbpp bbpbpppbbp bppbbpbbpp
+ppbpbbppbb pbbpbpbbpb bpbbppbbpb bpbppbbpbb pbbppbbpbb ppbpbbpbbp
+bbpppbbpbb pbbpbbpppp bpppbbpbbp bpbbppbbqb bpbbpbpbbp bbpbpbbpbb

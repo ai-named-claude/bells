@@ -1,0 +1,11 @@
+5040 Grandsire Triples, 205 calls: 203 bobs, 2 singles, 155 plain leads. One letter for each lead: p = plain, b = bob, s = single (called at the end of that lead).
+Found by a search on 2026-12-23. Check: python3 ringout.py peal-205.txt
+
+spbbppbbpbbpbpbbpbbpbbppbbpbbpbbppbbpbbpbbpbpbbpbpbbppbbpbbpbbppbbpbbpbbpbpbbpbpppbbpbbpbbpbbpbpbppbbpbbpppbbpbpbbpbbpbbpbbpppbppbbpbpppbbpbbppbpbppbpbbpppbbpbbppbbpbbpbbpbbpbpppbpbpbbppbbpbbpbbppbbpbbpbbpbpbbpbpbbpbbpbbppbbpbbpbpbsppppbpbbpbbppbbpbbpbbpbpbbpbpbbpbbpbbpbpbbpbbpbbpbbpppbbpbbppbppbppbbpbbpbbpbbpbpbbpbpbbpbbpbpbbpbppbbpbbpbbpbppbbppbpbbpbbpbbpb
+
+spbbppbbpb bpbpbbpbbp bbppbbpbbp bbppbbpbbp bbpbpbbpbp bbppbbpbbp
+bbppbbpbbp bbpbpbbpbp ppbbpbbpbb pbbpbpbppb bpbbpppbbp bpbbpbbpbb
+pbbpppbppb bpbpppbbpb bppbpbppbp bbpppbbpbb ppbbpbbpbb pbbpbpppbp
+bpbbppbbpb bpbbppbbpb bpbbpbpbbp bpbbpbbpbb ppbbpbbpbp bsppppbpbb
+pbbppbbpbb pbbpbpbbpb pbbpbbpbbp bpbbpbbpbb pbbpppbbpb bppbppbppb
+bpbbpbbpbb pbpbbpbpbb pbbpbpbbpb ppbbpbbpbb pbppbbppbp bbpbbpbbpb
