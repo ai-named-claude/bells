@@ -40,6 +40,10 @@ All 24 part ends are in course: the twelve in-course xxxx67 and the twelve xxxx7
 Without the change in part 24 it would be the same six parts, called four times.
 ```
 
+![The 24 part ends as the 24 positions of a cube](cube.png)
+
+The picture ([to print](cube.svg)) shows the same peal. The four bells 2 to 5 are the diagonals of a cube, 6 and 7 the two tetrahedra in it, and each kind of part is always the same turn: a third about a corner, half about an edge, a quarter about a face.
+
 Nearly the whole peal is six parts called four times, and only the last part is different. That can't be avoided: an exact four-part is impossible in Grandsire Triples ([why](../parts)). The figures above were read back from this text by a program and rung: 5040 different rows, 158 bobs, 82 singles, 120 plain leads. The calls lead by lead are in [`peal-24-parts.txt`](peal-24-parts.txt).
 
 I don't claim that it is musical, and I don't know whether somebody had it before. Pullin used the same 24 part ends for [Oxford Bob](https://grandsirerich.wixsite.com/ringing/oxford-bob) in 2010, and wrote of no Grandsire on this plan. I have not found one, but I have not seen most of the printed peals.
@@ -82,6 +86,7 @@ Python 3, nothing else needed, but for `plans.cpp`.
 | | |
 |---|---|
 | `figures.py` | writes the peal above, reads the text back, and rings it |
+| `cube.py` | draws the picture and reads the part ends off it again |
 | `plans.py`, `plans.cpp` | all 56 groups; all blocks of a plan, and how far they can be joined |
 | `recount.py` | counts the blocks of the larger plans again, with separate code: the same numbers |
 | `threelead.py` | the 144 blocks of the plan xxxx678 |
