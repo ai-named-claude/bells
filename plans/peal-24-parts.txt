@@ -1,0 +1,58 @@
+5040 Grandsire Triples
+in 24 parts
+
+  234567
+s 572634  1
+- 465372  1
+s 324765  1 *
+- 653472  2
+- 246753  1
+s 352674  2 #
+s 643752  1
+- 526374  2
+- 435726  1
+- 524367  3
+
+The section is what stands after * up to and with #.
+Parts 5, 6, 11, 12, 17, 18, 23: leave the section out, with a bob for the single at *.
+Parts 2, 8, 14, 20: call the section twice, with a bob for the single at # the first time.
+Part 24: call the section four times, with a bob for the single at # the first three times.
+All other parts as they stand.
+
+Part ends:
+  524367 425376 345276 235476 354267 542376
+  352476 253467 423567 543267 432576 325467
+  435267 534276 254376 324576 245367 453276
+  243576 342567 532467 452367 523476 234567
+
+All 24 part ends are in course: the twelve in-course xxxx67 and the twelve xxxx76.
+Without the change in part 24 it would be the same six parts, called four times.
+
+The same, one letter for each lead (p = plain, b = bob, s = single), one line for each part:
+
+sbspbbpsspbbppb
+sbspbbpbpbbpsspbbppb
+sbspbbpsspbbppb
+sbspbbpsspbbppb
+sbbspbbppb
+sbbspbbppb
+sbspbbpsspbbppb
+sbspbbpbpbbpsspbbppb
+sbspbbpsspbbppb
+sbspbbpsspbbppb
+sbbspbbppb
+sbbspbbppb
+sbspbbpsspbbppb
+sbspbbpbpbbpsspbbppb
+sbspbbpsspbbppb
+sbspbbpsspbbppb
+sbbspbbppb
+sbbspbbppb
+sbspbbpsspbbppb
+sbspbbpbpbbpsspbbppb
+sbspbbpsspbbppb
+sbspbbpsspbbppb
+sbbspbbppb
+sbspbbpbpbbpbpbbpbpbbpsspbbppb
+
+Check: python3 figures.py

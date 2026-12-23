@@ -104,25 +104,25 @@ class Plan:
 
 
 def subgroups(n, treble):
-    "one group of every class (up to renaming), by adding one generator at a time"
-    S = [tuple(([0] if treble else []) + list(p)) for p in itertools.permutations(range(int(treble), n))]; canon = {}
-    def key(G): return min(tuple(sorted(tuple(u[g[ui[i]]] for i in range(n)) for g in G)) for u, ui in REL)
-    REL = []
+    "one group of every class (up to renaming), grown by one generator at a time. For six working bells there are 56 classes, a known number"
+    S = [tuple(([0] if treble else []) + list(p)) for p in itertools.permutations(range(int(treble), n))]; inv = {}
     for u in S:
         ui = [0] * n
         for i, x in enumerate(u): ui[x] = i
-        REL.append((u, ui))
-    e = closure([], n); seen = {key(e): e}; todo = [e]
+        inv[u] = tuple(ui)
+    e = closure([], n); seen = {e}; todo = [e]
     for G in todo:
+        gens = []; H = e
+        for g in sorted(G):
+            if g not in H: gens.append(g); H = closure(gens, n)
         tried = set()
         for g in S:
             if g in G or g in tried: continue
-            H = closure(list(G)[:0] + [x for x in G if x != tuple(range(n))][:6] + [g], n) if len(G) > 1 else closure([g], n)
-            H = closure(list(H | G)[:12] + [g] + list(G)[:12], n); tried |= H - G
-            if len(H) > 60: continue
-            k = key(H) if len(H) > 1 else None
-            if k not in seen: seen[k] = H; todo.append(H)
-    return sorted(seen.values(), key=len)
+            H = closure(gens + [g], n); tried |= H - G if len(H) == 2 * len(G) else {g}
+            if H in seen: continue
+            seen |= {frozenset(mul(mul(u, h), inv[u]) for h in H) for u in S}; todo.append(H)
+    if treble and n == 7: assert len(todo) == 56
+    return sorted(todo, key=lambda G: (len(G), sorted(map(ctype, G))))
 
 
 if __name__ == '__main__':

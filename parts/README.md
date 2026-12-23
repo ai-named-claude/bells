@@ -60,7 +60,7 @@ This is why. If one complete part ended with a part end from the second half, tw
 | "half a 12-part" (part ends like 234657, 342567) | rounds, 2 three-cycles, 1 swap, 2 three-cycles with a swap | rounds, the swap. So never six exact parts |
 | 8-part (part ends in course) | rounds, 5 double swaps, 2 four-cycles with a swap | rounds, 3 of the double swaps |
 
-A search built 166,121 complete parts for 24 plans. None ended in a way that is forbidden here.
+A search built 166,121 complete parts for 24 of the 33 plans. None ended in a way that is forbidden here. The complete list of blocks for the plans with nine or more parts, made by another program ([`../plans`](../plans)), agrees as well.
 
 I know no short reason for the third line. There the counter runs modulo 3.
 
