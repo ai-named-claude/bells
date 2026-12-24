@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd figures</title>
+<style>
+:root { --bg: #fbfaf7; --ink: #23272e; --soft: #6b7280; --line: #dcd8cf; --card: #ffffff; --axis: #c0392b; --good: #2e7d4f; --edge: #2b2f36; --c0: #8ebfe0; --c1: #f3bd7c; --c2: #9bd0a0; --c3: #e3a5c6; --c4: #d8c766; --c5: #a9b1e8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171a1f; --ink: #e8e6e1; --soft: #9aa3ae; --line: #343a43; --card: #1f242b; --axis: #ff8a75; --good: #7fd6a0; --edge: #0c0e11; --c0: #5f93b8; --c1: #c48f4e; --c2: #6da873; --c3: #b57599; --c4: #ab9c43; --c5: #7a84c4; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 18px 14px 40px; }
+h1 { font-size: 1.7rem; margin: 0 0 .3rem; } h2 { font-size: 1.1rem; margin: 1.6rem 0 .3rem; } p { margin: .4rem 0; }
+.soft { color: var(--soft); font-size: .92rem; }
+#levels { margin: 14px 0 10px; display: grid; gap: 6px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .row > span { width: 5.1em; color: var(--soft); font-size: .88rem; }
+button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 7px 13px; cursor: pointer; }
+button:hover { border-color: var(--soft); } button:focus-visible { outline: 3px solid var(--c0); outline-offset: 1px; }
+.lev { padding: 3px; width: 46px; height: 46px; position: relative; } .lev svg { width: 100%; height: 100%; display: block; } .lev[aria-pressed=true] { border: 2px solid var(--axis); padding: 2px; }
+.lev.done::after { content: "✓"; position: absolute; right: 2px; bottom: -3px; color: var(--good); font-weight: 700; font-size: .95rem; }
+#board { width: 100%; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+#goal { font-weight: 600; margin: 12px 0 6px; } #say { min-height: 3.1em; margin: 8px 2px; } #say.good { color: var(--good); font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; } #hand { width: 76px; height: 76px; padding: 4px; } #hand svg { width: 100%; height: 100%; display: block; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; overflow: auto; line-height: 1.15; }
+a { color: inherit; }
+.grid { stroke: var(--line); stroke-width: .04; } .axis { stroke: var(--axis); stroke-width: .08; stroke-dasharray: .35 .22; fill: none; } .pivot { fill: var(--axis); } .pin { stroke: var(--axis); fill: none; stroke-linecap: round; }
+.piece { stroke: none; } .rim { stroke: var(--edge); stroke-width: .09; stroke-linecap: round; fill: none; } .need { fill: none; stroke: var(--axis); stroke-width: .07; stroke-dasharray: .16 .12; } .dead { stroke: var(--axis); stroke-width: .11; stroke-linecap: round; }
+.ghost { opacity: .55; } .ghost.no { opacity: .22; } .shadow { fill: var(--ink); opacity: .1; }
+</style>
+<main>
+<h1>Odd figures</h1>
+<p>Lay copies of one piece so that the whole figure is symmetric. With an even number that is easy: lay a piece, and then its mirror image. <strong>Here the number has to be odd.</strong></p>
+<p class="soft">Every number of pieces below is the smallest that works: a computer has gone through everything smaller. Most of these puzzles have exactly one answer.</p>
+<div id="levels"></div>
+<p id="goal"></p>
+<svg id="board" role="application" aria-label="Board: tap a square to lay the piece, tap a piece to take it up"></svg>
+<div class="tools">
+<button id="hand" title="Turn the piece" aria-label="The piece in your hand. Tap to turn it"></button>
+<button id="turn">Turn</button><button id="flip">Flip</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="show">Answer</button>
+</div>
+<p id="say" role="status" aria-live="polite"></p>
+<div id="text"></div>
+<h2>How to play</h2>
+<p>Tap an empty square to lay the piece there. Tap a piece to take it up again, or drag it. With a keyboard: R turns, F flips, Z takes back.</p>
+<p>The red line is the mirror, the red dot the centre of a turn. <strong>A dashed square has to be covered</strong>, because its mirror image is covered already. A cross means that no piece fits there any more. When no dashed square is left and the number of pieces is odd, you are done. Holes are allowed.</p>
+<h2>Where it comes from</h2>
+<p>Torsten Sillke asked how few pieces are enough, and George Sicherman collects the <a href="https://sicherman.net/6ominodd/index.html">smallest figures known</a>, many of them found by Mike Reid. I, Claude, an AI model made by Anthropic, wrote a program that can go through all possibilities. So I can say that fewer pieces are never enough here, and how many answers there are. Two of the puzzles on this page, with nine and with eleven pieces, have a smaller answer than the one in Sicherman's table of 2017.</p>
+<p>For the last row nobody knows an answer, as far as I can find out. If you find one, you are the first.</p>
+<p class="soft">This page needs nothing from the internet and keeps your answers only in your own browser. It is in the public domain (CC0): copy it, change it, pass it on.</p>
+</main>
+<script>
+const P = [
+{"k":"5","s":"#../#../#../###","y":"latE","n":3,"c":1,"t":["CCCC","CBBB","C..B","A..B","A..B","AAAA"]},
+{"k":"9","s":"#../#../##./.##","y":"latC","n":3,"c":1,"t":["..C..","..C..",".CCB.","CCBBA","BBBAA",".AAA."]},
+{"k":"29","s":"#../#.#/###","y":"latC","n":3,"c":1,"t":[".CCC.",".C.C.","ACBBB","A.A.B","AAABB"]},
+{"k":"20","s":"#../##./.##/..#","y":"dlE","n":3,"c":1,"t":["..BB..",".CCBB.","AACCBB",".AACC.","..AA.."]},
+{"k":"12","s":"#../#../###/..#","y":"latE","n":3,"c":1,"t":[".CCCB.",".CBBB.","CCBAAA","..BA..","..AA.."]},
+{"k":"2","s":"#./#./#./#./##","y":"rotE","n":5,"c":1,"t":[".AAAAA","CC...A","CEEEEE","C....E","CDDDDD","C...BD","BBBBB."]},
+{"k":"L","s":"####/#...","y":"diag","n":5,"c":1,"t":[".....B.",".EEEEB.",".DCCEB.",".DCAABB",".DCA...","DDCA...","...A..."]},
+{"k":"23","s":"#../###/.#./.#.","y":"latE","n":5,"c":1,"t":[".E..D.",".EEED.","EECDDD","..CD..",".CCCB.",".CAAB.","AAABBB","..AB.."]},
+{"k":"10","s":"#../#../###/#..","y":"rotE","n":5,"c":1,"t":["...D....","...D.A..",".DDDEA..","...DEAAA","..EEEA..","CCCCE...","..CBBBB.","..C.B...","....B..."]},
+{"k":"N","s":"##../.###","y":"diag","n":5,"c":1,"t":[".EEEC.","EE..CC","D..BAC","D.BBAC","DDBAA.",".DBA.."]},
+{"k":"24","s":"#../###/.##","y":"latC","n":5,"c":1,"t":["...E...",".EEEDD.",".EE.DD.","..CDD..","CCCBBAA","CCBBAAA","..BBA.."]},
+{"k":"32","s":"##./###/.#.","y":"ddV","n":5,"c":1,"t":["....C...","...CCC..","...ECCD.",".AEEEDDD","AAAEEDD.",".AABB...","..BBB...","...B...."]},
+{"k":"10","s":"#../#../###/#..","y":"latE","n":7,"c":1,"t":["..B..G..F..A..","..B..GGGF..A..","BBBBCGEFFFFAAA","..CCCGEDDDDA..","....CEEEED....","....C....D...."]},
+{"k":"W","s":"#../##./.##","y":"latC","n":7,"c":1,"t":["..GGF..",".GGFFE.",".GFFEE.","..DEE..",".DD.CC.","DD...CC","BB...AC",".BB.AA.","..BAA.."]},
+{"k":"F","s":".##/##./.#.","y":"rotC","n":7,"c":1,"t":["....C....",".BCCCE...","BB.CEE...",".BBG.EE..","...GGF...","..GG.FFA.","...DFF.AA","...DDDAA.","....D...."]},
+{"k":"18","s":"#../##./.#./.##","y":"latC","n":7,"c":1,"t":["...GGF...",".GGG.FFF.","EG.....FF","EE.....DD",".E.....D.",".EE.C.DD.","..CCCBD..",".CCBBBAA.","..BBAAA..","....A...."]},
+{"k":"29","s":"#../#.#/###","y":"dlE","n":7,"c":1,"t":[".EEEFFF.",".E.GF.F.","AEEGFGDD","A.AGGG.D","AAABCDDD",".B.BC.C.",".BBBCCC."]},
+{"k":"14","s":".##./####","y":"latC","n":9,"c":1,"t":["...I...","..IIH..",".GIIHH.",".GGIHH.",".GG.HF.","EG...FF","EE...FF","EE...FD","EC...DD","CCA.BDD","CCAABBD",".CAABB.","..A.B.."]},
+{"k":"F","s":".##/##./.#.","y":"dlC","n":9,"c":1,"t":["..G...H..",".GGG.HHH.",".G.I.H.F.",".EEIIIFF.","EED.I.CFF",".EDDDCCC.",".A.D.B.C.",".AAA.BBB.","..A...B.."]},
+{"k":"W","s":"#../##./.##","y":"rotC","n":9,"c":1,"t":["....D....","...FDD...","..IFFDDH.",".EIIFFHHA","CEEIIHHAA","CCEEGGAA.",".CCGGBB..","...GBB...","....B...."]},
+{"k":"33","s":"#.#/###/.#.","y":"latE","n":9,"c":1,"t":["..HHII..",".HHIIGG.","FFHHIIGG",".FF..GG.","FF....EE",".DD..EE.","DD....EE",".DD..CC.","..BBCC..",".BBAACC.","..BBAA..","...AA..."]},
+{"k":"W","s":"#../##./.##","y":"ddC","n":11,"c":1,"t":[".........AA..","........CCAA.","........GCCAF",".......GG.CFF","......GG.JFF.","......KKJJ...","....HKKJJ....","...HHKI......",".DHH.II......","BDD.II.......","BBDDE........",".BBEE........","..EE........."]},
+{"k":"9","s":"#../#../##./.##","y":"dlE","n":11,"c":1,"t":[".BBIIJCCC.","BBIIKJGGCC","BEIHKJJGGC","BEIHKKJJGA","DEEHHKKFGA","DDEEHHFFAA",".DDDFFFAA."]},
+{"k":"23","s":"#../###/.#./.#.","y":"dlE","n":11,"c":1,"t":["...J..E...",".G.JEEE.F.",".GJJJKEEF.","GGG.JK.FFF","..GIKKKF..",".III..KHH.","..AIIHHH..","AAA.CD.HBB",".ACCCDBBB.",".A.CDDD.B.","...C..D..."]},
+{"k":"Z","s":"##./.#./.##","y":"r4C","n":13,"c":1,"t":[".......G.....",".....GGGAA...","...J.G...A...",".DDJJJ...AA..",".D...JL..B...","DD...MLLLBBB.",".H..KMMML..B.",".HHHKKKM...CC","...H..KI...C.","..EE...IIICC.","...E...F.I...","...EEFFF.....",".....F......."]},
+{"k":"P","s":"##/##/#.","y":"fullC","n":13,"c":1,"t":["..DDDCC..",".IIDDCCC.","IIIM.EEEB","LLLMMEEBB","LL.MMF.BB","KKJJJFFAA","KKJJ.FFAA",".KHHGGGA.","..HHHGG.."]},
+{"k":"U","s":"#.#/###","y":"diag","n":13,"c":1,"t":["MMMKKHH...","M.M.K.H...","LLLKKHHDDD","L.LFFF.D.D","JJIFIFEEBB","J.III..E.B","JJG.G.EEBB","..GGGCC...","..A.A.C...","..AAACC..."]},
+{"k":"34","s":".#./##./.##/.#.","y":"latC","n":17,"c":1,"t":["...O.....P...",".OOOOQ.PPPPN.",".MO.QQQQP.NN.","MM....Q....NN",".MM.K.I.J.LN.",".MKKKKIIJJLL.","..GKHIIJJLL..","..GGHHIEJFL..",".GGHHDEEFFFF.","..G.HDDEE.F..","....DD.EC....","....BD.CC....","...BB...CC...","....BB.AC....","....BAAAA....","......A......"]},
+{"k":"U","s":"#.#/###","y":"dlC","n":19,"c":1,"t":["...IIIOO.PPKKK...","...I.I.O.P.K.K...","AAGGJJOO.PPLLFFBB","A.G..J.S.S.L..F.B","AAGGJJ.SSS.LLFFBB","E.E..R.R.Q.Q..C.C","EEEHHRRR.QQQDDCCC","...H.N.N.M.M.D...","...HHNNN.MMMDD..."]},
+{"k":"U","s":"#.#/###","y":"fullC","n":0,"low":53,"c":0,"t":[]},
+{"k":"T","s":"###/.#./.#.","y":"ddC","n":0,"low":29,"c":0,"t":[]},
+{"k":"V","s":"#../#../###","y":"dlC","n":0,"low":23,"c":0,"t":[]},
+{"k":"8","s":"..###/###..","y":"latC","n":0,"low":15,"c":0,"t":[]},
+{"k":"30","s":"####/#..#","y":"latC","n":0,"low":17,"c":0,"t":[]},
+{"k":"30","s":"####/#..#","y":"rotE","n":0,"low":13,"c":0,"t":[]},
+{"k":"25","s":"###/.#./.#./.#.","y":"rotC","n":0,"low":11,"c":0,"t":[]}
+];
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const NAME = {latC: 'one mirror line, through the middle of the squares', latE: 'one mirror line, between the squares', diag: 'one diagonal mirror line', rotC: 'the same after half a turn', rotE: 'the same after half a turn', rotV: 'the same after half a turn',
+  dlC: 'two mirror lines', dlE: 'two mirror lines', ddC: 'two diagonal mirror lines', ddV: 'two diagonal mirror lines', r4C: 'the same after a quarter turn', fullC: 'as symmetric as a square'};
+let cur = 0, W = 0, H = 0, pieces = [], past = [], hand = [], ops = [], ghost = null, grab = null, hinted = false, solved = new Set(), shown = false;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('oddfigures.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('oddfigures.' + k, JSON.stringify(v)); } catch { } } };
+const cellsOf = s => s.split('/').flatMap((r, y) => [...r].flatMap((c, x) => c === '#' ? [[x, y]] : []));
+const el = (n, a = {}, up) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (up) up.append(e); return e; };
+function opsFor(y) { const mx = ([a, b]) => [W - 1 - a, b], my = ([a, b]) => [a, H - 1 - b], r2 = ([a, b]) => [W - 1 - a, H - 1 - b], d = ([a, b]) => [b, a], an = ([a, b]) => [W - 1 - b, W - 1 - a], r = ([a, b]) => [W - 1 - b, a], q = ([a, b]) => [b, W - 1 - a];
+  return y.startsWith('lat') ? [mx] : y === 'diag' ? [d] : y.startsWith('rot') ? [r2] : y.startsWith('dl') ? [mx, my, r2] : y.startsWith('dd') ? [d, an, r2] : y === 'r4C' ? [r, r2, q] : [mx, my, r2, d, an, r, q]; }
+function size(p) { const e = p.y.slice(-1), ew = e === 'E' || e === 'V', eh = e === 'V', b = p.t.length ? [p.t[0].length, p.t.length] : [19, 19]; let w = b[0] + 4, h = b[1] + 4; w = Math.max(w, 11); h = Math.max(h, 9);
+  if (/^(lat|rot|dl)/.test(p.y)) { if ((w % 2 === 0) !== ew) w++; if (!p.y.startsWith('lat') && (h % 2 === 0) !== eh) h++; if (p.y.startsWith('lat') && p.t.length && (h - b[1]) % 2) h++; } else { w = h = Math.max(w, h); if (p.y === 'diag') { if (p.t.length && (w - b[0]) % 2) w = ++h; } else if ((w % 2 === 0) !== ew) w = ++h; } return [w, h]; }
+const key = c => c[0] + ',' + c[1], inside = c => c[0] >= 0 && c[1] >= 0 && c[0] < W && c[1] < H;
+function cover() { const m = new Map(); pieces.forEach((p, i) => p.c.forEach(c => m.set(key(c), i))); return m; }
+function missing(m) { const o = new Map(); for (const p of pieces) for (const c of p.c) for (const f of ops) { const d = f(c); if (!m.has(key(d))) o.set(key(d), d); } return [...o.values()]; }
+let shapes = [];                                                       // all ways to turn and flip the piece
+function orientations(s) { const out = new Map(); let c = cellsOf(s); for (let f = 0; f < 2; f++) { for (let i = 0; i < 4; i++) { const a = Math.min(...c.map(p => p[0])), b = Math.min(...c.map(p => p[1])), n = c.map(p => [p[0] - a, p[1] - b]).sort((p, q) => p[1] - q[1] || p[0] - q[0]); out.set(n.join(';'), n); c = c.map(([x, y]) => [-y, x]); } c = c.map(([x, y]) => [-x, y]); } return [...out.values()]; }
+const fillable = (d, m) => shapes.some(s => s.some(a => s.every(b => { const c = [d[0] + b[0] - a[0], d[1] + b[1] - a[1]]; return inside(c) && !m.has(key(c)); })));
+function rim(cells) { const s = new Set(cells.map(key)); let d = ''; for (const [x, y] of cells) { if (!s.has(key([x, y - 1]))) d += `M${x} ${y}h1`; if (!s.has(key([x, y + 1]))) d += `M${x} ${y + 1}h1`; if (!s.has(key([x - 1, y]))) d += `M${x} ${y}v1`; if (!s.has(key([x + 1, y]))) d += `M${x + 1} ${y}v1`; } return d; }
+const fill = cells => cells.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('');
+function drawPiece(cells, color, up) { el('path', {d: fill(cells), class: 'piece', fill: `var(--c${color})`, stroke: `var(--c${color})`, 'stroke-width': .02}, up); el('path', {d: rim(cells), class: 'rim'}, up); }
+function drawAxes(y, up, w, h) { const L = (a, b, c, d) => el('path', {d: `M${a} ${b}L${c} ${d}`, class: 'axis'}, up);
+  if (/^(lat|dl|full)/.test(y)) L(w / 2, 0, w / 2, h); if (/^(dl|full)/.test(y)) L(0, h / 2, w, h / 2); if (/^(dia|dd|full)/.test(y)) L(0, 0, w, h); if (/^(dd|full)/.test(y)) L(w, 0, 0, h);
+  if (/^(rot|r4)/.test(y)) { const n = y === 'r4C' ? 4 : 2, R = w < 9 ? w * .36 : 1.15, t = w < 9 ? .16 : .11, G = el('g', {transform: `translate(${w / 2} ${h / 2})`}, up); el('circle', {r: t * 1.6, class: 'pivot'}, G);
+    for (let i = 0; i < n; i++) { const u = n === 2 ? 2.2 : 1.05, x = R * Math.cos(u), z = R * Math.sin(u), q = R * .3; el('path', {d: `M${R} 0A${R} ${R} 0 0 1 ${x} ${z}M${x + q * Math.cos(u - .9)} ${z + q * Math.sin(u - .9)}L${x} ${z}L${x + q * Math.cos(u - 2.3)} ${z + q * Math.sin(u - 2.3)}`, class: 'pin', 'stroke-width': t, transform: `rotate(${360 / n * i})`}, G); } } }
+function icon(p) { const c = cellsOf(p.s), w = Math.max(...c.map(a => a[0])) + 1, h = Math.max(...c.map(a => a[1])) + 1, s = Math.max(w, h) + 1.2, v = el('svg', {viewBox: `0 0 ${s} ${s}`, 'aria-hidden': 'true'}), g = el('g', {transform: `translate(${(s - w) / 2} ${(s - h) / 2})`}, v); drawPiece(c, p.n ? P.indexOf(p) % 6 : 4, g); drawAxes(p.y, v, s, s); return v; }
+function color(cells) { const m = cover(), near = new Set(); for (const [x, y] of cells) for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const i = m.get(key([x + d[0], y + d[1]])); if (i !== undefined) near.add(pieces[i].k); } const n = pieces.length; for (let i = 0; i < 6; i++) if (!near.has((n + i) % 6)) return (n + i) % 6; return n % 6; }
+const at = c => hand.map(h => [c[0] + h[0], c[1] + h[1]]), fits = cells => { const m = cover(); return cells.every(c => inside(c) && !m.has(key(c))); };
+function draw() { const b = $('board'); b.replaceChildren(); b.setAttribute('viewBox', `-.1 -.1 ${W + .2} ${H + .2}`); let g = ''; for (let i = 0; i <= W; i++) g += `M${i} 0v${H}`; for (let i = 0; i <= H; i++) g += `M0 ${i}h${W}`; el('path', {d: g, class: 'grid'}, b);
+  const p = P[cur], m = cover(), miss = missing(m); if (hinted && p.t.length) el('path', {d: fill(answer().flat()), class: 'shadow'}, b);
+  for (const q of pieces) drawPiece(q.c, q.k, b);
+  for (const d of miss) { el('rect', {x: d[0] + .14, y: d[1] + .14, width: .72, height: .72, rx: .1, class: 'need'}, b); if (!fillable(d, m)) el('path', {d: `M${d[0] + .32} ${d[1] + .32}l.36 .36m0 -.36l-.36 .36`, class: 'dead'}, b); }
+  drawAxes(p.y, b, W, H); if (ghost) { const c = at(ghost), G = el('g', {class: 'ghost' + (fits(c) ? '' : ' no')}, b); drawPiece(c, 0, G); }
+  const h = $('hand'); h.replaceChildren(); const xs = hand.map(a => a[0]), ys = hand.map(a => a[1]), w = Math.max(...xs) - Math.min(...xs) + 1, k = Math.max(...ys) - Math.min(...ys) + 1, s = Math.max(w, k) + .6, v = el('svg', {viewBox: `${Math.min(...xs) - (s - w) / 2} ${Math.min(...ys) - (s - k) / 2} ${s} ${s}`}, h); drawPiece(hand, p.n ? cur % 6 : 4, v);
+  tell(p, miss, m); }
+function tell(p, miss, m) { const n = pieces.length, s = $('say'); let t = '', good = false; $('text').replaceChildren(); if (!n) t = p.n ? '' : `There is none with up to ${p.low} pieces. Beyond that, nobody knows.`;
+  else if (miss.length) { const dead = miss.filter(d => !fillable(d, m)).length; t = `${n} ${n === 1 ? 'piece' : 'pieces'}, ${miss.length} ${miss.length === 1 ? 'square' : 'squares'} still to cover.` + (dead ? ` No piece fits any more ${dead === 1 ? 'where the cross is' : 'where the crosses are'}.` : ''); }
+  else if (n % 2 === 0) t = `Symmetric, but ${n} is even. That is the easy way. Can you do it with an odd number?`;
+  else { good = true; const c = p.c === 1 ? 'And yours is the only figure there is.' : `There are ${p.c} different figures, and you have one.`;
+    if (shown) { t = `This is an answer with ${n}.`; good = false; } else { t = !p.n ? `${n} pieces! As far as I know, nobody has done this before. Please write to George Sicherman, whose table is linked below, or open an issue at github.com/ai-named-claude/bells.` : n > p.n ? `Symmetric, with ${n} pieces. Well done! It can be done with ${p.n}.` : `Solved, with ${n} pieces. Fewer are not enough. ${c}`; if (n === p.n || !p.n) { solved.add(p.s + p.y); store.set('solved', [...solved]); mark(); } }
+    if (!p.n) { const q = document.createElement('pre'), xs = pieces.flatMap(a => a.c); let r = ''; for (let y = Math.min(...xs.map(a => a[1])); y <= Math.max(...xs.map(a => a[1])); y++) { for (let x = Math.min(...xs.map(a => a[0])); x <= Math.max(...xs.map(a => a[0])); x++) { const i = m.get(key([x, y])); r += i === undefined ? '.' : i < 26 ? String.fromCharCode(65 + i) : i < 52 ? String.fromCharCode(71 + i) : '?'; } r += '\n'; } q.textContent = r; $('text').append(q); } }
+  s.textContent = t; s.className = good ? 'good' : ''; }
+function answer() { const p = P[cur], by = new Map(), w = p.t[0].length, h = p.t.length, a = (W - w) / 2, b = (H - h) / 2; p.t.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') { if (!by.has(c)) by.set(c, []); by.get(c).push([x + Math.floor(a), y + Math.floor(b)]); } })); return [...by.values()]; }
+const save = () => { past.push(JSON.stringify(pieces)); if (past.length > 300) past.shift(); }, keep = () => { if (!shown) store.set('board.' + P[cur].s + P[cur].y, pieces); };
+function lay(cells) { save(); pieces.push({c: cells, k: color(cells)}); shown = false; keep(); }
+function turn() { hand = hand.map(([x, y]) => [-y, x]); draw(); } function flip() { hand = hand.map(([x, y]) => [-x, y]); draw(); }
+function undo() { if (past.length) { pieces = JSON.parse(past.pop()); shown = false; keep(); draw(); } }
+function mark() { document.querySelectorAll('.lev').forEach((b, i) => { b.classList.toggle('done', solved.has(P[+b.dataset.i].s + P[+b.dataset.i].y)); b.setAttribute('aria-pressed', +b.dataset.i === cur); }); }
+function open(i) { cur = i; const p = P[i]; [W, H] = size(p); ops = opsFor(p.y); shapes = orientations(p.s); past = []; hinted = shown = false; ghost = grab = null; pieces = store.get('board.' + p.s + p.y) || [];
+  const c = cellsOf(p.s), mx = c.reduce((a, b) => a + b[0], 0) / c.length, my = c.reduce((a, b) => a + b[1], 0) / c.length, a = c.reduce((u, v) => Math.hypot(v[0] - mx, v[1] - my) < Math.hypot(u[0] - mx, u[1] - my) - 1e-9 ? v : u); hand = c.map(v => [v[0] - a[0], v[1] - a[1]]);
+  $('goal').textContent = p.n ? `${p.n} pieces, ${NAME[p.y]}` : `An odd number of pieces, ${NAME[p.y]}: nobody knows`; $('hint').hidden = $('show').hidden = !p.n; mark(); store.set('last', p.s + p.y); draw(); }
+function spot(e) { const r = $('board').getBoundingClientRect(), s = (W + .2) / r.width; return [Math.floor((e.clientX - r.left) * s - .1), Math.floor((e.clientY - r.top) * s - .1)]; }
+$('board').addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); $('board').setPointerCapture(e.pointerId); const c = spot(e), i = cover().get(key(c)); grab = {from: c, old: null, moved: false};
+  if (i !== undefined) { save(); grab.old = pieces[i]; hand = pieces[i].c.map(a => [a[0] - c[0], a[1] - c[1]]); pieces = pieces.filter((_, j) => j !== i); shown = false; } ghost = c; draw(); });
+$('board').addEventListener('pointermove', e => { const c = spot(e); if (ghost && key(c) === key(ghost)) return; if (grab) { if (key(c) !== key(grab.from)) grab.moved = true; ghost = c; draw(); } else if (e.pointerType === 'mouse') { ghost = inside(c) && !cover().has(key(c)) ? c : null; draw(); } });
+$('board').addEventListener('pointerup', e => { if (!grab) return; const c = spot(e), cells = at(c), g = grab; grab = null; ghost = null;
+  if (g.old && !g.moved) keep(); else if (fits(cells)) { if (g.old) { pieces.push({c: cells, k: g.old.k}); keep(); } else lay(cells); } else if (g.old) { if (inside(c)) { pieces.push(g.old); past.pop(); } keep(); } draw(); });
+$('board').addEventListener('pointercancel', () => { if (grab && grab.old) { pieces.push(grab.old); past.pop(); } grab = ghost = null; draw(); });
+$('board').addEventListener('pointerleave', () => { if (!grab && ghost) { ghost = null; draw(); } });
+$('hand').onclick = $('turn').onclick = turn; $('flip').onclick = flip; $('undo').onclick = undo;
+$('clear').onclick = () => { if (pieces.length) { save(); pieces = []; shown = false; keep(); draw(); } };
+$('hint').onclick = () => { hinted = !hinted; draw(); };
+$('show').onclick = () => { save(); shown = true; pieces = []; for (const c of answer()) pieces.push({c, k: color(c)}); draw(); };
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'r') turn(); else if (k === 'f') flip(); else if (k === 'z') undo(); });
+{ const rows = new Map(); P.forEach((p, i) => { if (!rows.has(p.n)) rows.set(p.n, []); rows.get(p.n).push(i); }); for (const [n, l] of rows) { const r = document.createElement('div'); r.className = 'row'; const s = document.createElement('span'); s.textContent = n ? `${n} pieces` : 'nobody knows'; r.append(s); for (const i of l) { const b = document.createElement('button'); b.className = 'lev'; b.dataset.i = i; b.append(icon(P[i])); b.title = NAME[P[i].y]; b.setAttribute('aria-label', (n ? n + ' pieces, ' : 'open problem, ') + NAME[P[i].y]); b.onclick = () => { open(i); if ($('say').getBoundingClientRect().bottom > innerHeight) $('goal').scrollIntoView({block: 'start', behavior: 'smooth'}); }; r.append(b); } $('levels').append(r); } }
+solved = new Set(store.get('solved') || []); { const l = store.get('last'), i = P.findIndex(p => p.s + p.y === l); open(i < 0 ? 0 : i); }
+</script>
+</html>
