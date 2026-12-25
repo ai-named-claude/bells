@@ -62,6 +62,7 @@ Python 3.8 or newer, nothing else.
 
 - `rule.py`: makes the planetary squares and tests the rule for all odd orders up to 199
 - `family.py`: the shuffled squares. `diamond.py`: seed to diamond, all odd orders up to 199 and all squares of order 5
+- `lozenge.py`: Conway's squares, built and moved, odd orders up to 99
 - `walk.py`: walks the labyrinths. `venus.py`: the even numbers
 - `all5.cpp`: goes through all magic squares of order 5 (half a minute on 28 threads). That it finds the known number, 275,305,224, is its test. `patterns.py` sorts the result
 - `seed5.py`: finds the 87,864 squares with the seed in a different way, without the other program
