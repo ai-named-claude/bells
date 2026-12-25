@@ -57,7 +57,7 @@ Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to ar
 
 | | fewest loops | |
 |---|---|---|
-| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson |
+| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson. So are nos. 5, 9 and 10 of the Erin section in [his collection of 1999](https://www.ringing.info/stedman.pdf), two of them by Andrew Johnson: I rang them from the printed page and classified them only after the list was finished |
 | kind 21 | 4 | five symmetries and five more that read backwards. 23087 by Andrew Johnson |
 | kind 22 | 14 | |
 | kind 18 | 16 | |
