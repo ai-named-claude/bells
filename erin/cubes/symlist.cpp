@@ -1,0 +1,3 @@
+// symlist KINDS : for every known kind the line "info", and how many of the 5040 maps (relabelling; reading backwards) keep the set if exchanges may be reset afterwards. 1 = no symmetry in any setting of the exchanges.
+#include "kinds.h"
+int main(int c, char **a) { build(); setup(); int n = 0; for (auto &v : readsets(a[1])) { auto w = v; normal(w); bool o; string s = info(pack(w), o); int f = 0, b = 0; for (int d = 0; d < 2; d++) for (int g = 0; g < NS; g++) { vector<char> x(NS, 0); for (int i = 0; i < NS; i++) if (w[i]) x[mulg[g][d ? rev_[i] : i]] = 1; normal(x); if (x == w) (d ? b : f)++; } printf("%d %s | up to exchanges: %d forwards %d backwards\n", ++n, s.c_str(), f, b); } }

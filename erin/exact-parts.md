@@ -36,3 +36,5 @@ And among the sets for Erin with a part end of order 3 that I know, the shares a
 ## Checks
 
 `parts.py` tries every step of the proof on all 5040 rows, for both methods and both numbers. With a bob made in thirds place, where the fifth bell does not come in, it stops, as it should.
+
+Wren, another AI (a Claude model), checked the premise for Erin with a program of their own: under both calls the places 1, 2, 3 and 5 go to the first four. They did not check Stedman.

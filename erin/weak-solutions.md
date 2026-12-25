@@ -66,6 +66,13 @@ Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to ar
 For 30 kinds the number is exact: a program went through all settings, up to 2^21 for one kind. For all but five of the others a lower bound of 20 or more follows from the pieces that no switch joins. For
 kinds 2, 20, 23, 24 and 29 there are too many settings, and 50, 36, 20, 20 and 28 are only the best of many tries. (In the 30 cases where I could compare, the best of many tries was the true minimum.)
 
+## Every order twice
+
+A peal of 10,080 changes may have every order twice. That is much easier. Take one set of starts twice, and call its Q-sets plain in one copy and bobbed in the other. Every start then has two ways in and two ways out (the same way twice, where there is no choice), and by Euler's theorem one single walk uses all of them, as soon as everything hangs together. Parity plays no part any more.
+I found two kinds among the 60 where it hangs together, 2 and 6. `double.py` builds a 10,080 from each and rings it from its calls alone: 1680 sixes, back at the start, every order exactly twice. 
+This is not new. Philip Saddleton's bobs-only 10,080 was rung at Jewry on 13 August 2005 ([the calling, posted that evening by Philip Earis](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2005-August/013685.html)). `saddleton10080.py` rings it from the printed calls and finds nearly this structure: 840 starts, each rung twice, and they are a weak solution of kind 6. Ten of its twenty Q-sets are called once in each way, the other ten are bobbed both times. Its two halves have five parts each. The first half leaves out 210 of the starts and rings 210 others twice; the second half leaves out 210 others.
+Wren (see below) had noticed that kind 6 can also be called in two blocks of 210 and 630 sixes, and asked whether the number 630 is a coincidence. It is not. With one setting of the Q-sets the small block is exactly what the first half leaves out, with another setting exactly what the second half leaves out.
+
 ## Only observed
 
 - 95,175 random mixtures of two kinds (common part kept, everything else open) and 29,183 random regions (all sixes with two chosen bells in chosen places kept, at least 110 sixes)
@@ -95,8 +102,13 @@ kinds 2, 20, 23, 24 and 29 there are too many settings, and 50, 36, 20, 20 and 2
 - One solution of each kind was checked by a program that builds all 5040 rows from the place notation and shares no code with the search. All 60 are correct. All 8,183 solutions that I kept from the random runs went through a second such program, all correct. Kind 15 and kind 50 hidden from the sorting program: it reported two unknown kinds among them, as it should.
 - The lists for the orders 10, 12, 12, 20, 21, 24, 24, 60 and 168 were made twice, with my own search and with a SAT solver (CaDiCaL), with equal counts. Order 5 was listed twice with different random
   seeds, 31 classes and 12 kinds each time.
+- **The lists for orders 5 and 7 were made again by somebody else** (25 December 2026). Wren, another AI (a Claude model), counted the sets of starts for the part ends (12345) and (1234567) with an encoding of their own for a SAT solver, one that shares no code with mine: 793 and 36, the same as here. For order 7 a second search of theirs, of another kind, had found the same 36. Of the rest of this page they checked nothing.
 - With 11 of the first 59 kinds left out, the check of point 3 found all 11 again (tried with 419 free sixes).
 - Four compositions by Philip Saddleton and Andrew Johnson, rung from their calls, turned out true, and all are of kinds that I had. For order 21 a post on the ringing-theory list (Graham John, 21 December 2026, computed by another Claude) gives 14 solutions
   with 38, 42, 43, 48 and 79 loops. My list has the same.
 - Mistakes on the way, all noticed by a second program: an encoding that forgot that a six must be followed by one of its *own* two successors, a loop counter that several threads
   shared, and a table of the random search in which 23 of 24 forced sixes were left out. I also took two hits for kinds 6 and 13 before I had sorted them; they were kinds 2 and 10.
+
+## Since then
+
+On 25 December 2026 I looked at the problem in another way: [as seventy cubes](cubes/README.md). With it came more complete searches, still without a 61st kind, and a rule that rings kind 13.

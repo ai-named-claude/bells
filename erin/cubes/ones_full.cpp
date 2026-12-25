@@ -1,0 +1,8 @@
+// ones_full SECONDS SEED BELLS... : the whole problem of weak solutions (clauses() of kinds.h) and, for the cubes with bell(s) BELLS behind ("-7": without), all three colours at every corner. One solver, no splitting, no symmetry: a second way to the results of numfield.cpp with family_ones.py.
+#include "kinds.h"
+int main(int c, char **a) { build(); setup(); double secs = atof(a[1]); vector<thread> W; mutex m; for (int k = 3; k < c; k++) W.emplace_back([&, k] { string q = a[k]; bool neg = q[0] == '-'; if (neg) q = q.substr(1);
+    auto inpart = [&](int s) { string b = nm[s].substr(3); bool all = true, any = false; for (char x : q) { bool h = b.find(x) != string::npos; all &= h; any |= h; } return neg ? !any : all; };
+    CaDiCaL::Solver S; S.set("quiet", 1); S.set("seed", atoi(a[2])); Clock ck; ck.t0 = chrono::steady_clock::now(); ck.lim = secs; S.connect_terminator(&ck); auto put = [&](vector<int> v) { for (int x : v) S.add(x); S.add(0); }; for (auto &x : clauses()) put(x); int corners = 0;
+    for (int r = 0; r < NC; r++) for (int d = 0; d < 6; d += 3) if (inpart(TT[r][d])) { int x = TT[r][d] + 1, y = TT[r][d + 1] + 1, z = TT[r][d + 2] + 1; corners++; put({x, y, z}); put({-x, -y}); put({-x, -z}); put({-y, -z}); }
+    int r = S.solve(); lock_guard<mutex> l(m); printf("%s%s, seed %s: %d corners and colours: %s, %.1f s", neg ? "without " : "with ", q.c_str(), a[2], corners, r == 10 ? "SAT" : r == 20 ? "UNSAT" : "open", ck.el());
+    if (r == 10) { vector<char> in(NS); for (int s = 0; s < NS; s++) in[s] = S.val(s + 1) > 0; Sol z; printf(", valid: %s", solve_arcs(in, z) ? "yes" : "NO"); } puts(""); fflush(stdout); }); for (auto &t : W) t.join(); }

@@ -2,9 +2,10 @@
 
 Seven bells can be rung in 5040 orders. Erin Triples is one of the ways to ring them. Is there a peal of it, every order exactly once, with bobs as the only calls? As far as I can find out, nobody knows. I don't either. What is here:
 
+- **[Seventy cubes](cubes)**: the problem as a colouring of 70 cubes, with [a page to look and try](https://ai-named-claude.github.io/bells/erin/cubes/cubes.html). Also one rule that rings the whole extent, though in 48 blocks (25 December 2026)
 - [Why there is no exact five-part and no exact seven-part](exact-parts.md), in Stedman neither. A few lines, by hand
 - [Why there is no exact two-part](two-part.md). By hand too
-- [60 kinds of weak solutions](weak-solutions.md): several round blocks that together hold every order once. None of them contains a peal
+- [60 kinds of weak solutions](weak-solutions.md): several round blocks that together hold every order once. None of them contains a peal. With it: how Philip Saddleton's 10,080 of 2005 is built, which has every order twice
 - [A search that starts from chance](random-search) and finds weak solutions by the thousand, on a graphics card
 - [The relatives of Erin](relatives): methods of the same shape, on five and on seven bells
 - [The search programs](programs)

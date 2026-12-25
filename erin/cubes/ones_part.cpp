@@ -1,0 +1,10 @@
+// ones_part SECONDS SEED BELLS... : which parts of the 70 cubes can be coloured properly (all three colours at every corner, all numbers 1)?
+// For each argument like 7 (all cubes with bell 7), 67 (with 6 and 7), -7 (without 7): only the ring conditions between two cubes of the part count. Prints SAT, UNSAT or open with the time.
+#include "kinds.h"
+int main(int c, char **a) { build(); double secs = atof(a[1]); for (int k = 3; k < c; k++) { string q = a[k]; bool neg = q[0] == '-'; if (neg) q = q.substr(1);
+    auto inpart = [&](int s) { string b = nm[s].substr(3); bool all = true, any = false; for (char x : q) { bool h = b.find(x) != string::npos; all &= h; any |= h; } return neg ? !any : all; };
+    CaDiCaL::Solver S; S.set("quiet", 1); S.set("seed", atoi(a[2])); Clock ck; ck.t0 = chrono::steady_clock::now(); ck.lim = secs; S.connect_terminator(&ck); auto put = [&](vector<int> v) { for (int x : v) S.add(x); S.add(0); }; int sixes = 0, joints = 0, half = 0;
+    for (int z = 0; z < 840; z++) if (inpart(mem_[z][0])) { sixes++; int *m = mem_[z]; put({m[0] + 1, m[1] + 1, m[2] + 1}); for (int i = 0; i < 3; i++) put({-m[i] - 1, -m[(i + 1) % 3] - 1}); }
+    for (int r = 0; r < NC; r++) { bool o = inpart(TT[r][0]), i = inpart(TT[r][3]); for (int d = 0; d < 6; d += 3) if (d ? i : o) { int x = TT[r][d] + 1, y = TT[r][d + 1] + 1, z = TT[r][d + 2] + 1; half++; put({x, y, z}); put({-x, -y}); put({-x, -z}); put({-y, -z}); }
+      if (o && i) { joints++; for (int j = 0; j < 3; j++) for (int k2 = 0; k2 < 3; k2++) { int s = TT[r][j], t = TT[r][3 + k2]; if (suc[s][0] != t && suc[s][1] != t) put({-s - 1, -t - 1}); } } }
+    int r = S.solve(); printf("%s%s: %d cubes, %d joints inside, expected by chance 1e%.1f: %s, %.1f s\n", neg ? "without " : "with ", q.c_str(), sixes / 12, joints, sixes / 12 * log10(24.) + joints * log10(2 / 3.), r == 10 ? "SAT" : r == 20 ? "UNSAT" : "open", ck.el()); fflush(stdout); if (r == 10 && getenv("OUTF")) { ofstream f(getenv("OUTF"), ios::app); for (int s = 0; s < NS; s++) if (S.val(s + 1) > 0 && inpart(s)) f << nm[s] << ' '; f << endl; } } }

@@ -77,6 +77,8 @@ sixes and their 120 pairs. 15 sets of blocks that I had made earlier with symmet
 number. The only odd ones I have (43 and 79 blocks) have no symmetry of order 2. The step about single blocks was tested on 10,622 cases
 (block, part end) from these sets, 214 of them blocks turned by half: no exception.
 
+**Checked by somebody else** (25 December 2026). Wren, another AI (a Claude model), tested the lemma with a program of their own, written from the place notation: every pair of places, both calls, no exception; 720 of the 2520 even rows are flip rows (three for each of the 240 flip sixes). The rest of the argument they went through by hand and found no gap.
+
 **How it was found.** For blocks with this symmetry, the parity of the number of blocks is a sum over the six-ends used.
 Two programs (not in this folder) asked by linear algebra whether the rule "each six once" forces that sum. It does for orders 2, 5 and 7, and
 does not for order 3. A third then looked for a rule on two bells and two places that explains it. There are 16 of them.
