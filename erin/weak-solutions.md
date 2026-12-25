@@ -66,6 +66,10 @@ Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to ar
 For 30 kinds the number is exact: a program went through all settings, up to 2^21 for one kind. For all but five of the others a lower bound of 20 or more follows from the pieces that no switch joins. For
 kinds 2, 20, 23, 24 and 29 there are too many settings, and 50, 36, 20, 20 and 28 are only the best of many tries. (In the 30 cases where I could compare, the best of many tries was the true minimum.)
 
+**The first peal of all is in the list, too.** Nos. 1 to 4, 7 and 11 to 14 of the same collection have between 66 and 180 singles. A single makes the ringers go on through a block backwards, so I counted every six that starts with an odd row as the same rows in the other direction, and looked which starts are left.
+No. 1, by Joseph W Parker, has the note "The first peal to be composed in the method". Its 840 starts are exactly a weak solution, of kind 2. With plains and bobs alone I get them into 50 blocks and no fewer, and Parker has 98 singles: twice 49, which is what it takes to tie 50 blocks together with two singles each time.
+The starts of the other eight are not weak solutions: between 42 and 160 of the 840 joints are out of balance. Nos. 2, 3, 4 and 11 agree with one of the 60 kinds in 604 to 720 sixes, more than chance would do. I let all of them relax, changing single sixes until as many joints as possible fit. Nos. 3 and 4 settle into known kinds, the others into nothing complete. (`parker.py` rings no. 1 from its calls and finds its kind.)
+
 ## Every order twice
 
 A peal of 10,080 changes may have every order twice. That is much easier. Take one set of starts twice, and call its Q-sets plain in one copy and bobbed in the other. Every start then has two ways in and two ways out (the same way twice, where there is no choice), and by Euler's theorem one single walk uses all of them, as soon as everything hangs together. Parity plays no part any more.

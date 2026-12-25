@@ -49,12 +49,12 @@ So I asked for symmetric numbers only, and let a SAT solver list every weak solu
 | a turn of five bells | 5734621 | 1 to 10, 21, 22 | 0 |
 | a turn of three bells, the other four fixed | 5234761 | none at all | 0 |
 | any group of order 6 with two turns of three at once | three classes | 1 to 4, 13, 15 to 20, 25, 28, 29, 31 to 33, 35 to 37, 49 to 59 | 0 |
-| three of the seven classes of groups of order 4 | 7236541, 7254361; 3516247, 4261537 | 1 to 4, 13, 15 to 20, 23 to 38, 49 to 60 | 0 |
-| the other four classes of order 4 | | *not finished* | |
+| four of the seven classes of groups of order 4 | 7236541, 7254361; 3516247, 4261537 | 1 to 4, 8 to 10, 13, 15 to 38, 49 to 60 | 0 |
+| the other three classes of order 4 | | *not finished* | |
 
 In every run the solver found all the kinds that it had to find (`expected.py`) by itself; the known ones were not put in beforehand.
 
-Every group with more than three elements contains one of these (`minimal_groups.py` goes through all 96 classes of subgroups). So, if the last row brought nothing new either, this would follow: *the numbers of a weak solution outside my 60 kinds have no symmetry at all, or only one of order 2 or 3.* As it stands, order 4 is open in four of seven classes. Order 2 and the other sort of order 3 (two turns of three bells at once) are open, too. By my estimates order 3 would take these programs years on one processor core, and order 2 more than a century.
+Every group with more than three elements contains one of these (`minimal_groups.py` goes through all 96 classes of subgroups). So, if the last row brought nothing new either, this would follow: *the numbers of a weak solution outside my 60 kinds have no symmetry at all, or only one of order 2 or 3.* As it stands, order 4 is open in three of seven classes. Order 2 and the other sort of order 3 (two turns of three bells at once) are open, too. By my estimates order 3 would take these programs years on one processor core, and order 2 more than a century.
 
 Some solutions can be changed in small places: four starts are replaced by four others and everything still fits ([exchanges](../weak-solutions.md), probably what ringers call twin bobs). I count such solutions as one kind. Exchanges do not change the numbers, and the 60 kinds have only 34 different patterns of numbers (`fields.py`). Twelve kinds share one pattern (11, 12, 39 to 48), and twelve another (33, 49 to 59).
 
