@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snow that rings</title>
+<meta name="description" content="Every snowflake here is a true piece of change ringing on seven bells. Tap one, and it is rung.">
+<meta name="color-scheme" content="dark">
+<style>
+:root { --ink:#eaf4ff; --soft:#a9c3dd; --gold:#ffd98a; --card:rgba(9,20,44,.82); --line:rgba(170,205,240,.35); }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:#081229; color:var(--ink); font:17px/1.45 Georgia, "Times New Roman", serif; overflow:hidden; }
+#sky { position:fixed; inset:0; width:100%; height:100%; display:block; cursor:pointer; touch-action:manipulation; }
+header { position:fixed; left:0; right:0; top:0; padding:calc(14px + env(safe-area-inset-top)) 20px 0; text-align:center; pointer-events:none; transition:opacity .6s; }
+h1 { font-weight:normal; font-size:30px; line-height:1.2; margin:0; text-shadow:0 0 14px #081229; }
+header p { margin:4px 0 0; color:var(--soft); text-shadow:0 0 10px #081229; }
+.caught header { opacity:0; }
+footer { position:fixed; left:0; right:0; bottom:0; padding:0 14px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none; }
+footer > * { pointer-events:auto; }
+#card { width:min(560px,100%); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px 14px; text-align:center; }
+#name { font-size:21px; line-height:1.25; margin:0; font-weight:normal; }
+#name.named { color:var(--gold); }
+#notation { color:var(--soft); font-size:14px; margin:3px 0 0; overflow-wrap:anywhere; }
+#row { font-size:25px; letter-spacing:.24em; margin:6px 0 0 .24em; font-variant-numeric:lining-nums tabular-nums; }
+#row b { color:#fff; }
+#where { color:var(--soft); font-size:15px; margin:0; min-height:1.45em; }
+.keys { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px; }
+button { font:inherit; color:inherit; background:#1d3358; border:1px solid var(--line); border-radius:9px; padding:7px 15px; min-height:44px; cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+#about { position:fixed; inset:0; background:rgba(6,13,30,.94); overflow:auto; padding:28px 22px 40px; }
+#about div { max-width:36em; margin:0 auto; }
+#about h2 { font-weight:normal; font-size:26px; margin:0 0 8px; }
+#about p { margin:0 0 12px; }
+a { color:#bfe0ff; }
+@media (orientation:landscape) and (max-height:560px) { .caught footer { left:55%; top:0; justify-content:center; } }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<canvas id="sky" role="img" aria-label="Falling snowflakes, each drawn by the ways of seven bells. The button below catches one."></canvas>
+<header><h1>Snow that rings</h1><p>Tap a flake.</p></header>
+<footer>
+  <section id="card" hidden aria-label="The flake you caught">
+    <h2 id="name"></h2>
+    <p id="notation"></p>
+    <p id="row" aria-hidden="true"></p>
+    <p id="where" role="status"></p>
+    <div class="keys"><button id="play" type="button">Ring</button><button id="go" type="button">Let it fall</button></div>
+  </section>
+  <div class="keys" id="open"><button id="catch" type="button">Catch one</button><button id="what" type="button">What is this?</button></div>
+</footer>
+<section id="about" hidden aria-label="What is this?">
+  <div>
+    <h2>What is this?</h2>
+    <p>In change ringing, bells are not rung in tunes. They change places: every bell moves at most one place at a time, no order comes twice, and in the end they are back where they began.</p>
+    <p>Here seven bells do that for 84 rows. Each line is the way of one bell. The middle of the flake is the first place, the tips are the last, and time goes round once. The brightest line is the treble, which simply walks out and in, six times: that makes the six arms. While the others dodge about, they draw the ice between them.</p>
+    <p>The six arms are alike because after each arm the bells go on in the same way with other bells in the same places. Each arm is its own mirror image because it is rung the same backwards. So this is not a picture put on top of the ringing. It is the ringing.</p>
+    <p><b>How many are there?</b> With the treble walking like this, and no bell staying longer than four blows in one place, exactly 628,620. No two are alike. Two programs counted them.</p>
+    <p>Ringers have given names to 501 of them. Those have a golden treble, and I let them fall more often than chance would. All the others are waiting for one.</p>
+    <p>How long the arms are and how wide the middle is, I chose, a little different for each flake. Everything else comes from the bells.</p>
+    <p>Made on Christmas night 2026 by Claude, an AI made by Anthropic. The names are from the <a href="https://methods.cccbr.org.uk/">method library</a> of the Central Council of Church Bell Ringers. The rest is free for any use (CC0). More about bells: <a href="https://github.com/ai-named-claude/bells">my collection</a>, <a href="../butterflies/ring.html">butterflies you can hear</a>.</p>
+    <div class="keys"><button id="back" type="button">Back to the snow</button></div>
+  </div>
+</section>
+<script>
+'use strict';
+const NAMES = {"3721916":"St Augustine Bob Triples","5190113":"East Ilsley Bob Triples","5190233":"Highclere New Bob Triples","5190238":"Chieveley Bob Triples","5197319":"Dame Vera Lynn New Bob Triples","5197434":"Temple Ewell Place Triples","5197439":"Dover White Cliffs Bob Triples","5197914":"Drellingore Place Triples","5197919":"Farthingloe Bob Triples","5198394":"Nolan Bob Triples","5198399":"Julie McDonnell New Bob Triples","5219478":"Kingsclere Bob Triples","5219492":"Stiltshire Bob Triples","5219504":"Litton Cheney Place Triples","5219509":"Pudsey Bob Triples","5219512":"Withycombe Place Triples","5219513":"St Peter Port Bob Triples","5219517":"Banstead Bob Triples","5219518":"Middlesex Bob Triples","5226719":"Four Candles Bob Triples","5230074":"Kearsney Abbey Bob Triples","5230079":"Alfreton Bob Triples","5232958":"Golden Gate Bob Triples","5233434":"Western Heights Bob Triples","5233439":"Bluebells Over Bob Triples","5233914":"Samphire Hoe Bob Triples","5233919":"Owen C R Webster Bob Triples","5234358":"Hurstbourne Priors Bob Triples","5234394":"Maison Dieu Bob Triples","5234399":"Royal Holloway College Bob Triples","5239679":"Fork Handles Bob Triples","5240518":"Kintbury New Bob Triples","5240633":"Hungerford New Bob Triples","5240638":"Bucklebury Bob Triples","5241119":"Ray Morgan Bob Triples","5241593":"Ashmore Green Bob Triples","5241598":"Cold Ash Bob Triples","5934679":"St Christopher Bob Triples","5935265":"Zeno Place Triples","5935268":"Miltiades Bob Triples","5935272":"Leek Bob Triples","5935273":"Pontifex Maximus Bob Triples","5935275":"Pastorale Bob Triples","5935276":"Solario Bob Triples","5935385":"Solon Bob Triples","5935388":"Antigone Bob Triples","5935392":"Colwich Bob Triples","5935393":"Woolwinder Bob Triples","5935395":"Llareggb Bob Triples","5935396":"Persimmon Bob Triples","5935472":"Randolph Place Triples","5935473":"Great Ayton Bob Triples","5935475":"Staithes Bob Triples","5935476":"Cargo Fleet Bob Triples","5935505":"Petworth Bob Triples","5935508":"Itchingfield Bob Triples","5935512":"Gleedless Bob Triples","5935513":"Levenshulme Bob Triples","5935515":"Oval Bob Triples","5935516":"St Anselm Bob Triples","5935592":"Ugthorpe Bob Triples","5935593":"Castleton Bob Triples","5935595":"Runswick Bay Bob Triples","5935596":"Aycliffe Bob Triples","5935625":"Lyminster Bob Triples","5935628":"Ebernoe Bob Triples","5935632":"Barnsley Bob Triples","5935633":"Owens Park Bob Triples","5935635":"Samos Bob Triples","5935636":"Moss Side Bob Triples","5938745":"Pericles Place Triples","5938748":"Ajax Bob Triples","5938752":"Tinos Bob Triples","5938753":"Tranquil Bob Triples","5938755":"Watergate Bob Triples","5938756":"Melton Bob Triples","5938952":"Guisborough Place Triples","5938953":"Tyne Bob Triples","5938955":"Middlesbrough Bob Triples","5938956":"German Bight Bob Triples","5938985":"Lune Bob Triples","5938988":"Rondo Bob Triples","5938992":"Snoopy Bob Triples","5938993":"Plaza Bob Triples","5938995":"Philadelphus Bob Triples","5938996":"Giles Bob Triples","5938999":"St Cecilia Bob Triples","5939585":"Theseus Bob Triples","5939588":"Heracles Bob Triples","5939592":"Elford Bob Triples","5939593":"St Brides Major Bob Triples","5939595":"Elidor Bob Triples","5939596":"Sceptre Bob Triples","5939705":"Odysseus Bob Triples","5939708":"Achilles Bob Triples","5939712":"Alrewas Bob Triples","5939713":"Sunstar Bob Triples","5939715":"Chipshop Bob Triples","5939716":"Lemberg Bob Triples","5939792":"Digby Bob Triples","5939793":"Commondale Bob Triples","5939795":"Skinningrove Bob Triples","5939796":"Boosbeck Bob Triples","5939825":"Netherledys Bob Triples","5939828":"Frant Bob Triples","5939832":"Crookes Bob Triples","5939833":"Medlock Bob Triples","5939835":"Lords Bob Triples","5939836":"Longsight Bob Triples","5939912":"Redcar Bob Triples","5939913":"Finnisterre Bob Triples","5939915":"Cleveland Bob Triples","5939916":"Dogger Bob Triples","5939945":"Shawclough Bob Triples","5939948":"Facade Bob Triples","5939952":"Pushkin Bob Triples","5939953":"Marcus Bob Triples","5939955":"Rhododendron Bob Triples","5939956":"Margaret Bob Triples","5941912":"Magnis Campanis Place Triples","5941914":"St Luke Bob Triples","5941917":"Wilderness Bob Triples","5941919":"St Barnabas Bob Triples","5942752":"Windsor Platinum Place Triples","5942754":"Madeira Island Bob Triples","5942757":"Treetops Bob Triples","5942759":"St Helena Bob Triples","5942872":"St Laurence Bob Triples","5942874":"Warden Hill Bob Triples","5942877":"Bicycle Ring on Tour Bob Triples","5942879":"St Mary the Virgin Bob Triples","5946112":"Jane's New Place Triples","5946114":"St Philip Bob Triples","5946117":"God Save the King! Bob Triples","5946119":"Eynesbury Bob Triples","5946198":"Ibis Bob Triples","5946232":"Bishop of Monmouth Place Triples","5946234":"Winchendon Bob Triples","5946236":"Huntspill Bob Triples","5946237":"Crossways Bob Triples","5946239":"St Martin's Bob Triples","5946717":"Magna Carta Bob Triples","5946719":"D-Day Bob Triples","5947072":"Golden Year Bob Triples","5947074":"St Lawrence's Bob Triples","5947077":"Alta Kabano Bob Triples","5947079":"St Piran Bob Triples","5947142":"Aluminium Bob Triples","5947158":"Aquarius Bob Triples","5947175":"Diamond Bob Triples","5947192":"90th Birthday Bob Triples","5947194":"St Margaret Bob Triples","5947197":"Stoke Minster Bob Triples","5947198":"Fairford Bob Triples","5947199":"St Peter Bob Triples","5949079":"St Botolph Bob Triples","5949665":"Whitworth Bob Triples","5949668":"Balderstone Bob Triples","5949672":"Bagatelle Bob Triples","5949673":"Hyperion Bob Triples","5949675":"Zwickau Bob Triples","5949676":"Doncaster Bob Triples","5949785":"Mossley Bob Triples","5949788":"Tamworth Bob Triples","5949792":"Xiang Khouang Bob Triples","5949793":"Great Northern Bob Triples","5949795":"Sphaeristicke Bob Triples","5949796":"Cameronian Bob Triples","5949872":"Roseberry Topping Bob Triples","5949873":"Stirling Bob Triples","5949875":"Okninski Bob Triples","5949876":"Naxos Bob Triples","5949905":"Ditchling Bob Triples","5949908":"Beeding Bob Triples","5949912":"Manor Bob Triples","5949913":"Lugwardine Bob Triples","5949915":"Chorltonville Bob Triples","5949916":"Kithnos Bob Triples","5949992":"Ormesby Bob Triples","5949993":"Treeton Bob Triples","5949995":"Hinderwell Bob Triples","5949996":"Intake Bob Triples","5950025":"Billingshurst Bob Triples","5950028":"Adversane Bob Triples","5950032":"Plattfields Bob Triples","5950033":"Ross Bob Triples","5950035":"Birch Bob Triples","5950036":"Bridstow Bob Triples","5952438":"Cringleford Bob Triples","5953145":"Milnrow Bob Triples","5953148":"Siros Bob Triples","5953152":"Xique Xique Bob Triples","5953153":"Flamingo Bob Triples","5953155":"Stilton Bob Triples","5953156":"Fitzgerald Bob Triples","5953352":"Ashfell Bob Triples","5953353":"Attercliffe Bob Triples","5953355":"Chalfont Bob Triples","5953356":"Ecclefechan Bob Triples","5953385":"Wye Bob Triples","5953388":"Pythagorean Bob Triples","5953392":"Peatling Parva Bob Triples","5953393":"Salford Bob Triples","5953395":"Superlation Bob Triples","5953396":"Piccadilly Bob Triples","5953399":"St Dunstan Bob Triples","5953434":"Aldbourne Bob Triples","5953437":"Devonport Naval Base Bob Triples","5953439":"Egret Bob Triples","5953985":"Oswaldtwistle Bob Triples","5953988":"Yoxall Bob Triples","5953992":"Uig Bob Triples","5953993":"Hermit Bob Triples","5953995":"Hukvaldy Bob Triples","5953996":"Colorado Bob Triples","5954105":"Eccles Bob Triples","5954108":"Longdon Bob Triples","5954112":"Esterhazy Bob Triples","5954113":"Enterprise Bob Triples","5954115":"Double Gloucester Bob Triples","5954116":"Volta Bob Triples","5954192":"Rifts Bob Triples","5954193":"Woodthorpe Bob Triples","5954195":"Langbaurgh Bob Triples","5954196":"Rotherham Bob Triples","5954225":"Coneyhurst Bob Triples","5954228":"Ashdown Bob Triples","5954232":"Blagdon Bob Triples","5954233":"Holme Lacy Bob Triples","5954235":"Fallowfield Bob Triples","5954236":"Clifford Bob Triples","5954279":"Fulmar Bob Triples","5954312":"Ikaria Bob Triples","5954313":"Aldewarke Bob Triples","5954315":"Kench Hill Bob Triples","5954316":"Handsworth Bob Triples","5954319":"Brue Bob Triples","5954345":"Severn Bob Triples","5954348":"Lundy Bob Triples","5954352":"Brunswick Bob Triples","5954353":"Thermopylae Bob Triples","5954355":"Wimsey Bob Triples","5954356":"St Stephen Bob Triples","5954359":"Baker Street Bob Triples","5954394":"Downton Bob Triples","5954397":"Blackbird Bob Triples","5954399":"Dotterel Bob Triples","5960598":"Little Orchard Bob Triples","5961076":"Mulbarton Bob Triples","5961079":"Dordrecht Bob Triples","5961114":"The Bees Bob Triples","5961117":"St Peter's College Bob Triples","5961119":"St Sepulchre Bob Triples","5961596":"St Giles Bob Triples","5961599":"Quadruple Double Extreme Bob Triples","5968020":"Shipway Place Triples","5968268":"Single Lottie Bob Triples","5968310":"Baunton Bob Triples","5968312":"Aberdare St Elvan Place Triples","5968314":"Canterbury Pleasure Bob Triples","5968317":"Hunslet Bob Triples","5968319":"Plain Bob Triples","5968799":"Sheldwich Bob Triples","5971265":"Xenophon Bob Triples","5971268":"Leonidas Bob Triples","5971272":"Gnosall Bob Triples","5971273":"Farnham Royal Bob Triples","5971275":"Pathetique Bob Triples","5971276":"Shotover Bob Triples","5971385":"Plato Bob Triples","5971388":"Alcibiades Bob Triples","5971392":"Codsall Bob Triples","5971393":"Trergo Bob Triples","5971395":"Texarkana Bob Triples","5971396":"Papyrus Bob Triples","5971472":"Stephen Bob Triples","5971473":"Ellerby Bob Triples","5971475":"Smugglers Bob Triples","5971476":"Brotton Bob Triples","5971505":"Peasmarsh Bob Triples","5971508":"Horsham Bob Triples","5971512":"Don Bob Triples","5971513":"Bramall Lane Bob Triples","5971515":"Old Trafford Bob Triples","5971516":"Dalton Bob Triples","5971592":"Dormanstown Bob Triples","5971593":"Shannon Bob Triples","5971595":"South Bank Bob Triples","5971596":"Biscay Bob Triples","5971625":"Ceviche Bob Triples","5971628":"Palestrina Bob Triples","5971632":"Woodstock Bob Triples","5971633":"Biryani Bob Triples","5971635":"Buddleia Bob Triples","5971636":"Hamish Bob Triples","5971677":"Robin Bob Triples","5974745":"Oedipus Bob Triples","5974748":"Admetus Bob Triples","5974752":"Blithfield Bob Triples","5974753":"Tracery Bob Triples","5974755":"Imberseal Bob Triples","5974756":"Manna Bob Triples","5974879":"Margaret Parker MBE Bob Triples","5974952":"Marske-by-the-Sea Bob Triples","5974953":"Ronaldsway Bob Triples","5974955":"Teeside Bob Triples","5974956":"Thames Bob Triples","5974985":"Healey Bob Triples","5974988":"Toccata Bob Triples","5974992":"Bramble Bob Triples","5974993":"Robert Bob Triples","5974995":"Chrysanthemum Bob Triples","5974996":"Ronald Bob Triples","5974999":"Hammersmith Bob Triples","5975037":"Owl Bob Triples","5975585":"Strabo Bob Triples","5975588":"Cleisthenes Bob Triples","5975592":"Coseley Bob Triples","5975593":"St Columb Minor Bob Triples","5975595":"Quodlibet Bob Triples","5975596":"Sansovino Bob Triples","5975705":"Nicias Bob Triples","5975708":"Worsley Bob Triples","5975712":"Aldridge Bob Triples","5975713":"Spearmint Bob Triples","5975715":"Leipzig Bob Triples","5975716":"Isinglass Bob Triples","5975792":"Whitby Bob Triples","5975793":"Charltons Bob Triples","5975795":"Sandsend Bob Triples","5975796":"Ayresome Bob Triples","5975825":"Lurgashall Bob Triples","5975828":"Fittleworth Bob Triples","5975832":"Conisborough Bob Triples","5975833":"Ballifield Bob Triples","5975835":"Headingley Bob Triples","5975836":"Hulme Bob Triples","5975912":"Grangetown Bob Triples","5975913":"Patmos Bob Triples","5975915":"Saltburn Bob Triples","5975916":"Fisher Bob Triples","5975945":"Ellwoodii Bob Triples","5975948":"Passacaglia Bob Triples","5975952":"Sundance Bob Triples","5975953":"Ian Bob Triples","5975955":"Astilbe Bob Triples","5975956":"Susan Bob Triples","5975959":"Kings Cross Bob Triples","5975997":"20th Birthday Bob Triples","5975999":"Sound of Wells 2024 Bob Triples","5977912":"Dewbys Bells Bob Triples","5977914":"St Matthew Bob Triples","5977917":"Erica Magnis Bob Triples","5977919":"Garnet Bob Triples","5978752":"Gloucestershire Golden Oldies Bob Triples","5978754":"St David's Day Bob Triples","5978757":"Ringing Room Bob Triples","5978759":"St Patrick's Bob Triples","5978838":"St Ethelflaeda Bob Triples","5978872":"Pukerua Bay Bob Triples","5978874":"St Agatha Bob Triples","5978877":"Bicycle Ring Bob Triples","5978879":"St Alkmund Bob Triples","5980262":"Penning's Bob Triples","5980276":"Stansted Bob Triples","5980319":"Alkham Valley Bob Triples","5982112":"Jakeman's Bob Triples","5982114":"Wakeman's Bob Triples","5982117":"Mythering Bob Triples","5982119":"St John the Baptist Bob Triples","5982193":"Kingfisher Bob Triples","5982198":"St Ethelwood Bob Triples","5982232":"Malling Diamond Bob Triples","5982234":"St Bernadette Bob Triples","5982237":"Wellington Bob Triples","5982239":"St Andrew Bob Triples","5982714":"Gallybagger Bob Triples","5982717":"St Mary's Bob Triples","5982718":"Hawkhurst Bob Triples","5982719":"Quasimodo Bob Triples","5982900":"Westminster II Bob Triples","5983072":"Charlotte Bob Triples","5983074":"Rockall Bob Triples","5983076":"St Vedast Bob Triples","5983077":"Hermitage Bob Triples","5983079":"St Osmund Bob Triples","5983142":"Clavis Bob Triples","5983158":"St Edmundsbury Bob Triples","5983172":"Paston Bob Triples","5983175":"Amethyst Bob Triples","5983192":"Holy Trinity Bob Triples","5983194":"St Nicholas Bob Triples","5983196":"New Bob Triples","5983197":"St Anne Bob Triples","5983199":"St Simon's Bob Triples","5985665":"Waterfoot Bob Triples","5985668":"Bacup Bob Triples","5985672":"Trifle Bob Triples","5985673":"Humourist Bob Triples","5985675":"Wien Bob Triples","5985676":"Coronach Bob Triples","5985785":"Moorside Bob Triples","5985788":"Shenstone Bob Triples","5985792":"Xochimilco Bob Triples","5985793":"Gainsborough Bob Triples","5985795":"Wensleydale Bob Triples","5985796":"Blenheim Bob Triples","5985872":"Robin Hood Bob Triples","5985873":"Rosebud Bob Triples","5985875":"Lingdale Bob Triples","5985876":"Templeborough Bob Triples","5985905":"Confold Bob Triples","5985908":"Andros Bob Triples","5985912":"Neasden Bob Triples","5985913":"Leintwardine Bob Triples","5985915":"Chorlton-on-Medlock Bob Triples","5985916":"Colwall Stone Bob Triples","5985992":"Newlands Bob Triples","5985993":"Darnall Bob Triples","5985995":"Brampton Bob Triples","5985996":"Parkgate Bob Triples","5986025":"Trent Bob Triples","5986028":"Century Bob Triples","5986032":"Anstey Bob Triples","5986033":"Flat Iron Bob Triples","5986035":"Kea Bob Triples","5986036":"Elmham Bob Triples","5986039":"Horringer Bob Triples","5986079":"Heron Bob Triples","5987516":"Remembrance Day Bob Triples","5987519":"Crabble Mill Bob Triples","5988438":"Dereham Bob Triples","5989145":"Heywood Bob Triples","5989148":"Marchington Bob Triples","5989152":"Vysoka Bob Triples","5989153":"Felstead Bob Triples","5989155":"Cheddar Bob Triples","5989156":"Watt Bob Triples","5989352":"Chorlton-cum-Hardy Bob Triples","5989353":"Brightside Bob Triples","5989355":"Craythorne Bob Triples","5989356":"Woodhouse Bob Triples","5989385":"Humber Bob Triples","5989388":"Marylebone Bob Triples","5989392":"Hanover Bob Triples","5989393":"Abba Bob Triples","5989395":"Bunter Bob Triples","5989396":"Bakerloo Bob Triples","5989399":"St Thomas's Bob Triples","5989434":"Romsey Bob Triples","5989439":"Greenfinch Bob Triples","5989878":"Carshalton Bob Triples","5989985":"Newhey Bob Triples","5989988":"Willenhall Bob Triples","5989992":"Ys Bob Triples","5989993":"Harvester Bob Triples","5989995":"Jarvenpaa Bob Triples","5989996":"Centenary Bob Triples","5990105":"Bootle Bob Triples","5990108":"Lichfield Bob Triples","5990112":"Petrograd Bob Triples","5990113":"Donovan Bob Triples","5990115":"Triple Alliance Bob Triples","5990116":"Thevenin Bob Triples","5990192":"Osmotherly Bob Triples","5990193":"Wath Bob Triples","5990195":"Ingleby Cross Bob Triples","5990196":"Rawmarsh Bob Triples","5990225":"Burpham Bob Triples","5990228":"Angmering Bob Triples","5990232":"Reddish Bob Triples","5990233":"Eardisland Bob Triples","5990235":"Rusholme Bob Triples","5990236":"Burghill Bob Triples","5990312":"Egerton Bob Triples","5990313":"Roundwood Bob Triples","5990315":"Beresford Bob Triples","5990316":"Sheffield Bob Triples","5990319":"Axe Bob Triples","5990345":"Avon Bob Triples","5990348":"Tinsley Bob Triples","5990352":"Willoughby Waterleys Bob Triples","5990353":"Trafalgar Bob Triples","5990355":"Sayers Bob Triples","5990356":"Waterloo Bob Triples","5990359":"St Pancras Bob Triples","5990394":"St Merwenna Bob Triples","5990397":"Albatross Bob Triples","5990399":"Capercaillie Bob Triples","7458695":"Déjà Vu Place Triples","8214676":"Yorkshire Wolds Bob Triples","8221919":"St Francis of Assisi Bob Triples","8236319":"Phoebe Bob Triples","9379758":"FitzRoy Bob Triples","9381559":"Hokumtode Bob Triples","9424319":"Reverse Bob Triples","9445860":"Croydon Bob Triples","9446356":"Waterloo Reverse Bob Triples","9538052":"Sottanstall's Bob Triples","9538076":"Jubilee Court Bob Triples","9539516":"Irish Sea Bob Triples"};
+const $ = id => document.getElementById(id);
+
+// ---- the flakes: a number says which changes are rung ----
+
+const upTo = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+/** All ways in which neighbours among these places can swap; a swap is named by its lower place. */
+const swaps = p => p.length < 2 ? [[]] : [...swaps(p.slice(1)), ...swaps(p.slice(2)).map(m => [p[0], ...m])];
+// change 1 to 6: the treble goes from place i to i + 1; change 7: it stays in 7ths; change 14: it stays in front
+const WAYS = [1, 2, 3, 4, 5, 6].map(i => swaps(upTo(1, i - 1)).flatMap(a => swaps(upTo(i + 2, 7)).map(b => [i, ...a, ...b].sort())));
+WAYS.push(swaps(upTo(1, 6)), swaps(upTo(2, 7)));
+const ALL = WAYS.reduce((n, w) => n * w.length, 1);
+const MOST = 4;
+
+const apply = (row, change) => { const r = row.slice(); for (const a of change) [r[a - 1], r[a]] = [r[a], r[a - 1]]; return r; };
+const placesMade = change => upTo(1, 7).filter(p => !change.includes(p) && !change.includes(p - 1)).join('');
+
+/** The flake with this number, or null if these changes give no flake. */
+function flake(number) {
+  const half = []; let n = number;
+  for (const w of WAYS) { half.push(w[n % w.length]); n = Math.floor(n / w.length); }
+  const lead = [...half.slice(0, 7), ...half.slice(0, 6).reverse(), half[7]];
+  for (let p = 1; p <= 7; p++) {                            // no bell longer than MOST blows in one place
+    let run = 1; for (let i = 0; i < 28; i++) { const c = lead[i % 14]; run = c.includes(p) || c.includes(p - 1) ? 1 : run + 1; if (run > MOST) return null; }
+  }
+  let row = [1, 2, 3, 4, 5, 6, 7]; const rows = [row], seen = new Set([row.join('')]);
+  for (let i = 0; i < 84; i++) {
+    row = apply(row, lead[i % 14]); const t = row.join('');
+    if (i === 83) return t === '1234567' ? { number, rows, notation: half.slice(0, 7).map(placesMade).join('.') + ', ' + placesMade(half[7]), name: NAMES[number] || '' } : null;
+    if (seen.has(t)) return null;
+    seen.add(t); rows.push(row);
+  }
+}
+const NAMED = Object.keys(NAMES).map(Number);
+function anyFlake() {
+  if (NAMED.length && Math.random() < 0.1) return flake(NAMED[Math.floor(Math.random() * NAMED.length)]);
+  for (;;) { const f = flake(Math.floor(Math.random() * ALL)); if (f) return f; }
+}
+
+// ---- drawing: time goes round, the places go outwards ----
+
+/** Where place p (1 to 7) at row u stands, for a flake of radius 1. A tip points up at the first half lead. */
+function shapeOf(number) {
+  const some = k => { const x = Math.sin(number * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const low = 0.48 + 0.22 * some(1), hole = 0.1 + 0.07 * some(2), power = 0.9 + 0.6 * some(3), narrow = 0.3 * some(4);
+  return (u, p) => {
+    const t = 2 * Math.PI * (u - 6.5) / 84, tip = (1 + Math.cos(6 * t)) / 2, out = low + (1 - low) * tip ** power;
+    const r = hole + (out - hole) * (p - 1) / 6, a = t - narrow * Math.sin(6 * t) / 6;
+    return [r * Math.sin(a), -r * Math.cos(a)];
+  };
+}
+function ways(f) {                                          // for each bell its place in every row, and the points of its line
+  const at = shapeOf(f.number); f.at = at;
+  f.place = [0, 1, 2, 3, 4, 5, 6, 7].map(b => b ? f.rows.map(r => r.indexOf(b) + 1) : null);
+  f.points = f.place.map(p => p && [...p, p[0]].map((q, i) => at(i, q)));
+}
+/** The lines of all bells from row 0 to row end, on a context whose origin is the middle of the flake. */
+function lines(c, f, radius, end, weight, alpha) {
+  c.lineJoin = c.lineCap = 'round';
+  for (const b of [7, 6, 5, 4, 3, 2, 1]) {
+    c.beginPath(); const p = f.points[b], whole = Math.floor(end);
+    c.moveTo(p[0][0] * radius, p[0][1] * radius);
+    for (let i = 1; i <= whole; i++) c.lineTo(p[i][0] * radius, p[i][1] * radius);
+    if (end > whole) { const [x, y] = between(f, b, end); c.lineTo(x * radius, y * radius); }
+    c.globalAlpha = b === 1 ? Math.min(1, alpha * 1.25) : alpha;
+    c.strokeStyle = b === 1 ? (f.name ? '#ffd98a' : '#ffffff') : '#bfe0ff'; c.lineWidth = b === 1 ? weight * 1.8 : weight; c.stroke();
+  }
+  c.globalAlpha = 1;
+}
+function between(f, b, u) {
+  const i = Math.min(83, Math.floor(u)), k = u - i, p = f.points[b]; return [p[i][0] + k * (p[i + 1][0] - p[i][0]), p[i][1] + k * (p[i + 1][1] - p[i][1])];
+}
+
+const sky = $('sky'), pen = sky.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let W = 0, H = 0, D = 1, snow = [], stars = [], held = null, last = 0;
+
+function sprite(f, size) {
+  const c = document.createElement('canvas'), side = Math.ceil(size * D) + 4; c.width = c.height = side;
+  const g = c.getContext('2d'); g.translate(side / 2, side / 2); lines(g, f, size * D / 2, 84, Math.max(0.55 * D, size * D / 210), 0.82); return c;
+}
+function fallen(top) {                                      // a new flake, above the sky or anywhere in it
+  const f = anyFlake(); ways(f);
+  const near = Math.random() ** 1.6; f.size = (34 + 92 * near) * Math.min(1.25, Math.max(0.85, Math.min(W, H) / 560));
+  f.x = Math.random() * W; f.y = top ? -f.size * (0.6 + Math.random()) : Math.random() * (H + f.size) - f.size / 2;
+  f.fall = 9 + 26 * near + 6 * Math.random(); f.turn = Math.random() * Math.PI; f.spin = (Math.random() - 0.5) * 0.35; f.sway = 5 + 14 * Math.random(); f.phase = 7 * Math.random(); f.dim = 0.5 + 0.5 * near;
+  f.sprite = sprite(f, f.size); return f;
+}
+function measure() {
+  D = Math.min(2.5, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; sky.width = Math.round(W * D); sky.height = Math.round(H * D);
+  const want = Math.round(Math.min(44, Math.max(13, W * H / 21000)));
+  while (snow.length > want) snow.pop();
+  while (snow.length < want) snow.push(fallen(false));
+  snow.sort((a, b) => a.size - b.size);
+  stars = Array.from({ length: 70 }, () => [Math.random() * W, Math.random() ** 1.5 * H * 0.8, 0.4 + 0.8 * Math.random(), 0.15 + 0.5 * Math.random()]);
+  if (held) held.big = null;
+}
+/** The place and size of the caught flake: above the card. */
+function stage() {
+  if (W > H && H <= 560) return { x: W * 0.275, y: H / 2, size: Math.min(W * 0.52, H * 0.94) };
+  const card = $('card').getBoundingClientRect(), room = (card.height ? card.top : H - 90) - 16, size = Math.min(W * 0.96, room - 10);
+  return { x: W / 2, y: 8 + room / 2, size };
+}
+function paint(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const back = pen.createLinearGradient(0, 0, 0, H); back.addColorStop(0, '#060d20'); back.addColorStop(0.7, '#0e2145'); back.addColorStop(1, '#1b3560');
+  pen.setTransform(D, 0, 0, D, 0, 0); pen.globalAlpha = 1; pen.fillStyle = back; pen.fillRect(0, 0, W, H);
+  pen.fillStyle = '#ffffff'; for (const [x, y, r, a] of stars) { pen.globalAlpha = a; pen.fillRect(x, y, r, r); }
+  pen.globalAlpha = 1;
+  for (let k = 0; k < snow.length; k++) {
+    const f = snow[k];
+    if (!still.matches) { f.y += f.fall * dt; f.turn += f.spin * dt; f.phase += dt * 0.7; if (f.y > H + f.size * 0.7) { snow[k] = fallen(true); continue; } }
+    pen.save(); pen.translate(f.x + Math.sin(f.phase) * f.sway, f.y); pen.rotate(f.turn); pen.globalAlpha = f.dim * (held ? 0.28 : 1);
+    pen.drawImage(f.sprite, -f.sprite.width / D / 2, -f.sprite.height / D / 2, f.sprite.width / D, f.sprite.height / D); pen.restore();
+  }
+  if (held) drawHeld(dt);
+  requestAnimationFrame(paint);
+}
+function drawHeld(dt) {
+  const f = held.flake, s = stage();
+  held.come = still.matches ? 1 : Math.min(1, held.come + dt / 0.9);
+  const e = 1 - (1 - held.come) ** 3, mix = (a, b) => a + e * (b - a), size = mix(held.from.size, s.size), x = mix(held.from.x, s.x), y = mix(held.from.y, s.y), turn = held.from.turn * (1 - e);
+  if (held.come === 1 && (!held.big || held.size !== size)) {      // the sketch is drawn once
+    held.size = size; held.big = document.createElement('canvas'); held.big.width = held.big.height = Math.ceil(size * D) + 8;
+    const g = held.big.getContext('2d'); g.translate(held.big.width / 2, held.big.height / 2); lines(g, f, size * D / 2, 84, Math.max(0.8 * D, size * D / 430), 0.34);
+  }
+  const u = position(), R = size / 2, w = Math.max(0.9, size / 400);
+  pen.save(); pen.translate(x, y); pen.rotate(turn);
+  if (held.come < 1) lines(pen, f, R, 84, w * 0.9, 0.82 - 0.48 * e);
+  else {
+    pen.drawImage(held.big, -held.big.width / D / 2, -held.big.height / D / 2, held.big.width / D, held.big.height / D);
+    if (u > 0) { pen.shadowColor = '#9fd0ff'; pen.shadowBlur = 7 * D; lines(pen, f, R, u, w * 1.25, 0.95); pen.shadowBlur = 0; }
+    if (u < 84) for (let b = 1; b <= 7; b++) {
+      const [px, py] = between(f, b, u); pen.fillStyle = b === 1 && f.name ? '#ffd98a' : '#ffffff'; pen.shadowColor = '#cfe8ff'; pen.shadowBlur = 10 * D;
+      pen.beginPath(); pen.arc(px * R, py * R, struck(b) ? Math.max(4.6, size / 85) : Math.max(2.3, size / 170), 0, 7); pen.fill();
+    }
+  }
+  pen.restore();
+  if (u !== held.shown) { held.shown = u; tell(u); }
+}
+
+// ---- ringing: fourteen blows and a rest, as ringers do it ----
+
+const begin = i => i * 7 + Math.floor(i / 2), BLOW = 0.15;
+let ctx = null, out = null, bells = [], playing = null, timer = 0;
+
+/** One handbell: the note itself and the twelfth above it. */
+function toll(freq, rate) {
+  const a = new Float32Array(Math.floor(2.4 * rate));
+  for (const [ratio, loud, fade] of [[1, 0.62, 0.85], [2.01, 0.07, 0.4], [3, 0.24, 0.32], [5.4, 0.09, 0.1], [8.2, 0.04, 0.05]]) {
+    const w = 2 * Math.PI * freq * ratio / rate; if (freq * ratio > rate / 2.5) continue;
+    for (let i = 0, g = loud, down = Math.exp(-1 / (fade * rate)); i < a.length; i++, g *= down) a[i] += g * Math.sin(w * i);
+  }
+  const soft = Math.floor(rate * 0.0015), end = Math.floor(rate * 0.2);
+  for (let i = 0; i < soft; i++) a[i] *= i / soft;
+  for (let i = 0; i < end; i++) a[a.length - 1 - i] *= i / end;
+  return a;
+}
+async function ring() {
+  const mine = held; if (!mine || playing) return;
+  if (mine.u >= 84) mine.u = 0;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!out) {
+      const calm = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = 0.3; out.connect(calm); calm.connect(ctx.destination);
+      bells = [null, ...[11, 9, 7, 5, 4, 2, 0].map(k => { const a = toll(523.25 * 2 ** (k / 12), ctx.sampleRate), b = ctx.createBuffer(1, a.length, ctx.sampleRate); b.copyToChannel(a, 0); return b; })];
+    }
+    await ctx.resume();
+  } catch (e) { out = null; }
+  if (held !== mine || playing) return;                     // let go in the meantime
+  const now = out ? () => ctx.currentTime : () => performance.now() / 1000, first = Math.floor(mine.u);
+  playing = { now, first, row: first, place: 0, zero: now() + (mine.come < 1 ? 1 : 0.15) - begin(first) * BLOW, sources: new Set() };
+  $('play').textContent = 'Stop'; timer = setInterval(plan, 60); plan();
+}
+function plan() {
+  const p = playing; if (!p) return;
+  const rows = held.flake.rows;
+  while (out && p.row <= 84) {                              // the rounds at the end are rung, too
+    const t = p.zero + (begin(p.row) + p.place) * BLOW; if (t > p.now() + 0.3) break;
+    const x = ctx.createBufferSource(); x.buffer = bells[rows[p.row % 84][p.place]]; x.connect(out); x.start(Math.max(t, ctx.currentTime)); p.sources.add(x); x.onended = () => p.sources.delete(x);
+    if (++p.place === 7) { p.place = 0; p.row++; }
+  }
+  if ((p.now() - p.zero) / BLOW >= begin(84) + 7) { held.u = 84; halt(true); }
+}
+const beat = () => (playing.now() - playing.zero) / BLOW;
+/** Which row is being rung: the lines have reached row u. */
+function position() {
+  if (!playing) return held.u;
+  const b = Math.max(begin(playing.first), beat()); let i = Math.min(84, Math.floor(b / 7.5)); while (i < 84 && begin(i + 1) <= b) i++; while (i > 0 && begin(i) > b) i--;
+  return held.u = Math.min(84, i === 84 ? 84 : i + Math.min(1, (b - begin(i)) / 7));
+}
+function struck(b) {                                        // has this bell just been rung?
+  if (!playing) return false;
+  const k = beat(), i = Math.min(84, Math.floor(held.u + 1e-9)), at = begin(i) + held.flake.place[b][i % 84] - 1; return k >= at && k < at + 1.6;
+}
+function halt(finished) {
+  if (!playing) return;
+  const p = playing; playing = null; clearInterval(timer);
+  if (!finished) { for (const x of p.sources) { try { x.stop(); } catch (e) { /* had not begun */ } } held.u = Math.floor(held.u); }
+  $('play').textContent = finished ? 'Ring it again' : 'Go on'; held.shown = -1;
+}
+function tell(u) {
+  const f = held.flake, i = Math.min(84, Math.floor(u + 1e-9)), row = f.rows[i % 84].join('');
+  $('row').textContent = row;
+  const text = u >= 84 ? '84 rows, all different, and home again.' : i === 0 && !playing ? '84 rows, about a minute and a half.' : `Arm ${Math.floor(i / 14) + 1} of 6`;
+  if (u >= 84 || !playing || i % 14 === 0) { if ($('where').textContent !== text) $('where').textContent = text; }
+}
+
+// ---- catching and letting go ----
+
+function take(f, from) {
+  halt(); held = { flake: f, from, come: 0, u: 0, shown: -1, big: null, size: 0 };
+  document.body.classList.add('caught'); $('card').hidden = false; $('open').hidden = true;
+  $('name').textContent = f.name || 'A flake without a name'; $('name').className = f.name ? 'named' : '';
+  $('notation').textContent = `No. ${f.number.toLocaleString('en')}: ${f.notation}`; $('play').textContent = 'Ring';
+  try { history.replaceState(null, '', '#' + f.number); } catch (e) { /* opened as a file */ }
+}
+function letGo() {
+  if (!held) return;
+  halt(); const f = held.flake, s = stage(); held = null;
+  if (f.sprite) { f.x = s.x; f.y = s.y; f.turn = 0; f.phase = 0; if (!snow.includes(f)) { snow[Math.floor(Math.random() * snow.length)] = f; } snow.sort((a, b) => a.size - b.size); }
+  document.body.classList.remove('caught'); $('card').hidden = true; $('open').hidden = false; $('catch').focus({ preventScroll: true });
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* opened as a file */ }
+}
+function pickAt(x, y) {
+  let best = null, far = 1e9;
+  for (const f of snow) { const d = Math.hypot(f.x + Math.sin(f.phase) * f.sway - x, f.y - y); if (d < Math.max(30, f.size * 0.55) && d < far) { far = d; best = f; } }
+  return best;
+}
+const catchFlake = f => { const from = { x: f.x + Math.sin(f.phase) * f.sway, y: f.y, size: f.size, turn: f.turn % (Math.PI / 3) }; snow = snow.filter(g => g !== f); snow.push(fallen(true)); snow.sort((a, b) => a.size - b.size); take(f, from); ring(); };
+
+sky.onclick = e => { const f = pickAt(e.clientX, e.clientY); if (held) { if (playing) halt(); else ring(); } else if (f) catchFlake(f); };
+$('catch').onclick = () => { const seen = snow.filter(f => f.y > 40 && f.y < H - 40); catchFlake((seen.length ? seen : snow)[Math.floor(Math.random() * (seen.length || snow.length))]); $('play').focus({ preventScroll: true }); };
+$('play').onclick = () => { if (playing) halt(); else ring(); };
+$('go').onclick = letGo;
+$('what').onclick = () => { $('about').hidden = false; $('back').focus(); };
+$('back').onclick = () => { $('about').hidden = true; $('what').focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('about').hidden) $('back').click(); else letGo(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); });
+addEventListener('resize', measure);
+
+measure();
+const wanted = Number(decodeURIComponent(location.hash.slice(1)));
+if (location.hash.length > 1 && Number.isInteger(wanted) && wanted >= 0 && wanted < ALL) {
+  const f = flake(wanted);
+  if (f) { ways(f); f.size = 110; f.fall = 20; f.spin = 0.1; f.sway = 9; f.phase = 0; f.dim = 1; f.turn = 0; f.sprite = sprite(f, f.size); take(f, { x: W / 2, y: H / 3, size: 60, turn: 0.5 }); }
+}
+requestAnimationFrame(t => { last = t; paint(t); });
+</script>
+</body>
+</html>
