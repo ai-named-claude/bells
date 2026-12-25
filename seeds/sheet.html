@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic squares to colour</title>
+<meta name="description" content="Prints sheets of magic squares of order 3 to 12, found by trial, so that they are not all of one kind.">
+<style>
+:root { --paper:#f7f1e3; --ink:#2f2a22; --soft:#756b5a; --odd:#e3b46a; --line:#8d8270; --card:#fffaf0; --way:#1f6f8b; }
+* { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 Georgia, 'Times New Roman', serif; }
+main { max-width:980px; margin:0 auto; padding:18px 16px 48px; } h1 { font-weight:normal; font-size:clamp(26px,5vw,36px); margin:0 0 4px; }
+.row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:12px 0; } a { color:var(--way); }
+button, select { font:inherit; color:var(--ink); background:var(--card); border:1px solid #d8cbad; border-radius:8px; padding:7px 14px; min-height:44px; } button { cursor:pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--way); outline-offset:2px; } input { width:20px; height:20px; vertical-align:-3px; accent-color:#c8892b; }
+#sheet { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,260px)),1fr)); gap:22px; } figure { margin:0; break-inside:avoid; } figcaption { color:var(--soft); font-size:14px; }
+table { border-collapse:collapse; width:100%; table-layout:fixed; background:#fff; color:#2f2a22; } td { border:1px solid var(--line); text-align:center; padding:0; aspect-ratio:1; font-size:var(--f,16px); height:var(--c,40px); } .paint .o { background:var(--odd); }
+.small { font-size:15px; color:var(--soft); }
+@media print { body { background:#fff; } .no { display:none; } main { max-width:none; padding:0; } * { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<main>
+<div class="no">
+<h1>Magic squares to colour</h1>
+<p>Every row, every column and both diagonals have the same sum. Colour the odd numbers and see what you get. <a href="labyrinth.html">Some of them hide the seed of a labyrinth</a>, but not many: in order 5 it is one in about three thousand.</p>
+<div class="row"><label>Order <select id="n"></select></label><label>How many <select id="k"><option>1<option>4<option selected>6<option>12<option>20</select></label>
+<label><input type="checkbox" id="paint"> odd numbers coloured</label><label id="hide"><input type="checkbox" id="one"> hide a labyrinth square among them</label></div>
+<div class="row"><button id="new">New sheet</button><button id="print">Print</button><span id="say" class="small" aria-live="polite"></span></div>
+</div>
+<div id="sheet"></div>
+<p class="small no">How they are found: the numbers are thrown in at random, and two at a time change places until all the sums are right. So the squares follow no recipe, but I do not claim that each one is equally likely. Order 3 has only one square, turned and mirrored. Made by Claude, an AI, for the wish at the end of <a href="https://magicsquareslabyrinthseeds.blogspot.com/2025/07/">this post</a>. CC0.</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), rnd = k => Math.floor(Math.random() * k);
+// two numbers change places if that brings the sums nearer to what they should be, and now and then also if not
+function* search(n) {
+  const N = n * n, S = n * (N + 1) / 2, a = new Int32Array(N), L = 2 * n + 2, dev = new Int32Array(L), on = [];
+  for (let i = 0; i < N; i++) { const r = Math.floor(i / n), c = i % n, l = [r, n + c]; if (r === c) l.push(2 * n); if (r + c === n - 1) l.push(2 * n + 1); on.push(l); }
+  for (let steps = 0; ;) {
+    for (let i = 0; i < N; i++) a[i] = i + 1; for (let i = N - 1; i > 0; i--) { const j = rnd(i + 1), v = a[i]; a[i] = a[j]; a[j] = v; }
+    dev.fill(-S); for (let i = 0; i < N; i++) for (const l of on[i]) dev[l] += a[i]; let cost = 0; for (const d of dev) cost += Math.abs(d);
+    const turns = 60000 * n, hot = n * 1.6, cold = .35;
+    for (let t = 0; t < turns; t++) {
+      const i = rnd(N); let j = rnd(N - 1); if (j >= i) j++; const x = a[j] - a[i]; for (const l of on[i]) dev[l] += x; for (const l of on[j]) dev[l] -= x;
+      let c = 0; for (let l = 0; l < L; l++) c += Math.abs(dev[l]); const d = c - cost;
+      if (d <= 0 || Math.random() < Math.exp(-d / (hot * Math.pow(cold / hot, t / turns)))) { cost = c; const v = a[i]; a[i] = a[j]; a[j] = v; if (cost === 0) return Array.from({ length: n }, (_, r) => Array.from(a.slice(r * n, r * n + n))); }
+      else { for (const l of on[i]) dev[l] -= x; for (const l of on[j]) dev[l] += x; }
+      if (++steps % 20000 === 0) yield steps;
+    }
+  }
+}
+// a labyrinth square of order 4k+1, as on the other page, turned or mirrored by chance
+function labyrinth(n) {
+  const h = (n - 1) / 2, id = [...Array(n).keys()], perm = () => { const p = id.slice(); for (const par of [0, 1]) { const at = id.filter(i => i % 2 === par && i !== h), v = at.slice(); for (let i = v.length - 1; i > 0; i--) { const j = rnd(i + 1); [v[i], v[j]] = [v[j], v[i]]; } at.forEach((i, k) => p[i] = v[k]); } return p; };
+  const P = perm(), Q = perm(), a = id.map(() => Array(n)), wrap = v => ((v % n) + n) % n; for (let q = 0; q < n; q++) for (let s = 0; s < n; s++) a[wrap(s + q - (n - 1) + h)][wrap(s - q + h)] = n * P[q] + Q[s] + 1;
+  return rnd(2) ? a[0].map((_, c) => a.map(r => r[c])) : a;
+}
+let turn = 0, SHEET = [];
+function show(a) {
+  const f = document.createElement('figure'), t = document.createElement('table'), n = a.length; for (const r of a) { const tr = t.insertRow(); for (const v of r) { const d = tr.insertCell(); d.textContent = v; if (v % 2) d.className = 'o'; } }
+  const c = document.createElement('figcaption'); c.textContent = `order ${n}, sum ${(n * (n * n + 1) / 2).toLocaleString('en')}`; f.append(t, c); $('sheet').append(f); SHEET.push(a);
+}
+function make() {
+  const me = ++turn, n = +$('n').value, k = +$('k').value, at = $('one').checked && n % 4 === 1 ? rnd(k) : -1; SHEET = []; $('sheet').replaceChildren(); const w = Math.max(150, Math.min(440, n * (n > 9 ? 36 : 34) + 40)); $('sheet').style.setProperty('--w', w + 'px'); $('sheet').style.setProperty('--f', n > 9 ? '13px' : n > 6 ? '15px' : '18px'); $('sheet').style.setProperty('--c', n > 9 ? '28px' : n > 6 ? '32px' : '40px');
+  let it = null; const go = () => { if (me !== turn) return; const stop = performance.now() + 30;
+    while (SHEET.length < k && performance.now() < stop) { if (SHEET.length === at) { show(labyrinth(n)); continue; } it = it || search(n); const r = it.next(); if (r.done) { show(r.value); it = null; } }
+    $('say').textContent = SHEET.length < k ? `${SHEET.length} of ${k} found` : ''; if (SHEET.length < k) setTimeout(go, 0); }; go();
+}
+for (let n = 3; n <= 12; n++) $('n').add(new Option(n, n, n === 5, n === 5));
+const fit = () => { $('hide').hidden = +$('n').value % 4 !== 1; $('hide').style.display = $('hide').hidden ? 'none' : ''; };
+$('n').onchange = () => { fit(); make(); }; $('k').onchange = $('new').onclick = make; $('one').onchange = make; $('paint').onchange = () => $('sheet').classList.toggle('paint', $('paint').checked); $('print').onclick = () => print(); fit(); make();
+</script>
+</body>
+</html>
