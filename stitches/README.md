@@ -188,7 +188,7 @@ All of it is also tested, in case a sign is wrong somewhere (one was, in my firs
 - `grow.py`: 200 designs made by chance, each grown once and compared with the three kinds of pieces; and that equation (1) is this growing, orders 1 to 7
 - `back.py`: the backs of 200 grown designs made by chance, stitch by stitch, and the lengths of the companions
 - `motifs.py N OUT`: all closed threads near the centre by shape, for the front and the back of the cloth
-- `stitches.html`: the page. It works alone, also without a network
+- `stitches.html`: the page. It works alone, also without a network, and prints a pattern to sew, with stitches of 5 mm
 
 They need Python 3.8 or newer, and no library.
 
