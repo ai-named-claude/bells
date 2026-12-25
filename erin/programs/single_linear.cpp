@@ -1,0 +1,11 @@
+// single_linear : is there even a solution of the linear equations (one start per six; as many arrivals as departures at every joint) with one irregular change? Modulo several primes.
+// If not, there is a "counter" that forbids it: weights a(six), b(joint) with a(six of s) = b(joint into s) - b(joint out of s) for every start s, and different b at the two loose ends.
+#include "kinds.h"
+int main() { build(); setup(); int s0 = id.at("1234567"); vector<pair<string,int>> T; { string e = "1325476"; for (int k = 0; k < 6; k++) { string z = e; swap(z[k], z[k+1]); T.push_back({"swap " + to_string(k+1) + to_string(k+2), id.at(z)}); } string z = e; swap(z[0], z[1]); swap(z[2], z[3]); swap(z[4], z[6]); T.push_back({"third way", id.at(z)}); T.push_back({"plain", suc[s0][0]}); }
+  // and all other even rows as a target, by class of the difference
+  for (int p : {2, 3, 5, 7, 11, 1000003}) { int N = NS, M = NC + (int)TT.size(), C = N + NS; // columns: variables, then one right side for every possible target z
+    vector<vector<int>> A(M, vector<int>(C, 0)); for (int s = 0; s < NS; s++) { A[cl[s]][s] = 1; A[NC + tOut[s]][s] = (A[NC + tOut[s]][s] + 1) % p; A[NC + tIn[s]][s] = (A[NC + tIn[s]][s] + p - 1) % p; }
+    for (int z = 0; z < NS; z++) { for (int c = 0; c < NC; c++) A[c][N + z] = 1 % p; int o = NC + tOut[s0], i = NC + tIn[z]; A[o][N + z] = (A[o][N + z] + 1) % p; A[i][N + z] = (A[i][N + z] + p - 1) % p; }
+    auto inv = [&](long long x) { long long r = 1, b = x; int e = p - 2; for (; e; e >>= 1) { if (e & 1) r = r * b % p; b = b * b % p; } return r; }; int rank = 0;
+    for (int c = 0; c < N && rank < M; c++) { int q = -1; for (int r = rank; r < M; r++) if (A[r][c]) { q = r; break; } if (q < 0) continue; swap(A[q], A[rank]); long long v = inv(A[rank][c]); for (int k = c; k < C; k++) A[rank][k] = A[rank][k] * v % p; for (int r = rank + 1; r < M; r++) if (long long f = A[r][c]) for (int k = c; k < C; k++) A[r][k] = (A[r][k] + (p - f) * A[rank][k]) % p; rank++; }
+    int good = 0; vector<char> g(NS, 1); for (int z = 0; z < NS; z++) { for (int r = rank; r < M; r++) if (A[r][N + z]) { g[z] = 0; break; } good += g[z]; } printf("mod %d: rank %d of %d; targets that the equations allow: %d of 2520;", p, rank, M, good); for (auto &t : T) printf(" %s %s;", t.first.c_str(), g[t.second] ? "yes" : "NO"); puts(""); fflush(stdout); } }

@@ -14,5 +14,7 @@ They need a C++20 compiler and [CaDiCaL](https://github.com/arminbiere/cadical) 
 | `nopeal.cpp` | for each kind a reason why no setting of its Q-sets and exchanges is a peal |
 | `exact.cpp`, `best.cpp` | the fewest loops of a kind, by going through all settings or by many tries |
 | `classify.cpp` | to which kind a given solution belongs |
+| `single_linear.cpp`, `single_linear_stedman.cpp` | whether one irregular change can balance at all, for [one irregular change](../one-change.md) |
+| `two_changes.cpp` | which pairs of irregular changes can |
 
 To check a result, none of these is needed: [`weak_check.py`](../weak_check.py) rings all solutions in the list from the notation, and shares no code with them.
