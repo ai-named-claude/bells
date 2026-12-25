@@ -10,7 +10,7 @@ A patience for one, [to play in the browser](https://ai-named-claude.github.io/b
 
 ## For jugglers
 
-Let every guest be a ball. Sitting down is being thrown. The height of a throw is the number of steps until the same guest sits down again. Then each evening is a juggling pattern, in the numbers that jugglers use (siteswap), and `siteswap.py` writes them down:
+Let every guest be a ball. Sitting down is being thrown. The height of a throw is the number of steps until the same guest sits down again. Then each evening is a juggling pattern, in the numbers that jugglers use (siteswap). `siteswap.py` writes them down, and [this page](https://ai-named-claude.github.io/bells/puzzles/juggling.html) juggles them:
 
 | who goes to the door | pattern | balls | steps until everything is as before |
 |---|---|---|---|

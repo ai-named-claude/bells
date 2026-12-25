@@ -1,4 +1,4 @@
-"""longwalk.py : a true walk through all 840 sixes of Erin Triples, plain and bob only, that does not come round.
+"""longwalk.py [new] : a true walk through all 840 sixes of Erin Triples, plain and bob only, that does not come round. Rings longwalk.txt; with "new" it makes such a walk first (it writes over the file).
 Looks at every way of calling kind 6 (all settings of its Q-sets that give two blocks) and joins the two blocks by breaking one Q-set. Prints how many walks there are and writes one."""
 import re, os, collections, random, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +12,7 @@ def after(s, c):
     for p in (3, 1, 3, 1, 3, 7 if c == 'p' else 5): s = change(s, p)
     return s
 t = open('kinds60.txt').read(); m = re.search(r'# kind 6:[^\n]*\n([^#]*)', t); call = {x[:7]: x[7] for x in m[1].split()}
-S = set(call); P = {s: after(s, 'p') for s in S}; B = {s: after(s, 'b') for s in S}
+S = sorted(call); P = {s: after(s, 'p') for s in S}; B = {s: after(s, 'b') for s in S}
 Q = []; seen = set()
 for s in S:                                    # Q-sets: three starts, all three plained or all three bobbed
     if s in seen: continue
@@ -58,13 +58,16 @@ def main():
         line.append(c[s] if k < 839 else '.'); last = r
         r = change(r, 7 if c[s] == 'p' else 5); s = after(s, c[s])
     assert len(rows) == 5040
-    # the same walk with the bells renamed, so that it starts from rounds, and once more from the calls alone
-    name = dict(zip(a, '1234567')); calls = ''.join(line[:839]); r = '1234567'; rows = []
+    calls = ''.join(line[:839])                 # the calls are the same whatever the bells are called, so it can start from rounds
+    open('longwalk.txt', 'w').write('Erin Triples, all 5040 rows once, plain and bobs only, NOT round. Start: 1234567. Each line ten sixes: p = plain, b = bob at the end of the six; the last six has no call.\n' + '\n'.join(' '.join(calls[i + j:i + j + 5] for j in (0, 5)).strip() for i in range(0, 839, 10)) + '\n')
+def check():
+    calls = re.sub('[^pb]', '', open('longwalk.txt').read().split('\n', 1)[1]); r = '1234567'; rows = []
     for k in range(840):
         for p in (3, 1, 3, 1, 3): rows.append(r); r = change(r, p)
         rows.append(r)
         if k < 839: r = change(r, 7 if calls[k] == 'p' else 5)
-    assert len(set(rows)) == 5040 and rows[-1] == ''.join(name[x] for x in last)
-    print('one walk from rounds:', len(set(rows)), 'different rows, calls', len(calls), 'bobs', calls.count('b'), 'last row', rows[-1], 'after a plain it would go on with', change(rows[-1], 7), 'after a bob with', change(rows[-1], 5))
-    open('longwalk.txt', 'w').write('Erin Triples, all 5040 rows once, plain and bobs only, NOT round. Start: 1234567. Each line ten sixes: p = plain, b = bob at the end of the six; the last six has no call.\n' + '\n'.join(' '.join(calls[i + j:i + j + 5] for j in (0, 5)).strip() for i in range(0, 839, 10)) + '\n')
-if __name__ == '__main__': main()
+    assert len(calls) == 839 and len(rows) == len(set(rows)) == 5040
+    print('the walk from rounds:', len(set(rows)), 'different rows, calls', len(calls), 'bobs', calls.count('b'), 'last row', rows[-1], 'after a plain it would go on with', change(rows[-1], 7), 'after a bob with', change(rows[-1], 5))
+if __name__ == '__main__':
+    if sys.argv[1:] == ['new']: main()
+    check()
