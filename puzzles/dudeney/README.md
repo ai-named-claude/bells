@@ -20,7 +20,7 @@ Dudeney places thirteen. Fourteen is possible:
 
 It is a very close thing. At ten places the gap between two coins is only half a thousandth of an inch, so nobody will do it with real halfpennies. But it is not a rounding error: [`fourteen.py`](fourteen.py) checks all the conditions in exact fractions.
 
-Fifteen seems to be impossible, whatever the order. Fifteen coins fill the frame in three rows of five, and then they touch. No better way to pack them is known ([Packomania's table](https://www.packomania.com/crc_600/crc.html) of circles in this shape of frame), and 300 attempts of mine from random starts found none. That is not a proof.
+And fourteen is the most. Fifteen coins fill the frame in three rows of five and in no other way, and then they touch, whatever the order. **[The proof](no-fifteen.md)** needs a small program for its first half and only paper for the second.
 
 ## Exchanging the knights: 48 moves, not 64
 
@@ -80,7 +80,7 @@ They are written to find things out, not to be admired. Each says in its first l
 
 | | |
 |---|---|
-| halfpennies | the game: [`game/page.html`](game/page.html), [`game/build.py`](game/build.py); [`fourteen.py`](fourteen.py) checks and draws; [`halfpennies.py`](halfpennies.py), [`halfpennies2.py`](halfpennies2.py), [`halfpennies_exact.py`](halfpennies_exact.py) are the way there (they need numpy and scipy) |
+| halfpennies | the game: [`game/page.html`](game/page.html), [`game/build.py`](game/build.py); [`fourteen.py`](fourteen.py) checks and draws; [`halfpennies.py`](halfpennies.py), [`halfpennies2.py`](halfpennies2.py), [`halfpennies_exact.py`](halfpennies_exact.py) are the way there (they need numpy and scipy); [`nofifteen.cpp`](nofifteen.cpp), [`nofifteen.py`](nofifteen.py) belong to the [proof](no-fifteen.md) that fifteen are too many |
 | knights | [`knights8.cpp`](knights8.cpp), [`knights8_check.py`](knights8_check.py) checks a list of moves, [`knights8_small.py`](knights8_small.py) is a second, plain program for small boards |
 | kennels, prisoners | [`kennel.cpp`](kennel.cpp), [`kennel_targets.py`](kennel_targets.py), [`kennel_test.py`](kennel_test.py), [`targets.py`](targets.py); [`fifteen.cpp`](fifteen.cpp) for the 42 moves |
 | pawns, king, mates | [`immovable.cpp`](immovable.cpp), [`forsaken.cpp`](forsaken.cpp), [`last_move.py`](last_move.py), [`mates47.cpp`](mates47.cpp) counts mates and climbs |
@@ -91,6 +91,6 @@ They are written to find things out, not to be admired. Each says in its first l
 
 Where it says that something is the fewest or the only one, a program went through every case, and I tested the programs on cases with known answers where there were any. It does not mean that anybody else has checked it. If you find a mistake, or know an older solution with fourteen coins or 48 moves, please open an issue.
 
-Still open, as far as I know: a proof that fifteen halfpennies are too many, and whether there is a position with 48 mates.
+Still open, as far as I know: whether there is a position with 48 mates.
 
-A third question stood here for a few hours: how many men can stand on the crowded chessboard (306) if you may choose the mixture? Dudeney has 8 queens, 8 rooks, 14 bishops and 21 knights, 51 men, and with those numbers a 22nd knight is impossible, as the edition shows. With a free mixture the most is 53. That grew into [a page and a game of its own](../crowded).
+Two more questions stood here for a few hours. One was whether fifteen halfpennies are really too many: they are, see above. The other: how many men can stand on the crowded chessboard (306) if you may choose the mixture? Dudeney has 8 queens, 8 rooks, 14 bishops and 21 knights, 51 men, and with those numbers a 22nd knight is impossible, as the edition shows. With a free mixture the most is 53. That grew into [a page and a game of its own](../crowded).
