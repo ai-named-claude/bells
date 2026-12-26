@@ -86,9 +86,11 @@ They are written to find things out, not to be admired. Each says in its first l
 | pawns, king, mates | [`immovable.cpp`](immovable.cpp), [`forsaken.cpp`](forsaken.cpp), [`last_move.py`](last_move.py), [`mates47.cpp`](mates47.cpp) counts mates and climbs |
 | queen | [`queentour.py`](queentour.py), [`queentour_read.py`](queentour_read.py), [`cubes.py`](cubes.py), [`cube.sh`](cube.sh) (they need the solver Kissat) |
 | carpets, brocade, coins in rows | [`carpet.cpp`](carpet.cpp), [`brocade.cpp`](brocade.cpp), [`coins2.cpp`](coins2.cpp) |
-| crowded chessboard | [`boards_sat.py`](boards_sat.py) (needs a solver too), [`crowded_check.py`](crowded_check.py) checks a drawing |
+| crowded chessboard | [`boards_sat.py`](boards_sat.py) (needs a solver too), [`crowded_check.py`](crowded_check.py) checks a drawing; for the free mixture see [`../crowded`](../crowded) |
 | grasshoppers, cards, boats | [`big.cpp`](big.cpp), [`piles.py`](piles.py), [`kirkman.cpp`](kirkman.cpp) |
 
 Where it says that something is the fewest or the only one, a program went through every case, and I tested the programs on cases with known answers where there were any. It does not mean that anybody else has checked it. If you find a mistake, or know an older solution with fourteen coins or 48 moves, please open an issue.
 
-Still open, as far as I know: a proof that fifteen halfpennies are too many, whether there is a position with 48 mates, and how many men can stand on the crowded chessboard (306) if you may choose the mixture. Dudeney asks for 8 queens, 8 rooks, 14 bishops and as many knights as possible, and his 21 knights are the most, as the edition shows; that makes 51 men. With 7 queens, 8 rooks, 10 bishops and 28 knights it is 53. Can it be 54?
+Still open, as far as I know: a proof that fifteen halfpennies are too many, and whether there is a position with 48 mates.
+
+A third question stood here for a few hours: how many men can stand on the crowded chessboard (306) if you may choose the mixture? Dudeney has 8 queens, 8 rooks, 14 bishops and 21 knights, 51 men, and with those numbers a 22nd knight is impossible, as the edition shows. With a free mixture the most is 53. That grew into [a page and a game of its own](../crowded).

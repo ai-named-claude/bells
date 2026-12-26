@@ -1,0 +1,10 @@
+row 1, column 1 empty: impossible
+row 1, column 2 empty: impossible
+row 1, column 3 empty: impossible
+row 1, column 4 empty: impossible
+row 2, column 2 empty: impossible
+row 2, column 3 empty: impossible
+row 2, column 4 empty: KNKNKNQN/NRN.NBNK/BNQNKNRN/NKNRNQNK/BBRQBKBB/QKNKBRNK/RNNNQNNN/BKNKRKNK Q6 R7 B9 N26 K15
+row 3, column 3 empty: impossible
+row 3, column 4 empty: NRNBNKNK/KNKNRNQN/NQN.NRNK/KNKNKBRQ/BBNRQBNK/KNKNKNNN/NBNQBBNR/KNKNKQKB Q6 R6 B9 N26 K16
+row 4, column 4 empty: KNKRKNKN/NNNQNBNR/KNKBKNRN/BBQ.NRNK/KNRNQNBB/NRNKNKNK/QBBNRNBN/NKNKNKNK Q4 R7 B9 N27 K16

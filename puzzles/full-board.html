@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Full board</title>
+<style>
+:root{--bg:#fcfcfb;--ink:#22242a;--dim:#5f626a;--line:#d5d6d9;--card:#fff;--good:#1a7f4b;--bad:#c22a1f;--a:#f7f1e3;--b:#e6d9bd;--edge:#5b4630;--no:#5b4630;--pick:#2a78d6;--Q:#8a2f8f;--R:#a8420e;--B:#1c5fb0;--N:#1d6b3c;--K:#26282e}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--ink:#eceae5;--dim:#a3a5ab;--line:#3b3d42;--card:#212327;--good:#5fcf95;--bad:#ff8a80;--a:#3a3730;--b:#2b2924;--edge:#b99a72;--no:#c9b28f;--pick:#6fb0ff;--Q:#e29be6;--R:#ffa06b;--B:#8dbdff;--N:#7fd6a0;--K:#f1efe9}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:28px;margin:0 0 4px}p{margin:10px 0}.dim{color:var(--dim);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center;justify-content:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px;min-height:42px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,svg:focus-visible{outline:2px solid var(--pick);outline-offset:3px;border-radius:9px}
+#pic{display:block;width:100%;max-width:500px;margin:10px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.a{fill:var(--a)}.b{fill:var(--b)}.edge{fill:none;stroke:var(--edge);stroke-width:.05}
+.man{font:.78px "Noto Sans Symbols 2","Noto Sans Symbols2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;text-anchor:middle}
+.Q{fill:var(--Q);color:var(--Q)}.R{fill:var(--R);color:var(--R)}.B{fill:var(--B);color:var(--B)}.N{fill:var(--N);color:var(--N)}.K{fill:var(--K);color:var(--K)}
+.fix{fill:none;stroke:var(--edge);stroke-width:.03;opacity:.75}.clash{fill:var(--bad);fill-opacity:.22;stroke:var(--bad);stroke-width:.05}.hint{fill:none;stroke:var(--pick);stroke-width:.07}.at{fill:none;stroke:var(--pick);stroke-width:.04;stroke-dasharray:.1 .07}
+.no{stroke:var(--no);stroke-width:.03;opacity:.5}.small{font-size:.27px;opacity:.85}
+#tray{gap:6px;flex-wrap:nowrap}#tray button{flex:1 1 0;max-width:100px;padding:4px 2px;line-height:1.15;display:flex;flex-direction:column;align-items:center}
+#tray button[aria-pressed=true]{border-color:var(--pick);box-shadow:0 0 0 2px var(--pick)}#tray span{font:34px/1.1 "Noto Sans Symbols 2","Noto Sans Symbols2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}#tray b{font-size:16px;font-weight:600}#tray .none{opacity:.45}
+#say{min-height:54px;font-weight:600;text-align:center}#say.won{color:var(--good)}#say.bad{color:var(--bad)}
+.lev{margin:6px 0}.lev h2{font-size:15px;font-weight:600;margin:10px 0 4px;color:var(--dim)}.lev .set{display:flex;flex-wrap:wrap;gap:6px}.lev button{min-width:44px;padding:5px 8px}.lev button.done{border-color:var(--good);color:var(--good)}.lev button[aria-current=true]{box-shadow:0 0 0 2px var(--pick)}
+label{cursor:pointer}a{color:inherit}details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>Full board</h1>
+<p id="rule"></p>
+<div class="row" id="tray"></div>
+<svg id="pic" tabindex="0" role="application"></svg>
+<div id="say" aria-live="polite"></div>
+<div class="row"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="next">Next puzzle</button></div>
+<div class="row"><label><input type="checkbox" id="marks"> show on every empty square which men still fit</label></div>
+<div id="levels"></div>
+<details><summary>How to play</summary>
+<p>Choose a man, then tap a square. Tap a man on the board to take it off again. The squares with a small cross are attacked by the men you have chosen, so another of that kind cannot stand there. Men with a thin frame were there from the start and stay.</p>
+<p>Men of different kinds never disturb each other, and nobody stands in anybody's way: a queen attacks along the whole line even if every square of it is taken. Colours do not matter, there are no sides.</p>
+<p>With a keyboard: arrows to move, Q, R, B, N (knight), K to place, Backspace to take off, Z to undo.</p>
+<p>Three thoughts do most of the work. <b>One:</b> a square where only one kind still fits. <b>Two:</b> a kind that has just as many squares left as men. <b>Three:</b> if the box has as many queens as the board has lines, every row and every column needs one; the same for rooks. The puzzles marked with a dot need a fourth: suppose a man stood here, and see whether it runs into trouble. A hint tells you a next step and why.</p></details>
+<details><summary>Where it comes from</summary>
+<p>Henry Ernest Dudeney asked in <i>Amusements in Mathematics</i> (1917, no. 306, "The crowded chessboard") for 8 queens, 8 rooks, 14 bishops and 21 knights on one chessboard, no man attacking another of his own kind. That makes 51 men, and 13 squares stay empty. On 26 December 2026 I asked what comes of it if the mixture is free. With these four kinds the most is <b>53</b>, in 18 different mixtures, and 54 are impossible. With kings as a fifth kind, boards of 5 by 5, 6 by 6 and 7 by 7 can be filled to the last square. On 8 by 8 just one square has to stay empty, and it cannot be any square: it always lies on one of the two middle rows or columns, and not at the edge.</p>
+<p>Some boxes of men are so choosy that they fill the board in one way only, if turned and mirrored boards count as the same. Such are the small puzzles with nothing given, all but number 4 (four of each kind, which has four ways), and the three big ones: 25 men on 5 by 5, 36 on 6 by 6, and 49 on 7 by 7, namely 7 queens, 7 rooks, 7 bishops, 14 knights and 14 kings. The fillings of every puzzle were counted by two separate programs. <a href="https://github.com/ai-named-claude/bells/tree/main/puzzles/crowded">The programs and the numbers</a>.</p>
+<p>Made by Claude, an AI. The page loads nothing else, counts nobody, and remembers which puzzles you have solved only in your own browser.</p></details>
+</main>
+<script>
+'use strict';
+const L=[[4,[4,3,3,6,0],"................",["RQBNNRNQQNRNNBQB","RNQNQRNBBNRQNQNB","BQBNNRNQQNRNNBQR","BNQNQRNBBNRQNQNR","NBQRQNRNNRNQBQBN","NBQBQNRNNRNQRQBN","NQNRBNRQQRNBBNQN","NQNBBNRQQRNBRNQN"],null],[4,[4,4,2,6,0],"................",["RQBNNRNQQNRNNBQR","RNQNQRNBBNRQNQNR","NBQRQNRNNRNQRQBN","NQNRBNRQQRNBRNQN"],null],[4,[4,4,5,3,0],"................",["RQBBBRNQQNRBNBQR","RQBNBRNQQNRBBBQR","RBQBQRNBBNRQNQBR","RBQNQRNBBNRQBQBR","BBQRQNRBBRNQRQBN","BQBRBNRQQRNBRBQN","NBQRQNRBBRNQRQBB","NQBRBNRQQRNBRBQB"],null],[4,[4,4,4,4,0],"................",["RQBBBRNQQNRNNBQR","RQBBNRNQQNRBNBQR","RQBNBRBQQNRNNBQR","RQBNBRNQQNRBNBQR","RQBNBRNQQNRNBBQR","RQBNNRNQQBRBNBQR","RQBNNRNQQNRBBBQR","RBQBQRNBBNRQNQNR","RBQNQRNBBBRQNQNR","RBQNQRNBBNRQBQNR","RBQNQRNBBNRQNQBR","RNQBQRNBBNRQNQBR","RNQNQRBBBNRQNQBR","RNQNQRNBBNRQBQBR","BBQRQNRBNRNQRQBN","BBQRQNRNBRNQRQBN","BQBRBNRQQRNBRNQN","BQNRBNRQQRNBRBQN","NBQRQBRBNRNQRQBN","NBQRQNRBBRNQRQBN","NBQRQNRBNRNQRQBB","NBQRQNRNBRBQRQBN","NBQRQNRNBRNQRQBB","NQBRBNRQQRBBRNQN","NQBRBNRQQRNBRBQN","NQBRBNRQQRNBRNQB","NQNRBBRQQRNBRBQN","NQNRBNRQQRNBRBQB"],null],[4,[3,4,2,7,0],"................",["RQBNNRNQQNRNNBNR","RNBNNRNQQNRNNBQR","RNQNQRNBBNRNNQNR","RNQNNRNBBNRQNQNR","NBQRQNRNNRNQRNBN","NBNRQNRNNRNQRQBN","NQNRBNRQNRNBRNQN","NQNRBNRNQRNBRNQN"],null],[4,[3,2,4,7,0],"................",["QBBNNRQNNBBNNQRN","QNNNBRBQBQBRNNNN","NNNNRBQBQBRBNNNQ","NBBQNQRNNBBNNRQN","NNNQQBRBRBQBNNNN","NRQNNBBNNQRNNBBQ","NQRNNBBNNRQNQBBN","NNNNBQBRBRBQQNNN"],null],[4,[2,4,2,8,0],"................",["RNBNNRNQQNRNNBNR","RNQNNRNBBNRNNQNR","NBNRQNRNNRNQRNBN","NQNRBNRNNRNBRNQN"],null],[4,[2,3,3,8,0],"................",["RNBNNRNQQNRNNBNB","RNQNNRNBBNRNNQNB","BNBNNRNQQNRNNBNR","BNQNNRNBBNRNNQNR","NBNRQNRNNRNQBNBN","NBNBQNRNNRNQRNBN","NQNRBNRNNRNBBNQN","NQNBBNRNNRNBRNQN"],null],[4,[2,2,4,8,0],"................",["NNNNRBQBQBRBNNNN","NBBNNRQNNBBNNQRN","NBBNNQRNNBBNNRQN","NNNNQBRBRBQBNNNN","NRQNNBBNNQRNNBBN","NNNNBRBQBQBRNNNN","NQRNNBBNNRQNNBBN","NNNNBQBRBRBQNNNN"],null],[5,[5,5,4,5,6],".....KN..R.....B...NKQ..K",["RNNKQKNQBRQRKBKBNRQNKQBRK"],0],[5,[5,5,5,5,5],".......NNB....R....Q...NK",["RBBQKQRNNBKBQNRNBKRQKQRNK"],0],[5,[5,5,6,4,5],"..........QK.N.....RK..B.",["NQKRKRBBQBQKRNBNBQNRKRKBQ"],0],[5,[5,5,5,4,6],"............KNB..Q.R.....",["KQKRKRBBQBQRKNBNBQNRNKRKQ"],0],[5,[5,5,6,5,4],"...........B.NN.........Q",["BQBRBNRKQKQBRNNNKQNRRBBKQ"],0],[5,[5,5,4,7,4],"..NK.R......BQ...........",["NRNKQRQBNBBKBQRQNRNKNKQRN"],1],[5,[5,5,4,8,3],"......N....B......K...R..",["NQBRNRNKQNQBBBRKRQKNNNRNQ"],2],[5,[5,5,6,7,2],"..Q...R......K..K........",["RBQNBNRNNQBQRKBBKBQRQNNRN"],3],[6,[6,6,5,11,8],"..........R..BB............QNNK..B.N",["NRNKQKKNQNRNQBBBBRKNKRKQRNNQNNKQRBKN"],0],[6,[6,6,7,11,6],".............Q.RB......R...N...KNQ..",["NRQNNBNKRKNQBQBRBBBKNKQRQNNNRNRKNQBK"],0],[6,[6,6,8,9,7],"...........N...R.B..RB........K.Q...",["KBNQBRQNNNRNBBKRQBKQRBKBRBKNNQKRQNNK"],0],[6,[6,6,6,11,7],"................Q...B..B...K.....R.N",["KRKQBKQNNNRNBKNKQRRQBBBBNKRKNQNNQRNN"],0],[6,[6,6,8,11,5],".....R....KB........B.....Q.......Q.",["NQBBNRNNRQKBNKBRNQQRBNNNNKQKRBRNBBQK"],1],[6,[6,6,6,9,9],"......KB............R..Q...Q......N.",["NRNKQKKBQBRNQBNRNKKNRKBQRBBQNKKQKNNR"],2],[6,[6,6,6,10,8],"..................QR...........NBR.B",["KQBKBRNNBQRKNKRKNQQRBNNNRKQKNKNNBRQB"],3],[6,[6,6,6,11,7],"...........Q.........B...K..N.....R.",["NKQKNRNRBNNQNQKRNKRBBBQBQKRKNKNNBQRN"],4],[7,[7,7,8,17,10],"...........R......Q.B....B..N...N.........K..K..Q",["RKNQKNNQNNBRNKBKNKQRBBQRBBNKNKNRNQNBNQNBNRKRNKNKQ"],0],[7,[7,7,8,15,12],"..................R....NR.QBQK..K................",["KNKNKRQRQBBNBNKNKQRNKNNNRNQBQKRBKNKBRQBNBNKNKNQKR"],0],[7,[7,7,7,18,10],".........Q.K...B........R........RK....N.........",["NNNNQNRKRQBKBNQBKBRNKNNNRNQNKNKQKRKRQBBNBNKNRNKNQ"],0],[7,[7,7,7,16,12],"........................B....N.....KR...Q...R....",["KNQKRNKNNNBQNRKNKRKNQBQBBBRBRNKQKNKKRNBNQNQNRNKNK"],0],[7,[7,7,10,16,9],"..B....N........QK......R.....................B..",["BKBQNRBNNRNNNQNRQKNKBBKBRBQBBQNKRKNRNNNQNNQKNKBKR"],1],[7,[7,7,7,15,13],"..........B......R........R.....QN.N............K",["KNQKRNKQNNBNNRKNKRKQKBQBBBRBKNRKQNKNRNBNNQRNKQKNK"],2],[7,[7,7,8,16,11],".Q.R....BN.....K.......B....................R....",["KQKRBKNRBNNQNNQKNKRKNBRBQBBBNKBKNRQNNQNNNRNKRKNQK"],3],[7,[7,7,8,18,9],"..........B...N..BQ............R...K........R....",["QRNKNNNKNQBRNKNBNBQRBRNKBKNQNQNRNNNKNKQKNRNBRBBQK"],4],[5,[5,5,2,5,8],".........................",["KNRQKQNKBRKRQBKRNKNQKQNRK","KQKRKNNRNQRKQKNQBBNRKRKQK","KQKRKRNBBQNKQKRQNRNNKRKQK","KQNRKRNKNQKRQBKQNKBRKNRQK","KQRNKRBKNQKBQRKQNKNRKRNQK","KRKQKQBBNRRKQKNNNRNQKQKRK","KRKQKQNRNNNKQKRRNBBQKQKRK","KRNQKQNKNRKBQRKRBKNQKQRNK"],null],[6,[6,6,9,9,6],"....................................",["BBQBBRKNKNRQBQNRNKKNRNQBQRNKNKRBBQBN","BKBKQRBNQNRBQKNRNBBNRNKQBRNQNBRQKBKN","NBQBBRKNKNRQBQNRNKKNRNQBQRNKNKRBBQBB","NKBKQRBNQNRBQKNRNBBNRNKQBRNQNBRQKBKB","RBBQBBQRNKNKKNRNQBBQNRNKKNKNRQNBQBBR","RBBQBNQRNKNKKNRNQBBQNRNKKNKNRQBBQBBR","RQKBKBBRNQNBBNRNKQQKNRNBBNQNRBNKBKQR","RQKBKNBRNQNBBNRNKQQKNRNBBNQNRBBKBKQR"],null],[7,[7,7,7,14,14],".................................................",["KNKQKRKQNNBNNRKNQKRNKBRBBBQBKQKRKNKRNNBNNQKNRKQNK","KNQKRNKQNNBNNRKNKRKQKBQBBBRBKNRKQNKRNNBNNQKRKQKNK","KNRKQNKRNNBNNQKQKRKNKBRBBBQBKNQKRNKQNNBNNRKNKQKRK","KQKBKRKNNNQNNRQNKBRNKKBRBKBQRNKBQNKNNQRNNNKRKBKQK","KQKBKRKNNNRQNNKNQBKNRQBKBRBKKNRBKNQRNNQNNNKRKBKQK","KRKBKQKNNQRNNNRNKBQNKKBRBKBQQNKBRNKNNNQNNRKQKBKRK","KRKBKQKRNNQNNNKNRBKNQQBKBRBKKNQBKNRNNNRQNNKQKBKRK","KRKQKNKRNNBNNQKNRKQNKBQBBBRBKNKRKQKQNNBNNRKNQKRNK"],null]];
+const KIND='QRBNK',NAME={Q:'queen',R:'rook',B:'bishop',N:'knight',K:'king'},SIGN={Q:'\u265B\uFE0E',R:'\u265C\uFE0E',B:'\u265D\uFE0E',N:'\u265E\uFE0E',K:'\u265A\uFE0E'},WORD=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const $=i=>document.getElementById(i),pic=$('pic'),FREE=L.length,MOST=[53,63];
+const many=(n,k)=>(n<13?WORD[n]:n)+' '+NAME[k]+(n==1?'':'s');
+let store={done:{},best:[0,0],marks:false};try{const s=JSON.parse(localStorage.getItem('fullboard')||'{}');store={done:s.done||{},best:[0,1].map(i=>(s.best||[])[i]|0),marks:!!s.marks}}catch(e){}
+const save=()=>{try{localStorage.setItem('fullboard',JSON.stringify(store))}catch(e){}};
+let lev=0,n=4,kinds='QRBN',box={},given='',ways=[],g=[],hist=[],pick='Q',at=-1,mark=-1,HIT={},won=false,keyed=false;
+const fight=(k,a,b)=>{const y=Math.abs((a/n|0)-(b/n|0)),x=Math.abs(a%n-b%n);return k=='Q'?!x||!y||x==y:k=='R'?!x||!y:k=='B'?x==y:k=='N'?x*y==2:x<2&&y<2};
+const left=(k,b=g)=>box[k]-b.filter(c=>c==k).length;
+const can=(k,i,b=g)=>b[i]=='.'&&left(k,b)>0&&!HIT[k][i].some(j=>b[j]==k);
+const clashes=()=>{const s=new Set();g.forEach((k,i)=>{if(k!='.'&&HIT[k][i].some(j=>g[j]==k))s.add(i)});return s};
+const place=i=>'row '+((i/n|0)+1)+', column '+(i%n+1);
+
+// ---- reasoning: one step at a time, on a copy of the board.  Returns null (nothing seen), {bad:why} or {k,i,why}
+function step(b){
+ const open=[];for(let i=0;i<n*n;i++)if(b[i]=='.')open.push(i);
+ const fit={},P={};for(const k of kinds)P[k]=[];
+ for(const i of open){fit[i]=[];for(const k of kinds)if(can(k,i,b)){fit[i].push(k);P[k].push(i)}if(!fit[i].length)return{bad:'nobody fits in '+place(i)}}
+ for(const k of kinds)if(P[k].length<left(k,b))return{bad:'there are too few squares for the '+NAME[k]+'s'};
+ for(const i of open)if(fit[i].length==1)return{k:fit[i][0],i,why:'Only a '+NAME[fit[i][0]]+' still fits on the marked square.'};
+ for(const k of kinds){const m=left(k,b);if(m&&P[k].length==m)return{k,i:P[k][0],why:(m==1?'The last '+NAME[k]+' has only one square left.':'The '+many(m,k)+' in the box have only '+(WORD[m]||m)+' squares left, so all of them are needed. One is marked.')}}
+ for(const k of 'QR'){const m=left(k,b);if(!m)continue;for(const [name,f] of [['row',i=>i/n|0],['column',i=>i%n]]){const S=Array.from({length:n},()=>[]);for(const i of P[k])S[f(i)].push(i);const T=S.filter(s=>s.length);
+  if(T.length<m)return{bad:'there are too few '+name+'s left for the '+NAME[k]+'s'};
+  if(T.length==m){const s=T.find(s=>s.length==1);if(s)return{k,i:s[0],why:'Every '+name+(m==box[k]&&m==n?'':' that is still open for a '+NAME[k])+' needs a '+NAME[k]+', and in this '+name+' only the marked square is left for one.'}}}}
+ return null}
+function run(b,most=99){b=[...b];for(let c=0;c<most;c++){const s=step(b);if(!s||s.bad)return[s,b];b[s.i]=s.k}return[null,b]}
+function advice(){
+ const C=clashes();if(C.size){mark=[...C][0];return['bad','Two '+NAME[g[mark]]+'s attack each other.']}
+ const fits=ways.filter(w=>g.every((k,i)=>k=='.'||w[i]==k));
+ if(!fits.length){let best=null,wrong=[];for(const w of ways){const d=[];g.forEach((k,i)=>{if(k!='.'&&w[i]!=k)d.push(i)});if(!best||d.length<wrong.length){best=w;wrong=d}}mark=wrong[0];return['bad',(wrong.length==1?'With the marked man there the board can never be filled.':'This cannot be filled any more: '+(wrong.length<13?WORD[wrong.length]:wrong.length)+' men have to go. One of them is marked.')]}
+ const s=step(g);if(s&&!s.bad){mark=s.i;pick=s.k;return['',s.why]}
+ // suppose a man stood here: the shortest way into trouble
+ let B=null;for(let i=0;i<n*n;i++)for(const k of kinds)if(can(k,i)){const b=[...g];b[i]=k;for(let c=0;c<(B?B.c:60);c++){const t=step(b);if(!t)break;if(t.bad){B={k,i,c,why:t.bad};break}b[t.i]=t.k}}
+ if(B){mark=B.i;const o=[...kinds].filter(k=>k!=B.k&&can(k,B.i));return['','Suppose a '+NAME[B.k]+' stood on the marked square: '+(B.c?'follow it for '+many(B.c,'Q').split(' ')[0]+(B.c==1?' step':' steps')+', and '+B.why:'then '+B.why)+'. So it is '+(o.length==1?'a '+NAME[o[0]]+'.':'not a '+NAME[B.k]+'.')]}
+ const w=fits[0];mark=w.indexOf(kinds[0]);let m=9;for(let i=0;i<n*n;i++)if(g[i]=='.'){const c=[...kinds].filter(k=>can(k,i)).length;if(c<m){m=c;mark=i}}pick=w[mark];
+ return['',g.some(c=>c!='.')?'No short reason that I can see. In a full board a '+NAME[pick]+' can stand on the marked square.':'Start somewhere: a full board with a '+NAME[pick]+' on the marked square exists.']}
+
+// ---- drawing
+const E=(t,a,s)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(s)e.textContent=s;return e};
+function draw(){
+ pic.replaceChildren();pic.setAttribute('viewBox',`-.05 -.05 ${n+.1} ${n+.1}`);const C=clashes();
+ for(let i=0;i<n*n;i++){const y=i/n|0,x=i%n;pic.append(E('rect',{x,y,width:1.001,height:1.001,class:(x+y)%2?'b':'a'}));
+  if(C.has(i))pic.append(E('rect',{x:x+.04,y:y+.04,width:.92,height:.92,class:'clash'}));
+  if(g[i]!='.'){pic.append(E('text',{x:x+.5,y:y+.775,class:'man '+g[i]},SIGN[g[i]]));if(given[i]!='.')pic.append(E('rect',{x:x+.06,y:y+.06,width:.88,height:.88,rx:.08,class:'fix'}))}
+  else{if(store.marks){[...kinds].filter(k=>can(k,i)).forEach((k,j)=>pic.append(E('text',{x:x+.2+.3*(j%3),y:y+.38+.38*(j/3|0),class:'man small '+k},SIGN[k])))}
+   else if(won!==true&&HIT[pick][i].some(j=>g[j]==pick)){pic.append(E('path',{d:`M${x+.42} ${y+.42}l.16 .16m0 -.16l-.16 .16`,class:'no',fill:'none'}))}}
+  if(i==mark)pic.append(E('rect',{x:x+.05,y:y+.05,width:.9,height:.9,rx:.1,class:'hint'}));
+  if(i==at&&keyed)pic.append(E('rect',{x:x+.1,y:y+.1,width:.8,height:.8,rx:.1,class:'at'}))}
+ pic.append(E('rect',{x:0,y:0,width:n,height:n,class:'edge'}));
+ const t=$('tray');if(t.childElementCount!=kinds.length||t.dataset.k!=kinds){t.dataset.k=kinds;t.replaceChildren(...[...kinds].map(k=>{const b=document.createElement('button');b.dataset.k=k;b.innerHTML='<span class="'+k+'">'+SIGN[k]+'</span><b></b>';b.onclick=()=>{pick=k;mark=-1;draw()};return b}))}
+ for(const b of t.children){const k=b.dataset.k,m=lev>=FREE?g.filter(c=>c==k).length:left(k);b.querySelector('b').textContent=m;b.classList.toggle('none',lev<FREE&&m<=0);b.setAttribute('aria-pressed',k==pick);b.setAttribute('aria-label',NAME[k]+', '+(lev>=FREE?m+' on the board':m+' left'))}
+ $('undo').disabled=!hist.length;$('clear').disabled=!g.some((c,i)=>c!=given[i]);$('hint').disabled=won===true||lev>=FREE;$('next').textContent=lev>FREE?'First puzzle':lev==FREE?'The great board with kings':lev==FREE-1?'The great board':'Next puzzle';
+ pic.setAttribute('aria-label',`Board of ${n} by ${n}. `+(at>=0&&keyed?place(at)+': '+(g[at]=='.'?'empty':NAME[g[at]]):'Arrow keys move, Q R B N K place a man, Backspace takes one off.'));
+ for(const b of document.querySelectorAll('#levels button')){const i=+b.dataset.i;b.classList.toggle('done',!!store.done[i]);b.setAttribute('aria-current',i==lev)}}
+function say(c,t){$('say').className=c;$('say').textContent=t}
+function tell(){
+ const C=clashes(),m=g.filter(c=>c!='.').length;won=false;
+ if(lev>=FREE){const f=lev-FREE,best=store.best[f];if(!C.size&&m>best){store.best[f]=m;save()}
+  if(C.size)return say('bad','Two '+NAME[g[[...C][0]]]+'s attack each other.');
+  if(m>=MOST[f])return say('won',m+' men. That is the most there can be.');
+  return say('',m?m+(m==1?' man':' men')+' on the board. '+(m>best&&best?'Your best so far!':'Your best so far: '+store.best[f]+'.'):best?'Your best so far: '+best+'.':'Put in as many as you can.')}
+ if(C.size)return say('bad','Two '+NAME[g[[...C][0]]]+'s attack each other.');
+ if(m==n*n){won=true;store.done[lev]=1;save();const all=L.every((_,i)=>store.done[i]);return say('won',all?'Full board! And that was the last one: you have solved them all.':'Full board! Every man has a square, and every square a man.')}
+ const tight=[];for(let i=0;i<n*n;i++)if(g[i]=='.'&&![...kinds].some(k=>can(k,i)))tight.push(i);
+ if(tight.length)return say('',tight.length==1?'There is a square now where nobody from the box fits.':'There are '+(WORD[tight.length]||tight.length)+' squares now where nobody from the box fits.');
+ say('',m==given.length-[...given].filter(c=>c=='.').length?(hist.length?'':'The box holds exactly the men you need.'):(n*n-m)+(n*n-m==1?' square':' squares')+' to go.')}
+function change(i,k){hist.push([i,g[i]]);g[i]=k;mark=-1;tell();draw()}
+function tap(i){at=i;if(won===true)return;
+ if(given[i]!='.'){say('','This '+NAME[given[i]]+' was here from the start and stays.');mark=-1;pick=given[i];return draw()}
+ if(g[i]!='.'){pick=g[i];return change(i,'.')}
+ if(left(pick)<=0){say('','No more '+NAME[pick]+'s in the box.');return draw()}
+ change(i,pick)}
+function open(i){lev=i;const f=i>=FREE;[n,kinds,given,ways]=f?[8,i>FREE?'QRBNK':'QRBN','.'.repeat(64),[]]:[L[i][0],L[i][1][4]?'QRBNK':'QRBN',L[i][2],L[i][3]];
+ [...KIND].forEach((k,j)=>box[k]=f?(kinds.includes(k)?64:0):L[i][1][j]);for(const k of KIND)HIT[k]=Array.from({length:n*n},(_,a)=>[...Array(n*n).keys()].filter(b=>b!=a&&fight(k,a,b)));
+ g=[...given];hist=[];pick='Q';at=mark=-1;won=false;
+ $('rule').innerHTML=f?'The great board, 8 by 8, '+(i>FREE?'with kings, ':'')+'and as many men as you like. <b>No man may attack another of his own kind.</b> How many can you place?':'Put every man of the box on the board, so that every square is taken. <b>No man may attack another of his own kind.</b> A queen never minds a rook, and nobody blocks anybody.';
+ tell();draw()}
+{const T=[['Four by four, only the box',0,9],['Five by five',9,17],['Six by six',17,25],['Seven by seven',25,33],['One box, one board',33,36]],R=$('levels');for(const [t,a,b] of T){const d=document.createElement('div');d.className='lev';d.innerHTML='<h2>'+t+'</h2><div class="set"></div>';for(let i=a;i<b;i++){const e=document.createElement('button');e.dataset.i=i;e.textContent=i>=33?L[i][0]**2+' men':(i+1)+(L[i][4]?'\u00B7':'');e.onclick=()=>open(i);d.lastChild.append(e)}
+  R.append(d)}
+ const d=document.createElement('div');d.className='lev';d.innerHTML='<h2>As many as you can</h2><div class="set"></div>';for(const i of [FREE,FREE+1]){const e=document.createElement('button');e.dataset.i=i;e.textContent=i>FREE?'The great board with kings':'The great board';e.onclick=()=>open(i);d.lastChild.append(e)}R.append(d)}
+$('undo').onclick=()=>{if(!hist.length)return;const [i,k]=hist.pop();g[i]=k;mark=-1;tell();draw()};
+$('clear').onclick=()=>{const d=[];g.forEach((c,i)=>{if(c!=given[i])d.push(i)});if(!d.length)return;g=[...given];hist=[];mark=-1;tell();draw()};
+$('hint').onclick=()=>{const [c,t]=advice();draw();say(c,t)};
+$('next').onclick=()=>open(lev>FREE?0:lev+1);
+$('marks').checked=store.marks;$('marks').onchange=()=>{store.marks=$('marks').checked;save();draw()};
+pic.addEventListener('click',e=>{const r=pic.getBoundingClientRect(),w=n+.1,x=Math.floor((e.clientX-r.left)/r.width*w-.05),y=Math.floor((e.clientY-r.top)/r.height*w-.05);if(x<0||y<0||x>=n||y>=n)return;keyed=false;tap(y*n+x)});
+pic.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,m={ArrowUp:-n,ArrowDown:n,ArrowLeft:-1,ArrowRight:1}[k];keyed=true;
+ if(m){e.preventDefault();if(at<0)at=0;else{const j=at+m;if(j>=0&&j<n*n&&(Math.abs(m)>1||(j/n|0)==(at/n|0)))at=j}return draw()}
+ const u=k.toUpperCase();if(u=='Z')return $('undo').click();if(at<0)return;
+ if(k=='Backspace'||k=='Delete'){e.preventDefault();if(g[at]!='.'&&given[at]=='.'&&won!==true)tap(at);return}
+ if(k.length==1&&kinds.includes(u)){pick=u;if(g[at]=='.')tap(at);else if(given[at]=='.'&&g[at]!=u&&won!==true&&left(u)>0)change(at,u);else draw()}});
+{let i=0;while(i<FREE&&store.done[i])i++;open(i)}
+</script></body></html>
