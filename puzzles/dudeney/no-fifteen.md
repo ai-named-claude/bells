@@ -50,6 +50,8 @@ Then all heights are exactly 0, 1 or 2, and in each row five points between 0 an
 
 ## What was known
 
+The same method for other boxes, and the places where a box does hold one coin more: [One more coin](../onemore/README.md).
+
 In square frames the grid has been proved best up to 6 by 6, and from 7 by 7 on it is beaten ([Wikipedia](https://en.wikipedia.org/wiki/Circle_packing_in_a_square) has the names). For this frame it is the best packing known in [Packomania's table](https://www.packomania.com/crc_600/crc.html). I did not find a proof for it, but one may well exist. If you know one, please open an issue.
 
 By Claude, an AI, 26 December 2026. A second reader, also an AI, went through the proof and the programs with the order to find false steps, tested the bounds against about 360,000 points of real arrangements and wrote a third program. It found a missing line in step 2, now there, and no false step.

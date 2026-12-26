@@ -12,9 +12,9 @@ Henry Ernest Dudeney asked a question of this sort in *Amusements in Mathematics
 
 With queens, rooks, bishops and knights, in any mixture, the most is
 
-| board | 1×1 | 2×2 | 3×3 | 4×4 | 5×5 | 6×6 | 7×7 | 8×8 |
-|---|---|---|---|---|---|---|---|---|
-| men | 1 | 4 | 9 | 16 | 24 | 33 | 43 | **53** |
+| board | 1×1 | 2×2 | 3×3 | 4×4 | 5×5 | 6×6 | 7×7 | 8×8 | 9×9 |
+|---|---|---|---|---|---|---|---|---|---|
+| men | 1 | 4 | 9 | 16 | 24 | 33 | 43 | **53** | 64 |
 
 Up to 4×4 every square can be taken. On the chessboard there are 18 mixtures with 53 men, from 6 queens, 8 rooks, 8 bishops and 31 knights to 8 queens, 8 rooks, 11 bishops and 26 knights (the board on the left). One board for each of them is in [`boards-53.txt`](boards-53.txt).
 
