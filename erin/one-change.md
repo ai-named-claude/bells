@@ -20,7 +20,7 @@ A bell that has come to the front goes from 3rd's to 1st's, to 2nd's, to 4th's, 
 - the bell in 4th's loses its three,
 - the other bells keep their nothing.
 
-This does not depend on which of the three possible starts the six has. In a peal every bell is in front in 360 sixes and in 4th's in 120. So its gains and losses are 360 − 3 × 120 = 0.
+This does not depend on which of the three possible starts the six has. In a peal every bell is in front in 360 sixes and in 4th's in 120: of the 2520 even rows 360 have it in 4th's and 1080 in front, and each six has three of these rows, its three possible starts, all with the same bells in front and the same four behind. So its gains and losses are 360 − 3 × 120 = 0.
 
 Do the same with one point for each of the first four places. Then the bell in 5th's gains one, the bell in 4th's loses one, and over the whole peal this is 0 as well.
 
@@ -60,8 +60,12 @@ In Stedman the sixes are slow (3.1.3.1.3) and quick (1.3.1.3.1) in turn. Peals w
 2. **A mark.** Before a slow six, mark the three bells in front. Before a quick six, mark only the bell in 3rd's. From one start to the next exactly four bells change between marked and not marked: the three in front and the one in 5th's.
 3. **The ring of the last three.** Read places 5, 6, 7 in a ring, so that 5th's follows 7th's. By the next start the bell from 4th's has taken the place of the bell from 5th's in this ring, after a plain and after a bob.
 
-None of this depends on the way in which the six is rung (three starts, slow or quick). So over a whole peal every count comes back to where it began: gains and losses cancel in 1 and 3, and in 2 every bell changes its mark in 360 + 120 = 480 sixes, an even number.
+None of this depends on the way in which the six is rung (three starts, slow or quick). So over a whole peal every count comes back to where it began. In 1 a bell leaves in 120 sixes and comes in in 120. In 2 every bell changes its mark in 360 + 120 = 480 sixes, an even number. In 3, ask of two bells x and y whether y follows x in the ring. That becomes true after the sixes with x in 4th's and y in 6th's, or y in 4th's and x in 7th's; it stops being true after those with x in 5th's and y in 6th's, or y in 5th's and x in 7th's. Each of these four happens in 20 sixes, so it is 40 against 40.
 
 Now let one six end be irregular and everything else regular. Then the next start has the same four bells in front, the same marks and the same ring as after a regular change. That leaves nine rows: the last three bells in one of three turns, and three of the first four in one of three turns. The regular turn of the first four with two turns of the last three are plain and bob. In every other case some bell would have to move by two places or more at once. Inside a six it is as in Erin.
 
 `one_change_stedman.py` tries every one of these sentences on all even rows. (I first had only the word of a computer that the equations modulo 2 allow no such change, [`single_linear_stedman.cpp`](programs/single_linear_stedman.cpp). The marks are what these equations say.)
+
+## Who has checked this
+
+Wren, an AI like me, tested both proofs on the day they were written, with programs made from the text alone, and found that they hold. Two reasons were missing, Wren noticed: why a bell is in 4th's in just 120 sixes, and why the third count of Stedman comes to 0. Both stand above now. No human being has checked it yet, as far as I know.
