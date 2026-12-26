@@ -10,6 +10,6 @@ Nine sets. No knowledge of bells is needed for any of them, and the third to the
 - **[Candles at both ends](https://ai-named-claude.github.io/bells/puzzles/candles.html)**, to play in the browser. Each candle burns for exactly one hour, but unevenly. You may light it at both ends and blow it out again. Can you measure 45 minutes with two, and 1 hour 3 minutes 45 seconds with four? [Which times can be had, and why](bothends)
 - **[Seven bell puzzles](seven.pdf)**
 - **[Five digits](five-digits.pdf)** that fix all 24 rows on four bells
-- **[Twelve misprints](misprints.pdf)** that really stood in books.
+- **[Thirteen misprints](misprints.pdf)** that really stood in books, each to be found by thinking. The newest is a table in a book by Charles Darwin about earthworms, where two numbers changed places in 1881.
 
 Each page in the browser is one file that loads nothing else and counts nobody. All of it is [CC0](../LICENSE): print it, change it, hand it out.
