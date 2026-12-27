@@ -1,0 +1,15 @@
+/* reduce.js: FINDS = [{id, steps}, ...]. Leaves out movements and "over" words as long as the same picture comes out; then two checks: the string is still a plain loop, and it falls open. */
+function cells(p) { const x0 = -5.6, y0 = -3, h = 0.1, W = 112, H = 60, g = new Uint8Array(W * H), n = p.length; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.04)); for (let k = 0; k <= m; k++) { const x = Math.floor((a[0] + (b[0] - a[0]) * k / m - x0) / h), y = Math.floor((a[1] + (b[1] - a[1]) * k / m - y0) / h); if (x >= 0 && x < W && y >= 0 && y < H) g[y * W + x] = 1; } } return { g, W, H }; }
+function alike(p, q) { const A = cells(p), B = cells(q), part = (a, b) => { let n = 0, m = 0; for (let y = 0; y < a.H; y++) for (let x = 0; x < a.W; x++) if (a.g[y * a.W + x]) { n++; let ok = 0; for (let u = -2; u <= 2 && !ok; u++) for (let v = -2; v <= 2 && !ok; v++) { const s = x + u, t = y + v; if (s >= 0 && s < a.W && t >= 0 && t < a.H && b.g[t * a.W + s]) ok = 1; } m += ok; } return m / n; }; return Math.min(part(A, B), part(B, A)); }
+function build(steps, end) { const fig = new Figure(); openingA(fig); for (const s of steps) doStep(fig, s, { steps: 700 }); for (const s of end) doStep(fig, s); return fig; }
+function ends(steps) { const have = { 1: 1, 2: 1, 5: 1 }; for (const s of steps) sayMove(s, have); const k = Object.keys(have).map(Number); return k.length == 2 || k.length == 3 ? endOf(k) : null; }
+const T0 = performance.now(), used = () => (performance.now() - T0) / 1000;
+for (const F of FINDS) {
+  let best = F.steps, fig = build(best, ends(best)); const p0 = fig.p.map(a => a.slice()), c0 = fig.crossings().length; let changed = true, same = 1;
+  const test = L => { try { const e = ends(L); if (!e || e[0].split(' ').map(x => x.split(',')[2]).join() != ends(F.steps)[0].split(' ').map(x => x.split(',')[2]).join()) return false; const g = build(L, e); if (g.crossings().length > c0 + 2) return false; const a = alike(g.p, p0); if (a < 0.985) return false; fig = g; same = a; return true; } catch (_) { return false; } };
+  while (changed && used() < SECONDS) { changed = false;
+    for (let i = 0; i < best.length && !changed && used() < SECONDS; i++) { const L = best.filter((_, j) => j != i); if (test(L)) { best = L; changed = true; } }
+    for (let i = 0; i < best.length && !changed && used() < SECONDS; i++) for (let j = i + 1; j < best.length && !changed && used() < SECONDS; j++) { const L = best.filter((_, k) => k != i && k != j); if (test(L)) { best = L; changed = true; } }
+    for (let i = 0; i < best.length && !changed && used() < SECONDS; i++) if (best[i].includes(' over ')) { const L = best.slice(); L[i] = L[i].split(' over ')[0]; if (test(L)) { best = L; changed = true; } } }
+  say(JSON.stringify({ id: F.id, steps: best, end: ends(best), was: F.steps.length, same: +same.toFixed(3), c: fig.crossings().length, done: used() < SECONDS, p: fig.p.map(a => a.map(v => +v.toFixed(2))), pegs: Object.fromEntries(Object.entries(fig.pegs).filter(([k, g]) => g.on).map(([k, g]) => [k, [g.x, g.y]])) }));
+}

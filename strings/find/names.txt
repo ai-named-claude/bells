@@ -1,0 +1,22 @@
+# key | name | line in the checked finds (check.py)
+tent | The Tent | 208
+hut | The Hut | 6
+road | A House on the Road | 61
+church | A Church between Hills | 26
+pavilion | The Pavilion | 3
+stool | The Folding Stool | 0
+lamp | The Lamp | 8
+lantern | The Lantern | 205
+hourglass | The Hourglass | 39
+pot | A Pot over the Fire | 4
+boat | A Cup in a Boat | 176
+cone | An Ice Cream Cone | 36
+star | The Star | 96
+fox | The Fox | 55
+birds | Two Birds, One Worm | 135
+crocodile | The Crocodile | 84
+glasses | The Spectacles | 150
+acorn | The Acorn | 125
+arches | Two Arches | 21
+cave | The Cave | 199
+lattice | The Lattice | 91

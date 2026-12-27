@@ -1,0 +1,6 @@
+/* tight.js: a found figure whose string used to pass through itself while the meshes were opened. After every small step: still a plain loop? How near do two strands come? */
+// seen from above two strands may lie exactly across each other's ends; then a slightly tilted view decides
+const plainly = fig => [[0, 0], [0.013, 0.007], [-0.009, 0.017], [0.021, -0.011]].some(([a, b]) => alexander({ p: fig.p.map(q => [q[0] + a * q[2], q[1] + b * q[2], q[2]]), crossings: fig.crossings }).plain);
+for (const L of KEY.split('/')) { const M = L.split(';'), fig = new Figure(); openingA(fig); const s = sayAll(M); let bad = 0, n = 0, low = 1e9;
+  const watch = g => { for (let k = 0; ; k++) { const r = g.next(); if (r.done) break; if (k % 15 == 0) { n++; if (!plainly(fig)) bad++; } const p = fig.p, N = p.length; if (k % 30 == 0) for (let i = 0; i < N; i++) for (let j = i + 2; j < N; j++) { if (i == 0 && j == N - 1) continue; if (Math.abs(p[i][0] - p[j][0]) + Math.abs(p[i][1] - p[j][1]) > 1) continue; low = Math.min(low, near(p[i], p[(i + 1) % N], p[j], p[(j + 1) % N])[0]); } } };
+  for (const m of [...M, ...endOf(s.held)]) watch(moves(fig, m)); say('tight', M.length, 'movements,', n, 'looks,', fig.crossings().length, 'crossings, nearest', low.toFixed(5), bad ? 'BAD ' + bad : 'good'); }

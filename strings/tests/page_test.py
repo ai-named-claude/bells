@@ -28,7 +28,7 @@ FIG = r'''const k=KEY;choose(k);ok($('#name').textContent==FIGURES[k].name,'name
  if(k=='mouse'){$('#wrong').click();run();ok(/Caught/.test($('#hand').textContent)&&fig.crossings().length>9,'wrong twist '+fig.crossings().length)}
  // played by the clock, as a visitor sees it
  choose(k);let t=then,frames=0;pace=2.6;while(!over&&frames<9000){t+=16;tick(t);frames++}ok(over,'by the clock '+step);ok(fig.crossings().length==c,'by the clock '+fig.crossings().length+' '+c);say('played in '+(frames*16/1000).toFixed(0)+' s at the fast pace')'''
-OWN = r'''choose('own');settle();ok(free&&fig.crossings().length==2,'opening A');ok(location.hash=='#own','hash');
+OWN = r'''$('#cup').click();run();ok(fig.crossings().length==7&&/^Made/.test($('#hand').textContent)&&$('#name').textContent=='The Cup and Saucer'&&$('#box').value.split('\n').length==10,'cup and saucer '+fig.crossings().length+' '+$('#hand').textContent);choose('own');settle();ok(free&&fig.crossings().length==2,'opening A');ok(location.hash=='#own','hash');
  // Osage Diamonds, second to fourth movement, by dragging with both hands
  $('#both').click();ok(both,'both');tap('L1');ok(pick=='L1'&&/one loop/.test($('#hand').textContent),'picked '+$('#hand').textContent);button('Let go').click();run();ok(!fig.loops('L1').length&&!fig.loops('R1').length,'thumbs dropped');
  const far=(f,s)=>{const a=fig.place(f,s,1.2),p=fig.p;return mix(p[a.i],p[(a.i+1)%p.length],a.s)};
@@ -52,7 +52,18 @@ GARBAGE = r'''let q=SEED;const rnd=n=>(q=(q*48271)%2147483647)%n,F=['L1','L2','L
  say('random play: '+done+' fetched, '+stopped+' not, slowest '+Math.round(slow)+' ms');
  const V=['1','2','takes','5f','5n','over','2n','2f','1f^','drop','slip','L2','R2','Lp','loop','open','stretch','spread','T','twist2','via1,1','at9','#a','mark','a','x','-','','held9','catch','hang','move','3','L','R9','6','1n_','*'];
  for(let i=0;i<60;i++){let s=rnd(2)?OPEN_A.join('\n')+'\n':'';for(let l=rnd(3);l>=0;l--){for(let k=1+rnd(5);k>0;k--)s+=V[rnd(V.length)]+' ';s+='\n'}choose('own');$('#box').value=s;$('#make').click();try{run()}catch(e){ok(false,JSON.stringify(s)+' '+e.message)}ok(!job,'still busy '+JSON.stringify(s));tick(then+16)}'''
-JOBS = [('figure '+k, FIG.replace('KEY', repr(k)), w) for k in ('osage', 'stars', 'ribs', 'dogs', 'spear', 'mouse') for w in (1280, 380)]+[('own hands', OWN, 1280), ('own hands', OWN, 380)]+[('garbage %d' % s, GARBAGE.replace('SEED', str(s)).replace('MANY', '40'), 1000) for s in range(1, 7)]
+FOUND_T = r"""const ks=Object.keys(FOUND).filter((_,i)=>i%PARTS==PART_NO);ok(document.querySelectorAll('#found button').length==Object.keys(FOUND).length,'gallery');
+ for(const k of ks){choose(k,false);const F=known(k);ok($('#name').textContent==FOUND[k][0],'name');ok(!$('#pic a'),'a page of the book for a found one');ok(location.hash=='#'+k,'hash '+location.hash);all();ok(over,'not finished '+k);const c=fig.crossings().length;ok(alexander(fig).plain,k+' no plain loop');
+  // the figure is the one of the small picture
+  const e=ENDS[k],far=e.reduce((m,q)=>Math.max(m,Math.min(...fig.p.map((a,i)=>planar2(q[0],q[1],a,fig.p[(i+1)%fig.p.length])[0]))),0);ok(far<0.25,k+' differs from its picture by '+far.toFixed(2));
+  $('#lap').click();run();ok(/plain loop again|still caught/.test($('#hand').textContent),k+' let go: '+$('#hand').textContent);$('#back').click();ok(fig.crossings().length==c,'undo of letting go');
+  document.querySelectorAll('#steps button').forEach(b=>ok(!/undefined|NaN|its own (near|far) string and its own/.test(b.textContent),k+': '+b.textContent))}
+ say('found: '+ks.length+' figures')"""
+WILD_T = r"""const n=WILD.length;let done=0,t0=performance.now();for(let i=PART_NO;i<n&&performance.now()-t0<38000;i+=PARTS){const k='w'+(i+1);location.hash='';choose(k,false);const F=known(k);all();ok(over,'not finished '+k);ok(alexander(fig).plain,k+' no plain loop');ok(F.steps.every(s=>!/undefined|NaN/.test(s[0])),k+' words');done++}
+ const seen=new Set();for(let i=0;i<n;i++){$('#wild').click();seen.add(key);ok(/^w\d+$/.test(key),key)}ok(seen.size==n,'the button showed '+seen.size+' of '+n);
+ for(const h of['constructor','w0','w99999','__proto__','w1x','toString']){history.replaceState(null,'','#'+h);visit();ok(key=='osage','#'+h+' gives '+key)}history.replaceState(null,'','#w1');visit();ok(key=='w1','#w1 gives '+key);
+ say('without a name: '+done+' of '+n+' played')"""
+JOBS = [('figure '+k, FIG.replace('KEY', repr(k)), w) for k in ('osage', 'stars', 'ribs', 'dogs', 'spear', 'mouse') for w in (1280, 380)]+[('own hands', OWN, 1280), ('own hands', OWN, 380)]+[('garbage %d' % s, GARBAGE.replace('SEED', str(s)).replace('MANY', '40'), 1000) for s in range(1, 7)]+[('found %d' % i, FOUND_T.replace('PARTS', '6').replace('PART_NO', str(i)), (1280, 380)[i % 2]) for i in range(6)]+[('wild %d' % i, WILD_T.replace('PARTS', '6').replace('PART_NO', str(i)), 1280) for i in range(6)]
 def go(j):
     d = tmp(); s = open(H+'index.html', encoding='utf-8').read().replace('<script>', '<script>'+HEAD+'</script><script>', 1).replace('requestAnimationFrame(t => { then = t; tick(t); });', 'const requestAnimationFrame=()=>{};then=1;', 1).replace("  requestAnimationFrame(tick);\n", '', 1)
     s = s.replace('</body>', '<script>'+TOOLS+BODY.replace('PART', j[1])+'</script></body>'); open(d+'/t.html', 'w', encoding='utf-8').write(s); os.chmod(d, 0o755)

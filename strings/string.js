@@ -42,6 +42,7 @@ class Figure {
       cell.push([gx, gy]); mx[i] = (b[0] + c[0]) / 2; my[i] = (b[1] + c[1]) / 2; mz[i] = (b[2] + c[2]) / 2; ml[i] = Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) / 2; const l = grid.get(k); l ? l.push(i) : grid.set(k, [i]);
     }
     const skip = Math.ceil(2.2 * D / H) + 1;
+    const between = (a, b) => { let l = 0; for (let k = a; k != b; k = (k + 1) % n) l += 2 * ml[k]; return l; };
     for (let i = 0; i < n; i++) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
       const l = grid.get(key(cell[i][0] + dx, cell[i][1] + dy)); if (!l) continue;
       for (const j of l) {
@@ -51,8 +52,11 @@ class Figure {
         const i1 = (i + 1) % n, j1 = (j + 1) % n, q = near(p[i], p[i1], p[j], p[j1]), d = q[0];
         if (d > SEE) continue;
         for (const m of [i, i1, j, j1]) if (d < md[m]) md[m] = d;
-        if (d < D && apart >= skip) {
-          const s = q[1], t = q[2], e = hard * (D / Math.max(d, 1e-6) - 1), g = Math.min(e, 3) / Math.max(d, 1e-9);
+        const s = q[1], t = q[2];
+        // neighbours along the string may be near each other, but not much nearer than the string between them is long: a tight turn round another strand must not close up
+        const want = apart >= skip ? D : Math.min(D, 0.45 * (j - i == apart ? (1 - s) * 2 * ml[i] + t * 2 * ml[j] + between(i1, j) : (1 - t) * 2 * ml[j] + s * 2 * ml[i] + between(j1, i)));
+        if (d < want) {
+          const e = hard * (want / Math.max(d, 1e-6) - 1), g = Math.min(e, 3) / Math.max(d, 1e-9);
           for (let c = 0; c < 3; c++) {
             const w = g * (p[i][c] + s * (p[i1][c] - p[i][c]) - p[j][c] - t * (p[j1][c] - p[j][c]));
             F[i][c] += (1 - s) * w; F[i1][c] += s * w; F[j][c] -= (1 - t) * w; F[j1][c] -= t * w;
@@ -352,18 +356,18 @@ class Figure {
     for (const f in this.pegs) this.pegs[f].on = false; this._t = null; const cx = (lo + hi) / 2;
     this.pegs.U = { x: U.x, y: U.y, tx: cx, ty: 3.4, on: true }; this.pegs.V = { x: V.x, y: V.y, tx: cx, ty: -3.4, on: true };
   }
-  // Loop k of a finger is lifted over the others and off the tip: outwards at its own height, up outside, over everything, down in front.
+  // Loop k of a finger is lifted over the others and off the tip. The string follows its own way as far as the place right behind the finger; only there does it go outwards, at its own height, then up outside, over everything to the front, and back the same way on the other side.
+  // (Until 27 December 2026 it took a short cut from in front of the finger to the outside, over or under others by their height there. Where a string dips close to the finger that was wrong, and tied a knot.)
   slip(f, k = 0) {
     const g = this.pegs[f], ls = this.loops(f), l = ls[k < 0 ? ls.length + k : k], p = this.p, n = p.length, w = inward(f); if (!l) throw Error('no such loop');
-    const ends = [1, -1].map(d => this.walk(l, d, (a, b, way, len, i) => (b[0] - g.x) * w > -0.08 && { node: d > 0 ? (i + 1) % n : i }).node), [e2, e1] = ends, P1 = p[e1], P2 = p[e2];
+    const ends = [1, -1].map(d => this.walk(l, d, (a, b, way, len, i) => (b[0] - g.x) * w > -0.08 && { node: d > 0 ? (i + 1) % n : i }).node), [e2, e1] = ends;
     let top = -1e9; for (let i = 0; i < n; i++) if (planar(g, p[i], p[(i + 1) % n]) < 1.4) top = Math.max(top, p[i][2], p[(i + 1) % n][2]); top += D;
-    const inside = new Set(); for (let i = e1; i != e2; i = (i + 1) % n) inside.add(i);
-    const zAt = c => p[c.i][2] + c.s * (p[(c.i + 1) % n][2] - p[c.i][2]), out = P => [g.x - w * 1.15, g.y + Math.sign(P[1] - g.y) * 0.45], O1 = out(P1), O2 = out(P2);
-    const leave = a => inside.has(a.i) || a.i == e2 || a.i == (e1 + n - 1) % n, low = z => a => zAt(a) < z;
-    const s1 = this.drape([[P1[0], P1[1]], O1], P1[2], top, low(l.z), leave), s3 = this.drape([O2, [P2[0], P2[1]]], top, P2[2], low(l.z), leave);
-    const s2 = this.drape([O1, [g.x + w * 0.75, g.y], O2], top, top, () => true, leave);
-    const res = []; for (let i = e2; ; i = (i + 1) % n) { res.push(twin(p[i])); if (i == e1) break; }
-    res.push(...s1.pts.slice(1, -1), ...s2.pts.map(q => [q[0], q[1], Math.max(q[2], top)]), ...s3.pts.slice(1, -1));
+    const A0 = p[l.i], A1 = p[(l.i + 1) % n], C = mix(A0, A1, l.s), step = q => { const d = dist(C, q); return mix(C, q, d > 0.08 ? 0.04 / d : 0.5); }, B1 = step(A0), B2 = step(A1), y = l.up ? -1 : 1, X = (a, b) => [g.x + w * a, g.y + y * b];
+    const zAt = c => p[c.i][2] + c.s * (p[(c.i + 1) % n][2] - p[c.i][2]), low = a => zAt(a) < l.z, own = a => a.i == l.i;
+    const s1 = this.drape([[B1[0], B1[1]], X(-1.15, 0.12)], B1[2], top, low, own), s3 = this.drape([X(-1.15, -0.12), [B2[0], B2[1]]], top, B2[2], low, own);
+    const s2 = this.drape([X(-1.15, 0.12), X(0, 0.42), X(0.75, 0), X(0, -0.42), X(-1.15, -0.12)], top, top, () => true);
+    const way = (a, b) => { const r = []; for (let i = a; ; i = (i + 1) % n) { r.push(twin(p[i])); if (i == b) return r; } }, res = way(e2, e1);
+    res.push(...way(e1, l.i).slice(1), ...s1.pts, ...s2.pts.slice(1, -1).map(q => [q[0], q[1], Math.max(q[2], top)]), ...s3.pts, ...way((l.i + 1) % n, e2).slice(0, -1));
     // how the loop looks while it is lifted over, u = 0..1
     const old = []; for (let i = e1; ; i = (i + 1) % n) { old.push(twin(p[i])); if (i == e2) break; } const rest = []; for (let i = e2; ; i = (i + 1) % n) { rest.push(twin(p[i])); if (i == e1) break; }
     const neu = [p[e1], ...res.slice(rest.length), p[e2]], along = (c, m) => { const L = [0]; for (let i = 1; i < c.length; i++) L.push(L[i - 1] + dist(c[i - 1], c[i])); const out = []; let j = 0; for (let i = 0; i <= m; i++) { const w = L[L.length - 1] * i / m; while (j < c.length - 2 && L[j + 1] < w) j++; out.push(mix(c[j], c[j + 1], L[j + 1] > L[j] ? (w - L[j]) / (L[j + 1] - L[j]) : 0)); } return out; }, A = along(old, 24), B = along(neu, 24);

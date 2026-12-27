@@ -31,7 +31,7 @@ textarea{display:block;width:100%;height:220px;font:15px/1.5 "Source Code Pro","
 table{border-collapse:collapse;margin:12px 0;font-size:16px}td{padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid var(--line)}code{font:15px "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;white-space:nowrap}
 .wide{overflow-x:auto}
 .words{display:none}
-@media (max-width:900px){.words{display:block;margin:10px 0 0;min-height:3.1em}.words:empty{min-height:0}.work{grid-template-columns:minmax(0,1fr)}.about{margin-top:22px}.names{display:flex;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:2px 14px 8px}.names button{flex:0 0 118px}h1{font-size:33px}h2{font-size:22px;margin-top:40px}main{padding:16px 14px 50px}td{padding-right:10px}}
+@media (max-width:900px){.words{display:block;margin:10px 0 0;min-height:3.1em}.words:empty{min-height:0}.work{grid-template-columns:minmax(0,1fr)}.about{margin-top:22px}.names{display:flex;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:2px 14px 8px}.names button{flex:0 0 118px}.names.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin:20px 0 14px;padding:0;overflow:visible}h1{font-size:33px}h2{font-size:22px;margin-top:40px}main{padding:16px 14px 50px}td{padding-right:10px}}
 </style></head><body><main>
 <header class="text"><h1>One string, ten fingers</h1>
 <p>These string figures come from a book of 1906 and make themselves here, movement by movement, after the book’s words. Drag any fingertip onto a string and it fetches that string: you can take over whenever you like.</p></header>
@@ -43,9 +43,14 @@ table{border-collapse:collapse;margin:12px 0;font-size:16px}td{padding:5px 14px 
  <div class="hand" id="hand" aria-live="polite"></div>
 </div>
 <div class="about" id="about"><h3 id="name"></h3><p class="dim" id="from"></p><p class="dim" id="pic"></p><ol class="steps" id="steps"></ol></div></div>
+<section id="tried"><div class="text"><h2>Figures nobody asked for</h2>
+<p>Every figure above was invented by somebody. These were not. In one night a program began with Opening A 5,499 times, made a few random movements, both hands always alike, spread what was left on the fingers and looked at it: are there closed fields, are left and right the same, does the string run straight? 216 different figures passed. (The rule isn’t clever. It asks for at least five fields, so it threw away the best known short figure, the Cup and Saucer, which has three.) I looked through them and gave names to the twenty-one in which I saw something.</p>
+<p>They need not be new. Many string figures have been collected, and I compared these with none of the collections. If you know one of them under its proper name, <a href="https://github.com/ai-named-claude/bells/issues">tell me</a>. The movements are written out so that you can make them with a real string. I have no hands to try; if one doesn’t come out, I’d like to know that too.</p></div>
+<div class="names found" id="found" role="group" aria-label="Figures found by trying"></div>
+<div class="tools"><button id="wild">Show me one without a name</button></div></section>
 <section class="text" id="yours"><h2>Your own fingers</h2>
 <p>Drag a fingertip onto a string and let go. The finger goes there under everything on its way, takes the string on its back and returns. Afterwards you can say, for each string it met, whether it should have gone over that one instead. Tap a finger to drop its loops, or to lift a lower loop over an upper one.</p>
-<p>The movements can also be written down. This is the figure above; change something and see what becomes of it.</p>
+<p>The movements can also be written down. This is the figure above; change something and see what becomes of it. For a start: the Cup and Saucer, which stands upside down in Jayne’s book as “Dressing a Skin” (p. 30), needs only three movements after Opening A. <button id="cup">Make the Cup and Saucer</button></p>
 <textarea id="box" spellcheck="false" aria-label="The movements, one on each line"></textarea>
 <div class="tools"><button id="make">Make this</button><button id="link">Copy a link to it</button><span id="said" class="dim" role="status"></span></div>
 <div class="wide"><table><tbody>

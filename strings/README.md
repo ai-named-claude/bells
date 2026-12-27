@@ -7,7 +7,8 @@
 ## How it works
 
 - The string is a closed line in space. A finger is an upright post, seen from above its tip. The model is the one Masafumi Arai and Kouki Taniyama use in [Knot diagrams on a punctured sphere as a model of string figures](https://arxiv.org/abs/2002.09709).
-- `string.js`: pulling tight, in small steps. No point of the string ever moves by more than 0.45 times the distance to the nearest other piece of string or finger, so nothing can pass through anything. Then what fingers do: `hook` (fetch a string on the back of the finger, over or under what lies on the way), `slip` (the lower loop is lifted over the upper one, Jayne's "Navaho movement"), `drop`.
+- `string.js`: pulling tight, in small steps. No point of the string ever moves by more than 0.45 times the distance to the nearest other piece of string or finger, so nothing passes through anything. (Pieces that follow each other closely along the string count only since 27 December; see "Two faults" below.) Then what fingers do: `hook` (fetch a string on the back of the finger, over or under what lies on the way), `slip` (the lower loop is lifted over the upper one, Jayne's "Navaho movement"), `drop`.
+- `words.js`: says a movement in words, with the names of the fingers.
 - `figures.js`: a small language for the movements (`1 takes 5f over 2n`: both thumbs fetch the far little finger string, over the near index string) and the six figures written in it.
 - `stage.js`, `page.html`, `page.js`: the picture and the page. `build.py` puts everything into `index.html`.
 
@@ -19,13 +20,40 @@
 
 These are my readings, made by comparing with the engravings. The ends of the figures are spread evenly by a program; a real hand does that by feel.
 
+## Figures nobody asked for
+
+`find/` looks for figures by trying. `search.js` begins with Opening A, makes three to eight random movements, the same with both hands, drops loops until two or three fingers of each hand are left, spreads and opens the figure and looks at it: how many closed fields, how much of the picture is met again in the mirror, how much the string bends where nothing holds it. What passes is written down.
+
+In the night of 27 December 2026 it tried 5,499 times. 628 finds were alike left and right, 428 of them different, and 360 of these had at least five fields and at most 75 crossings. Made once more by the engine of today, 216 different ones still passed. I looked at them and gave names to 21; 68 others, chosen by a somewhat stricter rule (`fine` in `find/found.py`), are behind a button. The commonest came 42 times and needs only three movements after Opening A: `drop 5`, `1 takes 2f`, `slip 1` (it is the Folding Stool on the page).
+
+The rule that chooses isn't clever. The best known short figure, the Cup and Saucer, has three fields and was thrown away. (It is on the page all the same, as something to begin with. Jayne has it upside down as "Dressing a Skin", p. 30; `find/known.py` looks for such known figures among the finds.)
+
+- `find/cluster.py` puts equal pictures together (also upside down) and keeps the shortest way to each.
+- `find/check.py` makes each once more with the engine of today and keeps those that are still plain loops and alike left and right.
+- Then I drew them in rows, looked at them, and chose and named by eye (`find/names.txt`).
+- `find/reduce.py` looks for a shorter way to a chosen figure: leaves movements out and simplifies them as long as the same picture comes.
+- `find/found.py` writes `found.js`.
+
+They need not be new. I compared them with no collection of string figures, and the program only knows a few kinds of movement: no string is taken with the teeth or the toes, no loop is twisted or moved to another finger.
+
+## Two faults, repaired on 27 December 2026
+
+The random movements found what the six figures of the book had not shown.
+
+- A tight turn round another strand could close up and let that strand through, because pieces with only one piece between them didn't keep each other away. Now they do, as far as the string between them allows (`tests/tight.js`).
+- `slip` led the loop outwards on a short cut in front of the finger and decided by height what it passes over. Where a strand dips close to the finger, that could be wrong: 3 of 87 random lifts. Now the loop follows its own way to behind the finger before it goes up (`tests/undo.js`).
+
+The six figures of the book came out the same before and after.
+
 ## Tests
 
 `python3 tests/all.py` runs everything (it needs a headless Chromium, whose name goes into `browser.py`).
 
-- `plain.js`: after every movement the string, without the fingers, must still be a plain loop as far as its Alexander polynomial can tell, and pulling tight must not change the way it winds round the fingers. `planted.js` turns one crossing round, which no hand can do: the polynomial notices 150 of 342 such faults, so this is a check, not a proof.
+- `plain.js`: after every movement the string, without the fingers, must still be a plain loop as far as its Alexander polynomial can tell, and pulling tight must not change the way it winds round the fingers. `planted.js` turns one crossing round, which no hand can do: the polynomial notices 146 of 347 such faults, so this is a check, not a proof.
 - `lap.js`: Jayne's advice (p. 52), to draw apart the straight strings at the top and bottom. All five finished figures fall open into a plain loop.
-- `shaken.js`: every step is disturbed by up to a ten-thousandth, as if by another browser's rounding. The six figures still come out.
+- `shaken.js`: every step is disturbed by up to a ten-thousandth (but never by more than a tenth of the way to the next strand), as if by another browser's rounding. The six figures still come out.
+- `undo.js`: what is undone must leave no trace. A finger that lifts one loop over the others and then drops all must come to the same as dropping all at once; an empty finger that fetches a string and lets go must change nothing. Random movements, 140 comparisons: the way round the fingers, and a polynomial of the string together with each finger.
+- `tight.js`: two found figures, looked at after every few small steps.
 - `tests/page_test.py`: works the page as a visitor would, wide and narrow, and with random play and random text.
 
 ## Others
