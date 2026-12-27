@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lace out of old books</title>
+<meta name="description" content="Knitted laces of the 1840s, worked stitch by stitch from their authors' words, and counted: does every row add up?">
+<style>
+:root{--bg:#eceff4;--ink:#17203a;--dim:#55607c;--line:#c3cad8;--card:#fbfcfe;--felt:#16244a;--yarn:#f4f1e6;--now:#ff5a3d;--red:#b3261b;--ok:#1f6b45;--steel:#8fb2dd}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1326;--ink:#e6eaf4;--dim:#9ba8c6;--line:#334167;--card:#17213f;--felt:#1a2a57;--red:#ff9384;--ok:#7fd3a4}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}.text{max-width:680px}
+h1,h2,h3,.book{font-family:"New Century Schoolbook","Century Schoolbook",C059,"Libre Caslon Text","Noto Serif",Georgia,serif}
+h1{font-size:40px;line-height:1.1;margin:6px 0 10px;font-weight:500;letter-spacing:-.01em;text-wrap:balance}h2{font-size:26px;line-height:1.2;margin:52px 0 10px;font-weight:500;text-wrap:balance}h3{font-size:21px;line-height:1.25;margin:0;font-weight:600}
+p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+button,input,textarea{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:7px 13px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.names{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 14px;padding:0}.names button{padding:5px 11px;font-size:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 22px;align-items:start}
+.felt{position:relative;background:var(--felt);border-radius:4px;overflow:hidden}.felt canvas{display:block;width:100%;height:100%;position:absolute;inset:0}#ghost{opacity:.17}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.tools input[type=range]{flex:1 1 160px;min-width:120px;height:44px;accent-color:var(--now)}.pace{display:flex}.pace button{border-radius:0;margin-left:-1.5px}.pace button:first-child{border-radius:4px 0 0 4px;margin:0}.pace button:last-child{border-radius:0 4px 4px 0}
+#play{min-width:92px}
+.about p{margin:4px 0 10px}
+.rows{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:thin;position:relative}
+.rows li{display:grid;grid-template-columns:2.1em 1fr auto;gap:0 8px;padding:6px 6px;cursor:pointer;font-size:16px;line-height:1.42;border-left:3px solid transparent}.rows li+li{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.rows .n{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}.rows .c{color:var(--dim);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+.rows li.on{background:var(--card);border-left-color:var(--now)}.rows li.bad{border-left-color:var(--red)}.rows li.bad .c{color:var(--red);font-weight:700}.rows li.wait{opacity:.55}
+.rows mark{background:var(--now);color:#1c0803;border-radius:2px;padding:0 2px;margin:0 -2px}.rows ins{text-decoration:none;border-bottom:2px solid var(--ok)}
+.sum{margin:12px 0 0;font-size:17px}.sum b{font-weight:700}.sum.no b{color:var(--red)}.sum.yes b{color:var(--ok)}
+.fix{margin:8px 0 0;padding:0;list-style:none}.fix li{margin:6px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.fix button{min-height:38px;padding:4px 11px;font-size:16px}
+.two{display:flex;gap:0;margin:0 0 10px}.two button{border-radius:0;margin-left:-1.5px;min-height:40px;padding:5px 12px;font-size:16px}.two button:first-child{border-radius:4px 0 0 4px;margin:0}.two button:last-child{border-radius:0 4px 4px 0}
+textarea{font:16px/1.5 "New Century Schoolbook","Century Schoolbook",C059,"Noto Serif",Georgia,serif;width:100%;height:270px;background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:12px;resize:vertical}
+dl{margin:18px 0 0}dt{font-weight:700;margin:22px 0 2px}dd{margin:0}dd p{margin:4px 0}.said{font-family:"New Century Schoolbook","Century Schoolbook",C059,"Noto Serif",Georgia,serif}
+.link{border:0;background:none;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.names{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 6px}.names button{flex:none}.stage{grid-template-columns:minmax(0,1fr)}.about{margin-top:18px}.rows{max-height:340px}h1{font-size:32px}h2{font-size:23px;margin-top:42px}main{padding:16px 14px 50px}}
+</style></head><body><main>
+<header class="text"><h1>Lace out of old books</h1>
+<p>In the 1840s a lace pattern was a column of words: knit 2, make 1, knit 2 together. Here those words are followed stitch by stitch, and you can watch what comes of them. Every row is counted on the way, because each row must use up exactly the loops that the row before left on the pin.</p>
+<p class="dim">A pin is a knitting needle. To “make 1” is to bring the thread over the pin, so that a new loop comes with a hole below it: a yarn over.</p></header>
+<div class="names" id="names" role="group" aria-label="Choose a lace"></div>
+<div class="stage">
+ <div><div class="felt" id="felt"><canvas id="ghost" aria-hidden="true"></canvas><canvas id="lace" role="img"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
+  <div class="tools"><button id="play">Pause</button><input type="range" id="at" min="0" value="0" aria-label="Row"><div class="pace" role="group" aria-label="Pace"><button data-v="4">Slow</button><button data-v="40">Steady</button><button data-v="260">Fast</button></div></div>
+  <p class="sum" id="sum" aria-live="polite"></p><ul class="fix" id="fix"></ul></div>
+ <div class="about"><h3 id="name"></h3><p class="dim" id="from"></p><div class="two" id="two" role="group" aria-label="Which text"></div><ol class="rows" id="rows"></ol><p class="dim" id="note"></p></div>
+</div>
+<section class="text" id="own"><h2>Does your pattern add up?</h2>
+<p>Put a pattern in here, in old words or in new ones (k2tog, yo, ssk), with the rows numbered. It is counted and knitted as you type. Nothing you type leaves this page.</p>
+<textarea id="box" spellcheck="false" aria-label="Your pattern"></textarea>
+<p class="dim">It reads knit, purl or pearl, make, slip, knitting together, casting off, brackets, * and “repeat”. Words that it doesn’t know stop the row, and it says which. “M1” is counted rightly, but drawn with a hole, like the old “make 1”. Knitting in the round, cables and short rows are beyond it.</p></section>
+<!--BOOKS-->
+</main><script>
+'use strict';
+/*CODE*/
+const LACES=/*LACES*/;
+const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L=null,M=null,P=null,flat=[],pos=0,pace=40,going=false,z=1,mend=true,seen=-1,last=0,drawn=0;
+
+// ---- one lace on the felt
+const width=()=>$('#felt').clientWidth;
+function choose(p,rows){                                                                                 // the width that suits the screen: repeats across and in height
+ if(!p.wide)return p.cast;const small=width()<560;const [u,o]=p.wide;const loops=small?42:62;let k=Math.max(1,Math.round((loops-o)/u));if(p.key=='malines'&&k%2==0)k++;return u*k+o}
+function show(p,rows){
+ stop();P=p;P.words=rows;const n=p.fixed||p.cast||1,c=Knit.check(n,rows,p.first);P.check=c;P.n=n;
+ const st=c.rows.map(r=>r.st),close=c.ok&&c.ends==n;P.closes=close;let t=1;const small=width()<560;
+ if(close&&st.length){const len=st.length,wide=Math.max(n,...c.rows.map(r=>r.l));t=p.deg?Math.max(1,Math.round((small?1.25:1.75)*wide/len)):Math.max(1,Math.round((small?1:.72)*n*.95/len));t=Math.min(t,Math.ceil(150/len));while(t>1&&t*len*n>6000)t--;}
+ const all=[];for(let i=0;i<t;i++)all.push(...st);
+ M=Lace.settle(Lace.cast(n,all),420);if(p.deg&&st.length>1)Lace.hang(M);
+ flat=[];M.A.forEach((a,r)=>a.forEach((x,j)=>flat.push([r,j])));                                          // every stitch in the order in which it is made
+ P.start=M.A.map(()=>0);let s=0;M.A.forEach((a,r)=>{P.start[r]=s;s+=a.length});
+ $('#at').max=M.A.length-1;size();list();verdict();
+ if(calm){pos=flat.length;paint()}else{pos=M.A[0].length;paint();go()}}
+function size(){
+ if(!M)return;const W=width(),d=Math.min(3,devicePixelRatio||1),b=Lace.box(M),w=b[2]-b[0],h=b[3]-b[1];const H=Math.round(Math.max(W*.3,Math.min(W*(W<560?1.15:.8),W*h/w+12)));
+ $('#felt').style.height=H+'px';for(const c of [$('#ghost'),$('#lace'),$('#over')]){c.width=W*d;c.height=H*d}
+ z=Math.min(W/w,H/h)*d;L=Lace.pen(M,z,(W*d-w*z)/2-b[0]*z,(H*d-h*z)/2-b[1]*z,{dark:css('--felt'),least:1.25*d});const g=$('#ghost').getContext('2d'),y=css('--yarn');for(const [r,j] of flat)L.act(g,r,j,y)}                              // the finished lace, faint, under the one that grows
+function paint(){const c=$('#lace'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);drawn=0;more()}
+function more(){                                                                                        // draws on from the last stitch drawn
+ const g=$('#lace').getContext('2d'),yarn=css('--yarn');const to=Math.min(flat.length,Math.floor(pos));for(;drawn<to;drawn++)L.act(g,flat[drawn][0],flat[drawn][1],yarn);
+ const o=$('#over'),q=o.getContext('2d');q.clearRect(0,0,o.width,o.height);const f=flat[Math.max(0,to-1)],end=to>=flat.length;
+ if(f&&!end){L.pins(q,f[0],f[1],css('--steel'));L.act(q,f[0],f[1],css('--now'))}
+ follow(f,end)}
+function follow(f,end){
+ const r=f?f[0]:0;$('#at').value=r;const k=P.check.rows.length?(r-1)%P.check.rows.length:-1;const li=$('#rows').children;const at=end&&!going?-1:r?k:-1;
+ if(seen!=at){if(li[seen])words(li[seen],seen);[...li].forEach((x,i)=>x.classList.toggle('on',i==at));if(li[at]){const b=$('#rows'),x=li[at];if(x.offsetTop<b.scrollTop||x.offsetTop+x.offsetHeight>b.scrollTop+b.clientHeight)b.scrollTop=x.offsetTop-b.clientHeight/3}seen=at}
+ if(li[at]){const a=M.A[r][f[1]];words(li[at],at,a)}}
+function words(li,i,a){const w=li.querySelector('.book'),s=P.words[i],as=/same\s+as|^as\s/i.test(s);w.textContent='';
+ if(!a||a.b==null||as||pace>100){w.append(...marked(s,i));return}w.append(s.slice(0,a.a));w.append(el('mark',s.slice(a.a,a.b)),s.slice(a.b))}
+const marked=(s,i)=>{const o=P.rows&&P.rows[i];if(!o||o==s)return[s];let a=0,b=0;while(o[a]==s[a])a++;while(o[o.length-1-b]==s[s.length-1-b]&&b<s.length-a&&b<o.length-a)b++;return[s.slice(0,a),el('ins',s.slice(a,s.length-b)||' '),s.slice(s.length-b)]};       // what was mended
+function list(){seen=-1;const o=$('#rows');o.textContent='';o.scrollTop=0;const c=P.check;
+ P.words.forEach((s,i)=>{const li=el('li'),r=c.rows[i],bad=!c.ok&&P.first+i==c.why.row;li.append(el('span',String((P.numbers||[])[i]||P.first+i)));li.firstChild.className='n';const w=el('span');w.className='book';w.append(...marked(s,i));const n=el('span',r?r.n+' → '+r.l:bad?'✗':'');n.className='c';li.append(w,n);if(bad)li.className='bad';else if(!r)li.className='wait';
+  if(r)li.onclick=()=>{stop();pos=P.start[i+2]||flat.length;if(i+1==c.rows.length&&!P.closes)pos=flat.length;paint()};o.append(li)});
+ const b=o.querySelector('.bad');if(b)o.scrollTop=b.offsetTop-o.clientHeight/3}
+function verdict(){const c=P.check,s=$('#sum'),f=$('#fix');f.textContent='';s.textContent='';const say=(b,t,k)=>{s.className='sum '+k;s.append(el('b',b),' '+t)};const no=i=>nth((P.numbers||[])[i-P.first]||i);
+ if(!P.words.length){s.className='sum';s.textContent='No rows found yet. Number them: “1st row” or “Row 1”.';return}
+ if(c.ok){const m=Math.max(P.n,...c.rows.map(r=>r.l));if(P.closes)say('Every row adds up.',`The last row leaves ${c.ends} loops, as many as were cast on, so it can go on for ever.`+(m>P.n?` At its widest there are ${m}.`:''),'yes');else say('Every row adds up.',`It begins with ${P.n} loops and ends with ${c.ends}.`,'yes');return}
+ const w=c.why;if(w.odd){say(`The ${no(w.row)} row can’t be read:`,/^[(“]|^too|^a second|^no st/.test(w.odd)||w.odd[0]==')'?w.odd+'.':`I don’t know “${w.odd}”.`,'no');return}
+ if(w.nosuch){say(`The ${no(w.row)} row`,`is said to be the same as row ${w.nosuch}, which isn’t there.`,'no');return}
+ say(`The ${no(w.row)} row doesn’t add up.`,w.uses!=null?`There are ${w.has} loops on the pin, and it uses ${w.uses}.`:`There are ${w.has} loops on the pin. It uses ${w.unit} for each repeat${w.before+w.after?` and ${w.before+w.after} at the edges`:''}, and that doesn’t come out even.`,'no');
+ const S=Knit.mends(P.n,P.words,P.first).slice(0,6);if(!S.length)return;s.append(S.length>1?' One change would be enough, for example:':' One change would be enough:');
+ for(const m of S){const li=el('li');let i=0;const t=m.what=='move'?`${nth(m.row)} row: the ${m.mark=='('?'opening bracket':m.mark==')'?'closing bracket':'star'} ${m.steps} step${m.steps>1?'s':''} ${m.dir>0?'later':'earlier'}`:m.what=='missing'?`${nth(m.row)} row: one more “${m.word}”, in one of ${m.places.length} places`:m.what=='extra'?`${nth(m.row)} row: “${m.word}” once too often`:`${nth(m.row)} row: “${m.now}” for “${m.word}”`;
+  const b=el('button','Try it');b.onclick=()=>{const x=m.places?m.places[i++%m.places.length]:m.text;const rows=P.words.slice();rows[m.row-P.first]=x;const keep=$('#fix').cloneNode(false);const old=P;const Q={...P,fixed:P.n};keepfix=[...$('#fix').childNodes];show(Q,rows);P.words=rows;$('#fix').replaceChildren(...keepfix);P.rows=old.rows;list();if(m.places&&m.places.length>1)b.textContent=`Next place (${(i-1)%m.places.length+1} of ${m.places.length})`;[...$('#rows').children][m.row-P.first].scrollIntoView({block:'nearest'})};
+  li.append(b,el('span',t));f.append(li)}}
+let keepfix=[];
+
+// ---- time
+function go(){if(pos>=flat.length){pos=M.A[0].length;paint()}going=true;last=0;$('#play').textContent='Pause';requestAnimationFrame(tick)}
+function stop(){going=false;$('#play').textContent='Knit'}
+function tick(t){if(!going)return;if(last){pos+=Math.min(.1,(t-last)/1000)*pace;if(Math.floor(pos)>drawn)more()}last=t;if(pos>=flat.length){stop();more();return}requestAnimationFrame(tick)}
+$('#play').onclick=()=>going?(stop(),more()):go();
+$('#at').oninput=e=>{stop();const r=+e.target.value;pos=r+1<P.start.length?P.start[r+1]:flat.length;paint()};
+document.querySelectorAll('.pace button').forEach(b=>{b.onclick=()=>{pace=+b.dataset.v;setpace();if(!going)go()}});
+const setpace=()=>document.querySelectorAll('.pace button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==pace));setpace();
+let wide=0;addEventListener('resize',()=>{if(width()==wide)return;wide=width();clearTimeout(size.t);size.t=setTimeout(()=>{size();paint()},120)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{size();paint()});
+
+// ---- choosing
+function pick(key,m=true){const p=LACES.find(x=>x.key==key);if(!p)return;mend=m;const rows=m&&p.whole||p.rows.map((s,i)=>m&&p.mend[p.first+i]||s),n=choose(p);
+ [...$('#names').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==key));{const b=$('#names [aria-pressed=true]'),o=$('#names');if(o.scrollWidth>o.clientWidth)o.scrollLeft=b.offsetLeft-o.clientWidth/3}
+ $('#name').textContent=p.name;const f=$('#from');f.textContent=`${p.by}, ${p.book}, ${p.year}, `;const a=el('a',`page ${p.page}`);a.href=`https://archive.org/details/${p.scan}/page/n${p.page+p.off}`;f.append(a,p.wide&&p.wide[2]&&p.wide[2]!=n?`. The book casts on ${p.wide[2]}; here it is ${n}, to fit the picture.`:`. Cast on ${n}.`);
+ const t=$('#two');t.textContent='';t.hidden=!Object.keys(p.mend).length&&!p.whole;if(!t.hidden)for(const [v,w] of [[false,'As printed'],[true,'Mended']]){const b=el('button',w);b.setAttribute('aria-pressed',v==m);b.onclick=()=>pick(key,v);t.append(b)}
+ $('#note').textContent=p.note||'';$('#lace').setAttribute('aria-label',`${p.name}, knitted in white thread on dark blue`);
+ show({...p,rows:m&&p.whole||p.rows,fixed:n},rows);$('#box').value=text(n,rows,p.first);if(location.hash!='#'+key)history.replaceState(null,'','#'+key)}
+const text=(n,rows,first)=>`Cast on ${n}\n`+rows.map((s,i)=>`${nth(first+i)} row: ${s}`).join('\n');
+function own(){const s=Knit.split($('#box').value);[...$('#names').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k=='own'));$('#name').textContent='Your pattern';$('#two').hidden=true;$('#note').textContent='';
+ let n=s.cast;if(n==null&&s.rows.length)for(let k=1;k<=400&&n==null;k++){const c=Knit.check(k,s.rows,s.first);if(c.ok&&c.ends==k)n=k}                       // no number said: the first with which all fits
+ $('#from').textContent=s.cast==null?(n==null?'Say how many to cast on.':`You don’t say how many to cast on; ${n} fits.`):`Cast on ${n}.`;
+ try{show({key:'own',rows:s.rows,mend:{},first:s.first,numbers:s.gap?s.numbers:null,cast:n||1,fixed:n||1,deg:$('#box').value.includes('edging')||wavy(n,s)?-93:0},s.rows)}catch(e){$('#sum').className='sum no';$('#sum').textContent='That is more than this page can draw.'}}
+const wavy=(n,s)=>{const c=Knit.check(n||1,s.rows,s.first);return c.ok&&n<45&&s.rows.length>n/3&&c.rows.some(r=>r.l!=n)&&c.ends==n};                        // an edging: few loops, and the number goes up and down
+let wait;$('#box').oninput=()=>{clearTimeout(wait);wait=setTimeout(own,350)};
+const SAMPLE='Cast on 36\nRow 1: k\nRow 2: p\nRow 3: *(k2tog) 3 times, (yo, k1) 6 times, (k2tog) 3 times; rep from * to end\nRow 4: k';
+for(const p of LACES){const b=el('button',p.short||p.name);b.dataset.k=p.key;b.onclick=()=>pick(p.key);$('#names').append(b)}
+{const b=el('button','Your own');b.dataset.k='own';b.onclick=()=>{$('#box').value=SAMPLE;own();$('#own').scrollIntoView({block:'start'});$('#box').focus({preventScroll:true})};$('#names').append(b)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b){pick(b.dataset.see,b.dataset.m!='0');$('#names').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}});
+wide=width();const h=location.hash.slice(1);pick(LACES.some(p=>p.key==h)?h:LACES[0].key);
+</script></body></html>
