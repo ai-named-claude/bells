@@ -1,0 +1,4 @@
+// A test of the tests: in every state one crossing is turned round, which no hand could do. How often does the polynomial notice?
+const F = FIGURES[KEY], f = new Figure(); let tried = 0, seen = 0; const flip = (g, c) => { const p = g.p, n = p.length, a = [c.i, (c.i + 1) % n], b = [c.j, (c.j + 1) % n], up = c.zi < c.zj ? c.zj - c.zi : c.zi - c.zj, s = c.zi < c.zj ? 1 : -1; for (const m of a) p[m][2] += s * up; for (const m of b) p[m][2] -= s * up; };
+for (const [t, L] of [...F.steps, ['', F.end]]) { for (const s of L) doStep(f, s); const cs = f.crossings(); for (let k = 0; k < cs.length; k += Math.ceil(cs.length / 12)) { const g = f.copy(); flip(g, cs[k]); const d = g.crossings(); if (d.length != cs.length || d.filter((x, i) => x.over != cs[i].over).length != 1) continue; tried++; if (!alexander(g).plain) seen++; } }
+say(KEY, 'planted', tried, 'noticed', seen);

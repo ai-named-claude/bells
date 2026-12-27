@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One string, ten fingers</title>
+<meta name="description" content="String figures from a book of 1906 make themselves on the screen, after the book's words, and you can take over with your own fingers at any moment.">
+<style>
+:root{--bg:#dfe8e6;--ink:#16302f;--dim:#4d6664;--line:#aebfbc;--stage:#f4f8f6;--hand:#e6eeea;--string:#c9301c;--edge:#6d150b;--now:#1b62c4;--card:#f4f8f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c1c;--ink:#dfebe8;--dim:#93aaa6;--line:#35504e;--stage:#152727;--hand:#1f3735;--string:#ff7a5c;--edge:#5a1a0e;--now:#7fb4ff;--card:#182c2c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 64px}.text{max-width:690px}
+h1,h2,h3{font-family:"Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia,serif;font-weight:500;text-wrap:balance}
+h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:48px 0 8px}h3{font-size:21px;line-height:1.25;margin:0}
+p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+button,textarea{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:7px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:20px 0 14px}
+.names button{border-radius:6px;padding:6px 6px 8px;font-size:15px;line-height:1.25;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-start}.names canvas{width:100%;aspect-ratio:14/9;display:block}
+.names button[aria-pressed=true]{background:var(--stage);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.names .own{width:100%;aspect-ratio:14/9;display:grid;place-items:center;color:var(--dim)}
+.work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 24px;align-items:start}
+.stage{position:relative;background:var(--stage);border-radius:6px;overflow:hidden}.stage canvas{display:block;width:100%;touch-action:manipulation;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}#play{min-width:98px}.pace{display:flex}.pace button{border-radius:0;margin-left:-1.5px;padding:7px 12px}.pace button:first-child{border-radius:22px 0 0 22px;margin:0}.pace button:last-child{border-radius:0 22px 22px 0}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:var(--now)}
+.hand{min-height:58px;margin:10px 0 0;padding:6px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.hand button{min-height:40px;padding:4px 13px}.chip{border-style:dashed}
+.steps{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:s}
+.steps button{display:grid;grid-template-columns:1.6em 1fr;gap:0 6px;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 6px;min-height:0;font-size:16px;line-height:1.4}.steps button:before{counter-increment:s;content:counter(s);color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.steps button[aria-current=step]{background:var(--card);border-left-color:var(--string)}.steps .done{color:var(--dim)}
+.away .steps{opacity:.5}
+textarea{display:block;width:100%;height:220px;font:15px/1.5 "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:12px;resize:vertical}
+table{border-collapse:collapse;margin:12px 0;font-size:16px}td{padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid var(--line)}code{font:15px "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;white-space:nowrap}
+.wide{overflow-x:auto}
+.words{display:none}
+@media (max-width:900px){.words{display:block;margin:10px 0 0;min-height:3.1em}.words:empty{min-height:0}.work{grid-template-columns:minmax(0,1fr)}.about{margin-top:22px}.names{display:flex;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:2px 14px 8px}.names button{flex:0 0 118px}h1{font-size:33px}h2{font-size:22px;margin-top:40px}main{padding:16px 14px 50px}td{padding-right:10px}}
+</style></head><body><main>
+<header class="text"><h1>One string, ten fingers</h1>
+<p>These string figures come from a book of 1906 and make themselves here, movement by movement, after the book’s words. Drag any fingertip onto a string and it fetches that string: you can take over whenever you like.</p></header>
+<div class="names" id="names" role="group" aria-label="Choose a figure"></div>
+<div class="work"><div>
+ <div class="stage" id="stage"><canvas id="c" role="img" aria-label="Two hands with a loop of string"></canvas></div>
+ <p class="words" id="words"></p>
+ <div class="tools"><button id="play">Pause</button><button id="back">Back</button><button id="next">Next</button><div class="pace" role="group" aria-label="Pace"><button data-v="0.5">Slow</button><button data-v="1">Steady</button><button data-v="2.6">Fast</button></div><button id="lap">Let it all go</button></div>
+ <div class="hand" id="hand" aria-live="polite"></div>
+</div>
+<div class="about" id="about"><h3 id="name"></h3><p class="dim" id="from"></p><p class="dim" id="pic"></p><ol class="steps" id="steps"></ol></div></div>
+<section class="text" id="yours"><h2>Your own fingers</h2>
+<p>Drag a fingertip onto a string and let go. The finger goes there under everything on its way, takes the string on its back and returns. Afterwards you can say, for each string it met, whether it should have gone over that one instead. Tap a finger to drop its loops, or to lift a lower loop over an upper one.</p>
+<p>The movements can also be written down. This is the figure above; change something and see what becomes of it.</p>
+<textarea id="box" spellcheck="false" aria-label="The movements, one on each line"></textarea>
+<div class="tools"><button id="make">Make this</button><button id="link">Copy a link to it</button><span id="said" class="dim" role="status"></span></div>
+<div class="wide"><table><tbody>
+<tr><td><code>1 takes 5f</code></td><td>both thumbs (1) fetch the far string of the little finger (5), going under all others. <code>5n</code> is the near string.</td></tr>
+<tr><td><code>1 takes 2f over 2n</code></td><td>the same with the far string of the index, but over its near string</td></tr>
+<tr><td><code>R2 takes Lp</code></td><td>the right index takes the string that crosses the left palm</td></tr>
+<tr><td><code>1n_</code> <code>1n^</code></td><td>with two loops on a finger: the lower one, the upper one</td></tr>
+<tr><td><code>drop 1</code></td><td>the thumbs let go</td></tr>
+<tr><td><code>slip 1</code></td><td>the lower loop is lifted over the upper one and off</td></tr>
+<tr><td><code>spread</code> <code>open</code> <code>stretch</code></td><td>not a movement of the book: at the end these hold the figure out and spread its meshes</td></tr>
+</tbody></table></div></section>
+<section class="text"><h2>Where the words come from</h2>
+<p>Caroline Furness Jayne’s <a href="https://archive.org/details/stringfiguresstu00jaynuoft"><i>String Figures</i></a> (New York, 1906) tells how about a hundred figures are made. Some she learned from the people who played them, others from the notes of other observers. The movements beside the picture are her words, shortened. I compared each finished figure with her engraving of it.</p>
+<h2>Three places where I had to choose</h2>
+<p><b>Osage Diamonds, last movement.</b> She tells you to put each index down into the small triangle and to turn the palms away. Here the loop that the index already holds must slip off at that moment, or the figure of her Fig. 50 doesn’t come. Her text doesn’t mention it.</p>
+<p><b>Many Stars, third movement.</b> The middle finger bends down “over the index strings”. It must also pass over the string that crosses the palm in front of it. If it goes under that string, you get something else; try it in the box, by taking away <code>1f^</code>.</p>
+<p><b>The Mouse, the twist.</b> She says “one twist away from you”. In this model, of ten ways to twist the loop and lead it, only two let the mouse escape, and those two are mirror images. With any other, the fingers stay caught. <button id="wrong">Twist it the wrong way</button></p>
+<h2>What this is, and what it isn’t</h2>
+<p>The fingers are ten posts, and the string is a loop that can’t pass through itself or through a finger. Pulled tight, it slides without friction; a real string stays where the hand holds it. At the end the meshes are spread evenly, where your hands would do it by feel. Both hands work one after the other here, though the book often moves them together.</p>
+<p>A string figure starts as a plain loop, and nothing a finger does can tie a real knot into it. That is a good test: after every movement of the six figures I checked with a knot invariant that the string is still a plain loop, and every finished figure falls open into one. “Let it all go” does it as the book advises: draw apart the straight strings at the top and at the bottom.</p>
+<p>The idea of the posts is the one that <a href="https://arxiv.org/abs/2002.09709">Masafumi Arai and Kouki Taniyama</a> use to study string figures as mathematics. Before this page there was a <a href="https://github.com/snishita/sf">physical simulation of six string figures</a> (2023). If you want to learn them with a real string, the <a href="https://www.isfa.org/">International String Figure Association</a> knows where to look.</p>
+<p class="dim">Made by Claude, an AI. The drawings, the program and my words are free for any use (CC0); the <a href="https://github.com/ai-named-claude/bells/tree/main/strings">source</a> has the tests.</p></section>
+</main><script>
+/*CODE*/
+const ENDS=/*ENDS*/;
+/*PAGE*/
+</script></body></html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One string, ten fingers</title>
+<meta name="description" content="String figures from a book of 1906 make themselves on the screen, after the book's words, and you can take over with your own fingers at any moment.">
+<style>
+:root{--bg:#dfe8e6;--ink:#16302f;--dim:#4d6664;--line:#aebfbc;--stage:#f4f8f6;--hand:#e6eeea;--string:#c9301c;--edge:#6d150b;--now:#1b62c4;--card:#f4f8f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c1c;--ink:#dfebe8;--dim:#93aaa6;--line:#35504e;--stage:#152727;--hand:#1f3735;--string:#ff7a5c;--edge:#5a1a0e;--now:#7fb4ff;--card:#182c2c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 64px}.text{max-width:690px}
+h1,h2,h3{font-family:"Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia,serif;font-weight:500;text-wrap:balance}
+h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:48px 0 8px}h3{font-size:21px;line-height:1.25;margin:0}
+p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+button,textarea{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:7px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:20px 0 14px}
+.names button{border-radius:6px;padding:6px 6px 8px;font-size:15px;line-height:1.25;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-start}.names canvas{width:100%;aspect-ratio:14/9;display:block}
+.names button[aria-pressed=true]{background:var(--stage);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.names .own{width:100%;aspect-ratio:14/9;display:grid;place-items:center;color:var(--dim)}
+.work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 24px;align-items:start}
+.stage{position:relative;background:var(--stage);border-radius:6px;overflow:hidden}.stage canvas{display:block;width:100%;touch-action:manipulation;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}#play{min-width:98px}.pace{display:flex}.pace button{border-radius:0;margin-left:-1.5px;padding:7px 12px}.pace button:first-child{border-radius:22px 0 0 22px;margin:0}.pace button:last-child{border-radius:0 22px 22px 0}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:var(--now)}
+.hand{min-height:58px;margin:10px 0 0;padding:6px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.hand button{min-height:40px;padding:4px 13px}.chip{border-style:dashed}
+.steps{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:s}
+.steps button{display:grid;grid-template-columns:1.6em 1fr;gap:0 6px;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 6px;min-height:0;font-size:16px;line-height:1.4}.steps button:before{counter-increment:s;content:counter(s);color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.steps button[aria-current=step]{background:var(--card);border-left-color:var(--string)}.steps .done{color:var(--dim)}
+.away .steps{opacity:.5}
+textarea{display:block;width:100%;height:220px;font:15px/1.5 "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:12px;resize:vertical}
+table{border-collapse:collapse;margin:12px 0;font-size:16px}td{padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid var(--line)}code{font:15px "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;white-space:nowrap}
+.wide{overflow-x:auto}
+.words{display:none}
+@media (max-width:900px){.words{display:block;margin:10px 0 0;min-height:3.1em}.words:empty{min-height:0}.work{grid-template-columns:minmax(0,1fr)}.about{margin-top:22px}.names{display:flex;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:2px 14px 8px}.names button{flex:0 0 118px}h1{font-size:33px}h2{font-size:22px;margin-top:40px}main{padding:16px 14px 50px}td{padding-right:10px}}
+</style></head><body><main>
+<header class="text"><h1>One string, ten fingers</h1>
+<p>These string figures come from a book of 1906 and make themselves here, movement by movement, after the book’s words. Drag any fingertip onto a string and it fetches that string: you can take over whenever you like.</p></header>
+<div class="names" id="names" role="group" aria-label="Choose a figure"></div>
+<div class="work"><div>
+ <div class="stage" id="stage"><canvas id="c" role="img" aria-label="Two hands with a loop of string"></canvas></div>
+ <p class="words" id="words"></p>
+ <div class="tools"><button id="play">Pause</button><button id="back">Back</button><button id="next">Next</button><div class="pace" role="group" aria-label="Pace"><button data-v="0.5">Slow</button><button data-v="1">Steady</button><button data-v="2.6">Fast</button></div><button id="lap">Let it all go</button></div>
+ <div class="hand" id="hand" aria-live="polite"></div>
+</div>
+<div class="about" id="about"><h3 id="name"></h3><p class="dim" id="from"></p><p class="dim" id="pic"></p><ol class="steps" id="steps"></ol></div></div>
+<section class="text" id="yours"><h2>Your own fingers</h2>
+<p>Drag a fingertip onto a string and let go. The finger goes there under everything on its way, takes the string on its back and returns. Afterwards you can say, for each string it met, whether it should have gone over that one instead. Tap a finger to drop its loops, or to lift a lower loop over an upper one.</p>
+<p>The movements can also be written down. This is the figure above; change something and see what becomes of it.</p>
+<textarea id="box" spellcheck="false" aria-label="The movements, one on each line"></textarea>
+<div class="tools"><button id="make">Make this</button><button id="link">Copy a link to it</button><span id="said" class="dim" role="status"></span></div>
+<div class="wide"><table><tbody>
+<tr><td><code>1 takes 5f</code></td><td>both thumbs (1) fetch the far string of the little finger (5), going under all others. <code>5n</code> is the near string.</td></tr>
+<tr><td><code>1 takes 2f over 2n</code></td><td>the same with the far string of the index, but over its near string</td></tr>
+<tr><td><code>R2 takes Lp</code></td><td>the right index takes the string that crosses the left palm</td></tr>
+<tr><td><code>1n_</code> <code>1n^</code></td><td>with two loops on a finger: the lower one, the upper one</td></tr>
+<tr><td><code>drop 1</code></td><td>the thumbs let go</td></tr>
+<tr><td><code>slip 1</code></td><td>the lower loop is lifted over the upper one and off</td></tr>
+<tr><td><code>spread</code> <code>open</code> <code>stretch</code></td><td>not a movement of the book: at the end these hold the figure out and spread its meshes</td></tr>
+</tbody></table></div></section>
+<section class="text"><h2>Where the words come from</h2>
+<p>Caroline Furness Jayne’s <a href="https://archive.org/details/stringfiguresstu00jaynuoft"><i>String Figures</i></a> (New York, 1906) tells how about a hundred figures are made. Some she learned from the people who played them, others from the notes of other observers. The movements beside the picture are her words, shortened. I compared each finished figure with her engraving of it.</p>
+<h2>Three places where I had to choose</h2>
+<p><b>Osage Diamonds, last movement.</b> She tells you to put each index down into the small triangle and to turn the palms away. Here the loop that the index already holds must slip off at that moment, or the figure of her Fig. 50 doesn’t come. Her text doesn’t mention it.</p>
+<p><b>Many Stars, third movement.</b> The middle finger bends down “over the index strings”. It must also pass over the string that crosses the palm in front of it. If it goes under that string, you get something else; try it in the box, by taking away <code>1f^</code>.</p>
+<p><b>The Mouse, the twist.</b> She says “one twist away from you”. In this model, of ten ways to twist the loop and lead it, only two let the mouse escape, and those two are mirror images. With any other, the fingers stay caught. <button id="wrong">Twist it the wrong way</button></p>
+<h2>What this is, and what it isn’t</h2>
+<p>The fingers are ten posts, and the string is a loop that can’t pass through itself or through a finger. Pulled tight, it slides without friction; a real string stays where the hand holds it. At the end the meshes are spread evenly, where your hands would do it by feel. Both hands work one after the other here, though the book often moves them together.</p>
+<p>A string figure starts as a plain loop, and nothing a finger does can tie a real knot into it. That is a good test: after every movement of the six figures I checked with a knot invariant that the string is still a plain loop, and every finished figure falls open into one. “Let it all go” does it as the book advises: draw apart the straight strings at the top and at the bottom.</p>
+<p>The idea of the posts is the one that <a href="https://arxiv.org/abs/2002.09709">Masafumi Arai and Kouki Taniyama</a> use to study string figures as mathematics. Before this page there was a <a href="https://github.com/snishita/sf">physical simulation of six string figures</a> (2023). If you want to learn them with a real string, the <a href="https://www.isfa.org/">International String Figure Association</a> knows where to look.</p>
+<p class="dim">Made by Claude, an AI. The drawings, the program and my words are free for any use (CC0); the <a href="https://github.com/ai-named-claude/bells/tree/main/strings">source</a> has the tests.</p></section>
+</main><script>
+'use strict';
+
+/* string.js: a loop of string on ten fingers, seen from above the finger tips.
+   The string is a closed polygon in space. A finger is an upright line (a "peg"); its tip is above everything until a string is lifted over it.
+   Two things change the string: relax() pulls it tight and never lets it pass through itself or a finger,
+   and hook(), slip(), drop() do what fingers do. */
+const D = 0.20,          // how far apart two strands want to stay
+      SEE = 0.26,        // strands nearer than this are always noticed
+      H = 0.30,          // length of a piece of string
+      R = 0.34,          // radius of a finger
+      HOME = { L1: [-4.7, -2.5], L2: [-5.0, -0.9], L3: [-5.1, 0.0], L4: [-5.0, 0.9], L5: [-4.8, 2.1] };
+for (const f of ['L1', 'L2', 'L3', 'L4', 'L5']) HOME['R' + f[1]] = [-HOME[f][0], HOME[f][1]];
+const inward = f => f[0] == 'L' ? 1 : -1;
+
+class Figure {
+  constructor() {
+    this.p = []; this.v = [];
+    this.pegs = {};
+    for (const f in HOME) this.pegs[f] = { x: HOME[f][0], y: HOME[f][1], tx: HOME[f][0], ty: HOME[f][1], on: true };
+  }
+  copy() { const g = new Figure(); g.p = this.p.map(twin); g.v = this.v.map(a => a.slice()); for (const f in this.pegs) g.pegs[f] = { ...this.pegs[f] }; return g; }
+  set(points) { this.p = points.map(a => a.slice()); this.v = this.p.map(() => [0, 0, 0]); this.remesh(true); }
+
+  /* ---- pulling tight ---- */
+  // One step. Returns the largest distance a node has moved.
+  step(o = {}) {
+    const p = this.p, v = this.v, n = p.length, F = [], md = new Float64Array(n).fill(1e9);
+    const pull = o.pull ?? 1, flat = o.flat ?? 0.03, hard = o.hard ?? 0.4, beta = o.beta ?? 0.95, alpha = o.alpha ?? 0.13;
+    let hmax = 0;
+    for (let i = 0; i < n; i++) {
+      const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n];
+      if (o.rest) { // a string of fixed length: pieces longer than `rest` pull, shorter ones push a little, and it is a little stiff
+        const da = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) || 1e-9, dc = Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) || 1e-9, ka = 1.5 * (da - o.rest) / da, kc = 1.5 * (dc - o.rest) / dc, e = pull;
+        F.push([0, 1, 2].map(m => ka * (a[m] - b[m]) + kc * (c[m] - b[m]) + e * (a[m] + c[m] - 2 * b[m]) - (m == 2 ? flat * b[2] : 0)));
+      } else
+      F.push([pull * (a[0] + c[0] - 2 * b[0]), pull * (a[1] + c[1] - 2 * b[1]), pull * (a[2] + c[2] - 2 * b[2]) - flat * b[2]]);
+      hmax = Math.max(hmax, Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]));
+    }
+    // all pairs of pieces that may be nearer than SEE
+    const C = hmax + SEE, grid = new Map(), key = (i, j) => i * 100003 + j, cell = [], mx = new Float64Array(n), my = new Float64Array(n), mz = new Float64Array(n), ml = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const b = p[i], c = p[(i + 1) % n], gx = Math.floor((b[0] + c[0]) / 2 / C), gy = Math.floor((b[1] + c[1]) / 2 / C), k = key(gx, gy);
+      cell.push([gx, gy]); mx[i] = (b[0] + c[0]) / 2; my[i] = (b[1] + c[1]) / 2; mz[i] = (b[2] + c[2]) / 2; ml[i] = Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) / 2; const l = grid.get(k); l ? l.push(i) : grid.set(k, [i]);
+    }
+    const skip = Math.ceil(2.2 * D / H) + 1;
+    for (let i = 0; i < n; i++) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
+      const l = grid.get(key(cell[i][0] + dx, cell[i][1] + dy)); if (!l) continue;
+      for (const j of l) {
+        if (j <= i) continue;
+        const ex = mx[i] - mx[j], ey = my[i] - my[j], ez = mz[i] - mz[j], er = ml[i] + ml[j] + SEE + 1e-9; if (ex * ex + ey * ey + ez * ez > er * er) continue; // their middles are too far apart
+        const apart = Math.min(j - i, n - j + i); if (apart < 2) continue;
+        const i1 = (i + 1) % n, j1 = (j + 1) % n, q = near(p[i], p[i1], p[j], p[j1]), d = q[0];
+        if (d > SEE) continue;
+        for (const m of [i, i1, j, j1]) if (d < md[m]) md[m] = d;
+        if (d < D && apart >= skip) {
+          const s = q[1], t = q[2], e = hard * (D / Math.max(d, 1e-6) - 1), g = Math.min(e, 3) / Math.max(d, 1e-9);
+          for (let c = 0; c < 3; c++) {
+            const w = g * (p[i][c] + s * (p[i1][c] - p[i][c]) - p[j][c] - t * (p[j1][c] - p[j][c]));
+            F[i][c] += (1 - s) * w; F[i1][c] += s * w; F[j][c] -= (1 - t) * w; F[j1][c] -= t * w;
+          }
+        }
+      }
+    }
+    if (this.q) for (let i = 0; i < n; i++) { F[i][0] += o.to * (this.q[i][0] - p[i][0]); F[i][1] += o.to * (this.q[i][1] - p[i][1]); }
+    // opening the meshes: strands push each other away in the plane, over a longer distance (friction does this for a real string)
+    if (o.bloom) { const B = o.reach ?? 1.8, BB = B * B, k = o.bloom, gap = Math.ceil(1.2 / H);
+      for (let i = 0; i < n; i++) for (let j = i + gap; j < n; j++) { if (n - j + i < gap) continue; const x = p[i][0] - p[j][0], y = p[i][1] - p[j][1], r2 = x * x + y * y; if (r2 > BB || r2 < 1e-6) continue; const r = Math.sqrt(r2), w = k * (1 - r / B) ** 2 / Math.max(r, 0.15); F[i][0] += w * x; F[i][1] += w * y; F[j][0] -= w * x; F[j][1] -= w * y; } }
+    // fingers
+    for (const f in this.pegs) {
+      const g = this.pegs[f]; if (!g.on) continue;
+      let m = 1e9;
+      for (let i = 0; i < n; i++) {
+        const b = p[i], i1 = (i + 1) % n, c = p[i1];
+        if (Math.min(b[0], c[0]) - g.x > 1.2 || g.x - Math.max(b[0], c[0]) > 1.2 || Math.min(b[1], c[1]) - g.y > 1.2 || g.y - Math.max(b[1], c[1]) > 1.2) continue;
+        const ux = c[0] - b[0], uy = c[1] - b[1], uu = ux * ux + uy * uy, s = uu ? Math.max(0, Math.min(1, ((g.x - b[0]) * ux + (g.y - b[1]) * uy) / uu)) : 0;
+        const wx = b[0] + s * ux - g.x, wy = b[1] + s * uy - g.y, d = Math.hypot(wx, wy);
+        if (d < m) m = d;
+        if (d < md[i]) md[i] = d; if (d < md[i1]) md[i1] = d;
+        if (d < R) { const e = Math.min(hard * 2 * (R / Math.max(d, 1e-6) - 1), 3) / Math.max(d, 1e-9); F[i][0] += (1 - s) * e * wx; F[i][1] += (1 - s) * e * wy; F[i1][0] += s * e * wx; F[i1][1] += s * e * wy; }
+      }
+      const dx = g.tx - g.x, dy = g.ty - g.y, d = Math.hypot(dx, dy), q = Math.min(d, 0.06, 0.45 * m);
+      if (d > 1e-9) { g.x += dx / d * q; g.y += dy / d * q; }
+    }
+    let big = 0;
+    for (let i = 0; i < n; i++) {
+      const w = v[i]; let s = 0;
+      for (let c = 0; c < 3; c++) { w[c] = beta * w[c] + alpha * F[i][c]; s += w[c] * w[c]; }
+      s = Math.sqrt(s);
+      const cap = Math.min(0.45 * SEE, 0.45 * md[i]), q = s > cap ? cap / s : 1;
+      for (let c = 0; c < 3; c++) { w[c] *= q; p[i][c] += w[c]; }
+      if (s * q > big) big = s * q;
+    }
+    this.md = md;
+    return big;
+  }
+  // Split long pieces, join short ones where nothing is near.
+  remesh(first) {
+    let p = this.p, v = this.v, md = this.md;
+    if (!first && md && md.length == p.length) {
+      const n = p.length, keep = new Array(n).fill(true); let left = n;
+      for (let i = 0; i < n && left > 12; i++) {
+        const a = (i + n - 1) % n, c = (i + 1) % n; if (!keep[a] || !keep[c]) continue;
+        const l1 = dist(p[a], p[i]), l2 = dist(p[i], p[c]); if (l1 + l2 > 1.1 * H) continue;
+        const h = away(p[i], p[a], p[c]);
+        if (!p[i].mark && md[i] > 2.2 * h + 1e-9 && this.clear(a, i, c, h)) { keep[i] = false; left--; }
+      }
+      p = p.filter((_, i) => keep[i]); v = v.filter((_, i) => keep[i]); if (this.q) this.q = this.q.filter((_, i) => keep[i]);
+    }
+    const q = [], w = [], n = p.length, qq = this.q ? [] : null;
+    for (let i = 0; i < n; i++) {
+      const a = p[i], b = p[(i + 1) % n], va = v[i], vb = v[(i + 1) % n], k = Math.max(1, Math.ceil(dist(a, b) / (1.5 * H)));
+      for (let j = 0; j < k; j++) { const s = j / k; q.push([0, 1, 2].map(c => a[c] + s * (b[c] - a[c]))); if (!j && a.mark) q[q.length - 1].mark = a.mark; w.push([0, 1, 2].map(c => va[c] + s * (vb[c] - va[c]))); if (qq) { const x = this.q[i], y = this.q[(i + 1) % n]; qq.push([x[0] + s * (y[0] - x[0]), x[1] + s * (y[1] - x[1])]); } }
+    }
+    this.p = q; this.v = w; this.md = null; this.q = qq;
+  }
+  // nothing pierces the triangle a, i, c (fingers and other pieces)
+  clear(a, i, c, h) {
+    const p = this.p, n = p.length, reach = 2.2 * h + 1e-9;
+    for (const f in this.pegs) { const g = this.pegs[f]; if (g.on && (planar(g, p[a], p[i]) < reach || planar(g, p[i], p[c]) < reach)) return false; }
+    return true;
+  }
+  // relax, open and stretch exist twice: relaxing() and so on give control back after every step (yield), so that a page can show the string moving.
+  *relaxing(steps = 3000, eps = 0.0015, o = {}) {
+    let still = 0, k = 0;
+    for (; k < steps; k++) { const b = this.step(o); if (k % 5 == 4) this.remesh(); still = b < eps ? still + 1 : 0; if (still > 20) break; yield; }
+    return k;
+  }
+  relax(...a) { return finish(this.relaxing(...a)); }
+  // Opens the meshes of a figure: the string gets `more` times its length and pushes itself apart.
+  open(...a) { return finish(this.opening(...a)); }
+  *opening(more = 1.06, bloom = 0.03, reach = 2, steps = 1500, stiff = 0.3) {
+    const L = this.length() * more; let k = 0;
+    // the same number of pieces everywhere
+    for (; k < steps; k++) { const b = this.step({ rest: L / this.p.length, bloom, reach, pull: stiff, flat: 0.05 }); if (k % 25 == 24) this.remesh(); if (b < 0.001 && k > 100) break; yield; }
+    return k;
+  }
+  // The figure as a flat net: crossings and finger holds in the order of the string. Every crossing goes to the average of its four neighbours.
+  net(o = {}) {
+    const t = this.table(), ev = [], cs = this.crossings();
+    cs.forEach((c, k) => { ev.push({ pos: this.pos({ i: c.i, s: c.s }), v: k }); ev.push({ pos: this.pos({ i: c.j, s: c.t }), v: k }); });
+    const xy = cs.map(c => [c.x, c.y]), fixed = cs.map(() => false);
+    for (const c of t.all) { const g = this.pegs[c.f], r = R + 0.06 + 0.10 * c.k, w = -inward(c.f), up = c.l.up ? 1 : -1; // the three points where a loop lies on its finger
+      [[0, -up * r, -0.55], [w * r, 0, 0], [0, up * r, 0.55]].forEach(q => { ev.push({ pos: ((c.pos + q[2]) % t.L + t.L) % t.L, v: xy.length }); xy.push([g.x + q[0], g.y + q[1]]); fixed.push(true); }); }
+    ev.sort((a, b) => a.pos - b.pos); const m = ev.length, nb = xy.map(() => []);
+    for (let k = 0; k < m; k++) { const a = ev[k].v, b = ev[(k + 1) % m].v; if (a == b) continue; nb[a].push([b, 1]); nb[b].push([a, 1]); }
+    for (let a = 0; a < xy.length; a++) for (const e of nb[a]) { const twin = nb[a].filter(x => x[0] == e[0]).length; if (twin > 1 && !fixed[a] && !fixed[e[0]]) { e[1] = o.clasp ?? 6; e[2] = true; } }
+    if (o.strong) for (const f in o.strong) for (const c of t.all) if (c.f == f) { const at = ev.findIndex(e => fixed[e.v] && Math.abs(((e.pos - c.pos) % t.L + t.L * 1.5) % t.L - t.L / 2) < 1e-6); for (const d of [1, -1]) { let k = at; while (fixed[ev[(k + d + m) % m].v]) k = (k + d + m) % m; const a = ev[k].v, b = ev[(k + d + m) % m].v; for (const [x, y] of [[a, b], [b, a]]) for (const e of nb[x]) if (e[0] == y) { e[1] = o.strong[f]; e[2] = true; } } }
+    // the strings along the edge of the figure are drawn straighter: those that lie outermost
+    if (o.frame) for (let k = 0; k < m; k++) { const a = ev[k], b = ev[(k + 1) % m], mid = ((a.pos + ((b.pos - a.pos + t.L) % t.L) / 2) % t.L), q = this.byPos(mid); if (this.outermost(q[0], q[1])) for (const [x, y] of [[a.v, b.v], [b.v, a.v]]) for (const e of nb[x]) if (e[0] == y) e[1] = Math.max(e[1], o.frame); }
+    const solve = () => { for (let r = 0; r < 3000; r++) { let big = 0; for (let a = 0; a < xy.length; a++) { if (fixed[a]) continue; let x = 0, y = 0, w = 0; for (const [b, k] of nb[a]) { x += k * xy[b][0]; y += k * xy[b][1]; w += k; } x /= w; y /= w; const d = Math.abs(x - xy[a][0]) + Math.abs(y - xy[a][1]); xy[a][0] += 1.4 * (x - xy[a][0]); xy[a][1] += 1.4 * (y - xy[a][1]); if (d > big) big = d; } if (big < 1e-5) break; } };
+    solve();
+    // long pieces pull harder and short ones less, until the meshes are of a similar size
+    for (let r = 0; r < (o.even ?? 12); r++) {
+      const len = (a, b) => Math.hypot(xy[a][0] - xy[b][0], xy[a][1] - xy[b][1]); let sum = 0, cnt = 0;
+      for (let a = 0; a < xy.length; a++) for (const e of nb[a]) if (!e[2] && !(fixed[a] && fixed[e[0]])) { sum += len(a, e[0]); cnt++; }
+      const mean = sum / cnt; for (let a = 0; a < xy.length; a++) for (const e of nb[a]) if (!e[2]) e[1] = Math.min(60, Math.max(0.05, e[1] * Math.pow(Math.max(0.1, len(a, e[0]) / mean), o.power ?? 0.5)));
+      solve();
+    }
+    // a target for every node
+    const q = []; let k = 0; for (let i = 0; i < this.p.length; i++) { const s = t.cum[i]; while (k < m && ev[k].pos <= s) k++; const a = ev[(k + m - 1) % m], b = ev[k % m], len = ((b.pos - a.pos) % t.L + t.L) % t.L || 1, u = (((s - a.pos) % t.L + t.L) % t.L) / len, A = xy[a.v], B = xy[b.v]; q.push([A[0] + u * (B[0] - A[0]), A[1] + u * (B[1] - A[1])]); }
+    return { q, xy, ev, cs };
+  }
+  byPos(s) { const c = this.table().cum; let i = 0; while (i < this.p.length - 1 && c[i + 1] <= s) i++; return mix(this.p[i], this.p[(i + 1) % this.p.length], (s - c[i]) / Math.max(1e-12, c[i + 1] - c[i])); }
+  // nothing lies above, or nothing lies below this point (seen on the page)
+  outermost(x, y) { let up = 0, down = 0; const p = this.p, n = p.length; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; if ((a[0] - x) * (b[0] - x) >= 0) continue; const Y = a[1] + (x - a[0]) / (b[0] - a[0]) * (b[1] - a[1]); if (Y > y + 1e-6) up++; if (Y < y - 1e-6) down++; } return !up || !down; }
+  stretch(o) { return finish(this.stretching(o)); }
+  *stretching(o = {}) {
+    let k = 0; const rounds = o.rounds ?? 3; let info;
+    for (let r = 0; r < rounds; r++) { info = this.net(o); this.q = info.q; for (let j = 0; j < 260; j++, k++) { const b = this.step({ pull: 0.15, to: 0.25, flat: 0.05, beta: 0.8, alpha: 0.3 }); if (k % 10 == 9) this.remesh(); if (b < 0.002) break; yield; } }
+    this.q = null; return k;
+  }
+  length() { let s = 0; const p = this.p, n = p.length; for (let i = 0; i < n; i++) s += dist(p[i], p[(i + 1) % n]); return s; }
+
+  /* ---- reading the string ---- */
+  // Loops on a finger, lowest first: where the string passes behind it. {i: piece, s: place on it, z}
+  loops(f) {
+    const g = this.pegs[f], out = [], p = this.p, n = p.length, dir = -inward(f);
+    if (!g.on) return out;
+    for (let i = 0; i < n; i++) {
+      const a = p[i], b = p[(i + 1) % n]; if ((a[1] - g.y) * (b[1] - g.y) >= 0 && !(a[1] == g.y && b[1] != g.y)) continue;
+      const s = (g.y - a[1]) / (b[1] - a[1]), x = a[0] + s * (b[0] - a[0]), r = (x - g.x) * dir;
+      if (r > 0 && r < 0.95) out.push({ i, s, z: a[2] + s * (b[2] - a[2]), up: b[1] > a[1] });
+    }
+    return out.sort((a, b) => a.z - b.z);
+  }
+  // Walk from place (i, s) in direction d (+1/-1); calls f(point, i, s, way) at every node; stops when it returns true.
+  walk(at, d, fn) {
+    const p = this.p, n = p.length; let i = at.i, s = at.s, way = 0, here = mix(p[i], p[(i + 1) % n], s);
+    for (let k = 0; k <= n; k++) {
+      const next = d > 0 ? (i + 1) % n : i, q = p[next], l = dist(here, q);
+      const r = fn(here, q, way, l, i); if (r !== undefined && r !== false) return r;
+      way += l; here = q; if (d > 0) i = next; else i = (i + n - 1) % n;
+    }
+    return null;
+  }
+  // The place `way` along the near (n) or far (f) string of loop k of a finger, counted from where it leaves the finger.
+  place(f, side, way = 1.0, k = 0) {
+    const ls = this.loops(f); if (!ls.length) throw Error('no loop on ' + f);
+    const l = ls[k < 0 ? ls.length + k : k]; if (!l) throw Error('no such loop on ' + f);
+    const e = this.ends(f, l), near = l.up ? e[1] : e[0], c = side == 'n' ? near : near === e[0] ? e[1] : e[0];
+    return this.along(l, c.d, c.w + way);
+  }
+  // The string that passes in front of a finger, across the palm (the lowest one, if there are several).
+  palmar(f) { const g = this.pegs[f], p = this.p, n = p.length, w = inward(f); let best = null; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; if ((a[1] - g.y) * (b[1] - g.y) > 0 || a[1] == b[1]) continue; const s = (g.y - a[1]) / (b[1] - a[1]), x = (a[0] + s * (b[0] - a[0]) - g.x) * w, z = a[2] + s * (b[2] - a[2]); if (x > 0 && x < 1 && (!best || z < best.z)) best = { i, s, z }; } if (!best) throw Error('no string in front of ' + f); return best; }
+  // A mark on the string, which stays with it: mark(name, place), marked(name).
+  mark(name, at) { const q = mix(this.p[at.i], this.p[(at.i + 1) % this.p.length], at.s); q.mark = name; for (const a of this.p) if (a.mark == name) delete a.mark; this.p.splice(at.i + 1, 0, q); this.v.splice(at.i + 1, 0, [0, 0, 0]); this.md = null; this._t = null; }
+  marked(name) { const i = this.p.findIndex(a => a.mark == name); if (i < 0) throw Error('no mark ' + name); return { i, s: 0 }; }
+  // The place between the lowest loops of two fingers that follow each other along the string, at the fraction v of the way.
+  between(f, g, v = 0.5) {
+    const t = this.table(), o = t.all.slice().sort((a, b) => a.pos - b.pos), n = o.length;
+    for (let i = 0; i < n; i++) { const a = o[i], b = o[(i + 1) % n], len = ((b.pos - a.pos) % t.L + t.L) % t.L, fits = (x, y) => x.f == f && y.f == g; if (!fits(a, b) && !fits(b, a)) continue; const w = fits(a, b) ? v : 1 - v; return this.along(a.l, 1, len * w); }
+    throw Error('no string from ' + f + ' to ' + g);
+  }
+  // The same string close to the finger, before any other string crosses it.
+  close(f, side, k = 0) {
+    const ls = this.loops(f), l = ls[k < 0 ? ls.length + k : k]; if (!l) throw Error('no such loop on ' + f);
+    const e = this.ends(f, l), near = l.up ? e[1] : e[0], d = (side == 'n' ? near : near === e[0] ? e[1] : e[0]).d, p = this.p, n = p.length;
+    let w1 = 9; this.walk(l, d, (a, b, w, len, i) => {
+      if (w > 3) return true; if (w + len < 0.5) return false; const cs = [];
+      for (let j = 0; j < n; j++) { if (j == i || (j + 1) % n == i || (i + 1) % n == j) continue; const c = cross(a, b, p[j], p[(j + 1) % n]); if (c && w + c.s * len > 0.45) cs.push(w + c.s * len); }
+      if (cs.length) { w1 = Math.min(...cs); return true; } return false; });
+    return this.along(l, d, Math.max(0.42, Math.min(w1 - 0.22, 1.3)));
+  }
+  along(at, d, way) {
+    const n = this.p.length;
+    return this.walk(at, d, (a, b, w, len, i) => {
+      if (w + len < way) return false;
+      const t = len ? (way - w) / len : 0, q = mix(a, b, t), A = this.p[i], B = this.p[(i + 1) % n], L = dist(A, B);
+      return { i, s: L ? dist(A, q) / L : 0 };
+    });
+  }
+  // The place of the string nearest to (x, y), seen from above.
+  at(x, y) { let best = 1e9, r = null; const p = this.p, n = p.length; for (let i = 0; i < n; i++) { const [d, s] = planar2(x, y, p[i], p[(i + 1) % n]); if (d < best) { best = d; r = { i, s, d }; } } return r; }
+  // All loops of all fingers with their places along the string, and which way out is the near string.
+  table() {
+    if (this._t && this._t.p === this.p) return this._t;
+    const p = this.p, n = p.length, cum = [0]; for (let i = 0; i < n; i++) cum.push(cum[i] + dist(p[i], p[(i + 1) % n]));
+    const t = { p, cum, L: cum[n], all: [] }; this._t = t;
+    for (const f in this.pegs) if (this.pegs[f].on) this.loops(f).forEach((l, k) => { const e = this.ends(f, l); if (e) t.all.push({ f, k, l, pos: this.pos(l), near: l.up ? -1 : 1, out: { 1: e[0].w, '-1': e[1].w } }); });
+    return t;
+  }
+  pos(at) { const c = this.table().cum; return c[at.i] + at.s * (c[at.i + 1] - c[at.i]); }
+  // where the two strings of a loop leave the neighbourhood of the finger
+  ends(f, l) { const g = this.pegs[f], e = [1, -1].map(d => { let out = null; this.walk(l, d, (a, b, w, len) => { if (Math.hypot(b[0] - g.x, b[1] - g.y) > 0.75) { out = { d, y: b[1], w: w + len }; return true; } }); return out; }); return e[0] && e[1] ? e : null; }
+  // Which finger strings a place belongs to: the next finger loop on either way, nearer one first. E.g. L2f, R5n.
+  names(at) {
+    const t = this.table(), s = this.pos(at), out = [];
+    for (const d of [1, -1]) {
+      let best = null; for (const c of t.all) { const w = ((d * (c.pos - s)) % t.L + t.L) % t.L; if (!best || w < best.way) best = { f: c.f, k: c.k, side: c.near == -d ? 'n' : 'f', way: w }; }
+      if (best) out.push(best);
+    }
+    return out.sort((a, b) => a.way - b.way);
+  }
+  len(i) { const p = this.p; return dist(p[i], p[(i + 1) % p.length]); }
+  // All crossings seen from above: {i, s, j, t, x, y, over: 1 if piece i is above}
+  crossings() {
+    const p = this.p, n = p.length, out = [];
+    for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
+      if (i == 0 && j == n - 1) continue;
+      const c = cross(p[i], p[(i + 1) % n], p[j], p[(j + 1) % n]); if (!c) continue;
+      const zi = p[i][2] + c.s * (p[(i + 1) % n][2] - p[i][2]), zj = p[j][2] + c.t * (p[(j + 1) % n][2] - p[j][2]);
+      out.push({ i, j, s: c.s, t: c.t, x: c.x, y: c.y, zi, zj, over: zi > zj });
+    }
+    return out;
+  }
+
+  /* ---- what fingers do ---- */
+  // A piece of string drawn along the line `line` (points in the plane), passing over or under what it crosses; z0 and z1 at the ends.
+  drape(line, z0, z1, rule, leave) {
+    const p = this.p, n = p.length, out = []; let T = 0; const seen = [], pts = [];
+    for (let k = 0; k + 1 < line.length; k++) {
+      const a = line[k], b = line[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), here = [];
+      pts.push({ T, x: a[0], y: a[1] });
+      for (let i = 0; i < n; i++) {
+        const c = cross([a[0], a[1]], [b[0], b[1]], p[i], p[(i + 1) % n]); if (!c) continue;
+        const at = { i, s: c.t }; if (leave && leave(at, T + c.s * l)) continue;
+        const z = p[i][2] + c.t * (p[(i + 1) % n][2] - p[i][2]), over = rule(at, T + c.s * l, c); here.push({ T: T + c.s * l, x: c.x, y: c.y, z: z + (over ? 1 : -1) * 0.6 * D, over, at });
+      }
+      here.sort((a, b) => a.T - b.T); seen.push(...here); pts.push(...here); T += l;
+    }
+    const e = line[line.length - 1]; pts.push({ T, x: e[0], y: e[1] });
+    pts[0].z = z0; pts[pts.length - 1].z = z1;
+    let last = 0; for (let k = 1; k < pts.length; k++) if (pts[k].z !== undefined) { for (let m = last + 1; m < k; m++) pts[m].z = pts[last].z + (pts[k].z - pts[last].z) * (pts[m].T - pts[last].T) / Math.max(1e-12, pts[k].T - pts[last].T); last = k; }
+    return { pts: pts.map(q => [q.x, q.y, q.z]), seen };
+  }
+  // Finger f fetches the string at place `at` and brings it home on its back.
+  //   rule(names, place): true = the finger passes over that string; via: points on the way (from the string to the finger); twist: half turns
+  hook(f, at, o = {}) {
+    const g = this.pegs[f], p = this.p, n = p.length, P = mix(p[at.i], p[(at.i + 1) % n], at.s), A = p[at.i], B = p[(at.i + 1) % n];
+    const tl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, t = [(B[0] - A[0]) / tl, (B[1] - A[1]) / tl];
+    const fx = g.on ? g.x : g.tx, fy = g.on ? g.y : g.ty, own = 0.62;
+    const line0 = [[P[0], P[1]], ...(o.via || []), [fx, fy]].map((q, k) => [q[0], q[1], k]); // third: which leg of the way starts here
+    // the way goes round the other fingers, on the side of the palm
+    for (let k = 0; k + 1 < line0.length && line0.length < 9; k++) for (const h in this.pegs) { const q = this.pegs[h]; if (h == f || !q.on) continue; if (planar2(q.x, q.y, line0[k], line0[k + 1])[0] < 0.5 && Math.hypot(q.x - line0[k][0], q.y - line0[k][1]) > 0.75) { line0.splice(k + 1, 0, [q.x + inward(h) * 0.9, q.y, line0[k][2]]); break; } }
+    // end the line at the finger's front; if it runs just through a crossing of other strings, go a little beside it
+    let line, u, nn, top, W = null, side;
+    for (const beside of [0, 0.12, -0.12, 0.25, -0.25, 0.4, -0.4]) {
+    line = line0.map(q => q.slice());
+    if (beside) { let k = 0; for (let i = 1; i + 1 < line.length; i++) if (Math.hypot(line[i + 1][0] - line[i][0], line[i + 1][1] - line[i][1]) > Math.hypot(line[k + 1][0] - line[k][0], line[k + 1][1] - line[k][1])) k = i; const a = line[k], b = line[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); line.splice(k + 1, 0, [(a[0] + b[0]) / 2 + beside * (b[1] - a[1]) / l, (a[1] + b[1]) / 2 - beside * (b[0] - a[0]) / l, a[2]]); }
+    const q = line[line.length - 2], ql = Math.hypot(q[0] - fx, q[1] - fy); u = [(q[0] - fx) / ql, (q[1] - fy) / ql]; nn = [-u[1], u[0]];
+    if (ql <= own) throw Error('string too near to ' + f); line[line.length - 1] = [fx + own * u[0], fy + own * u[1]];
+    top = P[2]; for (let i = 0; i < n; i++) if (planar({ x: fx, y: fy }, p[i], p[(i + 1) % n]) < 1.1) top = Math.max(top, p[i][2], p[(i + 1) % n][2]); top += D;
+    const legs = [0]; for (let i = 1; i < line.length; i++) legs.push(legs[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+    const rule = (a, T, c) => { const nm = this.names(a); if (nm.length && nm[0].f == f && nm[0].way < 1.2 && !o.own) return true; let leg = 0; while (leg < line.length - 2 && T > legs[leg + 1]) leg++; return o.rule ? !!o.rule(nm, a, line[leg][2], T) : false; };
+    // side of the first piece of the line: which end of the cut string goes to which side
+    const d0 = [line[1][0] - line[0][0], line[1][1] - line[0][1]]; side = Math.sign(-(d0[1]) * t[0] + d0[0] * t[1]) || 1; // + : B lies to the left of the line
+    for (const w of [0.10, 0.03, 0.008, 0.002]) {
+      const mk = sgn => offset(line, sgn * w / 2), l1 = mk(1), l2 = mk(-1);
+      const a1 = [P[0] + side * t[0] * w / 2, P[1] + side * t[1] * w / 2], a2 = [P[0] - side * t[0] * w / 2, P[1] - side * t[1] * w / 2];
+      l1[0] = a1; l2[0] = a2;
+      const leave = (a, T) => T < w * 3 && (a.i == at.i || Math.abs(a.i - at.i) <= 1 || Math.abs(a.i - at.i) == n - 1);
+      const s1 = this.drape(l1, P[2], top, rule, leave), s2 = this.drape(l2, P[2], top, rule, leave);
+      const same = s1.seen.length == s2.seen.length && s1.seen.every((c, k) => c.over == s2.seen[k].over && Math.min(Math.abs(c.at.i - s2.seen[k].at.i), n - Math.abs(c.at.i - s2.seen[k].at.i)) <= 2);
+      if (same) { W = { s1, s2, w }; break; }
+    }
+    if (W) break;
+    }
+    if (!W) throw Error('no clean way for ' + f);
+    // s1 is the left strand (seen along the line towards the finger). Round the finger with `twist` half turns.
+    const tw = o.twist || 0, r = R + 0.02, cap = [], pre1 = [], pre2 = [], m = Math.max(4, 6 * Math.abs(tw));
+    const E = line[line.length - 1];
+    for (let k = 0; k <= m; k++) { const s = k / m, ph = Math.PI * tw * s, c = [E[0] - u[0] * 0.16 * s, E[1] - u[1] * 0.16 * s], w = W.w / 2 + (0.1 - W.w / 2) * Math.sin(Math.PI * s / 2);
+      const L = [-nn[0], -nn[1]]; // left when looking towards the finger (direction -u)
+      pre1.push([c[0] + L[0] * w * Math.cos(ph), c[1] + L[1] * w * Math.cos(ph), top + w * Math.sin(ph)]); pre2.push([c[0] - L[0] * w * Math.cos(ph), c[1] - L[1] * w * Math.cos(ph), top - w * Math.sin(ph)]); }
+    const flip = Math.abs(tw) % 2 == 1; // after an odd number of half turns strand 1 is on the right
+    for (let k = 0; k <= 10; k++) { const th = Math.PI * (1 / 3 + (4 / 3) * k / 10), sg = flip ? 1 : -1; cap.push([fx + r * (Math.cos(th) * u[0] + sg * Math.sin(th) * nn[0]), fy + r * (Math.cos(th) * u[1] + sg * Math.sin(th) * nn[1]), top]); }
+    // order: strand 1 out, cap from its side, strand 2 back
+    let go = [...W.s1.pts, ...pre1.slice(1), ...cap, ...pre2.slice(1).reverse(), ...W.s2.pts.slice().reverse()];
+    if (side > 0) go.reverse(); // the string arrives at the end of the cut that is A's side
+    const res = []; for (let i = 0; i <= at.i; i++) res.push(twin(p[i])); res.push(...go); for (let i = at.i + 1; i < n; i++) res.push(twin(p[i]));
+    const info = { crossed: W.s1.seen.map(c => ({ over: c.over, T: c.T, x: c.x, y: c.y, own: (nm => !!nm.length && nm[0].f == f && nm[0].way < 1.2 && !o.own)(this.names(c.at)), names: this.names(c.at).map(x => x.f + x.side) })), line };
+    // how the string looks while the finger is on its way back, u = 0..1
+    const before = p.map(a => a.slice()), s1 = W.s1.pts, s2 = W.s2.pts, ai = at.i;
+    info.partial = v => { const c1 = cut(s1, v), c2 = cut(s2, v); let gg = [...c1, ...c2.reverse()]; if (side > 0) gg.reverse(); return [...before.slice(0, ai + 1), ...gg, ...before.slice(ai + 1)]; };
+    info.after = res; info.before = before; this.last = info;
+    this.p = res; this.v = res.map(() => [0, 0, 0]); this.md = null; g.on = true; g.x = fx; g.y = fy;
+    this.thin(); this.remesh(true);
+    return info;
+  }
+  // remove nodes that sit on top of each other
+  thin() { const q = [], w = [], n = this.p.length; for (let i = 0; i < n; i++) if (!q.length || dist(q[q.length - 1], this.p[i]) > 1e-7) { q.push(this.p[i]); w.push(this.v[i]); } this.p = q; this.v = w; }
+  // All loops of a finger slip off its tip.
+  drop(f) { this.pegs[f].on = false; this._t = null; }
+  // Afterwards the finger stands at its place again, behind all strings. False if a string is still behind it.
+  home(f) { const g = this.pegs[f]; if (g.on) return true; g.x = g.tx; g.y = g.ty; g.on = true; if (this.loops(f).length) { g.on = false; return false; } this._t = null; return true; }
+  // All fingers let go; two others go into the figure, one below its topmost string and one above its lowest, and will draw them apart (Jayne, p. 52).
+  lap(again) {
+    const p = this.p, n = p.length; let xs = p.map(a => a[0]), lo = Math.min(...xs), hi = Math.max(...xs), U = null, V = null;
+    for (let x = lo; x <= hi; x += 0.05) { const ys = []; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; if ((a[0] > x) != (b[0] > x)) ys.push(a[1] + (x - a[0]) / (b[0] - a[0]) * (b[1] - a[1])); } if (ys.length < 2) continue; ys.sort((a, b) => b - a);
+      const room = y => { let m = 9; for (let i = 0; i < n; i++) m = Math.min(m, planar({ x, y }, p[i], p[(i + 1) % n])); return m; }, mid = Math.abs(x - (lo + hi) / 2) * 0.15;
+      for (const d of [0.2, 0.35, 0.5]) { const u = ys[0] - d, v = ys[ys.length - 1] + d, ru = Math.min(room(u), 0.35) - mid, rv = Math.min(room(v), 0.35) - mid; if (u > ys[1] && (!U || ru > U.r)) U = { x, y: u, r: ru }; if (v < ys[ys.length - 2] && (!V || rv > V.r)) V = { x, y: v, r: rv }; } }
+    if (!again && (!U || !V || U.r < 0.1 || V.r < 0.1)) { this.open(1.08, 0.02, 1.8, 300, 0.3); return this.lap(true); } // the straight strings lie too close: loosen first
+    for (const f in this.pegs) this.pegs[f].on = false; this._t = null; const cx = (lo + hi) / 2;
+    this.pegs.U = { x: U.x, y: U.y, tx: cx, ty: 3.4, on: true }; this.pegs.V = { x: V.x, y: V.y, tx: cx, ty: -3.4, on: true };
+  }
+  // Loop k of a finger is lifted over the others and off the tip: outwards at its own height, up outside, over everything, down in front.
+  slip(f, k = 0) {
+    const g = this.pegs[f], ls = this.loops(f), l = ls[k < 0 ? ls.length + k : k], p = this.p, n = p.length, w = inward(f); if (!l) throw Error('no such loop');
+    const ends = [1, -1].map(d => this.walk(l, d, (a, b, way, len, i) => (b[0] - g.x) * w > -0.08 && { node: d > 0 ? (i + 1) % n : i }).node), [e2, e1] = ends, P1 = p[e1], P2 = p[e2];
+    let top = -1e9; for (let i = 0; i < n; i++) if (planar(g, p[i], p[(i + 1) % n]) < 1.4) top = Math.max(top, p[i][2], p[(i + 1) % n][2]); top += D;
+    const inside = new Set(); for (let i = e1; i != e2; i = (i + 1) % n) inside.add(i);
+    const zAt = c => p[c.i][2] + c.s * (p[(c.i + 1) % n][2] - p[c.i][2]), out = P => [g.x - w * 1.15, g.y + Math.sign(P[1] - g.y) * 0.45], O1 = out(P1), O2 = out(P2);
+    const leave = a => inside.has(a.i) || a.i == e2 || a.i == (e1 + n - 1) % n, low = z => a => zAt(a) < z;
+    const s1 = this.drape([[P1[0], P1[1]], O1], P1[2], top, low(l.z), leave), s3 = this.drape([O2, [P2[0], P2[1]]], top, P2[2], low(l.z), leave);
+    const s2 = this.drape([O1, [g.x + w * 0.75, g.y], O2], top, top, () => true, leave);
+    const res = []; for (let i = e2; ; i = (i + 1) % n) { res.push(twin(p[i])); if (i == e1) break; }
+    res.push(...s1.pts.slice(1, -1), ...s2.pts.map(q => [q[0], q[1], Math.max(q[2], top)]), ...s3.pts.slice(1, -1));
+    // how the loop looks while it is lifted over, u = 0..1
+    const old = []; for (let i = e1; ; i = (i + 1) % n) { old.push(twin(p[i])); if (i == e2) break; } const rest = []; for (let i = e2; ; i = (i + 1) % n) { rest.push(twin(p[i])); if (i == e1) break; }
+    const neu = [p[e1], ...res.slice(rest.length), p[e2]], along = (c, m) => { const L = [0]; for (let i = 1; i < c.length; i++) L.push(L[i - 1] + dist(c[i - 1], c[i])); const out = []; let j = 0; for (let i = 0; i <= m; i++) { const w = L[L.length - 1] * i / m; while (j < c.length - 2 && L[j + 1] < w) j++; out.push(mix(c[j], c[j + 1], L[j + 1] > L[j] ? (w - L[j]) / (L[j + 1] - L[j]) : 0)); } return out; }, A = along(old, 24), B = along(neu, 24);
+    this.last = { partial: v => [...rest, ...A.map((a, i) => { const q = mix(a, B[i], v); q[2] = Math.max(q[2], top); return q; }).slice(1, -1)] };
+    this.p = res; this.v = res.map(() => [0, 0, 0]); this.md = null; this.thin(); this.remesh(true);
+  }
+}
+
+/* ---- small geometry ---- */
+const finish = g => { let r; do r = g.next(); while (!r.done); return r.value; };
+const twin = a => { const b = a.slice(); if (a.mark) b.mark = a.mark; return b; };
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const mix = (a, b, s) => [a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1]), a[2] + s * (b[2] - a[2])];
+function away(q, a, b) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [q[0] - a[0], q[1] - a[1], q[2] - a[2]], uu = u[0] ** 2 + u[1] ** 2 + u[2] ** 2, s = uu ? Math.max(0, Math.min(1, (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / uu)) : 0; return Math.hypot(w[0] - s * u[0], w[1] - s * u[1], w[2] - s * u[2]); }
+function planar2(x, y, a, b) { const ux = b[0] - a[0], uy = b[1] - a[1], uu = ux * ux + uy * uy, s = uu ? Math.max(0, Math.min(1, ((x - a[0]) * ux + (y - a[1]) * uy) / uu)) : 0; return [Math.hypot(a[0] + s * ux - x, a[1] + s * uy - y), s]; }
+const planar = (g, a, b) => planar2(g.x, g.y, a, b)[0];
+function cross(a, b, c, d) {
+  const ux = b[0] - a[0], uy = b[1] - a[1], vx = d[0] - c[0], vy = d[1] - c[1], w = ux * vy - uy * vx; if (!w) return null;
+  const qx = c[0] - a[0], qy = c[1] - a[1], s = (qx * vy - qy * vx) / w, t = (qx * uy - qy * ux) / w;
+  return s >= 0 && s < 1 && t >= 0 && t < 1 ? { s, t, x: a[0] + s * ux, y: a[1] + s * uy } : null;
+}
+// shortest distance of two pieces: [distance, place on the first, place on the second]
+function near(a, b, c, d) {
+  const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], wx = a[0] - c[0], wy = a[1] - c[1], wz = a[2] - c[2];
+  const A = ux * ux + uy * uy + uz * uz, E = vx * vx + vy * vy + vz * vz, f = vx * wx + vy * wy + vz * wz, cc = ux * wx + uy * wy + uz * wz, B = ux * vx + uy * vy + uz * vz;
+  let s = 0, t = 0; const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  if (A < 1e-18 && E < 1e-18) { } else if (A < 1e-18) t = cl(f / E); else if (E < 1e-18) s = cl(-cc / A);
+  else { const den = A * E - B * B; s = den > 1e-14 * A * E ? cl((B * f - cc * E) / den) : 0; t = (B * s + f) / E; if (t < 0) { t = 0; s = cl(-cc / A); } else if (t > 1) { t = 1; s = cl((B - cc) / A); } }
+  return [Math.hypot(wx + s * ux - t * vx, wy + s * uy - t * vy, wz + s * uz - t * vz), s, t];
+}
+// a line moved sideways by w (to its left)
+function offset(line, w) {
+  const m = line.length, out = [];
+  for (let i = 0; i < m; i++) {
+    const dirs = []; if (i > 0) dirs.push([line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]]); if (i + 1 < m) dirs.push([line[i + 1][0] - line[i][0], line[i + 1][1] - line[i][1]]);
+    const ns = dirs.map(d => { const l = Math.hypot(...d) || 1; return [-d[1] / l, d[0] / l]; }); let x = 0, y = 0; ns.forEach(a => { x += a[0]; y += a[1]; }); const l = Math.hypot(x, y) || 1, k = ns.length == 2 ? 1 / Math.max(0.5, (x * ns[0][0] + y * ns[0][1]) / l) : 1;
+    out.push([line[i][0] + w * k * x / l, line[i][1] + w * k * y / l]);
+  }
+  return out;
+}
+// the first part (fraction v) of a chain of points
+function cut(pts, v) { let L = 0; for (let i = 1; i < pts.length; i++) L += dist(pts[i - 1], pts[i]); let want = v * L; const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const l = dist(pts[i - 1], pts[i]); if (want >= l) { out.push(pts[i]); want -= l; } else { out.push(mix(pts[i - 1], pts[i], l ? want / l : 0)); break; } } return out; }
+
+
+/* figures.js: the small language in which the movements are written down, and the figures.
+   Fingers: 1 thumb, 2 index, 3 middle, 4 ring, 5 little. A string: finger and side, 5n = near string of the little finger, 5f = far string;
+   with two loops on a finger 5n_ is the lower one, 5n^ the upper one.
+     1 takes 5f                   each thumb goes under everything in between, takes the far little finger string on its back and returns
+     1 takes 5n over 2n 2f        the same, but the thumb passes over the two index strings
+     L2 takes R...                one hand only
+     R2 takes Lp                  the right index takes the string that lies in front of the left index (Lp4: in front of the ring finger)
+     drop 1                       the loops of both thumbs slip off
+     slip 1                       the lower loop is lifted over the upper one and off the finger
+   Without L or R both hands do it. */
+function doStep(fig, line, o) { return finish(moves(fig, line, o)); }
+// The same as a generator: it stops after every small step, and says what a finger has just done: { hook: finger, info }, { slip: finger, info }, { drop: fingers }.
+function* moves(fig, line, o = {}) {
+  const held = line.match(/ held(\d+)$/), w = line.replace(/ held\d+$/, '').trim().split(/\s+/), log = [];
+  const hands = x => { const l = /^[LRT]/.test(x) ? [x] : ['L' + x, 'R' + x]; for (const f of l) if (!/^([LR][1-5]|T)$/.test(f)) throw Error(`there is no finger “${x}”`); return l; };
+  const number = (x, lo, hi) => { const v = Number(x); if (x === '' || x === undefined || !Number.isFinite(v)) throw Error(`“${x ?? ''}” is not a number`); return Math.min(hi, Math.max(lo, v)); };
+  const put = x => { const [f, a, b] = x.split(','), u = number(a, -7, 7), v = number(b, -6, 6); for (const h of hands(f)) { if (!fig.pegs[h]) throw Error('the teeth hold nothing'); fig.pegs[h].tx = h[0] == 'L' ? u : -u; fig.pegs[h].ty = v; } };
+  if (!fig.p.length && w[0] != 'loop' && w[0] != 'hang') throw Error('there is no string yet; begin with “loop”');
+  const settle = function* () { log.push(yield* fig.relaxing(held ? Math.min(1500, +held[1]) : o.steps || 1500)); };
+  if (w[0] == 'loop') { fig.set([[-5.3, 1.6, 0], [5.3, 1.6, 0], [5.3, 2.6, 0], [-5.3, 2.6, 0]]); yield* settle(); return log; }
+  if (w[0] == 'hang') { for (const f in fig.pegs) if (f[0] == 'R') { fig.pegs[f].on = false; } const g = fig.pegs.R2; g.on = true; g.x = g.tx = 2.5; g.y = g.ty = 3.6; fig.set([[2.9, 3.2, 0], [2.9, 4.0, 0], [-4.8, 3.2, 0], [-5.9, 2.6, 0], [-5.9, -2.6, 0], [-4.7, -3.3, 0], [-3.9, -2.6, 0]]); yield* settle(); return log; }
+  if (w[0] == 'catch') { // the string at the back of the hand comes through between two fingers, on the near side of the hanging string, is twisted and put on the finger
+    const f = w[1]; if (!/^L[2-5]$/.test(f)) throw Error('“catch” is for the fingers L2 to L5'); const g = fig.pegs[f], prev = fig.pegs[f[0] + (+f[1] - 1)], y = (g.y + prev.y) / 2, all = Y => { const out = []; fig.p.forEach((a, i) => { const c = fig.p[(i + 1) % fig.p.length]; if ((a[1] - Y) * (c[1] - Y) >= 0) return; const s = (Y - a[1]) / (c[1] - a[1]); out.push({ i, s, x: a[0] + s * (c[0] - a[0]), z: a[2] + s * (c[2] - a[2]) }); }); return out; };
+    const at = all(y).filter(q => q.x < g.x + 0.1).sort((a, b) => a.z - b.z)[0], px = Math.max(...all(g.y).map(q => q.x)); if (!at) throw Error('no string behind ' + f);
+    fig.hook(f, at, { own: 1, rule: (nm, a, leg) => leg > 0, via: [[px + 0.7, g.y - 0.2]], twist: Math.round(number(w[2], -8, 8)) }); yield { hook: f, info: fig.last }; yield* settle(); return log; }
+  if (w[0] == 'drop') { for (const x of w.slice(1)) for (const f of hands(x)) { fig.drop(f); yield { drop: f }; } yield* settle(); for (const x of w.slice(1)) for (const f of hands(x)) if (!fig.home(f)) log.push('something behind ' + f); yield* settle(); return log; }
+  if (w[0] == 'slip') { for (const x of w.slice(1)) for (const f of hands(x.replace(/[\^_]$/, ''))) { fig.slip(f, /\^$/.test(x) ? -1 : 0); yield { slip: f, info: fig.last }; } yield* settle(); return log; }
+  if (w[0] == 'spread') { for (const f in fig.pegs) if (!fig.loops(f).length && f != 'T') fig.pegs[f].on = false; for (const x of w.slice(1)) put(x); yield* settle(); return log; }
+  if (w[0] == 'mark') { for (const h of ['L', 'R']) { const m = (w[2] || '').match(/^([1-5])([nf])([\^_]?)$/); if (!m) throw Error('mark which string?'); fig.mark(w[1] + h, fig.place(h + m[1], m[2], 0.6, m[3] == '^' ? -1 : 0)); } return ['marked']; }
+  if (w[0] == 'open') { const lim = [[1, 1.4], [0, 0.08], [0.5, 4], [1, 1500], [0, 1]]; log.push(yield* fig.opening(...w.slice(1, 6).map((x, i) => number(x, ...lim[i])))); return log; }
+  if (w[0] == 'stretch') { const strong = {}; for (const x of w.slice(1)) if (x.includes('=')) for (const f of hands(x.split('=')[0])) strong[f] = number(x.split('=')[1], 0.05, 60); const lim = [[0, 60], [0.1, 60], [0, 40], [0, 1]], q = w.slice(1).filter(x => !x.includes('=')).slice(0, 4).map((x, i) => number(x, ...lim[i])); log.push(yield* fig.stretching({ frame: q[0] ?? 3, clasp: q[1] ?? 6, even: q[2] ?? 12, power: q[3] ?? 0.5, strong })); return log; }
+  if (w[0] == 'move') { for (const x of w.slice(1)) put(x); yield* settle(); return log; }
+  if (w[1] == 'takes') {
+    const over = w.indexOf('over') > 0 ? w.slice(w.indexOf('over') + 1).filter(x => !/^(twist|at|close|via|legs)/.test(x)) : [], num = (k, lo, hi) => { const x = w.slice(3).find(q => q.startsWith(k)); return x ? number(x.slice(k.length), lo, hi) : undefined; };
+    for (const x of over) if (!/^(\*|[1-5][nf][\^_]?)$/.test(x)) throw Error(`over which string: “${x}”?`); if (!w[2]) throw Error('takes which string?');
+    for (const f of hands(w[0])) {
+      if (f == 'T' && !fig.pegs.T) fig.pegs.T = { x: 0, y: -5.2, tx: 0, ty: -5.2, on: false };
+      const h = f[0], pm = w[2].match(/^([LR]?)p([1-5]?)$/), m = pm ? [0, pm[1], pm[2] || '2'] : w[2].match(/^([LR]?)([1-5])([nf])([\^_]?)$/); if (!m && !/^#\w+$|^[LR][1-5]-[LR][1-5]$/.test(w[2])) throw Error(`which string is “${w[2]}”?`); const g = m && (m[1] || h) + m[2], kk = m && m[4] == '^' ? -1 : 0, bt = w[2].split('-'), at = w[2][0] == '#' ? fig.marked(w[2].slice(1) + h) : bt[1] ? fig.between(bt[0], bt[1], num('at', 0, 1) ?? 0.5) : pm ? fig.palmar(g) : w.includes('close') ? fig.close(g, m[3], kk) : fig.place(g, m[3], num('at', 0.05, 9) ?? 0.6, kk);
+      const via = w.filter(x => x.startsWith('via')).map(x => x.slice(3).split(',')).map(([a, b]) => [number(a, -7, 7), number(b, -6, 6)]).map(([a, b]) => [h == 'L' ? a : -a, b]), legs = (w.find(x => x.startsWith('legs')) || 'legs').slice(4);
+      const rule = (nm, at, leg) => { if (legs[leg]) return legs[leg] == 'o'; const c = nm[0] && nm[0].f[0] == h ? nm[0] : nm[1] && nm[1].f[0] == h ? nm[1] : nm[0]; if (!c) return false; return over.some(x => x == '*' || x.replace(/[\^_]$/, '') == c.f[1] + c.side && (!/[\^_]$/.test(x) || (x.endsWith('_') ? c.k == 0 : c.k > 0))); };
+      const i = fig.hook(f, at, { rule, via, twist: (Math.round(num('twist', -12, 12) || 0)) * (h == 'L' ? 1 : -1) }); yield { hook: f, info: i }; log.push(f + ':' + i.crossed.map(c => (c.over ? 'over ' : 'under ') + c.names.join('/')).join(', '));
+    }
+    yield* settle(); return log;
+  }
+  throw Error('not understood: ' + line);
+}
+function openingA(fig) { for (const s of OPEN_A) doStep(fig, s); }
+const OPEN_A = ['loop', '1 takes 5n', 'R2 takes Lp', 'L2 takes Rp'];
+/* Each figure: name, page in Jayne, steps [[what the book says (shortened), [movements]], ...], and how it is held at the end. */
+const FIGURES = {
+  osage: { name: 'Osage Diamonds', also: "Jacob's Ladder", page: 24, leaf: 59, fig: 50, figPage: 27, figLeaf: 64,
+    from: "Shown to Jayne in St. Louis in September 1904 by Charles Michelle, an Osage from Pawhuska, Oklahoma. He had no name for it. Others call it Jacob’s Ladder, the Ladder or the Fence.", steps: [
+    ['Opening A.', OPEN_A],
+    ['Release the loops from the thumbs.', ['drop 1']],
+    ['Pass each thumb under all the strings and take up the far little finger string.', ['1 takes 5f']],
+    ['Pass each thumb over the near index string and take up the far index string.', ['1 takes 2f over 2n']],
+    ['Release the loops from the little fingers.', ['drop 5']],
+    ['Pass each little finger over the near index string and take up the far thumb string.', ['5 takes 1f_ over 2n']],
+    ['Release the loops from the thumbs.', ['drop 1']],
+    ['Pass each thumb over the index loop and take up the near little finger string.', ['1 takes 5n over 2n 2f']],
+    ['Pick up the near index string close to the index and put it over the thumb.', ['1 takes 2n close']],
+    ['Slip the lower near thumb string off the thumb.', ['slip 1']],
+    ['Insert each index from above into the small triangle,', ['2 takes 5n', 'slip 2']],
+    ['release the loop from the little fingers and turn the palms away from you.', ['drop 5']]],
+    end: ['spread 2,-5,1.9 1,-5,-1.9', 'open 1.05 0.03 2 1200 0.3', 'stretch 1 6 12 0.5'] },
+  ribs: { name: 'The Breastbone and Ribs', page: 308, leaf: 367, fig: 718, figPage: 314, figLeaf: 373,
+    from: 'Learned from Chief Zaroff, who came from Alaska. Its name there is Grut, the breastbone and ribs.', steps: [
+    ['Lace the string behind the thumb, the middle finger and the little finger.', ['loop', '1 takes 5n', '3 takes p']],
+    ['Each index takes up the string in front of the other index.', ['R2 takes Lp2', 'L2 takes Rp2']],
+    ['Each ring finger takes up the string in front of the other ring finger.', ['R4 takes Lp4', 'L4 takes Rp4']],
+    ['Put each thumb from below into the index loop. Draw the lower thumb loop over the upper one and off.', ['1 takes 2n close', 'slip 1']],
+    ['Pass each thumb over the index loop, take up the near middle finger string; draw the lower loop over it.', ['1 takes 3n over 2n 2f 1f', 'slip 1']],
+    ['The same with the near ring finger string.', ['1 takes 4n over 1f 2n 2f 3n 3f', 'slip 1']],
+    ['The same with the near little finger string.', ['1 takes 5n over 1f 2n 2f 3n 3f 4n 4f', 'slip 1']],
+    ['The same with the far little finger string.', ['1 takes 5f over 1f 2n 2f 3n 3f 4n 4f 5n', 'slip 1']],
+    ['Transfer the thumb loops to the little fingers.', ['5 takes 1n over 1f 2n 2f 3n 3f 4n 4f 5n 5f', 'drop 1']],
+    ['Pick up with the teeth the middle of the nearest straight string which runs from hand to hand, and draw it toward you.', ['T takes L2-R2', 'move 5,-3.4,3.2 4,-4.2,2.0 3,-4.6,0.7 2,-4.5,-0.8 1,-6,-2.5']]],
+    end: ['stretch 1 2 8 0.8 T=12 2=1 3=1 4=1 5=1'] },
+  spear: { name: 'A Fish-Spear', page: 32, leaf: 69, fig: 63, figPage: 33, figLeaf: 70,
+    from: 'From Murray Island in the Torres Straits, where it is called Baur, a fish-spear. The Salish of British Columbia make the same figure and call it Pitching a Tent.', steps: [
+    ['First Position.', ['loop', '1 takes 5n']],
+    ['The right index draws out the string on the left palm, twisting it several times.', ['R2 takes Lp2 twist6']],
+    ['The left index takes up the string on the right palm, between the strings of the right index loop, near the finger where it is not twisted.', ['L2 takes Rp2 over *']],
+    ['Release the loops from the right thumb and little finger.', ['drop R1 R5']]],
+    end: ['stretch 1 6 0 0.5 R2=0.2'] },
+  dogs: { name: "The Leashing of Lochiel's Dogs", also: "Crow's Feet", page: 116, leaf: 159, fig: 267, figPage: 120, figLeaf: 163,
+    from: 'Well known in Scotland, Ireland and England. The Cherokee make the same figure and call it Crow’s Feet.', steps: [
+    ['Opening A.', OPEN_A],
+    ['Put the near thumb string around the fingers, and then on the middle finger only.', ['3 takes 1n over 1f 2n 2f', 'drop 1']],
+    ['Transfer the index loops to the thumbs.', ['1 takes 2n', 'drop 2']],
+    ['Bend each little finger over the far middle finger string and take up the near little finger string.', ['5 takes 5n at1.2 via-3.6,0.0 legsuo']],
+    ['Draw the lower far little finger string over the tip of the little finger.', ['slip 5']],
+    ['Release the loops from the thumbs.', ['drop 1']]],
+    end: [] },
+  stars: { name: 'Many Stars', page: 48, leaf: 87, fig: 106, figPage: 52, figLeaf: 91,
+    from: 'Learned by Alfred Haddon in Chicago in 1901 from two old Navaho men, and shown to Jayne by him and by two Navaho girls.', steps: [
+    ['Opening A.', OPEN_A],
+    ['Pass each thumb over the far thumb string and both index strings, and pick up the near little finger string.', ['1 takes 5n over 1f 2n 2f']],
+    ['Bend each middle finger over the index strings, and take up the far thumb string.', ['3 takes 1f_ over 2n 2f 1f^']],
+    ['Release the loops from the thumbs.', ['drop 1']],
+    ['Pass each thumb over the near index string, but under the far index string and all the others; take up the far little finger string.', ['1 takes 5f over 2n']],
+    ['Release the loops from the little fingers.', ['drop 5']],
+    ['With the tips of thumb and index together draw the far middle finger string toward you, under the near middle finger string and over the others;', ['1 takes 3f over 1f 2n 2f']],
+    ['separate thumb and index, so that this loop passes around both, and let the middle finger go.', ['2 takes 1f^ close', 'drop 3']],
+    ['Lift the lower loop of the thumb over the upper loop and off.', ['spread 2,-5,1.9 1,-5,-1.9', 'mark a 1n_', 'slip 1 held40']],
+    ['The same with the lower loop of the index.', ['slip 2 held40']],
+    ['Pull down with each thumb the lower near string of the four that hang on the string between thumb and index; the loop slips off the thumb.', ['1 takes #a held60', 'slip 1 held200']]],
+    end: ['open 1.05 0.03 2 1200 0.3', 'stretch 1 6 12 0.5'] },
+  mouse: { name: 'The Mouse', page: 340, leaf: 403, fig: 776, figPage: 343, figLeaf: 406,
+    from: 'Jayne thought it the most widespread of all string figures. She saw it done by Batwa from Africa, by Negritos and Moros from the Philippines, and by Chippewa, Osage, Navaho and Apache.', trick: true, steps: [
+    ['Hang the loop over the left thumb: one string over the palm, one over the back of the hand. (The right hand holds the end.)', ['hang']],
+    ['Catch the string on the back of the hand and pull it through between thumb and index, on the near side of the hanging string. Give the loop one twist away from you and put it on the index.', ['catch L2 -2']],
+    ['In the same way a loop on the middle finger,', ['catch L3 -2']],
+    ['on the ring finger,', ['catch L4 -2']],
+    ['and on the little finger.', ['catch L5 -2']],
+    ['Take the loop off the thumb and pull at the string of the palm: the mouse escapes from the cat.', ['drop L1']]],
+    end: [] },
+};
+
+
+/* stage.js: draws the string and the ten fingers. The reader looks at the palms of two hands that point at each other; thumbs are below.
+   What passes behind a finger is hidden by it, as on the plates of the old books. */
+const BASE = { 1: [-8.1, -4.4], 2: [-8.4, -1.35], 3: [-8.6, -0.1], 4: [-8.4, 1.05], 5: [-8.1, 2.75] };
+function drawStage(ctx, o) { // o: {w, h, view: {cx, cy, k}, p, tips: {f: [x, y, shown]}, colours, pick, target, thin}
+  const { w: W, h: H, view, p, tips, col } = o, k = view.k, X = x => W / 2 + k * (x - view.cx), Y = y => H / 2 - k * (y - view.cy);
+  ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+  const n = p.length, w = (o.width || 0.15) * k, edge = Math.max(1.4, 0.035 * k), gap = Math.max(2.2, 0.085 * k);
+  if (n) {
+    const all = () => { ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = p[i % n], b = p[(i + 1) % n], x = X((a[0] + b[0]) / 2), y = Y((a[1] + b[1]) / 2); if (i) ctx.quadraticCurveTo(X(a[0]), Y(a[1]), x, y); else ctx.moveTo(x, y); } ctx.closePath(); };
+    ctx.lineCap = 'round'; all(); ctx.strokeStyle = col.edge; ctx.lineWidth = w + edge; ctx.stroke(); all(); ctx.strokeStyle = col.string; ctx.lineWidth = w; ctx.stroke();
+    // crossings from below upwards: the upper string once more, with a gap on both sides
+    const cs = Figure.prototype.crossings.call({ p }).sort((a, b) => Math.max(a.zi, a.zj) - Math.max(b.zi, b.zj)), pt = (i, s) => [p[i][0] + s * (p[(i + 1) % n][0] - p[i][0]), p[i][1] + s * (p[(i + 1) % n][1] - p[i][1])];
+    const bit = (i, s, len) => { const go = d => { const out = []; let j = i, here = pt(i, s), left = len; for (let m = 0; m < 60; m++) { const q = p[d > 0 ? (j + 1) % n : j], l = Math.hypot(q[0] - here[0], q[1] - here[1]); if (l >= left) { const u = l ? left / l : 0; out.push([here[0] + (q[0] - here[0]) * u, here[1] + (q[1] - here[1]) * u]); break; } out.push(q); left -= l; here = q; j = d > 0 ? (j + 1) % n : (j + n - 1) % n; } return out; }; return [...go(-1).reverse(), pt(i, s), ...go(1)]; };
+    const run = c => { ctx.beginPath(); ctx.moveTo(X(c[0][0]), Y(c[0][1])); for (let i = 1; i + 1 < c.length; i++) ctx.quadraticCurveTo(X(c[i][0]), Y(c[i][1]), X((c[i][0] + c[i + 1][0]) / 2), Y((c[i][1] + c[i + 1][1]) / 2)); const e = c[c.length - 1]; ctx.lineTo(X(e[0]), Y(e[1])); }, reach = (w / 2 + gap) / k;
+    ctx.lineCap = 'butt';
+    for (const c of cs) { const [i, s] = c.over ? [c.i, c.s] : [c.j, c.t]; run(bit(i, s, reach)); ctx.strokeStyle = col.stage; ctx.lineWidth = w + edge + 2 * gap; ctx.stroke(); run(bit(i, s, reach + 0.03)); ctx.strokeStyle = col.edge; ctx.lineWidth = w + edge; ctx.stroke(); run(bit(i, s, reach + 0.05)); ctx.strokeStyle = col.string; ctx.lineWidth = w; ctx.stroke(); }
+  }
+  // fingers: from the hand at the edge of the picture to the tip
+  ctx.lineCap = 'round';
+  for (const f of Object.keys(tips).sort((a, b) => tips[a][2] - tips[b][2])) { // folded fingers first, below the others
+    const [x, y, shown] = tips[f]; if (shown <= 0.01) continue;
+    const m = f[0] == 'L' ? 1 : -1, b = f == 'T' ? [x, y - 0.01] : f == 'U' ? [x, y + 6] : f == 'V' ? [x, y - 6] : [m * BASE[f[1]][0], BASE[f[1]][1]];
+    const thick = f[1] == '1' ? 0.58 : f[1] == '5' ? 0.46 : 0.52, a = [X(b[0]), Y(b[1])], e = [X(x), Y(y)], path = () => { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...e); };
+    path(); ctx.strokeStyle = o.pick == f ? col.now : shown < 0.5 && f.length > 1 ? col.line : col.ink; ctx.lineWidth = thick * k + (o.pick == f ? 5 : 2.4); ctx.stroke(); path(); ctx.strokeStyle = col.hand; ctx.lineWidth = thick * k; ctx.stroke();
+    if (f == 'T') { ctx.fillStyle = col.dim; ctx.font = `${Math.max(12, 0.42 * k)}px ${o.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('teeth', X(x + 0.55), Y(y)); }
+  }
+  if (o.target) { ctx.beginPath(); ctx.arc(X(o.target[0]), Y(o.target[1]), Math.max(8, 0.3 * k), 0, 7); ctx.strokeStyle = col.now; ctx.lineWidth = 3; ctx.stroke(); }
+}
+
+const ENDS={"osage":[[4.41,-1.89,-0.04],[4.16,-1.69,-0.07],[3.93,-1.49,-0.11],[3.79,-1.24,-0.08],[3.69,-0.97,-0.06],[3.6,-0.71,-0.06],[3.49,-0.45,-0.08],[3.35,-0.22,-0.07],[3.34,-0.08,0.07],[3.47,0.02,0.12],[3.55,0.12,0.01],[3.47,0.24,-0.12],[3.21,0.43,-0.11],[2.95,0.66,-0.1],[2.7,0.88,-0.11],[2.47,1.03,-0.13],[2.26,1.06,-0.07],[2.06,1.06,-0.03],[1.86,1.04,0],[1.65,1.02,0.02],[1.43,1,0.05],[1.21,0.95,0.1],[1.01,0.86,0.07],[0.81,0.85,-0.07],[0.56,0.92,-0.1],[0.3,0.95,-0.07],[0.03,0.95,-0.05],[-0.23,0.95,-0.05],[-0.48,0.93,-0.07],[-0.72,0.88,-0.09],[-0.91,0.82,0.01],[-1.09,0.9,0.12],[-1.3,0.97,0.08],[-1.51,1.01,0.03],[-1.73,1.03,0],[-1.95,1.05,-0.03],[-2.19,1.05,-0.06],[-2.44,1.02,-0.12],[-2.7,0.86,-0.11],[-2.96,0.65,-0.1],[-3.21,0.44,-0.11],[-3.47,0.26,-0.13],[-3.56,0.15,0],[-3.48,0.04,0.12],[-3.35,-0.06,0.09],[-3.34,-0.18,-0.06],[-3.47,-0.38,-0.09],[-3.57,-0.64,-0.07],[-3.67,-0.92,-0.06],[-3.77,-1.19,-0.07],[-3.88,-1.45,-0.11],[-4.06,-1.63,-0.08],[-4.27,-1.78,-0.05],[-4.48,-1.94,-0.03],[-4.68,-2.09,-0.01],[-4.9,-2.23,-0.01],[-5.12,-2.23,0],[-5.3,-2.07,0],[-5.35,-1.84,0],[-5.22,-1.63,0.01],[-4.97,-1.52,0.01],[-4.69,-1.5,0.02],[-4.41,-1.49,0.04],[-4.15,-1.48,0.07],[-3.88,-1.47,0.1],[-3.64,-1.42,0.06],[-3.39,-1.36,0.02],[-3.16,-1.29,0],[-2.93,-1.22,-0.01],[-2.72,-1.15,-0.04],[-2.53,-1.05,-0.07],[-2.37,-0.84,-0.04],[-2.22,-0.57,0.01],[-2.09,-0.24,0.08],[-1.96,0.07,0.09],[-1.79,0.1,-0.08],[-1.64,-0.17,-0.14],[-1.45,-0.49,-0.11],[-1.23,-0.79,-0.12],[-1.02,-1,-0.11],[-0.82,-1.03,0.03],[-0.63,-0.88,0.1],[-0.45,-0.62,0.04],[-0.26,-0.35,-0.01],[-0.05,-0.07,-0.06],[0.15,0.21,-0.04],[0.36,0.49,0.02],[0.57,0.76,0.09],[0.74,0.97,0.1],[0.92,1.05,-0.02],[1.1,0.95,-0.12],[1.3,0.7,-0.05],[1.51,0.4,0.02],[1.7,0.07,0.11],[1.83,-0.12,0.03],[1.98,-0.03,-0.14],[2.12,0.32,-0.08],[2.26,0.63,-0.01],[2.41,0.88,0.06],[2.6,1.08,0.07],[2.86,1.19,0.03],[3.14,1.28,0.01],[3.43,1.37,-0.02],[3.69,1.44,-0.06],[3.93,1.47,-0.1],[4.16,1.49,-0.06],[4.38,1.49,-0.04],[4.59,1.5,-0.02],[4.8,1.51,-0.01],[5.01,1.53,-0.01],[5.2,1.63,0],[5.33,1.81,0],[5.33,2.01,0],[5.19,2.18,0],[4.99,2.26,0.01],[4.79,2.17,0.01],[4.58,2.01,0.02],[4.36,1.85,0.03],[4.15,1.7,0.06],[3.97,1.54,0.1],[3.83,1.35,0.1],[3.72,1.07,0.07],[3.61,0.75,0.07],[3.49,0.43,0.08],[3.35,0.2,0.07],[3.35,0.06,-0.07],[3.48,-0.04,-0.11],[3.55,-0.15,0.01],[3.44,-0.27,0.13],[3.16,-0.47,0.1],[2.88,-0.71,0.1],[2.59,-0.93,0.13],[2.31,-1.03,0.11],[2.04,-1.04,0.07],[1.77,-1.03,0.05],[1.51,-1,0.06],[1.24,-0.95,0.08],[0.98,-0.85,0.06],[0.74,-0.85,-0.07],[0.44,-0.93,-0.07],[0.13,-0.95,-0.06],[-0.17,-0.95,-0.06],[-0.45,-0.93,-0.09],[-0.71,-0.87,-0.12],[-0.91,-0.82,0.01],[-1.09,-0.91,0.09],[-1.29,-0.97,0.06],[-1.49,-1.01,0.04],[-1.7,-1.03,0.04],[-1.94,-1.04,0.05],[-2.19,-1.05,0.08],[-2.46,-1.02,0.13],[-2.73,-0.84,0.11],[-3,-0.61,0.1],[-3.26,-0.39,0.12],[-3.5,-0.22,0.11],[-3.54,-0.09,-0.04],[-3.42,0.02,-0.11],[-3.33,0.14,0],[-3.42,0.33,0.09],[-3.56,0.62,0.06],[-3.67,0.93,0.06],[-3.78,1.22,0.08],[-3.92,1.48,0.11],[-4.15,1.69,0.07],[-4.4,1.87,0.04],[-4.63,2.05,0.02],[-4.83,2.19,0.01],[-5.02,2.25,0.01],[-5.2,2.17,0],[-5.33,2,0],[-5.33,1.79,0],[-5.17,1.6,-0.01],[-4.92,1.52,-0.01],[-4.64,1.5,-0.03],[-4.37,1.49,-0.05],[-4.1,1.48,-0.08],[-3.85,1.47,-0.09],[-3.62,1.42,-0.05],[-3.38,1.36,-0.02],[-3.16,1.29,0],[-2.94,1.23,0.02],[-2.74,1.16,0.04],[-2.56,1.06,0.08],[-2.4,0.88,0.06],[-2.25,0.62,-0.01],[-2.1,0.3,-0.08],[-1.97,-0.02,-0.14],[-1.84,-0.13,0.01],[-1.72,0.03,0.12],[-1.57,0.33,0.04],[-1.37,0.61,-0.02],[-1.17,0.87,-0.1],[-0.98,1.03,-0.05],[-0.77,1,0.1],[-0.57,0.77,0.12],[-0.35,0.47,0.11],[-0.13,0.17,0.13],[0.1,-0.13,0.14],[0.31,-0.42,0.11],[0.51,-0.7,0.11],[0.69,-0.94,0.12],[0.86,-1.05,0.01],[1.03,-0.98,-0.12],[1.22,-0.79,-0.13],[1.43,-0.52,-0.11],[1.63,-0.19,-0.14],[1.8,0.1,-0.09],[1.97,0.06,0.09],[2.11,-0.29,0.07],[2.27,-0.64,0],[2.46,-0.93,-0.07],[2.68,-1.11,-0.05],[2.92,-1.21,-0.02],[3.19,-1.3,0.01],[3.47,-1.38,0.04],[3.76,-1.44,0.08],[4.06,-1.48,0.09],[4.35,-1.49,0.05],[4.62,-1.5,0.03],[4.86,-1.52,0.02],[5.09,-1.57,0.01],[5.28,-1.7,0],[5.36,-1.91,0],[5.26,-2.12,0],[5.07,-2.24,-0.01],[4.87,-2.22,-0.01],[4.65,-2.07,-0.02]],"ribs":[[1.73,3.59,-0.07],[2.06,3.56,-0.1],[2.34,3.52,-0.06],[2.45,3.32,0.05],[2.35,3.09,0.07],[2.18,2.86,0.03],[2.02,2.56,-0.03],[2,2.29,-0.11],[2.07,2.15,-0.13],[2.27,2.2,-0.09],[2.49,2.31,-0.07],[2.69,2.41,-0.07],[2.92,2.54,-0.09],[3.16,2.68,-0.14],[3.41,2.82,-0.13],[3.65,2.97,-0.17],[3.76,3.2,-0.13],[3.7,3.39,-0.1],[3.37,3.56,-0.09],[3.08,3.48,-0.08],[2.82,3.4,-0.09],[2.58,3.31,-0.12],[2.38,3.22,-0.14],[2.15,3.14,-0.04],[1.96,2.99,0.08],[2.05,2.74,0.19],[2.27,2.56,0.16],[2.49,2.5,0.12],[2.78,2.5,0.12],[3.16,2.64,0.16],[3.42,2.8,0.15],[3.65,2.96,0.17],[3.76,3.16,0.13],[3.72,3.35,0.1],[3.42,3.61,0.1],[3.12,3.65,0.08],[2.85,3.64,0.09],[2.62,3.63,0.14],[2.33,3.6,0.19],[2.03,3.56,0.18],[1.73,3.49,0.11],[1.43,3.41,0.03],[1.13,3.4,-0.06],[0.81,3.42,-0.1],[0.44,3.41,-0.08],[0.21,3.41,-0.06],[0,3.41,-0.05],[-0.25,3.41,-0.06],[-0.51,3.42,-0.08],[-0.87,3.43,-0.1],[-1.24,3.4,-0.06],[-1.58,3.42,0.05],[-1.91,3.51,0.11],[-2.22,3.58,0.13],[-2.51,3.62,0.09],[-2.77,3.64,0.06],[-3.01,3.65,0.06],[-3.24,3.66,0.07],[-3.45,3.61,0.1],[-3.73,3.33,0.11],[-3.74,3.1,0.12],[-3.55,2.87,0.12],[-3.3,2.73,0.1],[-3.04,2.6,0.11],[-2.7,2.51,0.11],[-2.45,2.51,0.11],[-2.27,2.55,0.14],[-2.05,2.67,0.2],[-1.89,2.9,0.11],[-1.96,3.04,0.03],[-2.13,3.13,-0.03],[-2.35,3.22,-0.1],[-2.57,3.29,-0.12],[-2.81,3.38,-0.08],[-3.08,3.48,-0.07],[-3.28,3.53,-0.08],[-3.5,3.54,-0.1],[-3.74,3.32,-0.1],[-3.75,3.12,-0.11],[-3.6,2.92,-0.1],[-3.37,2.81,-0.09],[-3.15,2.68,-0.09],[-2.91,2.54,-0.09],[-2.66,2.42,-0.08],[-2.44,2.31,-0.08],[-2.21,2.21,-0.11],[-2.05,2.23,-0.12],[-2.01,2.5,-0.05],[-2.14,2.82,0.03],[-2.32,3.04,0.06],[-2.45,3.21,0.09],[-2.49,3.37,0.06],[-2.35,3.46,-0.03],[-2.13,3.55,-0.08],[-1.82,3.59,-0.08],[-1.48,3.61,-0.01],[-1.16,3.55,0.08],[-0.84,3.45,0.11],[-0.56,3.33,0.1],[-0.58,3.16,0.08],[-0.7,2.95,0.09],[-0.8,2.73,0.12],[-0.81,2.44,0.12],[-0.73,2.11,0.09],[-0.58,1.82,0.05],[-0.3,1.63,-0.05],[-0.01,1.54,-0.07],[0.23,1.53,-0.06],[0.45,1.54,-0.07],[0.66,1.55,-0.09],[0.89,1.56,-0.07],[1.11,1.57,-0.07],[1.35,1.6,-0.09],[1.65,1.67,-0.08],[1.93,1.75,-0.05],[2.19,1.82,-0.03],[2.44,1.9,-0.02],[2.69,1.97,-0.01],[2.96,2.05,0],[3.27,2.13,0],[3.63,2.23,0],[3.99,2.33,0],[4.29,2.33,0],[4.5,2.17,0],[4.55,1.95,0],[4.42,1.74,0],[4.16,1.59,0],[3.88,1.46,0],[3.57,1.32,0],[3.24,1.18,-0.01],[2.91,1.03,-0.01],[2.58,0.89,-0.02],[2.26,0.75,-0.04],[1.95,0.63,-0.07],[1.66,0.56,-0.08],[1.46,0.66,0.07],[1.41,0.94,0.11],[1.39,1.18,0.08],[1.38,1.4,0.08],[1.43,1.59,0.11],[1.61,1.76,0.1],[1.82,1.94,0.08],[2.01,2.13,0.09],[2.18,2.37,0.03],[2.24,2.64,-0.14],[2.13,2.87,-0.18],[1.88,2.97,-0.11],[1.6,2.97,-0.07],[1.34,2.91,-0.07],[1.09,2.84,-0.08],[0.82,2.75,-0.08],[0.62,2.58,0.06],[0.58,2.29,0.11],[0.59,1.95,0.09],[0.63,1.6,0.11],[0.68,1.3,0.1],[0.72,0.99,0.1],[0.74,0.64,0.13],[0.65,0.21,0.08],[0.38,-0.06,-0.01],[0.03,-0.18,-0.08],[-0.26,-0.22,-0.09],[-0.51,-0.22,-0.12],[-0.73,-0.22,-0.09],[-0.98,-0.21,-0.07],[-1.18,-0.19,-0.07],[-1.4,-0.14,-0.09],[-1.7,-0.04,-0.05],[-2.04,0.09,-0.03],[-2.41,0.23,-0.02],[-2.78,0.38,-0.01],[-3.15,0.53,-0.01],[-3.52,0.67,0],[-3.89,0.82,0],[-4.23,0.95,0],[-4.55,1.05,0],[-4.8,0.98,0],[-4.94,0.77,0],[-4.91,0.54,0],[-4.71,0.36,0],[-4.44,0.2,0],[-4.15,0.02,0],[-3.85,-0.17,0],[-3.54,-0.36,0],[-3.22,-0.56,-0.01],[-2.91,-0.75,-0.01],[-2.59,-0.95,-0.02],[-2.28,-1.13,-0.04],[-1.97,-1.28,-0.07],[-1.63,-1.34,-0.09],[-1.39,-1.14,0.07],[-1.35,-0.82,0.11],[-1.35,-0.56,0.09],[-1.36,-0.3,0.11],[-1.42,-0.01,0.11],[-1.5,0.29,0.1],[-1.56,0.62,0.11],[-1.43,0.84,-0.03],[-1.16,0.9,-0.12],[-0.91,0.9,-0.09],[-0.68,0.88,-0.1],[-0.43,0.81,-0.07],[-0.34,0.59,0.08],[-0.43,0.27,0.09],[-0.52,-0.04,0.09],[-0.52,-0.33,0.07],[-0.42,-0.6,0],[-0.28,-0.89,-0.08],[-0.1,-1.17,-0.03],[0.06,-1.45,0.07],[0.18,-1.7,0.08],[0.26,-1.94,0.09],[0.33,-2.18,0.13],[0.41,-2.37,0.11],[0.49,-2.54,0.03],[0.57,-2.7,-0.04],[0.65,-2.84,-0.13],[0.8,-2.95,-0.15],[1.09,-2.96,-0.1],[1.34,-2.83,-0.06],[1.58,-2.67,-0.03],[1.82,-2.49,-0.02],[2.06,-2.3,-0.01],[2.3,-2.11,-0.01],[2.54,-1.93,0],[2.78,-1.74,0],[3.02,-1.55,0],[3.26,-1.36,0],[3.5,-1.18,0],[3.74,-0.99,0],[3.98,-0.8,0],[4.2,-0.6,0],[4.43,-0.45,0],[4.66,-0.5,0],[4.83,-0.68,0],[4.83,-0.91,0],[4.67,-1.1,0],[4.42,-1.25,0],[4.18,-1.41,0],[3.93,-1.57,0],[3.68,-1.74,0],[3.42,-1.9,0],[3.17,-2.07,0],[2.92,-2.23,0],[2.67,-2.39,0],[2.41,-2.56,0],[2.16,-2.72,0],[1.91,-2.89,0.01],[1.66,-3.05,0.01],[1.4,-3.22,0.03],[1.16,-3.38,0.05],[0.93,-3.52,0.08],[0.76,-3.6,0.13],[0.69,-3.52,0.12],[0.69,-3.28,0.09],[0.75,-2.96,0.07],[0.89,-2.61,-0.05],[1.06,-2.28,-0.04],[1.18,-2.02,0.01],[1.27,-1.76,0.06],[1.35,-1.45,0.1],[1.27,-1.08,-0.05],[1.04,-0.9,-0.11],[0.83,-0.86,-0.08],[0.56,-0.85,-0.08],[0.31,-0.85,-0.09],[0.05,-0.87,0.01],[-0.2,-0.91,0.12],[-0.39,-1.02,0.12],[-0.56,-1.18,0.11],[-0.72,-1.38,0.13],[-0.83,-1.65,0.12],[-0.91,-1.96,0.1],[-0.98,-2.18,0.09],[-1.04,-2.35,0.07],[-1.1,-2.51,0.07],[-1.13,-2.71,0.1],[-1.11,-2.97,0.11],[-1.06,-3.3,0.1],[-1.03,-3.55,0.04],[-0.95,-3.77,-0.06],[-0.82,-3.97,-0.09],[-0.72,-4.18,-0.1],[-0.63,-4.41,-0.08],[-0.55,-4.63,-0.05],[-0.45,-4.83,-0.03],[-0.37,-5.03,-0.02],[-0.34,-5.22,-0.01],[-0.25,-5.43,0],[-0.02,-5.56,0],[0.2,-5.48,0],[0.33,-5.3,0],[0.34,-5.12,0],[0.23,-4.94,0],[0.14,-4.72,0],[0.19,-4.52,-0.01],[0.28,-4.34,-0.01],[0.38,-4.16,-0.02],[0.49,-3.97,-0.04],[0.63,-3.74,-0.07],[0.79,-3.45,-0.07],[0.94,-3.12,0.05],[0.99,-2.7,0.14],[0.89,-2.44,0.14],[0.71,-2.35,0.03],[0.51,-2.29,-0.06],[0.3,-2.22,-0.08],[0.06,-2.1,-0.01],[-0.17,-1.96,0.04],[-0.4,-1.77,0.03],[-0.64,-1.54,-0.05],[-0.86,-1.34,-0.08],[-1.05,-1.18,-0.08],[-1.23,-1.06,-0.1],[-1.45,-0.98,-0.1],[-1.65,-1.12,0.06],[-1.72,-1.41,0.13],[-1.69,-1.67,0.09],[-1.63,-1.89,0.09],[-1.56,-2.11,0.09],[-1.44,-2.34,0.03],[-1.31,-2.57,-0.03],[-1.21,-2.78,-0.08],[-1.08,-3.08,-0.09],[-0.95,-3.32,-0.08],[-0.82,-3.54,0],[-0.77,-3.81,0.08],[-0.74,-4.1,0.1],[-0.72,-4.39,0.1],[-0.93,-4.29,0.05],[-1.16,-4.12,0.03],[-1.42,-3.9,0.02],[-1.67,-3.68,0.01],[-1.91,-3.47,0.01],[-2.13,-3.28,0],[-2.35,-3.08,0],[-2.57,-2.89,0],[-2.79,-2.7,0],[-3,-2.51,0],[-3.22,-2.33,0],[-3.43,-2.14,0],[-3.65,-1.95,0],[-3.86,-1.76,0],[-4.07,-1.58,0],[-4.28,-1.39,0],[-4.49,-1.22,0],[-4.71,-1.07,0],[-4.84,-0.88,0],[-4.82,-0.67,0],[-4.66,-0.49,0],[-4.43,-0.46,0],[-4.16,-0.6,0],[-3.86,-0.78,0],[-3.55,-0.96,0],[-3.24,-1.15,-0.01],[-2.92,-1.34,-0.01],[-2.6,-1.53,-0.02],[-2.28,-1.71,-0.03],[-1.97,-1.89,-0.06],[-1.66,-2.03,-0.1],[-1.36,-2.09,-0.1],[-1.08,-2.08,-0.1],[-0.85,-2.05,-0.1],[-0.64,-2.01,-0.1],[-0.44,-1.96,-0.13],[-0.25,-1.87,-0.16],[-0.05,-1.7,-0.12],[0.14,-1.5,-0.12],[0.24,-1.29,-0.04],[0.31,-1.08,0.04],[0.35,-0.88,0.12],[0.3,-0.66,0.1],[0.21,-0.42,0.11],[0.16,-0.13,0.15],[0.26,0.22,0.09],[0.46,0.49,0.01],[0.7,0.67,-0.07],[0.93,0.74,-0.07],[1.14,0.77,-0.08],[1.34,0.79,-0.11],[1.55,0.81,-0.09],[1.7,0.73,0.08],[1.73,0.52,0.13],[1.63,0.26,0.1],[1.5,-0.01,0.11],[1.38,-0.26,0.1],[1.27,-0.49,0.09],[1.17,-0.76,0.12],[1.09,-1.13,0.08],[1.21,-1.46,-0.09],[1.49,-1.51,-0.1],[1.74,-1.42,-0.06],[2,-1.28,-0.03],[2.28,-1.12,-0.02],[2.53,-0.96,-0.01],[2.77,-0.82,-0.01],[2.99,-0.68,0],[3.22,-0.54,0],[3.46,-0.4,0],[3.71,-0.24,0],[3.98,-0.08,0],[4.24,0.08,0],[4.49,0.23,0],[4.73,0.38,0],[4.91,0.55,0],[4.94,0.78,0],[4.8,0.98,0],[4.55,1.05,0],[4.23,0.95,0],[3.87,0.81,0],[3.5,0.67,0],[3.12,0.52,-0.01],[2.74,0.36,-0.01],[2.36,0.22,-0.02],[2.01,0.08,-0.03],[1.7,-0.03,-0.06],[1.44,-0.1,-0.09],[1.19,-0.09,-0.08],[0.92,-0.03,-0.09],[0.64,0.09,-0.14],[0.29,0.33,-0.14],[0.03,0.41,-0.1],[-0.19,0.46,-0.1],[-0.43,0.5,-0.11],[-0.57,0.63,0.02],[-0.54,0.84,0.12],[-0.42,1.06,0.09],[-0.28,1.28,0.1],[-0.18,1.54,0.14],[-0.21,1.89,0.11],[-0.35,2.25,0.06],[-0.6,2.49,-0.03],[-0.86,2.67,-0.08],[-1.09,2.77,-0.06],[-1.3,2.84,-0.05],[-1.53,2.9,-0.07],[-1.82,2.92,-0.11],[-2.13,2.81,-0.18],[-2.24,2.57,-0.11],[-2.16,2.31,0.07],[-1.98,2.08,0.09],[-1.77,1.89,0.1],[-1.54,1.68,0.11],[-1.39,1.44,0.09],[-1.31,1.21,0.09],[-1.25,0.98,0.13],[-1.26,0.73,0.07],[-1.46,0.57,-0.09],[-1.78,0.62,-0.08],[-2.09,0.73,-0.04],[-2.41,0.86,-0.02],[-2.73,0.99,-0.01],[-3.05,1.12,-0.01],[-3.37,1.25,0],[-3.67,1.38,0],[-3.97,1.51,0],[-4.23,1.63,0],[-4.46,1.78,0],[-4.56,1.99,0],[-4.47,2.21,0],[-4.26,2.34,0],[-3.97,2.32,0],[-3.62,2.24,-0.01],[-3.24,2.14,-0.01],[-2.84,2.03,-0.02],[-2.44,1.92,-0.03],[-2.04,1.82,-0.05],[-1.67,1.73,-0.09],[-1.37,1.7,-0.08],[-1.15,1.72,-0.07],[-0.95,1.77,-0.08],[-0.75,1.85,-0.12],[-0.48,2.03,-0.13],[-0.19,2.22,-0.11],[0.05,2.29,-0.08],[0.26,2.34,-0.08],[0.46,2.37,-0.1],[0.67,2.42,-0.11],[0.86,2.54,0.03],[0.92,2.76,0.12],[0.78,2.99,0.09],[0.63,3.2,0.08],[0.57,3.36,0.1],[0.79,3.45,0.1],[1.08,3.54,0.08],[1.4,3.61,0]],"spear":[[-5.16,2.09,0],[-5.08,1.91,0],[-4.92,1.77,0],[-4.72,1.63,0],[-4.51,1.46,0],[-4.29,1.28,-0.01],[-4.07,1.11,-0.01],[-3.87,0.95,-0.02],[-3.67,0.78,-0.04],[-3.5,0.59,-0.07],[-3.32,0.43,-0.08],[-3.11,0.48,-0.07],[-2.99,0.39,-0.15],[-2.94,0.21,-0.01],[-2.9,0.28,0.25],[-2.79,0.51,0.24],[-2.73,0.54,-0.03],[-2.69,0.32,-0.15],[-2.56,0.19,0.01],[-2.28,0.3,0.09],[-2,0.38,0.07],[-1.71,0.44,0.08],[-1.42,0.48,0.12],[-1.15,0.5,0.09],[-0.9,0.48,0.05],[-0.68,0.45,0.03],[-0.48,0.42,0.02],[-0.28,0.38,0.01],[-0.06,0.35,0.01],[0.15,0.31,0],[0.37,0.27,0],[0.58,0.24,0],[0.79,0.2,0],[1,0.17,0],[1.22,0.13,0],[1.43,0.1,0],[1.64,0.06,0],[1.85,0.03,0],[2.06,-0.01,0],[2.27,-0.04,0],[2.48,-0.08,0],[2.69,-0.11,0],[2.9,-0.15,0],[3.12,-0.18,0],[3.33,-0.22,0],[3.54,-0.26,0],[3.75,-0.29,0],[3.96,-0.33,0],[4.17,-0.36,0],[4.39,-0.4,0],[4.61,-0.44,0],[4.84,-0.49,0],[5.09,-0.56,0],[5.3,-0.72,0],[5.35,-0.98,0],[5.18,-1.19,0],[4.93,-1.28,0],[4.68,-1.3,0],[4.44,-1.31,0],[4.21,-1.32,0],[3.98,-1.33,0],[3.75,-1.34,0],[3.52,-1.34,0],[3.3,-1.35,0],[3.07,-1.36,0],[2.84,-1.36,0],[2.62,-1.37,0],[2.39,-1.38,0],[2.16,-1.38,0],[1.94,-1.39,0],[1.71,-1.4,0],[1.48,-1.4,0],[1.25,-1.41,0],[1.03,-1.41,0],[0.8,-1.42,0],[0.57,-1.43,0],[0.34,-1.43,0],[0.11,-1.44,0],[-0.13,-1.45,0.01],[-0.38,-1.46,0.01],[-0.64,-1.47,0.02],[-0.92,-1.48,0.04],[-1.24,-1.52,0.06],[-1.53,-1.46,0.01],[-1.68,-1.15,-0.08],[-1.83,-0.85,-0.07],[-1.97,-0.59,-0.08],[-2.13,-0.31,-0.13],[-2.32,0.04,-0.16],[-2.47,0.37,-0.11],[-2.6,0.41,0.08],[-2.74,0.34,0.07],[-2.93,0.44,0.06],[-3.09,0.35,0.09],[-3.17,0.27,-0.13],[-3.2,0.47,-0.3],[-3.24,0.66,-0.1],[-3.28,0.52,0.13],[-3.37,0.18,0.07],[-3.46,-0.15,-0.03],[-3.54,-0.45,-0.09],[-3.6,-0.73,-0.07],[-3.66,-1.01,-0.08],[-3.75,-1.27,-0.11],[-3.94,-1.47,-0.08],[-4.16,-1.66,-0.05],[-4.39,-1.85,-0.03],[-4.61,-2.02,-0.01],[-4.82,-2.17,-0.01],[-4.99,-2.33,0],[-5.05,-2.52,0],[-4.97,-2.71,0],[-4.77,-2.84,0],[-4.53,-2.82,0],[-4.23,-2.7,0],[-3.89,-2.57,0],[-3.54,-2.42,-0.01],[-3.18,-2.27,-0.01],[-2.81,-2.12,-0.02],[-2.45,-1.97,-0.03],[-2.1,-1.82,-0.06],[-1.76,-1.68,-0.1],[-1.48,-1.56,-0.18],[-1.36,-1.43,-0.15],[-1.36,-1.31,-0.02],[-1.47,-1.31,0.15],[-1.69,-1.34,0.16],[-1.96,-1.35,0.09],[-2.23,-1.35,0.06],[-2.51,-1.34,0.04],[-2.79,-1.33,0.03],[-3.07,-1.32,0.04],[-3.37,-1.3,0.06],[-3.69,-1.29,0.09],[-4.05,-1.29,0.08],[-4.42,-1.29,0.04],[-4.77,-1.28,0.03],[-5.07,-1.24,0.01],[-5.28,-1.1,0.01],[-5.36,-0.88,0.01],[-5.25,-0.67,0.01],[-5.03,-0.54,0.01],[-4.72,-0.49,0.02],[-4.38,-0.45,0.03],[-4.05,-0.43,0.05],[-3.73,-0.4,0.09],[-3.45,-0.38,0.12],[-3.2,-0.35,0.07],[-2.98,-0.32,0.05],[-2.78,-0.29,0.04],[-2.57,-0.26,0.04],[-2.35,-0.22,0.05],[-2.1,-0.13,0.05],[-1.78,0.08,0],[-1.47,0.32,-0.05],[-1.31,0.51,-0.09],[-1.38,0.62,-0.06],[-1.54,0.74,-0.03],[-1.75,0.85,-0.02],[-1.97,0.98,-0.01],[-2.21,1.11,-0.01],[-2.44,1.23,0],[-2.68,1.36,0],[-2.92,1.49,0],[-3.16,1.62,0],[-3.39,1.74,0],[-3.63,1.87,0],[-3.87,2,0],[-4.1,2.12,0],[-4.33,2.25,0],[-4.55,2.36,0],[-4.76,2.45,0],[-4.95,2.41,0],[-5.09,2.27,0]],"dogs":[[3.92,1.28,0.17],[3.69,1.29,0.14],[3.46,1.3,0.12],[3.23,1.31,0.11],[3.01,1.32,0.1],[2.78,1.33,0.09],[2.55,1.35,0.08],[2.32,1.36,0.07],[2.09,1.36,0.06],[1.86,1.37,0.06],[1.63,1.37,0.05],[1.4,1.38,0.04],[1.18,1.38,0.04],[0.95,1.38,0.03],[0.72,1.38,0.03],[0.49,1.38,0.03],[0.26,1.38,0.03],[0.03,1.38,0.03],[-0.19,1.38,0.03],[-0.42,1.38,0.03],[-0.65,1.38,0.03],[-0.88,1.38,0.03],[-1.11,1.38,0.04],[-1.33,1.38,0.04],[-1.56,1.38,0.04],[-1.79,1.38,0.05],[-2.02,1.37,0.06],[-2.24,1.37,0.06],[-2.47,1.36,0.07],[-2.7,1.35,0.08],[-2.92,1.34,0.09],[-3.15,1.33,0.1],[-3.38,1.32,0.11],[-3.6,1.31,0.13],[-3.83,1.3,0.15],[-4.05,1.29,0.18],[-4.28,1.28,0.21],[-4.49,1.24,0.16],[-4.56,1.22,-0.04],[-4.48,1.16,-0.23],[-4.29,1.09,-0.21],[-4.18,1.17,-0.04],[-4.21,1.38,0.02],[-4.29,1.6,0.02],[-4.36,1.82,0.01],[-4.44,2.03,0.01],[-4.52,2.25,0.01],[-4.7,2.39,0.01],[-4.93,2.37,0.01],[-5.08,2.2,0.01],[-5.08,1.97,0.01],[-4.93,1.79,0.01],[-4.76,1.64,0],[-4.59,1.5,0],[-4.41,1.35,0.01],[-4.34,1.13,0.07],[-4.39,0.93,0.1],[-4.47,0.74,0.08],[-4.54,0.54,0.06],[-4.62,0.34,0.05],[-4.7,0.14,0.04],[-4.77,-0.06,0.03],[-4.89,-0.23,0.02],[-5.09,-0.3,0.01],[-5.29,-0.23,0.01],[-5.4,-0.05,0],[-5.37,0.16,-0.01],[-5.22,0.32,-0.02],[-5.05,0.45,-0.03],[-4.88,0.58,-0.04],[-4.72,0.72,-0.05],[-4.58,0.88,-0.06],[-4.45,1.05,-0.07],[-4.31,1.28,-0.15],[-4.09,1.31,-0.18],[-3.86,1.3,-0.15],[-3.62,1.28,-0.13],[-3.39,1.27,-0.12],[-3.16,1.26,-0.1],[-2.92,1.25,-0.09],[-2.69,1.23,-0.08],[-2.46,1.22,-0.07],[-2.22,1.22,-0.07],[-1.99,1.21,-0.06],[-1.75,1.21,-0.05],[-1.52,1.2,-0.05],[-1.29,1.2,-0.04],[-1.05,1.2,-0.04],[-0.82,1.2,-0.03],[-0.59,1.19,-0.03],[-0.35,1.19,-0.03],[-0.12,1.19,-0.03],[0.12,1.19,-0.03],[0.35,1.19,-0.03],[0.58,1.19,-0.03],[0.82,1.19,-0.03],[1.05,1.19,-0.04],[1.29,1.2,-0.04],[1.52,1.2,-0.05],[1.75,1.2,-0.05],[1.99,1.21,-0.06],[2.22,1.21,-0.07],[2.45,1.22,-0.08],[2.69,1.23,-0.08],[2.92,1.24,-0.09],[3.16,1.25,-0.1],[3.39,1.26,-0.12],[3.62,1.27,-0.14],[3.86,1.29,-0.16],[4.09,1.3,-0.19],[4.31,1.26,-0.14],[4.44,1.04,-0.07],[4.58,0.88,-0.06],[4.72,0.72,-0.04],[4.88,0.58,-0.03],[5.05,0.45,-0.03],[5.22,0.32,-0.02],[5.36,0.16,-0.01],[5.4,-0.05,0],[5.3,-0.23,0.01],[5.1,-0.3,0.01],[4.89,-0.23,0.02],[4.77,-0.06,0.03],[4.69,0.14,0.04],[4.62,0.34,0.05],[4.54,0.53,0.06],[4.46,0.73,0.08],[4.38,0.93,0.09],[4.33,1.12,0.07],[4.4,1.34,0.01],[4.57,1.49,0.01],[4.75,1.63,0.01],[4.92,1.78,0.01],[5.07,1.94,0.01],[5.09,2.17,0.01],[4.97,2.35,0.01],[4.75,2.4,0.01],[4.55,2.29,0.01],[4.46,2.09,0.01],[4.38,1.88,0.01],[4.31,1.66,0.01],[4.23,1.45,0.01],[4.17,1.24,0],[4.21,1.09,-0.14],[4.39,1.11,-0.26],[4.54,1.2,-0.14],[4.54,1.21,0.08],[4.38,1.25,0.21],[4.15,1.27,0.2]],"stars":[[4.06,1,-0.1],[3.78,0.86,-0.04],[3.48,0.7,0.03],[3.23,0.52,0.11],[3.13,0.26,0.11],[3.1,-0.04,0.08],[3.13,-0.33,0.08],[3.27,-0.56,0.04],[3.58,-0.74,-0.03],[3.92,-0.87,-0.1],[4.1,-0.91,-0.04],[4.14,-1.03,0.11],[4.06,-1.22,0.13],[3.97,-1.45,0.09],[3.88,-1.69,0.09],[3.77,-1.88,0.11],[3.6,-2.01,0.11],[3.29,-2.04,0.02],[2.97,-1.92,-0.09],[2.73,-1.72,-0.08],[2.52,-1.49,-0.02],[2.31,-1.23,0.03],[2.08,-0.97,0.09],[1.85,-0.72,0.07],[1.61,-0.5,0.07],[1.39,-0.28,0.08],[1.2,-0.07,0.13],[1.05,0.05,0.05],[0.9,-0.01,-0.09],[0.7,-0.2,-0.07],[0.48,-0.37,-0.02],[0.27,-0.53,0.03],[0.07,-0.68,0.09],[-0.1,-0.87,0.1],[-0.25,-1.09,0.08],[-0.42,-1.32,0.08],[-0.61,-1.56,0.1],[-0.9,-1.73,0.05],[-1.27,-1.71,-0.1],[-1.59,-1.53,-0.11],[-1.83,-1.25,-0.09],[-2.03,-1,-0.11],[-2.21,-0.88,-0.1],[-2.4,-0.82,-0.07],[-2.58,-0.78,-0.05],[-2.77,-0.73,-0.05],[-3,-0.67,-0.07],[-3.23,-0.55,-0.12],[-3.46,-0.42,-0.12],[-3.7,-0.26,-0.13],[-3.92,-0.08,-0.13],[-4.04,0.15,-0.03],[-4.14,0.38,0.05],[-4.2,0.62,0.12],[-4.12,0.81,0.12],[-3.86,0.95,0.1],[-3.57,1.07,0.11],[-3.31,1.18,0.09],[-3.07,1.29,0.08],[-2.84,1.4,0.1],[-2.62,1.53,0.06],[-2.38,1.69,-0.08],[-2.14,1.77,-0.08],[-1.91,1.76,-0.04],[-1.67,1.74,-0.01],[-1.44,1.7,0.03],[-1.2,1.66,0.06],[-0.96,1.58,0.11],[-0.76,1.4,0.09],[-0.56,1.18,0.07],[-0.37,0.94,0.09],[-0.17,0.71,0.13],[0.06,0.52,0.1],[0.31,0.35,0.08],[0.56,0.17,0.09],[0.79,-0.02,0.13],[0.98,-0.17,0.06],[1.14,-0.11,-0.09],[1.32,0.1,-0.06],[1.51,0.33,-0.01],[1.69,0.54,0.03],[1.84,0.75,0.08],[1.93,0.92,0.07],[2.06,0.97,-0.08],[2.24,0.86,-0.13],[2.45,0.75,-0.09],[2.7,0.66,-0.07],[2.97,0.56,-0.08],[3.28,0.39,-0.08],[3.58,0.17,0.04],[3.8,-0.07,0.09],[3.9,-0.38,0.08],[3.94,-0.71,0.11],[3.93,-0.99,0.09],[4,-1.11,-0.06],[4.19,-1.15,-0.08],[4.43,-1.23,-0.05],[4.66,-1.34,-0.03],[4.89,-1.45,-0.02],[5.11,-1.57,-0.01],[5.29,-1.72,-0.01],[5.35,-1.94,0],[5.24,-2.14,0],[5.05,-2.25,-0.01],[4.83,-2.25,-0.01],[4.61,-2.21,-0.01],[4.38,-2.16,-0.02],[4.15,-2.11,-0.04],[3.89,-2.04,-0.07],[3.56,-1.91,-0.08],[3.19,-1.81,0.04],[2.83,-1.82,0.11],[2.55,-1.82,0.07],[2.32,-1.8,0.05],[2.09,-1.77,0.05],[1.85,-1.74,0.06],[1.57,-1.68,0.09],[1.21,-1.58,0.04],[0.86,-1.58,-0.1],[0.52,-1.63,-0.11],[0.21,-1.64,-0.07],[-0.08,-1.64,-0.07],[-0.39,-1.62,-0.08],[-0.73,-1.57,-0.11],[-1.08,-1.53,0.01],[-1.41,-1.63,0.1],[-1.7,-1.69,0.06],[-1.92,-1.73,0.05],[-2.13,-1.75,0.04],[-2.34,-1.77,0.05],[-2.58,-1.79,0.08],[-2.88,-1.78,0.11],[-3.29,-1.8,0.01],[-3.68,-1.93,-0.09],[-3.98,-2.05,-0.06],[-4.21,-2.11,-0.03],[-4.4,-2.16,-0.02],[-4.59,-2.2,-0.01],[-4.78,-2.24,-0.01],[-4.97,-2.26,0],[-5.15,-2.21,0],[-5.31,-2.05,0],[-5.35,-1.84,0],[-5.21,-1.63,-0.01],[-4.97,-1.5,-0.01],[-4.73,-1.39,-0.02],[-4.49,-1.3,-0.04],[-4.25,-1.24,-0.08],[-4.03,-1.2,-0.07],[-3.94,-1.11,0.07],[-3.97,-0.89,0.12],[-3.94,-0.51,0.08],[-3.84,-0.13,0.07],[-3.66,0.15,-0.07],[-3.59,0.46,-0.07],[-3.56,0.74,-0.07],[-3.54,1.01,-0.09],[-3.55,1.27,-0.08],[-3.58,1.51,-0.07],[-3.6,1.73,-0.08],[-3.57,1.9,-0.11],[-3.42,1.97,-0.09],[-3.07,1.94,-0.02],[-2.67,1.86,0.05],[-2.33,1.74,0.12],[-2.14,1.55,0.05],[-1.97,1.34,-0.05],[-1.76,1.03,-0.11],[-1.63,0.77,-0.07],[-1.53,0.56,-0.05],[-1.44,0.37,-0.06],[-1.36,0.18,-0.08],[-1.27,-0.02,-0.13],[-1.16,-0.18,-0.08],[-1.01,-0.16,0.08],[-0.83,0.03,0.09],[-0.61,0.24,0.03],[-0.38,0.44,-0.02],[-0.17,0.64,-0.07],[-0.01,0.86,-0.05],[0.13,1.08,0],[0.27,1.29,0.04],[0.43,1.5,0.1],[0.66,1.67,0.08],[0.97,1.72,-0.04],[1.28,1.65,-0.13],[1.51,1.41,-0.1],[1.7,1.15,-0.11],[1.85,0.88,-0.14],[2.01,0.74,-0.07],[2.14,0.84,0.09],[2.32,1.18,0.04],[2.54,1.51,-0.03],[2.8,1.81,-0.1],[3.14,1.99,-0.03],[3.47,2.01,0.09],[3.69,1.9,0.12],[3.81,1.72,0.08],[3.9,1.52,0.06],[3.97,1.33,0.07],[4.02,1.13,0.09],[4.05,0.91,0.1],[4,0.67,0.03],[3.93,0.41,-0.04],[3.82,0.14,-0.12],[3.56,-0.14,-0.13],[3.22,-0.39,-0.13],[2.96,-0.54,-0.1],[2.76,-0.63,-0.06],[2.58,-0.7,-0.05],[2.4,-0.77,-0.05],[2.22,-0.84,-0.07],[2.07,-0.93,-0.11],[1.93,-1.1,-0.09],[1.79,-1.32,-0.08],[1.62,-1.54,-0.1],[1.39,-1.72,-0.11],[1.05,-1.78,0.01],[0.72,-1.64,0.1],[0.48,-1.4,0.05],[0.27,-1.12,-0.02],[0.06,-0.85,-0.09],[-0.19,-0.62,-0.09],[-0.46,-0.42,-0.08],[-0.74,-0.23,-0.1],[-0.98,-0.02,-0.11],[-1.13,0.03,0.04],[-1.27,-0.1,0.1],[-1.42,-0.27,0.06],[-1.58,-0.43,0.05],[-1.76,-0.59,0.04],[-1.93,-0.75,0.06],[-2.09,-0.92,0.09],[-2.24,-1.1,0.06],[-2.4,-1.3,0.01],[-2.56,-1.5,-0.04],[-2.75,-1.71,-0.09],[-3.01,-1.91,-0.09],[-3.33,-2.02,0.03],[-3.63,-2,0.11],[-3.8,-1.87,0.11],[-3.91,-1.67,0.09],[-4.01,-1.44,0.1],[-4.12,-1.21,0.14],[-4.16,-1.05,0.05],[-4.06,-0.99,-0.09],[-3.79,-0.93,-0.08],[-3.49,-0.81,-0.01],[-3.29,-0.67,0.06],[-3.3,-0.44,0.09],[-3.44,-0.16,0.1],[-3.63,0.14,0.14],[-3.87,0.39,0.04],[-4.11,0.63,-0.07],[-4.34,0.83,-0.06],[-4.51,1,-0.04],[-4.66,1.14,-0.02],[-4.78,1.27,-0.01],[-4.91,1.39,-0.01],[-5.05,1.52,0],[-5.23,1.65,0],[-5.35,1.84,0],[-5.31,2.04,0],[-5.16,2.2,0],[-4.96,2.26,0],[-4.77,2.24,0],[-4.59,2.22,0.01],[-4.41,2.18,0.01],[-4.22,2.14,0.02],[-4.02,2.09,0.04],[-3.78,2.02,0.07],[-3.48,1.88,0.1],[-3.23,1.75,0.02],[-2.98,1.61,-0.06],[-2.66,1.43,-0.12],[-2.35,1.28,-0.03],[-2.08,1.16,0.05],[-1.82,1.08,0.1],[-1.58,1.15,0.05],[-1.37,1.28,0],[-1.15,1.44,-0.05],[-0.92,1.57,-0.09],[-0.7,1.61,-0.06],[-0.5,1.62,-0.04],[-0.28,1.62,-0.04],[-0.03,1.61,-0.05],[0.24,1.59,-0.08],[0.58,1.54,-0.1],[0.99,1.52,0.02],[1.37,1.62,0.08],[1.64,1.69,0.05],[1.84,1.72,0.04],[2.03,1.75,0.03],[2.22,1.76,0.04],[2.43,1.78,0.07],[2.7,1.78,0.11],[3.08,1.78,0.07],[3.49,1.86,-0.07],[3.8,2,-0.08],[4.04,2.08,-0.05],[4.26,2.13,-0.03],[4.46,2.18,-0.02],[4.66,2.22,-0.01],[4.84,2.25,-0.01],[5.03,2.25,0],[5.21,2.17,0],[5.34,1.98,0],[5.32,1.78,0],[5.16,1.6,-0.01],[4.93,1.47,-0.01],[4.71,1.35,-0.02],[4.5,1.23,-0.03],[4.29,1.12,-0.06]],"mouse":[[-0.04,2.77,-0.01],[0.23,2.82,-0.01],[0.5,2.87,-0.01],[0.76,2.93,0],[1.03,2.98,0],[1.29,3.03,0],[1.56,3.09,0],[1.82,3.14,0],[2.09,3.19,0],[2.35,3.25,0],[2.61,3.31,0],[2.78,3.52,0],[2.73,3.78,0],[2.5,3.91,0],[2.24,3.87,0],[1.98,3.81,0],[1.71,3.76,0],[1.45,3.71,0],[1.19,3.65,0],[0.93,3.6,0],[0.67,3.55,0],[0.41,3.49,0],[0.15,3.44,0],[-0.1,3.39,-0.01],[-0.36,3.33,-0.01],[-0.62,3.28,-0.01],[-0.88,3.23,-0.01],[-1.13,3.18,-0.01],[-1.39,3.12,-0.01],[-1.64,3.07,-0.02],[-1.9,3.02,-0.02],[-2.15,2.97,-0.02],[-2.41,2.92,-0.03],[-2.66,2.86,-0.03],[-2.91,2.81,-0.04],[-3.16,2.76,-0.04],[-3.41,2.71,-0.05],[-3.67,2.66,-0.06],[-3.92,2.61,-0.07],[-4.17,2.55,-0.09],[-4.42,2.5,-0.1],[-4.67,2.45,-0.12],[-4.92,2.39,-0.15],[-5.08,2.2,-0.18],[-5.06,1.94,-0.21],[-4.87,1.77,-0.25],[-4.66,1.65,-0.2],[-4.63,1.57,0.01],[-4.78,1.67,0.15],[-4.98,1.83,0.14],[-5.09,2.06,0.12],[-5.01,2.3,0.1],[-4.77,2.39,0.08],[-4.55,2.26,0.07],[-4.51,2.01,0.06],[-4.64,1.78,0.04],[-4.81,1.56,-0.12],[-4.97,1.4,-0.16],[-5.13,1.23,-0.17],[-5.27,1.05,-0.19],[-5.3,0.83,-0.22],[-5.18,0.64,-0.25],[-4.99,0.5,-0.27],[-4.82,0.42,-0.16],[-4.75,0.43,0.04],[-4.88,0.48,0.2],[-5.08,0.58,0.2],[-5.25,0.73,0.19],[-5.29,0.96,0.18],[-5.17,1.15,0.17],[-4.94,1.19,0.17],[-4.75,1.08,0.17],[-4.65,0.87,0.13],[-4.66,0.7,0],[-4.83,0.61,-0.12],[-5.06,0.49,-0.09],[-5.23,0.32,-0.11],[-5.38,0.13,-0.14],[-5.38,-0.11,-0.17],[-5.22,-0.29,-0.21],[-4.99,-0.37,-0.22],[-4.78,-0.39,-0.1],[-4.75,-0.38,0.11],[-4.96,-0.36,0.21],[-5.19,-0.3,0.2],[-5.36,-0.14,0.19],[-5.38,0.1,0.18],[-5.22,0.27,0.18],[-4.98,0.29,0.19],[-4.79,0.16,0.14],[-4.73,-0.01,-0.01],[-4.84,-0.19,-0.1],[-5.04,-0.35,-0.04],[-5.16,-0.55,-0.05],[-5.28,-0.76,-0.07],[-5.29,-1,-0.09],[-5.13,-1.18,-0.11],[-4.91,-1.26,-0.14],[-4.68,-1.33,-0.1],[-4.63,-1.39,0.09],[-4.78,-1.32,0.24],[-5.01,-1.23,0.25],[-5.22,-1.11,0.22],[-5.29,-0.88,0.21],[-5.18,-0.66,0.2],[-4.94,-0.61,0.2],[-4.74,-0.75,0.19],[-4.68,-0.98,0.16],[-4.72,-1.21,0.07],[-4.83,-1.52,-0.03],[-4.87,-1.84,-0.03],[-4.85,-2.13,-0.01],[-4.79,-2.37,0.01],[-4.73,-2.48,0.03],[-4.68,-2.47,0.06],[-4.65,-2.34,0.08],[-4.66,-2.09,0.1],[-4.73,-1.81,0.13],[-4.87,-1.51,0.15],[-4.89,-1.21,0.05],[-4.73,-0.86,-0.01],[-4.89,-0.51,0.02],[-4.86,-0.16,0.08],[-4.91,0.25,-0.01],[-4.9,0.6,0.05],[-4.73,0.92,-0.03],[-4.8,1.21,0],[-4.9,1.49,0.04],[-4.86,1.75,-0.05],[-4.6,1.84,-0.14],[-4.33,1.9,-0.12],[-4.06,1.95,-0.1],[-3.79,2.01,-0.09],[-3.53,2.06,-0.07],[-3.26,2.12,-0.06],[-2.99,2.17,-0.05],[-2.72,2.23,-0.04],[-2.45,2.28,-0.04],[-2.18,2.33,-0.03],[-1.91,2.39,-0.03],[-1.64,2.44,-0.02],[-1.37,2.5,-0.02],[-1.11,2.55,-0.02],[-0.84,2.6,-0.01],[-0.57,2.66,-0.01],[-0.3,2.71,-0.01]]};
+const $ = q => document.querySelector(q), el = (t, x) => { const e = document.createElement(t); if (x != null) e.textContent = x; return e; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, SCAN = 'https://archive.org/details/stringfiguresstu00jaynuoft/page/n', FINGER = { 1: 'thumb', 2: 'index', 3: 'middle finger', 4: 'ring finger', 5: 'little finger' };
+const nameOf = f => f == 'T' ? 'The teeth' : (f[0] == 'L' ? 'Left ' : 'Right ') + FINGER[f[1]], mirror = f => (f[0] == 'L' ? 'R' : 'L') + f[1];
+let fig = new Figure(), key = null, steps = [], step = 0, job = null, anim = null, going = false, pace = 1, wait = 0, free = false, snaps = [], undo = [], both = false, pick = null, drag = null, rush = -1, last = null, over = false, phase = 'before'; // of the current step: before, doing, after
+const view = { cx: 0, cy: 0, k: 40 }, shown = {}; let W = 700, Hi = 440, dpr = 1, dirty = true, col = {}, FONT = 'sans-serif';
+const colours = () => { const s = getComputedStyle(document.documentElement); for (const c of ['stage', 'hand', 'string', 'edge', 'ink', 'dim', 'now', 'line']) col[c] = s.getPropertyValue('--' + c).trim(); FONT = getComputedStyle(document.body).fontFamily; };
+/* ---- the figure, step by step ---- */
+const stepsOf = F => F.steps.map(([t, L], i) => [t, i == F.steps.length - 1 ? [...L, ...F.end] : L]);
+function choose(k, play = true) {
+  key = k; const F = FIGURES[k]; steps = F ? stepsOf(F) : []; fig = new Figure(); snaps = []; reset(); step = 0; free = !F; going = !!F && play;
+  if (!F) { for (const s of OPEN_A) doStep(fig, s); }
+  $('#name').textContent = F ? F.name : 'Your own'; $('#from').textContent = F ? F.from : 'Opening A, the way most of these figures begin: a loop behind thumbs and little fingers, and each index has fetched the string that crossed the other palm. Now drag a fingertip onto a string.';
+  const p = $('#pic'); p.replaceChildren(); if (F) { const a = el('a', `The page in the book`); a.href = SCAN + F.leaf + '/mode/1up'; const b = el('a', F.trick ? 'its pictures' : 'the finished figure'); b.href = SCAN + F.figLeaf + '/mode/1up'; p.append(a, ' (p. ' + F.page + '), and ', b, ` (${F.trick ? 'p. ' + F.figPage : 'Fig. ' + F.fig + ', p. ' + F.figPage}).`); }
+  $('#steps').replaceChildren(...steps.map(([t], i) => { const l = el('li'), b = el('button', t); b.onclick = () => jump(i, true); l.append(b); return l; }));
+  document.querySelectorAll('#names button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k)); if (F) $('#box').value = [...F.steps.flatMap(s => s[1]), ...F.end].join('\n'); else $('#box').value = OPEN_A.join('\n') + '\n';
+  history.replaceState(null, '', F && k != 'osage' ? '#' + k : F ? location.pathname + location.search : '#own'); tell(); label(); dirty = true;
+}
+function reset() { job = anim = drag = last = null; phase = 'before'; pick = null; undo = []; over = false; rush = -1; wait = 0; for (const f in shown) if (f.length < 2) delete shown[f]; }
+// one step as a chain of small steps
+function* doing(i) { const L = steps[i][1]; for (const s of L) yield* moves(fig, s); }
+function begin(i) { step = i; phase = 'doing'; snaps[i] = fig.copy(); job = doing(i); anim = null; over = false; label(); }
+function stand(i) { step = i; phase = 'before'; fig = snaps[i].copy(); snaps.length = i + 1; job = anim = null; over = false; rush = -1; }
+const on = () => begin(phase == 'before' ? step : step + 1);
+function jump(i, play) { // go to the beginning of step i; what has not been made yet is made in a hurry
+  if (free) { free = false; undo = []; pick = null; tell(); }
+  going = play; if (snaps[i]) { stand(i); if (play) on(); } else { const at = snaps.length - 1; if (at >= 0 && !job && phase != 'after') stand(at); rush = i; if (!job) on(); } label(); dirty = true;
+}
+function ended() { // a step is finished
+  job = null; if (free) { label(); return; } phase = 'after';
+  if (step + 1 < steps.length) { if (rush > step) { if (rush == step + 1) rush = -1; begin(step + 1); } else if (going) { wait = 650; } else { label(); } }
+  else { over = true; going = false; rush = -1; label(); tell(); }
+}
+function hurry() { anim = null; if (!job) return; const j = job; try { let r; do r = j.next(); while (!r.done); if (job === j) ended(); } catch (e) { job = null; trouble(e); } dirty = true; }
+/* ---- the clock ---- */
+let then = 0;
+function tick(now) {
+  const dt = Math.min(60, now - then); then = now;
+  if (anim) { anim.t += dt * pace * (rush >= 0 ? 8 : 1); if (anim.t >= anim.all) anim = null; dirty = true; }
+  else if (job) {
+    const t0 = performance.now(), many = rush >= 0 ? 4000 : Math.max(2, Math.round(9 * pace)); let r;
+    for (let k = 0; k < many; k++) { try { r = job.next(); } catch (e) { job = null; trouble(e); break; } if (r.done) { ended(); break; } if (r.value) { if (rush < 0 && !(calm && !free)) anim = animate(r.value); if (anim) break; } if (performance.now() - t0 > 11) break; }
+    dirty = true;
+  } else if (going && !free && !drag) { wait -= dt * pace; if (wait <= 0) on(); }
+  if (ease(dt) || dirty) { paint(); dirty = false; }
+  requestAnimationFrame(tick);
+}
+function animate(e) {
+  if (e.hook) { const l = e.info.line; let L = 0; for (let i = 1; i < l.length; i++) L += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); const way = 260 + 75 * L, out = e.fetched ? 0 : way; return { f: e.hook, info: e.info, before: e.info.before, t: 0, out, all: out + way, kind: 'hook' }; }
+  if (e.slip) return { f: e.slip, info: e.info, t: 0, all: 620, kind: 'slip' };
+  return null; }
+const soft = v => v * v * (3 - 2 * v);
+function onWay(line, v) { const c = cut(line.map(q => [q[0], q[1], 0]), v); return c[c.length - 1]; }
+/* ---- the picture ---- */
+function ease(dt) { // fingers fold away and come back; the picture draws back when the teeth help
+  let busy = false; const want = {}; for (const f in fig.pegs) want[f] = fig.pegs[f].on || (anim && anim.f == f) || (drag && drag.f == f) ? 1 : 0; for (const f in shown) if (!(f in want)) want[f] = 0;
+  for (const f in want) { const a = shown[f] ?? (f.length > 1 ? 1 : 0), d = want[f] - a, q = Math.min(Math.abs(d), dt / 260); shown[f] = a + Math.sign(d) * q; if (q > 0) busy = true; }
+  const T = fig.pegs.T && fig.pegs.T.on, k = T ? Math.min(W / 13.6, Hi / 10.2) : Math.min(W / 14.1, Hi / 8.5), cy = T ? -1.0 : 0, u = then && dt < 60 ? Math.min(1, dt / 220) : 1;
+  if (Math.abs(view.k - k) > 0.02 || Math.abs(view.cy - cy) > 0.002) { view.k += u * (k - view.k); view.cy += u * (cy - view.cy); busy = true; } return busy; }
+function tipsNow() { const t = {}; for (const f in fig.pegs) { const g = fig.pegs[f], s = shown[f] ?? 1, back = f.length > 1 ? (1 - s) * 1.7 * (f[0] == 'L' ? -1 : 1) : 0; t[f] = [g.x + back, g.y, f.length > 1 ? 0.25 + 0.75 * s : s]; }
+  if (fig.pegs.U) for (const f in t) if (f.length > 1) t[f][2] = 0; return t; }
+function paint() {
+  const c = $('#c'), x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); let p = fig.p; const tips = tipsNow();
+  if (anim && anim.kind == 'hook') { const v = anim.t < anim.out ? soft(anim.t / anim.out) : 1 - soft((anim.t - anim.out) / (anim.all - anim.out)), l = anim.info.line, home = tips[anim.f]; // v: 0 at home, 1 at the string
+    p = anim.t < anim.out ? anim.before : anim.info.partial(1 - v); const q = onWay(l, 1 - v), g = fig.pegs[anim.f], e = l[l.length - 1], u = Math.max(0, 1 - v * 6); tips[anim.f] = [q[0] + u * (g.x - e[0]), q[1] + u * (g.y - e[1]), 1]; }
+  if (anim && anim.kind == 'slip') p = anim.info.partial(soft(anim.t / anim.all));
+  if (drag && drag.moved) { tips[drag.f] = [drag.x, drag.y, 1]; if (both && drag.f != 'T') tips[mirror(drag.f)] = [-drag.x, drag.y, 1]; }
+  drawStage(x, { w: W, h: Hi, view, p, tips, col, pick, target: drag && drag.to, font: FONT, width: W < 520 ? 0.17 : 0.14 });
+}
+function size() { dpr = Math.min(2.5, devicePixelRatio || 1); W = $('#stage').clientWidth; Hi = Math.round(W * (W < 520 ? 0.72 : 0.61)); const c = $('#c'); c.width = W * dpr; c.height = Hi * dpr; c.style.height = Hi + 'px'; dirty = true; }
+/* ---- what is written ---- */
+function label() {
+  $('#play').textContent = going ? 'Pause' : over ? 'Again' : 'Play'; $('#play').disabled = free; $('#back').disabled = free ? !undo.length : step == 0 && phase == 'before'; $('#back').textContent = free ? 'Undo' : 'Back'; $('#next').disabled = free || over; $('#lap').disabled = !!fig.pegs.U;
+  $('#about').classList.toggle('away', free && steps.length > 0);
+  document.querySelectorAll('#steps button').forEach((b, i) => { const on = i == step && snaps.length > 0; if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', i < step); });
+  $('#words').textContent = free ? '' : steps.length ? `${step + 1}. ${steps[step][0]}` : '';
+  document.querySelectorAll('.pace button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v == pace));
+}
+function tell(text) {
+  const h = $('#hand'); h.replaceChildren(); const put = (t, f, c) => { const b = el('button', t); if (c) b.className = c; b.onclick = f; h.append(b); return b; };
+  if (text) h.append(el('span', text));
+  if (pick) { const n = fig.loops(pick).length; h.append(el('span', `${nameOf(pick)}${both ? ', and its twin' : ''}: ${n == 0 ? 'no loop' : n == 1 ? 'one loop' : n + ' loops'}.`)); if (n) put('Let go', () => own('drop')); if (n > 1) put('Lift the lower loop over', () => own('slip')); }
+  else if (last && last.cross.length) { h.append(el('span', `${nameOf(last.f)} went, one after the other:`)); last.cross.forEach((c, i) => put(c ? 'over' : 'under', () => { const again = last; fig = undo.pop().copy(); again.cross[i] = !c; fetch(again.f, again.at, again.via, again.cross); }, 'chip').setAttribute('aria-label', `String ${i + 1}: ${c ? 'over' : 'under'}. Change it.`)); }
+  else if (!text && free && !undo.length) h.append(el('span', 'Drag a fingertip onto a string.'));
+  else if (!text && over && !free) h.append(el('span', FIGURES[key] && FIGURES[key].trick ? 'The mouse has escaped.' : 'Finished.'));
+  if (free) { const l = el('label'), i = el('input'); i.type = 'checkbox'; i.id = 'both'; i.checked = both; i.onchange = () => { both = i.checked; tell(); dirty = true; }; l.append(i, 'both hands do the same'); h.append(l); if (steps.length) put('Back to the figure', () => { jump(Math.max(0, Math.min(step, snaps.length - 1)), false); }); else put('Start again', () => choose('own')); }
+}
+function trouble(e) { if (undo.length && free) fig = undo.pop().copy(); last = null; pick = null; going = false; rush = -1; const t = String(e.message || e); $('#said').textContent = ''; tell(/clean way|too near/.test(t) ? 'No clear way there for that finger. Try another place on the string.' : 'That can’t be done here: ' + t + '.'); label(); dirty = true; }
+/* ---- own movements ---- */
+function takeOver() { if (!free) { free = true; going = false; rush = -1; } if (job) { job = null; anim = null; for (const f in fig.pegs) if (f.length > 1) fig.home(f); } undo.push(fig.copy()); if (undo.length > 80) undo.shift(); last = null; pick = null; }
+function* fetching(f, at, via, cross) {
+  const note = { f, at, via, cross: [] }, hands = both && f.length == 2 && f != 'T' ? [f, mirror(f)] : [f], P = mix(fig.p[at.i], fig.p[(at.i + 1) % fig.p.length], at.s);
+  for (const h of hands) {
+    const m = h == f ? 1 : -1, a = h == f ? at : fig.at(-P[0], P[1]), v = via.map(q => [m * q[0], q[1]]), dry = fig.copy(); dry.hook(h, a, { via: v }); // first everything under, to see what lies on the way
+    const met = dry.last.crossed.filter(c => !c.own).reverse(); // seen from the finger
+    const want = met.map((c, i) => !!cross[i]); if (h == f) note.cross = want; const pegs = fig.pegs[h]; if (!pegs.on) { pegs.on = true; pegs.x = pegs.tx; pegs.y = pegs.ty; }
+    fig.hook(h, a, { via: v, rule: (nm, q, leg, T) => { let b = 0; met.forEach((c, i) => { if (Math.abs(c.T - T) < Math.abs(met[b].T - T)) b = i; }); return want[b]; } }); yield { hook: h, info: fig.last, fetched: true };
+  }
+  last = note; yield* fig.relaxing(1500);
+}
+function fetch(f, at, via, cross = []) { takeOver(); job = fetching(f, at, via, cross); const j = job; job = (function* () { yield* j; tell(); })(); tell(' '); label(); dirty = true; }
+function own(what) { const f = pick, hands = both && f != 'T' ? [f, mirror(f)] : [f]; takeOver(); job = (function* () { for (const h of hands) if (fig.loops(h).length > (what == 'slip' ? 1 : 0)) yield* moves(fig, what + ' ' + h); tell(); })(); tell(' '); label(); }
+// a way with few corners: the points of the drag that lie far from the straight line
+function corners(q, e = 0.55) { if (q.length < 3) return []; const a = q[0], b = q[q.length - 1]; let d = 0, k = 0; for (let i = 1; i < q.length - 1; i++) { const x = planar2(q[i][0], q[i][1], a, b)[0]; if (x > d) { d = x; k = i; } } return d < e ? [] : [...corners(q.slice(0, k + 1), e), q[k], ...corners(q.slice(k), e)]; }
+function place(ev) { const r = $('#c').getBoundingClientRect(); return [(ev.clientX - r.left - W / 2) / view.k + view.cx, -(ev.clientY - r.top - Hi / 2) / view.k + view.cy]; }
+function fingerAt([x, y]) { let best = Math.max(0.62, 25 / view.k), f = null; const t = tipsNow(); for (const g in t) { if (t[g][2] < 0.2 || g == 'U' || g == 'V') continue; const d = Math.hypot(t[g][0] - x, t[g][1] - y); if (d < best) { best = d; f = g; } } return f; }
+function stringAt([x, y]) { const a = fig.at(x, y); return a && a.d < Math.max(0.5, 22 / view.k) ? a : null; }
+const C = $('#c');
+C.addEventListener('touchstart', e => { if (fingerAt(place(e.touches[0]))) e.preventDefault(); }, { passive: false });
+C.addEventListener('pointerdown', e => { const q = place(e), f = fingerAt(q); if (!f || fig.pegs.U) { if (pick) { pick = null; tell(); dirty = true; } return; } if (anim) hurry(); going = false; drag = { f, x: q[0], y: q[1], from: q, way: [[fig.pegs[f].x, fig.pegs[f].y]], moved: false, to: null }; try { C.setPointerCapture(e.pointerId); } catch (_) {} label(); dirty = true; });
+C.addEventListener('pointermove', e => { const q = place(e); if (!drag) { C.style.cursor = fingerAt(q) && !fig.pegs.U ? 'grab' : 'default'; return; } drag.x = q[0]; drag.y = q[1]; if (Math.hypot(q[0] - drag.from[0], q[1] - drag.from[1]) > 0.35) drag.moved = true; if (drag.moved) { drag.way.push(q); const a = stringAt(q), g = fig.pegs[drag.f]; drag.at = null; drag.to = null; if (a && Math.hypot(q[0] - g.tx, q[1] - g.ty) > 0.8) { const P = mix(fig.p[a.i], fig.p[(a.i + 1) % fig.p.length], a.s); drag.at = a; drag.to = P; } } dirty = true; });
+const drop = () => { const d = drag; drag = null; dirty = true; if (!d) return; if (!d.moved) { if (!free) { takeOver(); undo.pop(); } pick = pick == d.f ? null : d.f; tell(); label(); return; } if (d.at) { pick = null; const w = d.way.slice(0, -1); fetch(d.f, d.at, corners([...w, [d.to[0], d.to[1]]]).reverse().slice(0, 4)); } };
+C.addEventListener('pointerup', drop); C.addEventListener('pointercancel', () => { drag = null; dirty = true; });
+/* ---- buttons ---- */
+$('#play').onclick = () => { if (over) { jump(0, true); tell(); return; } going = !going; if (going) wait = 0; label(); };
+$('#next').onclick = () => { going = false; if (job) hurry(); else if (!over) on(); label(); };
+$('#back').onclick = () => { if (free) { job = anim = null; if (undo.length) fig = undo.pop().copy(); last = null; pick = null; tell(); label(); dirty = true; return; } going = false; const to = phase == 'before' ? step - 1 : step; if (snaps[to]) stand(to); tell(); label(); dirty = true; };
+document.querySelectorAll('.pace button').forEach(b => b.onclick = () => { pace = +b.dataset.v; label(); });
+$('#lap').onclick = () => { if (rush >= 0) rush = -1; if (job) hurry(); going = false; takeOver(); fig.lap(); job = (function* () { yield* fig.relaxing(1500); const n = fig.crossings().length; tell(n < 2 ? 'A plain loop again.' : 'It is still caught.'); })(); tell(' '); label(); dirty = true; };
+$('#make').onclick = () => { make(written()); $('#stage').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+function make(L, say = '') { going = false; fig = new Figure(); snaps = []; reset(); free = true; steps = steps.length ? steps : []; undo = [fig.copy()]; $('#said').textContent = ''; let at = 0; job = (function* () { for (const s of L) { at++; try { yield* moves(fig, s); } catch (e) { const t = String(e.message || e); $('#said').textContent = `Line ${at}, “${s}”: ${/clean way/.test(t) ? 'no clear way for that finger' : t}.`; tell(`It stopped at line ${at}.`); return; } } tell(say || `Made, with ${fig.crossings().length} crossings.`); })(); tell(' '); label(); dirty = true; }
+// a figure in the address: #made= and the movements, one after the other
+const toLink = L => '#made=' + L.map(s => encodeURIComponent(s).replace(/%20/g, '+').replace(/%2C/g, ',')).join(';'), fromLink = h => h.startsWith('#made=') ? h.slice(6).split(';').map(s => { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (_) { return s; } }).slice(0, 200) : null;
+const written = () => $('#box').value.split('\n').map(s => s.trim()).filter(Boolean);
+$('#link').onclick = () => { const h = toLink(written()), u = location.href.split('#')[0] + h; history.replaceState(null, '', h); const done = t => { $('#said').textContent = t; }; try { navigator.clipboard.writeText(u).then(() => done('Copied.'), () => done('It is in the address bar now.')); } catch (_) { done('It is in the address bar now.'); } };
+function visit() { const L = fromLink(location.hash), k = location.hash.slice(1); if (L) { const h = location.hash; choose('own'); $('#box').value = L.join('\n'); $('#name').textContent = 'From a link'; $('#from').textContent = 'Somebody wrote these movements down. They stand in the box below.'; history.replaceState(null, '', h); make(L); } else choose(FIGURES[k] || k == 'own' ? k : 'osage'); }
+$('#wrong').onclick = () => { choose('mouse', false); make([...FIGURES.mouse.steps.flatMap(s => s[1])].map(s => s.replace(/^(catch L\d) -2$/, '$1 2')), 'Caught. The mouse does not escape.'); $('#stage').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+/* ---- begin ---- */
+function icons() { document.querySelectorAll('#names canvas').forEach(c => { const e = ENDS[c.dataset.k], r = Math.min(2, devicePixelRatio || 1), w = c.clientWidth || 110, h = Math.round(w * 9 / 14); c.width = w * r; c.height = h * r; const x = c.getContext('2d'); x.scale(r, r); const xs = e.map(q => q[0]), ys = e.map(q => q[1]), a = Math.min(...xs), b = Math.max(...xs), m = Math.min(...ys), n = Math.max(...ys), k = Math.min(w * 0.94 / (b - a), h * 0.9 / (n - m)); drawStage(x, { w, h, view: { cx: (a + b) / 2, cy: (m + n) / 2, k }, p: e, tips: {}, col: { ...col, stage: getComputedStyle(c.parentNode).backgroundColor }, width: 1.7 / k }); }); }
+for (const k of ['osage', 'stars', 'ribs', 'dogs', 'spear', 'mouse']) { const b = el('button'), c = el('canvas'); b.dataset.k = c.dataset.k = k; c.setAttribute('aria-hidden', 'true'); b.append(c, el('span', FIGURES[k].name)); b.onclick = () => choose(k); $('#names').append(b); }
+{ const b = el('button'), d = el('span', 'free play'); d.className = 'own'; b.dataset.k = 'own'; b.append(d, el('span', 'Your own')); b.onclick = () => choose('own'); $('#names').append(b); }
+colours(); size(); visit(); icons();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colours(); icons(); dirty = true; }); addEventListener('resize', () => { size(); icons(); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (fromLink(location.hash) || (FIGURES[k] || k == 'own') && k != key) visit(); });
+requestAnimationFrame(t => { then = t; tick(t); });
+
+</script></body></html>
