@@ -8,7 +8,7 @@ const N='(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|th
 const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12,thirteenth:13,fourteenth:14,fifteenth:15,sixteenth:16,seventeenth:17,eighteenth:18,nineteenth:19,twentieth:20};
 const ORDS='(\\d+(?:st|nd|rd|th|d)?|'+Object.keys(ORD).join('|')+')',ord=s=>ORD[s]||parseInt(s);
 const S='[\\s,]*',Z='[\\s,;]*',YARN='(?:thread|wool|silk|cotton|yarn)';
-const OVER=`(?!turn\\s+over(?!\\s+(?:the|it|them)\\b))(?:and\\s+)?(?:pass|draw|turn|bring|put|pull|slip)(?:\\s+the)?(?:\\s+(?:slip(?:ped)?|first|1st))?[\\s-]*(?:stitch|one|1)?\\s*over(?:\\s+(?:it|them|the\\s+(?:(?:knit(?:ted)?|other|last|2)\\s*)*(?:one|stitch|1|2)?))?`;
+const OVER=`(?!turn\\s+over(?!\\s+(?:the|it|them)\\b))(?:and\\s+)?(?:pass|draw|turn|bring|put|pull|slip)(?:\\s+the)?(?:\\s+(?:slip(?:ped)?|first|1st))?[\\s-]*(?:stitch(?:es)?|one|1)?\\s*over(?:\\s+(?:it|them|the\\s+(?:(?:knit(?:ted)?|other|last|2)\\s*)*(?:one|stitch|1|2)?))?`;
 const COUNT=`(once|twice|thrice|(?:x|×)\\s*\\d+|${N}\\s*(?:times|x|×))`;
 const count=s=>{const t=s.trim().toLowerCase();if(NUM[t])return NUM[t];const m=t.match(/\d+/);return m?+m[0]:num(t.split(/\s+/)[0])};
 const R=s=>new RegExp(s,'iy');
@@ -16,6 +16,12 @@ const st=(u,l,k)=>({u,l,k}),rep=(n,s)=>Array.from({length:n},()=>({...s}));
 const kind=w=>/^(p|s)/i.test(w)?'p':'k';                                                         // purl, pearl, seam
 // each rule: a pattern and what it says. The first that fits is taken, so the longer phrases stand first.
 const RULES=[
+ // Dillmont's words: a chain at the beginning of a row is a casting off, "1 chain" at the edge one stitch; "2 overs", "1 intake", "pull over 1"
+ [`make\\s+a\\s+chain\\s+of\\s+${N}\\s+st(?:itche)?s\\b|slip\\s+${N}\\s+st(?:itche)?s\\s+over\\s+for\\s+a\\s+chain\\b|(?!(?:1|one)\\b)${N}\\s+chain(?:\\s+st(?:itche)?s)?\\b`,m=>({off:num((m[1]||m[2]||m[3]).toLowerCase())})],
+ [`(?:1|one)\\s+chain(?:\\s+st(?:itch)?)?\\b`,()=>[st(1,1,'k')]],
+ [`${N}\\s+(double\\s+)?overs?\\b`,m=>rep(num(m[1].toLowerCase())*(m[2]?2:1),st(0,1,'y'))],
+ [`(?:(?:1|one)\\s+)?(?:(plain|purled?)\\s+)?intake\\b`,m=>[st(2,1,m[1]&&/^pu/i.test(m[1])?'p':'k')]],[`pull\\s+over\\s+(?:1|one)\\b`,()=>[st(2,1,'k')]],
+ [`slip${S}(?:2|two)${Z}knit${S}(?:1|one)${Z}${OVER}`,()=>[st(3,1,'k')]],
  [`slip${S}(?:1|one)${Z}knit${S}(?:1|one)${Z}${OVER}((?:${Z}knit${S}(?:1|one)${Z}pass\\s+the\\s+stitch\\s+over(?:\\s+it)?)+)`,m=>({off:1+m[1].match(/over/gi).length})],      // casting off, told loop by loop
  [`((?:slip${S}(?:1|one)${Z}knit${S}(?:1|one)${Z}${OVER}${Z}){2,})slip${S}(?:1|one)`,m=>{const n=m[1].match(/slip\s+(?:1|one)/gi).length;return{either:[[...rep(n,st(2,1,'k')),st(1,1,'k')],[...rep(n,st(1,0,'x')),st(1,1,'k')]]}}],      // several in a row: decreases side by side, or casting off
  [`slip${S}(?:1|one)${Z}knit${S}(1|one|2|two)${Z}turn\\s+over\\b(?!\\s+(?:the|it|them|twice)\\b)`,m=>{const n=num(m[1].toLowerCase());return{either:[n==1?[st(2,1,'k')]:[st(3,1,'k'),st(0,1,'k')],[...rep(n+1,st(1,1,'k')),st(0,1,'y')]]}}],      // "turn over": the slipped stitch over the others (Riego), or the thread over the pin (Lambert)
@@ -29,7 +35,7 @@ const RULES=[
  [`(?:bring|pass|put|throw)\\s+the\\s+${YARN}\\s+(?:forward|in\\s+front)(?:${S}(?:and\\s+)?turn(?:ing)?\\s+(?:it|the\\s+${YARN})\\s+(?:quite\\s+)?(?:round|over)\\s+the\\s+(?:needle|pin))?|(?:turn|put|pass|bring|throw)\\s+the\\s+${YARN}\\s+(?:quite\\s+)?(?:once\\s+)?round\\s+the\\s+(?:needle|pin)|(?:turn|put|pass|bring|throw)\\s+the\\s+${YARN}\\s+over\\b|turn\\s+over\\b|${YARN}\\s+(?:forward|over|round\\s+(?:the\\s+)?needle)|(?:yo|yon|yrn|yfrn|yfon|yfwd|wfwd|yf|wo)\\b|over\\b`,()=>[st(0,1,'y')]],
  [`(?:make|m)${S}${N}(?:\\s*(?:st(?:itch(?:es)?|s)?\\b|l\\b|r\\b|p\\b))?`,m=>rep(num(m[1].toLowerCase()),st(0,1,'y'))],
  [`(?:kfb|k1fb|kf&b|k1f&b|pfb|p1fb|(?:knit|purl)\\s+(?:1\\s+|one\\s+)?(?:in(?:to)?\\s+(?:the\\s+)?)?front\\s+and\\s+back)\\b`,m=>[st(1,2,kind(m[0]))]],
- [`(knit|purl|pearl|seam|k|p)${S}${N}\\s*(?:st(?:itch(?:es)?|s)?\\s+)?(?:,?\\s*taken\\s+)?tog(?:ether)?\\b(?:[\\s,]*(?:tbl|(?:taken\\s+)?(?:at|from|in)\\s+the\\s+back))?`,m=>[st(num(m[2].toLowerCase()),1,kind(m[1]))]],
+ [`(knit|purl|pearl|seam|k|p)${S}${N}\\s*(?:st(?:itch(?:es)?|s)?\\s+)?(?:,?\\s*taken\\s+)?tog(?:ether)?\\b(?:[\\s,]*(?:tbl|(?:taken\\s+)?(?:(?:at|from|in)\\s+the\\s+back|from\\s+behind)))?`,m=>[st(num(m[2].toLowerCase()),1,kind(m[1]))]],
  [`narrow\\b`,()=>[st(2,1,'k')]],
  [`(?:cast|bind)\\s*off\\s+all\\s+but\\s+${N}`,m=>({rest:'x',but:num(m[1].toLowerCase())})],
  [`(?:cast|bind|bo)\\s*(?:off\\s*)?${N}(?:\\s*st(?:itch(?:es)?|s)?\\b)?`,m=>({off:num(m[1].toLowerCase())})],
@@ -37,7 +43,7 @@ const RULES=[
  [`(knit|purl|pearl|k|p)\\s+(?:to|until|till)\\s+(?:within\\s+)?(?:the\\s+)?(?:last\\s+st(?:itch)?\\b|(?:last\\s+)?${N}(?:\\s*st(?:itch(?:es)?|s)?\\b)?)(?:\\s*(?:remain(?:ing)?|left|of\\s+the\\s+end))?`,m=>({rest:kind(m[1]),but:m[2]?num(m[2].toLowerCase()):1})],
  [`(knit|purl|pearl|k|p)\\s+(?:(?:to\\s+(?:the\\s+)?end|across|the\\s+rest|the\\s+remainder)(?:\\s+of\\s+(?:the\\s+)?(?:row|round))?)(?:\\s+plain)?|()the\\s+rest\\s+plain`,m=>({rest:m[1]?kind(m[1]):'k',but:0})],
  [`(?:plain\\s+)?(knit|purl|pearl)\\s+(?:plain\\s+)?the\\s+last(?:\\s+${N})?\\s+st(?:itch(?:es)?|s)?\\b`,m=>rep(m[2]?num(m[2].toLowerCase()):1,st(1,1,kind(m[1])))],
- [`(knit|purl|pearl|seam|k|p)${S}${N}(?:\\s*st(?:itch(?:es)?|s)?\\b)?(?:[\\s,]*(?:plain\\b|more\\b|tbl\\b|b\\b|(?:taken\\s+)?(?:in|at)\\s+the\\s+back))?(?![\\s,]*(?:taken\\s+)?tog)`,m=>rep(num(m[2].toLowerCase()),st(1,1,kind(m[1])))],
+ [`(knit|purl|pearl|seam|k|p)${S}${N}(?:\\s*st(?:itch(?:es)?|s)?\\b)?(?:[\\s,]*(?:plain\\b|more\\b|tbl\\b|b\\b|(?:taken\\s+)?(?:(?:in|at)\\s+the\\s+back|from\\s+behind)))?(?![\\s,]*(?:taken\\s+)?tog)`,m=>rep(num(m[2].toLowerCase()),st(1,1,kind(m[1])))],
  [`${N}\\s*(plain|purl|pearl)\\b`,m=>rep(num(m[1].toLowerCase()),st(1,1,m[2][0]=='p'&&m[2][1].toLowerCase()!='l'?'p':'k'))],
  [`(purl|pearl|knit)\\s+half\\s+a\\s+stitch`,m=>[st(1,1,kind(m[1]))]],
 ].map(([p,f])=>[R(p),f]);
@@ -50,7 +56,7 @@ const T={skip:R(`(?:[\\s,;.:—-]|and\\b|then\\b|but\\b)+`),open:R(`[(\\[{]`),cl
  end:R(`(?:end(?:ing|s)?|finish(?:ing)?)(?:\\s+(?:(?:the|each|every|this)\\s+)?(?:row|round|rnd))?(?:\\s+(?:with|by))?\\b|(?:at|to|till|for)\\s+(?:the\\s+)?end(?:\\s+of\\s+(?:(?:the|every|each|these|this|all)\\s+)*(?:rows?|rounds?|rnds?))?\\b`),
  instead:R(`instead\\s+of\\b`),beside:R(`besides?\\s+the\\s+(?:pattern|edge\\s+stitches)`),
  as:R(`(?:(?:the|work|rep(?:eat)?)\\s+)*(?:same\\s+)?(?:as|like|row|rnd|round)\\s+(?:the\\s+|in\\s+the\\s+|row\\s+|rnd\\s+|round\\s+)*${ORDS}(?:\\s+(?:row|round|rnd))?`),
- all:R(`(?:all\\s+)?(plain|knit|purl|pearl|k|p)\\b(?:\\s+(?:plain|purl|pearl|knitting|row|round|all|across|sts|stitches|every\\s+st(?:itch)?))*\\s*[.;,]*\\s*$`)};
+ all:R(`(?:all\\s+)?(plain|knit(?:ted)?|purled|purl|pearl|k|p)\\b(?:\\s+(?:plain|purl|pearl|knitting|row|round|all|across|sts|stitches|every\\s+st(?:itch)?))*\\s*[.;,]*\\s*$`)};
 class Odd extends Error{constructor(at,s){super(s);this.at=at}}
 
 // words -> tokens
@@ -193,7 +199,7 @@ function mends(cast,texts,first=1,closed=true){
 function split(text){
  const t=text.replace(/\r/g,'').replace(/[–—]/g,'—').replace(/_/g,'');const cm=t.match(new RegExp(`(?:cast\\s*on|co)\\s*${N}`,'i'));
  const o=`\\d+(?:st|nd|rd|th|d)\\b|(?:${Object.keys(ORD).join('|')})\\b`,list=x=>`(?:${x})(?:\\s*(?:,|and|&|,\\s*and)\\s*(?:${x}))*`;
- const H=new RegExp(`(?:^|[\\n.;:]|\\*\\*)\\s*(?:(${list(o)})\\s*(?:rows?|rounds?|rnds?)?\\s*(?:\\((?:ws|rs)[^)]*\\))?\\s*(?:[-:.,=]+|—|(?=\\n)|(?<=(?:rows?|rounds?)\\s*))|(?:rows?|rounds?|rnds?|r)\\s*(${list('\\d+(?:\\s*-\\s*\\d+)?')})\\s*(?:\\((?:ws|rs)[^)]*\\)|\\[(?:ws|rs)\\])?\\s*(?:[-:.,=)]+|—)?)`,'gi');
+ const H=new RegExp(`(?:^|[\\n.;:]|\\*\\*)\\s*(?:(${list(o)})\\s*(?:rows?|rounds?|rnds?|needles?)?\\s*(?:\\((?:ws|rs)[^)]*\\))?\\s*(?:[-:.,=]+|—|(?=\\n)|(?<=(?:rows?|rounds?|needles?)\\s*))|(?:rows?|rounds?|rnds?|r)\\s*(${list('\\d+(?:\\s*-\\s*\\d+)?')})\\s*(?:\\((?:ws|rs)[^)]*\\)|\\[(?:ws|rs)\\])?\\s*(?:[-:.,=)]+|—)?)`,'gi');
  const M=[...t.matchAll(H)],d={};
  M.forEach((m,i)=>{const s=t.slice(m.index+m[0].length,i+1<M.length?M[i+1].index+(M[i+1][0].match(/^[.;:]/)?1:0):t.length).replace(/\s+/g,' ').trim();const raw=m[1]||m[2];let ns=[];
   if(m[1])ns=raw.toLowerCase().split(/\s*(?:,\s*and|,|and|&)\s*/).filter(Boolean).map(ord);else for(const q of raw.split(/\s*(?:,\s*and|,|and|&)\s*/).filter(Boolean)){const g=q.split(/\s*-\s*/).map(Number);for(let k=g[0];k<=(g[1]||g[0]);k++)ns.push(k)}

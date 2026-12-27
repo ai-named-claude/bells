@@ -58,5 +58,21 @@ def make():
     add('arabesque', 'Arabesque', RI48, 20*2+1, words('58335', 1811, 1945, 36), page=47, times=2, wide=[20, 1, None])
     add('venetian', 'Venetian anti-macassar', RI48, 12*4+1, words('58335', 1087, 1160, 22), page=26, times=2, over='knit 1', wide=[12, 1, 121], note='The book says only once, in its first row, how the rows end. Where a later row doesn’t say it for itself, it is added in [brackets]. The six edge stitches on either side are left out.', short='Venetian')
     add('cap', "Baby’s cap", RI48, 8*5+1, words('58335', 1698, 1740, 10), page=44, times=4, wide=[8, 1, 177], note='Only the ten rows of the pattern. The cap goes on with stitches cast on at the sides and a round crown.')
+    import dillmont as E
+    TD = dict(book='Encyclopedia of Needlework', by='Thérèse de Dillmont', year=1890, scan='encyclopediaofne00dill', off=7); K = E.patterns(open(f'{D}/20776.txt', encoding='utf-8').read())
+    def dill(fig, name, page, times, note, short, cast=None, castm=None, first=1):
+        d = {k: tidy(re.sub(r'\\[A\\]', '', v)) for k, v in K[fig].items() if k >= first}; m = {k: d[k] for k in d}; mend = {}
+        for k, L in E.MEND[fig][1].items():
+            assert len(L) == 1; mend[k] = L[0]
+        add(key='d'+str(fig), name=name, src=TD, cast=cast or E.MEND[fig][0], d=d, page=page, times=times, deg=-93, mend=mend, note=note, short=short, **({'castm': castm} if castm else {}))
+    dill(399, 'Knitted edging, fig. 399', 215, 2, 'In the English book four rows of this lace are wrong. The count finds three: the 15th has lost a group of stitches and the 19th a “knit 2 together”, and the 24th says “knit 4” for “knit 1”. The fourth it can’t see: in the 1st row a “knit 1 from behind” stands where the 9th, which has the same leaves, purls. A later French edition has all four right.', 'Dillmont 399')
+    d = {k: tidy(K[388].get(k, 'Purl.')) for k in range(1, 15)}; W = dict(d)                                    # the mend: fig388.py
+    for k, a, b in ((1, 'knit 4', 'knit 5'), (9, 'over, knit 2.', 'over, knit 3.'), (11, 'over, knit 2 together, over, knit 2 together, over, knit 2 together, over, knit 2 together', 'over, knit 2 together, over, knit 2 together, over, knit 2 together'), (13, 'knit 7, over, knit 2 together, over, purl 2 together', 'knit 6, over, knit 2 together, over, knit 2 together, over, knit 2 together')):
+        assert W[k].count(a) == 1, (k, W[k]); W[k] = W[k].replace(a, b)
+    add('d388', 'Knitting pattern, fig. 388', TD, 54, d, page=206, times=1, short='Dillmont 388', wide=[18, 0, None], widem=[19, 0, None], whole=[W[k] for k in range(1, 15)]+['Purl.' if k % 2 == 0 else f'Knit 7, * {W[k][0].lower()+W[k][1:-1]}; repeat from *, end with knit 12.' for k in range(1, 15)], note='Four of the rows are mended by me, and one repeat has 19 stitches, not 18. The book knits this in the round, with every second row plain; here it goes to and fro, so those rows are purled. The mended text has the rows twice, the second time seven stitches further on. Without that the lines of holes would break off, but the book doesn’t say it.')
+    dill(397, 'Knitted lace, fig. 397', 212, 3, 'In the 15th row one “over, knit 2 together” is lost. A later French edition has it.', 'Dillmont 397')
+    dill(396, 'Knitted lace, fig. 396', 211, 4, 'The only one of these five laces without a misprint.', 'Dillmont 396')
+    dill(395, 'Knitted lace, fig. 395', 211, 4, 'The 1st row is knitted only once, so this begins with the 2nd, on the twelve loops that the 1st leaves. In the 9th row four loops are cast off, and then only eleven are left where the 2nd needs twelve. With three it comes out. This mend is mine alone: a later French edition gives other directions for this lace.', 'Dillmont 395', cast=12, first=2)
+    dill(394, 'Knitted lace, fig. 394', 211, 8, 'The book casts on 8. The 1st row uses 9, and 9 is what the 4th row leaves. A later French edition says 9.', 'Dillmont 394', castm=9)
     return out
 if __name__ == '__main__': json.dump(make(), open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

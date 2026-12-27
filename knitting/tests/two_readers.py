@@ -1,4 +1,4 @@
-"""two_readers.py KNITDIR : every row of the five books that the Python readers understand is given to the page's reader as well, in the author's words. Both must see the same number of loops used and left."""
+"""two_readers.py KNITDIR : every row of the six books that the Python readers understand is given to the page's reader as well, in the author's words. Both must see the same number of loops used and left."""
 import json, os, re, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H); K = sys.argv[1]+'/'
 import lambert, mee, riego2, rows as R0, book
@@ -23,6 +23,13 @@ for title, t in riego2.sections(L):
             e = re.split(r'(?i)[,;]? *(?:repeat from \*|repeat)?[,;]? *at (?:the )?end of (?:the |every |these )?rows?,?|[,;] *repeat(?: from \*)?', s); body = lambert.plain(e[0]); pre, unit = body.split('*', 1) if '*' in body else ('', body); P, U = clause_ops(pre), clause_ops(unit)
         except Odd: continue
         raw = re.sub(r'(?i)^(?:black and white|green|blue|scarlet|white|colou?red|shaded wool),? ', '', re.split(r'(?i)[;.,] *(?:repeat (?:the|these|this)|commence|finish|in all|work until|these|cast off)\b', raw)[0]); out.append(['36669', title, [int(q) for q in re.findall(r'\d+', x[1])][0], raw.replace('from mark', 'from *'), [use(P), left(P)], [use(U), left(U)]])
+import dillmont
+for fig, d in dillmont.patterns(r('20776')).items():
+    for k, s in d.items():
+        s = re.sub(r'^(?:[Ww]ith (?:the )?(?:coarse|fine) thread|8 times): ?', '', re.sub(r'\[A\]|\*', '', s)).strip(' .;,')
+        try: u, l = dillmont.count(s)
+        except ValueError: continue
+        if u or l: out.append(['20776', f'fig. {fig}', k, s, [0, 0], [u, l]])
 print('rows', len(out))
 JS = '''let same=0,no=[],un=[];for(const [b,t,k,s,p,u] of DATA){let r;try{r=Knit.read(s)}catch(e){un.push([b,t,k,e.message,s.slice(0,110)]);continue}
 if(!r.unit){un.push([b,t,k,'no unit',s.slice(0,90)]);continue}const ok=r.pre.some(q=>Knit.use(q)==p[0]&&Knit.left(q)==p[1])&&r.unit.some(q=>Knit.use(q)==u[0]&&Knit.left(q)==u[1]);

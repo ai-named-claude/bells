@@ -7,8 +7,8 @@ JS = r'''
 const LOG=[];let BAD=0,N=0;const ok=(c,t)=>{N++;if(!c){BAD++;LOG.push('BAD '+t)}};addEventListener('error',e=>{BAD++;LOG.push('ERROR '+e.message)});
 const ink=()=>{const c=$('#lace'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let k=0;for(let i=3;i<d.length;i+=16)k+=d[i]>0;return k};
 try{
- for(const p of LACES)for(const m of Object.keys(p.mend).length||p.whole?[true,false]:[true]){pick(p.key,m);stop();const want=m;const c=P.check,n=$('#rows').children.length;
-  ok(c.ok==(want),p.key+' '+m+' '+JSON.stringify(c.why||''));ok(n==(m&&p.whole||p.rows).length,p.key+' rows '+n);ok(/adds up\./.test($('#sum').textContent)==c.ok,p.key+' verdict '+$('#sum').textContent);
+ for(const p of LACES)for(const m of Object.keys(p.mend).length||p.whole||p.castm?[true,false]:[true]){pick(p.key,m);stop();const want=m;const c=P.check,n=$('#rows').children.length;
+  ok((c.ok&&(P.closes||p.key=='malines'))==want,p.key+' '+m+' '+JSON.stringify(c.why||''));ok(n==(m&&p.whole||p.rows).length,p.key+' rows '+n);ok(/adds up\./.test($('#sum').textContent)==c.ok,p.key+' verdict '+$('#sum').textContent);
   const max=+$('#at').max;let last=-1;for(let r=0;r<=max;r+=Math.max(1,Math.floor(max/6))){$('#at').value=r;$('#at').oninput({target:$('#at')});const k=ink();if(r&&k<last)ok(false,p.key+' ink shrinks at '+r);last=k}ok(last>300,p.key+' ink '+last);
   pos=flat.length;paint();ok($('#from a').href.includes(p.scan+'/page/n'+(p.page+p.off)),p.key+' link');ok(location.hash=='#'+p.key,'hash '+location.hash);
   const b=Lace.box(M),cw=$('#lace').width/z,ch=$('#lace').height/z;ok(b[2]-b[0]<=cw*1.001&&b[3]-b[1]<=ch*1.001,p.key+' is cut off');

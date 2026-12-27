@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lace out of old books</title>
-<meta name="description" content="Knitted laces of the 1840s, worked stitch by stitch from their authors' words, and counted: does every row add up?">
+<meta name="description" content="Knitted laces of the 19th century, worked stitch by stitch from their authors' words, and counted: does every row add up?">
 <style>
 :root{--bg:#eceff4;--ink:#17203a;--dim:#55607c;--line:#c3cad8;--card:#fbfcfe;--felt:#16244a;--yarn:#f4f1e6;--now:#ff5a3d;--red:#b3261b;--ok:#1f6b45;--steel:#8fb2dd}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1326;--ink:#e6eaf4;--dim:#9ba8c6;--line:#334167;--card:#17213f;--felt:#1a2a57;--red:#ff9384;--ok:#7fd3a4}}
@@ -30,11 +30,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .two{display:flex;gap:0;margin:0 0 10px}.two button{border-radius:0;margin-left:-1.5px;min-height:40px;padding:5px 12px;font-size:16px}.two button:first-child{border-radius:4px 0 0 4px;margin:0}.two button:last-child{border-radius:0 4px 4px 0}
 textarea{font:16px/1.5 "New Century Schoolbook","Century Schoolbook",C059,"Noto Serif",Georgia,serif;width:100%;height:270px;background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:12px;resize:vertical}
 dl{margin:18px 0 0}dt{font-weight:700;margin:22px 0 2px}dd{margin:0}dd p{margin:4px 0}.said{font-family:"New Century Schoolbook","Century Schoolbook",C059,"Noto Serif",Georgia,serif}
+.chart{display:block;width:100%;max-width:560px;margin:12px 0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
 .link{border:0;background:none;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.names{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 6px}.names button{flex:none}.stage{grid-template-columns:minmax(0,1fr)}.about{margin-top:18px}.rows{max-height:340px}h1{font-size:32px}h2{font-size:23px;margin-top:42px}main{padding:16px 14px 50px}}
 </style></head><body><main>
 <header class="text"><h1>Lace out of old books</h1>
-<p>In the 1840s a lace pattern was a column of words: knit 2, make 1, knit 2 together. Here those words are followed stitch by stitch, and you can watch what comes of them. Every row is counted on the way, because each row must use up exactly the loops that the row before left on the pin.</p>
+<p>In the 19th century a lace pattern was a column of words: knit 2, make 1, knit 2 together. Here those words are followed stitch by stitch, and you can watch what comes of them. Every row is counted on the way, because each row must use up exactly the loops that the row before left on the pin.</p>
 <p class="dim">A pin is a knitting needle. To “make 1” is to bring the thread over the pin, so that a new loop comes with a hole below it: a yarn over.</p></header>
 <div class="names" id="names" role="group" aria-label="Choose a lace"></div>
 <div class="stage">
@@ -60,8 +61,8 @@ let L=null,M=null,P=null,flat=[],pos=0,pace=40,going=false,z=1,mend=true,seen=-1
 
 // ---- one lace on the felt
 const width=()=>$('#felt').clientWidth;
-function choose(p,rows){                                                                                 // the width that suits the screen: repeats across and in height
- if(!p.wide)return p.cast;const small=width()<560;const [u,o]=p.wide;const loops=small?42:62;let k=Math.max(1,Math.round((loops-o)/u));if(p.key=='malines'&&k%2==0)k++;return u*k+o}
+function choose(p,m){                                                                                 // the width that suits the screen: repeats across and in height
+ if(!p.wide)return p.cast;const small=width()<560;const [u,o]=m&&p.widem||p.wide;const loops=small?42:62;let k=Math.max(1,Math.round((loops-o)/u));if(p.key=='malines'&&k%2==0)k++;return u*k+o}
 function show(p,rows){
  stop();P=p;P.words=rows;const n=p.fixed||p.cast||1,c=Knit.check(n,rows,p.first);P.check=c;P.n=n;
  const st=c.rows.map(r=>r.st),close=c.ok&&c.ends==n;P.closes=close;let t=1;const small=width()<560;
@@ -80,7 +81,7 @@ function paint(){const c=$('#lace'),g=c.getContext('2d');g.clearRect(0,0,c.width
 function more(){                                                                                        // draws on from the last stitch drawn
  const g=$('#lace').getContext('2d'),yarn=css('--yarn');const to=Math.min(flat.length,Math.floor(pos));for(;drawn<to;drawn++)L.act(g,flat[drawn][0],flat[drawn][1],yarn);
  const o=$('#over'),q=o.getContext('2d');q.clearRect(0,0,o.width,o.height);const f=flat[Math.max(0,to-1)],end=to>=flat.length;
- if(f&&!end){L.pins(q,f[0],f[1],css('--steel'));L.act(q,f[0],f[1],css('--now'))}
+ if(f&&(!end||M.A[f[0]].some(a=>a.at.some(x=>x.k=='y'))))L.pins(q,f[0],f[1],css('--steel'));if(f&&!end)L.act(q,f[0],f[1],css('--now'))                       // overs in the last row lie on nothing but the pin, so there it stays
  follow(f,end)}
 function follow(f,end){
  const r=f?f[0]:0;$('#at').value=r;const k=P.check.rows.length?(r-1)%P.check.rows.length:-1;const li=$('#rows').children;const at=end&&!going?-1:r?k:-1;
@@ -117,10 +118,10 @@ let wide=0;addEventListener('resize',()=>{if(width()==wide)return;wide=width();c
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{size();paint()});
 
 // ---- choosing
-function pick(key,m=true){const p=LACES.find(x=>x.key==key);if(!p)return;mend=m;const rows=m&&p.whole||p.rows.map((s,i)=>m&&p.mend[p.first+i]||s),n=choose(p);
+function pick(key,m=true){const p=LACES.find(x=>x.key==key);if(!p)return;mend=m;const rows=m&&p.whole||p.rows.map((s,i)=>m&&p.mend[p.first+i]||s),n=m&&p.castm||choose(p,m);
  [...$('#names').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==key));{const b=$('#names [aria-pressed=true]'),o=$('#names');if(o.scrollWidth>o.clientWidth)o.scrollLeft=b.offsetLeft-o.clientWidth/3}
  $('#name').textContent=p.name;const f=$('#from');f.textContent=`${p.by}, ${p.book}, ${p.year}, `;const a=el('a',`page ${p.page}`);a.href=`https://archive.org/details/${p.scan}/page/n${p.page+p.off}`;f.append(a,p.wide&&p.wide[2]&&p.wide[2]!=n?`. The book casts on ${p.wide[2]}; here it is ${n}, to fit the picture.`:`. Cast on ${n}.`);
- const t=$('#two');t.textContent='';t.hidden=!Object.keys(p.mend).length&&!p.whole;if(!t.hidden)for(const [v,w] of [[false,'As printed'],[true,'Mended']]){const b=el('button',w);b.setAttribute('aria-pressed',v==m);b.onclick=()=>pick(key,v);t.append(b)}
+ const t=$('#two');t.textContent='';t.hidden=!Object.keys(p.mend).length&&!p.whole&&!p.castm;if(!t.hidden)for(const [v,w] of [[false,'As printed'],[true,'Mended']]){const b=el('button',w);b.setAttribute('aria-pressed',v==m);b.onclick=()=>pick(key,v);t.append(b)}
  $('#note').textContent=p.note||'';$('#lace').setAttribute('aria-label',`${p.name}, knitted in white thread on dark blue`);
  show({...p,rows:m&&p.whole||p.rows,fixed:n},rows);$('#box').value=text(n,rows,p.first);if(location.hash!='#'+key)history.replaceState(null,'','#'+key)}
 const text=(n,rows,first)=>`Cast on ${n}\n`+rows.map((s,i)=>`${nth(first+i)} row: ${s}`).join('\n');

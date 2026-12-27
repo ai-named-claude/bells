@@ -12,6 +12,12 @@ const C=[
 [11,['knit one;(a) knit two; pearl two.—Repeat from (a).—_Finish_ with—knit two'.replace(/_/g,'')],11]];
 let bad=0;for(const [n,r,want] of C){const c=Knit.check(n,r),got=c.ok?c.ends:null;if(got!==want){bad++;say('BAD',n,r,'wanted',want,'got',got,c.why||'')}}
 say('small cases',C.length,'bad',bad);
-const P=[['Cast on 7 stitches.\n1st row--Knit 7.\n2nd row--Plain.\n3rd and 4th rows--Purl.',7,4,1],['CO 21\nRow 1 (RS): k2, yo, k2tog\nRow 2: purl\nRows 3-5: knit',21,5,1],['First row.—Knit two.\nSecond row.—Pearl two.',null,2,1],['Cast on eight.\n_1st._—Knit 8.\n_2nd._—Pearl 8.',8,2,1],['CO 9\nRow 1. k9\nRow 2 and all even rows: p9',9,2,1],['1st row—Knit 3, make 1.\n3rd row—Knit 4.',null,2,1]];
+// Dillmont's words
+const D=[[9,['1 chain, knit 2, over, knit 2 together, knit 2, 2 overs, knit 2','knit 3, purl 1, knit 4, over, knit 2 together, 1 chain','1 chain, knit 2, over, knit 2 together, knit 6','2 chain, knit 5, over, knit 2 together, 1 chain'],9],[8,['1 chain, knit 2, over, knit 2 together, knit 2, 2 overs, knit 2'],null],
+[6,['make a chain of 2 stitches, knit 3'],4],[6,['slip 2 stitches over for a chain, over, knit 3'],5],[6,['slip 2, knit 1, pull slipped stitches over, knit 3'],4],[5,['slip 1, knit 1, pull slipped stitch over, knit 1 from behind, purl 1 from behind, 1 chain stitch'],4],
+[6,['1 over, 1 plain intake, 1 double over, 1 purled intake, pull over 1'],6],[6,['knit 1, over, knit 1, intake, over, 2 chain'],5],[5,['knit 1, over, knit 1, intake, over, 2 chain'],null],[11,['1 chain, knit 1 from behind, over, knit 1, over, slip 1, knit 1, pull slipped stitch over, over, slip 1, knit 1, pull slipped stitch over, over, slip 1, knit 1, pull slipped stitch over, knit 1, 1 chain','purled'],12],[4,['1 over, knit 1, over 1, knit 3'],null]];
+for(const [n,r,want] of D){const c=Knit.check(n,r),got=c.ok?c.ends:null;if(got!==want){bad++;say('BAD',n,r,'wanted',want,'got',got,c.why||'')}}
+say('Dillmont cases',D.length,'bad',bad);
+const P=[['Cast on 9 stitches.\n1st needle—1 chain, knit 8.\n2nd needle, knit 9.\n3rd and 4th needles—purled.',9,4,1],['Cast on 7 stitches.\n1st row--Knit 7.\n2nd row--Plain.\n3rd and 4th rows--Purl.',7,4,1],['CO 21\nRow 1 (RS): k2, yo, k2tog\nRow 2: purl\nRows 3-5: knit',21,5,1],['First row.—Knit two.\nSecond row.—Pearl two.',null,2,1],['Cast on eight.\n_1st._—Knit 8.\n_2nd._—Pearl 8.',8,2,1],['CO 9\nRow 1. k9\nRow 2 and all even rows: p9',9,2,1],['1st row—Knit 3, make 1.\n3rd row—Knit 4.',null,2,1]];
 for(const [t,c,n,f] of P){const s=Knit.split(t);if(s.cast!==c||s.rows.length!==n||s.first!==f){bad++;say('BAD split',t,s)}}
 say(bad?'SOME ARE WRONG':'ALL GOOD');
