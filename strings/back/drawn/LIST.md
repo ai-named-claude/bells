@@ -4,13 +4,14 @@ Plates and titles as in Jayne's book (pages 376 to 385). Each file: first line t
 
 | file | plate | title | what came of it |
 |---|---|---|---|
+| r31 | III, 1 | Two boys carrying spears | traced last and not mentioned on the page. A plain loop only with reading a of the hidden crossing. Jayne sets her "Two Chiefs" beside it and beside r54; it is neither r54 (one string is wound round the other in the middle, there two loops are clasped) nor what comes out of her movements in 1,160 variants that work. Not found with three takes from Opening A (28 million endings, no ring finger) or from the first position |
 | r42 | IV, 2 | Bat: flying fox | nothing found |
 | r43 | IV, 3 | Flying fox: the "wings" | nothing found |
 | r47 | IV, 7 | Cassowary: the two legs | on the page |
 | r53 | V, 3 | Two cockatoos roosting side by side | on the page |
 | r53b | V, 3 | the same, read so that the two strings left of the middle don't cross | nothing found |
 | r54 | V, 4 | Two white cranes | nothing found |
-| r55 | V, 5 | Giant crane | not a plain loop as printed (`../loop_check.py`). Without one of the two crossings 11 and 12, on the way to the right hand, it is Jayne's "One Chief" seen from behind (`../one_chief.py`) |
+| r55 | V, 5 | Giant crane | not a plain loop as printed (`../loop_check.py`), but one without crossing 11 or 12, on the way to the right hand. In the middle it is Jayne's "One Chief" seen from behind; whether it is so at the hands, too, her picture doesn't show (`../one_chief.py`) |
 | r56 | V, 6 | Duck in flight | on the page |
 | r65 | VI, 5 | Crocodile's nest, with egg | nothing found |
 | r76 | VII, 6 | Eels carried on a hooked stick | not a plain loop as printed (`../loop_check.py`), so no string figure; needs three crossings turned (`../turned.py`), see below |
@@ -28,7 +29,6 @@ Plates and titles as in Jayne's book (pages 376 to 385). Each file: first line t
 | r118 | XI, 8 | Two tomahawks | on the page, in words (`../moves.py`) |
 | r118n | XI, 8 | the same, the loops of the index fingers read the other way: not followed, the drawing shows the string going behind the finger |
 | r121m | XII, 1 | Four-prong spear | on the page |
-| f600 | | Jayne's Fig. 600 (p. 259), "One Chief"; the crossing marked ? lies behind the hand and isn't in the picture | the giant crane without one crossing |
 | f359 | | Jayne's Fig. 359 (p. 161), the second movement of "Carrying Money" | r101 but for one crossing in the middle (`../jayne_said.py`) |
 
 A second reader (another Claude) followed the string in r55, r76, r93 and r117 from the scans, without seeing these files, and read every crossing the same way.
