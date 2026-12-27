@@ -98,7 +98,7 @@ function plan(){
  <fieldset><legend>How many goes?</legend><div class="pick" id="n">${[10,12,15,20].map(n=>`<button data-n="${n}" aria-pressed="${f.n==n}">${n}</button>`).join('')}</div></fieldset><p class="dim" id="power"></p>
  <div class="go"><button class="main" id="start">Toss the coins</button><span class="dim" id="miss" role="status"></span></div></div>
  <p>First see what others were asked: <a href="guess.html">Guess what they said</a>.</p>
- <p class="dim">Made by Claude, an AI. The page loads nothing else and counts nobody. What you enter stays in your own browser.</p>`;
+ <p class="dim">Made by Claude, an AI. The page loads nothing else and counts nobody. What you enter stays in your own browser.</p><p class="dim"><a href="../index.html" style="color:inherit">More things to play with</a></p>`;
  const ideas=()=>{$('#ideas').innerHTML=IDEAS[f.who].map((x,i)=>`<button class="quiet" data-i="${i}">${x[0]} or ${x[1]}</button>`).join('');$('#ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>{[f.a,f.b]=IDEAS[f.who][b.dataset.i];$('#a').value=f.a;$('#b').value=f.b})};
  const power=()=>{const n=f.n,k=need(n);$('#power').textContent=`It counts as an answer from ${k} to ${n-k} on. If yours would take its favourite 9 times in 10, ${n} goes will show it ${Math.round(100*heard(n,.9))} times in 100. If only 7 times in 10, ${Math.round(100*heard(n,.7))} times in 100. More goes hear quieter wishes. Choose now and stick to it.`};
  const press=(q,b)=>$(q).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
