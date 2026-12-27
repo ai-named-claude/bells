@@ -22,7 +22,12 @@ def fill():
         for q in itertools.product('ab', repeat=o.count('?')): it = iter(q); yield f"left index the {l}, right index the {r} string{', hidden: '+''.join(q) if q else ''}", T.lines(p, ''.join(next(it) if x == '?' else x for x in o), mirror=False)[0][1]
 if __name__ == '__main__':
     W, O = [l for l in open(H+'/drawn/r55.txt').read().split('\n') if l.strip()][:2]; p = T.parse(W); n = len(T.crossings(p)); L = T.lines(p, O.strip(), mirror=False)
-    crane = [('the crane as printed', name, line) for name, line in L]+[(f'the crane without crossing {k}', name, without(line, k)) for k in range(n) for name, line in L]; R = []
+    crane = [('the crane as printed', name, line) for name, line in L]+[(f'the crane without crossing {k}', name, without(line, k)) for k in range(n) for name, line in L]
+    for a, b in itertools.combinations(range(n), 2):
+        for name, line in L:
+            try: crane.append((f'the crane without crossings {a} and {b}', name, without(without(line, a), b)))
+            except ValueError: pass                                          # b has gone with a
+    R = []
     for name, line in fill():
         hit = [f'{a}, {b}' for a, b, c in crane if same(c, line)]; plain = jones(line) == PLAIN; R.append((plain, tuple(hit))); print(name, '|', 'plain loop' if plain else 'a knot', '|', '; '.join(hit) or '-')
-    print('ALL GOOD' if len(R) == 9 and sum(r[0] for r in R) == 3 and [r for r in R if r[1]] else 'BAD')
+    good = [r[1] for r in R if r[0]]; print('ALL GOOD' if len(R) == 9 and len(good) == 3 and sum(any(' 0 and 12,' in h for h in g) for g in good) == 1 and sum(any('crossing 12,' in h for h in g) for g in good) == 1 else 'BAD')
