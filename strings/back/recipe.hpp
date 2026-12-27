@@ -10,9 +10,11 @@ inline unsigned relation(const Tangle &t, int h, int f, int g, int lv, int side,
 }
 inline void movement(Tangle &t, const std::string &line, int deep = 1) {
   std::istringstream in(line); std::vector<std::string> w; for (std::string x; in >> x;) w.push_back(x);
+  if (w[0] == "hold") { t = Tangle::hold(w[1][0]-'0', w.size() > 2 ? w[2][0]-'0' : 0, w.size() > 3 ? w[3][0]-'0' : 0); return; }                 // "hold 1 5": the loop on thumbs and little fingers; "hold 1 5 1" or "hold 1 5 2": with the two long strings crossed
+  if (w[0] == "cross") { t.cross(w[1][0] == 'R', w[1][1]-'0', stoi(w[2]), w[3] == "over"); t.simplify(deep); return; }     // "cross R2 256 over": see Tangle::cross
   const int only = w[0][0] == 'L' ? 0 : w[0][0] == 'R' ? 1 : -1; if (only >= 0) w[0] = w[0].substr(1);   // "L2 takes 5n": one hand alone
   for (int h = 0; h < 2; h++) { if (only >= 0 && h != only) continue;
-    if (w[0] == "drop") t.drop(h, w[1][0]-'0'); else if (w[0] == "slip") { if (t.cnt[h][w[1][0]-'0'] != 2) throw std::runtime_error("slip needs two loops"); t.slip(h, w[1][0]-'0'); }
+    if (w[0] == "drop") t.drop(h, w[1][0]-'0'); else if (w[0] == "lower") t.lower(h, w[1][0]-'0'); else if (w[0] == "twist") t.twist(h, w[1][0]-'0', w[2] == "near"); else if (w[0] == "slip") { if (t.cnt[h][w[1][0]-'0'] != 2) throw std::runtime_error("slip needs two loops"); t.slip(h, w[1][0]-'0'); }
     else { int f = w[0][0]-'0', g = w[2][0]-'0', side = w[2][1] == 'f', lv = w[2].size() > 2 && w[2][2] == '^' ? t.cnt[h][g]-1 : 0; if (t.cnt[h][f] > 1) throw std::runtime_error("a third loop"); std::vector<std::string> o(w.begin()+std::min<size_t>(4, w.size()), w.end()); t.take(h, f, g, lv, side, relation(t, h, f, g, lv, side, o)); }
     t.simplify(deep); }
 }

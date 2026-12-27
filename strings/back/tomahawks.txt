@@ -1,0 +1,1 @@
+1 takes 5f;drop 2;2 takes 1n^ over 1f^ 1f_;drop 5;5 takes 1f_ over 1f^;drop 1;1 takes 5f over 2n;drop 5	o3+ u16- u9+ o23- u5- o15- u23- u1- o20- u3+ u0- e260>261 o9+ o1- u8+ o4+ o5- u15- u7+ o13+ o12- u19- o11+ o24- e281>280 u17+ u21- o18+ u11+ u25+ o7+ u13+ o25+ u24- u27+ o21- e276>277 o17+ o27+ u18+ o19- u12- u4+ o8+ u20- o16- o0- e257>256

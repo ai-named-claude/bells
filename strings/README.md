@@ -47,16 +47,34 @@ The six figures of the book came out the same before and after.
 
 ## Wrong sentences, repaired on 27 December 2026
 
-The page says of the found figures that they can be made with a real string. When they had been online for an hour I tested that sentence, with a second model of the same movements (`back/tangle.hpp`). It knows no shapes, only a list of crossings and which loops lie on which finger. A finger that fetches a string meets the strings of the other fingers in order, right in front of these fingers, and passes over or under each. Two figures are compared by a number that doesn't depend on the drawing: which colours the ends in front of the fingers can have (an Alexander quandle, modulo a prime).
+The page says of the found figures that they can be made with a real string. Only when they were online did I test that sentence, with a second model of the same movements (`back/tangle.hpp`); the faulty ones stood there for 55 minutes. It knows no shapes, only a list of crossings and which loops lie on which finger. A finger that fetches a string meets the strings of the other fingers in order, right in front of these fingers, and passes over or under each. Two figures are compared by a number that doesn't depend on the drawing: which colours the ends in front of the fingers can have (an Alexander quandle, modulo a prime). Since the next section `back/check.py` compares a second one as well, Kauffman's bracket.
 
 Of the 89 figures 35 were right as they stood. There were two reasons for the others:
 
 - `string.js` caught a string a little away from its finger, sometimes behind the place where another one crosses it. Now it takes the string before the first crossing (`close`).
 - The recipe named only the strings passed over that were known to be there. With two loops on a finger there are four, and each must be named.
 
-30 figures could stay. For 7 it was enough to correct which strings are passed over (`back/fit.cpp`). For the rest `back/tree.cpp` made everything that both hands can make from Opening A when fingers take a string three times, 35 million finished figures, and looked for the same key. What was found had to be made by `string.js` as well, with the same key after every movement. That gave 23 more. So 60 figures passed; three of these I left out because they are tangled.
+30 figures could stay. For 7 it was enough to correct which strings are passed over (`back/fit.cpp`). For the rest `back/tree.cpp` made everything that both hands can make from Opening A when fingers take a string three times, 35 million endings, and looked for the same key. What was found had to be made by `string.js` as well, with the same key after every movement. That gave 23 more. So 60 figures passed; three of these I left out because they are tangled.
 
-`back/check.py` repeats this comparison for the figures on the page, with the steps as the page writes them: 57 figures, 273 positions, no difference. (Two equal keys are not a proof that two figures are the same, but different keys are one that they differ.)
+`back/check.py` repeats this comparison for the figures on the page, with the steps as the page writes them: 57 figures, 273 positions, no difference. (Two equal numbers are not a proof that two figures are the same, but different ones prove that they differ.)
+
+## Working back from the finished pattern
+
+W. E. Roth drew 74 finished string figures of North Queensland (1902) and did not say how they are made; Jayne reprinted his plates. `back/` looks for ways to make them.
+
+1. **Tracing.** `back/drawn/` has 22 of the drawings as the way of the string, point by point, and for every crossing which piece lies on top (`back/trace.py` reads this). `?` stands where the drawing hides it. `back/drawn/LIST.md` says which drawing is which and what came of it.
+2. **Search.** `back/tree.cpp` makes everything that both hands can make from Opening A when each fetches a string at most three times: 143.8 million endings, many of them the same figure. Whatever had more than 44 crossings on the way was left out, about two fifths of the last fetches. The fingers fetch strings close to a finger, lift a lower loop over an upper one and let go; there are no twists, no teeth, no exchange between the hands. It compares two numbers, the key described above and Kauffman's bracket (`back/bracket.hpp`), because the key alone is not enough: it doesn't see every turned crossing. With the key alone I had a hollow log with all its clasps the wrong way round, a wrong sun and wrong tomahawks, and it also threw away the true ways to the first two, because it took different figures on the way for the same. `back/brcheck.cpp` tests the bracket: 2,589 redrawn figures keep it, 1,367 turned crossings all change it.
+3. **Laying.** `lead.js` draws the string that `string.js` has made onto the tracing. It moves by the same rule as before, never through itself. Then the crossings are compared one by one (`back/same.py`, after taking away loops and overlaps that come undone by themselves). If they agree, the movements make the drawn figure, as far as my tracing is right. It isn't always: in the four-prong spear I first took a crossing for a slip of the pen, until a second reader of this page, another Claude, looked at the plate.
+
+`python3 back/roth_check.py` makes the eleven figures of the page, lays them and compares them, and does the same with one crossing of each drawing turned, which must fail.
+
+Two tomahawks (plate XI, 8) came with four fetches, and there `string.js` doesn't follow: the string lies taut across the palm just where the index has to go. `back/lines.cpp` writes down the diagram of the figure that `back/tangle.hpp` has made, and `python3 back/moves.py` changes it and the diagram of the drawing, only by moves that a string allows, until they are the same (a minute; with one crossing of the drawing turned they don't meet).
+
+`python3 back/loop_check.py` asks of each tracing whether the string is a plain loop when the fingers are gone, by the Alexander polynomial and, independently, by the Jones polynomial (`back/jones.py`). It must be, or no hand has made the figure from a loop of string. In 18 drawings it can be, and where the drawing hides a crossing this sometimes decides how it lies. The giant crane, the eels, the zamia nuts and the boomerang are knots as they are printed. `back/turned.py` finds the fewest crossings that would have to lie the other way round (two, three, one and one) and writes these versions down for the search, which found none of the crane, the nuts and the boomerang either. I should have asked this before the search and not after it.
+
+`python3 back/jayne_said.py` tests two remarks of Jayne: the four-prong spear is the Leashing of Lochiel's Dogs with a half turn in each of the four loops, and the clouded sun is the pattern of her Fig. 359 but for one crossing in the middle.
+
+`back/duck.cpp` goes through the ways to exchange two loops between the hands (for the duck); `back/swaps.cpp` finds movements after which two loops on one finger have changed places in `string.js`, which they don't do on a real finger. The pictures in `roth/` are cut out of the scan by `back/cutout.py`.
 
 ## Tests
 

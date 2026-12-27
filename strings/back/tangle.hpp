@@ -55,6 +55,40 @@ struct Tangle {
     int a = mate[un], b = mate[uf]; mate[un] = mate[uf] = -1; if (a == uf) link(ln, lf); else { link(ln, a); link(lf, b); } cnt[h][f] = 1;
   }
 
+  /* ---- one hand reaches over to the other ---- */
+  // the ends against the clock: right hand from near to far, then the left hand from far to near
+  static int ring(int i) { static const int R[4] = {2, 0, 1, 3}, L[4] = {3, 1, 0, 2}; return i < 20 ? END0+20+i/4*4+R[i%4] : END0+(4-(i-20)/4)*4+L[i%4]; }
+  static int rank(int e) { static int T[SLOTS]; static bool ok = [] { for (int i = 0; i < SLOTS; i++) T[ring(i)-END0] = i; return true; }(); (void)ok; return T[e-END0]; }
+  int after(int i) const { do i = (i+1)%SLOTS; while (mate[ring(i)] < 0); return ring(i); }
+  int turn(int d) const { int m = mate[d]; return m < END0 ? (m & ~3)|((m+3)&3) : after(rank(m)); }                         // the next piece of string along the space to the left of d
+  void space(int d, std::vector<int> &out) const { int x = d; do { out.push_back(x); x = turn(x); } while (x != d); }          // all pieces around it
+  // finger f of hand h goes over everything (or under everything) to the piece of string that begins at the dart d, arrives from the space to the left of it and comes back with it
+  void cross(int h, int f, int d, bool up) {
+    const int own = cnt[h][f]; if (own > 1 || (own && !up)) throw std::runtime_error("no way"); if (d < 0 || d >= ND || mate[d] < 0) throw std::runtime_error("no such string");
+    std::vector<int> face(ND, -1); int nf = 0; for (int x = 0; x < ND; x++) if (mate[x] >= 0 && face[x] < 0 && (x >= END0 || used >> (x >> 2) & 1)) { std::vector<int> o; space(x, o); for (int y : o) face[y] = nf; nf++; }
+    const int n0 = slot(h, f, 0, 0), f0 = slot(h, f, 0, 1), A = own ? face[h ? f0 : n0] : face[after(rank(slot(h, f, 0, 0)))], B = face[d];
+    std::vector<int> from(nf, -2), q{A}; from[A] = -1; for (size_t i = 0; i < q.size() && from[B] == -2; i++) for (int x = 0; x < ND; x++) if (face[x] == q[i] && x != d && x != mate[d] && from[face[mate[x]]] == -2) { from[face[mate[x]]] = x; q.push_back(face[mate[x]]); }
+    if (from[B] == -2) throw std::runtime_error("no way"); std::vector<int> path; for (int y = B; from[y] >= 0; y = face[from[y]]) path.push_back(from[y]); std::reverse(path.begin(), path.end());
+    int l = slot(h, f, own, !h), r = slot(h, f, own, h), ml = -1, mr = -1;                                                  // left and right as the finger sees it on its way
+    // through a piece from x (on the right) to its mate (on the left)
+    auto put = [&](int x, bool U, int &a, int *b) { int m = mate[x], c = fresh(), rt = 4*c+(U ? 0 : 3), fw = 4*c+(U ? 1 : 0), lt = 4*c+(U ? 2 : 1), bk = 4*c+(U ? 3 : 2); link(x, rt); link(a, bk); a = fw; if (!b) { link(lt, m); return lt; } int e = fresh(), rt2 = 4*e+(U ? 0 : 3), fw2 = 4*e+(U ? 1 : 0), lt2 = 4*e+(U ? 2 : 1), bk2 = 4*e+(U ? 3 : 2); link(lt, rt2); link(lt2, m); link(*b, bk2); *b = fw2; return lt2; };
+    std::vector<std::pair<int, int>> moved; if (own) { const int le = h ? n0 : f0, re = h ? f0 : n0, m1 = mate[le], m2 = mate[re]; if (m1 == re) throw std::runtime_error("nothing left"); 
+      ml = put(le, true, l, nullptr); (void)m1; moved.push_back({le, ml});                                                    // the left strand comes from outside over the own string: that one runs from the finger, on its right, to the left
+      mr = m2; { int c = fresh(); link(mr, 4*c); link(4*c+2, re); link(r, 4*c+3); r = 4*c+1; moved.push_back({re, 4*c}); } }
+    for (int x : path) { for (auto &w : moved) if (x == w.first) x = w.second; put(x, up, r, &l); }
+    int t = d; for (auto &w : moved) if (t == w.first) t = w.second; int m = mate[t]; link(r, t); link(l, m); cnt[h][f]++;
+  }
+  // half a turn of the upper loop of a finger: its two strings cross; up: the near string of the finger lies on top
+  void twist(int h, int f, bool up) { const int v = cnt[h][f]-1; if (v) throw std::runtime_error("only a single loop"); const int nn = slot(h, f, 0, 0), nf = slot(h, f, 0, 1), a = mate[nn], b = mate[nf]; if (a == nf) return; int c = fresh(), k = h ? (up ? 1 : 0) : (up ? 1 : 0);
+    if (h) { link(nn, 4*c+k); link(nf, 4*c+k+1); link(4*c+k+2, b); link(4*c+((k+3)&3), a); }                                  // right: near finger, far finger, far away, near away, against the clock
+    else { link(nn, 4*c+k); link(4*c+k+1, a); link(4*c+k+2, b); link(nf, 4*c+((k+3)&3)); } }                                   // left: near finger, near away, far away, far finger
+  // the lower loop comes off, the upper one stays (the other hand has taken it over)
+  void lower(int h, int f) { if (cnt[h][f] != 2) throw std::runtime_error("needs two loops"); int a = slot(h, f, 0, 0), b = slot(h, f, 0, 1), c = slot(h, f, 1, 0), d = slot(h, f, 1, 1), x = mate[a], y = mate[b]; if (x == b) throw std::runtime_error("nothing left"); link(x, y); x = mate[c]; y = mate[d]; mate[c] = mate[d] = -1; if (x == d) link(a, b); else { link(a, x); link(b, y); } cnt[h][f] = 1; }
+  // the loop held by one finger of each hand, or by two (first position); cross: the two strings between the hands cross once, 1: the one from the left near end lies on top, 2: the other
+  static Tangle hold(int f, int g = 0, int cross = 0) { Tangle t; for (int h = 0; h < 2; h++) { t.cnt[h][f] = 1; if (g) t.cnt[h][g] = 1; } auto s = [](int h, int f, int side) { return slot(h, f, 0, side); };
+    if (cross && g) { int c = t.fresh(), e[4] = {s(0, g, 1), s(0, f, 0), s(1, f, 0), s(1, g, 1)}; for (int i = 0; i < 4; i++) t.link(e[(i+(cross == 2 ? 3 : 0))&3], 4*c+i); for (int h = 0; h < 2; h++) t.link(s(h, f, 1), s(h, g, 0)); return t; }
+    t.link(s(0, f, 0), s(1, f, 0)); if (!g) { t.link(s(0, f, 1), s(1, f, 1)); return t; } t.link(s(0, g, 1), s(1, g, 1)); for (int h = 0; h < 2; h++) t.link(s(h, f, 1), s(h, g, 0)); return t; }
+
   /* ---- making it simpler ---- */
   bool easy() {                                                                         // Reidemeister 1 and 2, as long as there is something to do
     bool any = false;

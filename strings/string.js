@@ -64,7 +64,7 @@ class Figure {
         }
       }
     }
-    if (this.q) for (let i = 0; i < n; i++) { F[i][0] += o.to * (this.q[i][0] - p[i][0]); F[i][1] += o.to * (this.q[i][1] - p[i][1]); }
+    if (this.q) for (let i = 0; i < n; i++) { F[i][0] += o.to * (this.q[i][0] - p[i][0]); F[i][1] += o.to * (this.q[i][1] - p[i][1]); if (o.tz) F[i][2] += o.tz * (this.q[i][2] - p[i][2]); }
     // opening the meshes: strands push each other away in the plane, over a longer distance (friction does this for a real string)
     if (o.bloom) { const B = o.reach ?? 1.8, BB = B * B, k = o.bloom, gap = Math.ceil(1.2 / H);
       for (let i = 0; i < n; i++) for (let j = i + gap; j < n; j++) { if (n - j + i < gap) continue; const x = p[i][0] - p[j][0], y = p[i][1] - p[j][1], r2 = x * x + y * y; if (r2 > BB || r2 < 1e-6) continue; const r = Math.sqrt(r2), w = k * (1 - r / B) ** 2 / Math.max(r, 0.15); F[i][0] += w * x; F[i][1] += w * y; F[j][0] -= w * x; F[j][1] -= w * y; } }
@@ -112,7 +112,7 @@ class Figure {
     const q = [], w = [], n = p.length, qq = this.q ? [] : null;
     for (let i = 0; i < n; i++) {
       const a = p[i], b = p[(i + 1) % n], va = v[i], vb = v[(i + 1) % n], k = Math.max(1, Math.ceil(dist(a, b) / (1.5 * H)));
-      for (let j = 0; j < k; j++) { const s = j / k; q.push([0, 1, 2].map(c => a[c] + s * (b[c] - a[c]))); if (!j && a.mark) q[q.length - 1].mark = a.mark; w.push([0, 1, 2].map(c => va[c] + s * (vb[c] - va[c]))); if (qq) { const x = this.q[i], y = this.q[(i + 1) % n]; qq.push([x[0] + s * (y[0] - x[0]), x[1] + s * (y[1] - x[1])]); } }
+      for (let j = 0; j < k; j++) { const s = j / k; q.push([0, 1, 2].map(c => a[c] + s * (b[c] - a[c]))); if (!j && a.mark) q[q.length - 1].mark = a.mark; w.push([0, 1, 2].map(c => va[c] + s * (vb[c] - va[c]))); if (qq) { const x = this.q[i], y = this.q[(i + 1) % n]; qq.push(x.map((u, c) => u + s * (y[c] - u))); } }
     }
     this.p = q; this.v = w; this.md = null; this.q = qq;
   }

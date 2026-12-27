@@ -2,9 +2,9 @@
 /* stage.js: draws the string and the ten fingers. The reader looks at the palms of two hands that point at each other; thumbs are below.
    What passes behind a finger is hidden by it, as on the plates of the old books. */
 const BASE = { 1: [-8.1, -4.4], 2: [-8.4, -1.35], 3: [-8.6, -0.1], 4: [-8.4, 1.05], 5: [-8.1, 2.75] };
-function drawStage(ctx, o) { // o: {w, h, view: {cx, cy, k}, p, tips: {f: [x, y, shown]}, colours, pick, target, thin}
+function drawStage(ctx, o) { // o: {w, h, view: {cx, cy, k}, p, tips: {f: [x, y, shown]}, colours, pick, target, thin, under: draws something that lies below the string}
   const { w: W, h: H, view, p, tips, col } = o, k = view.k, X = x => W / 2 + k * (x - view.cx), Y = y => H / 2 - k * (y - view.cy);
-  ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+  ctx.clearRect(0, 0, W, H); if (o.under) o.under(ctx); ctx.lineJoin = 'round';
   const n = p.length, w = (o.width || 0.15) * k, edge = Math.max(1.4, 0.035 * k), gap = Math.max(2.2, 0.085 * k);
   if (n) {
     const all = () => { ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = p[i % n], b = p[(i + 1) % n], x = X((a[0] + b[0]) / 2), y = Y((a[1] + b[1]) / 2); if (i) ctx.quadraticCurveTo(X(a[0]), Y(a[1]), x, y); else ctx.moveTo(x, y); } ctx.closePath(); };
