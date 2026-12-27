@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two songs at once</title>
+<meta name="description" content="Old songs that fit together although nobody planned it: hear them one by one and then at the same time, with words and chords to sing from.">
+<style>
+:root{--bg:#f3eee2;--ink:#23211c;--dim:#6a6354;--line:#cfc5b0;--card:#fbf8f0;--v0:#1c5fae;--v1:#c2481a;--v2:#4b7f1f;--v3:#8a3f94;--now:#23211c;--rough:#b0202f}
+@media (prefers-color-scheme:dark){:root{--bg:#191815;--ink:#ece6d8;--dim:#a49b88;--line:#46402f;--card:#23211b;--v0:#7db4f5;--v1:#ff9468;--v2:#a5d36e;--v3:#dd9be6;--now:#ece6d8;--rough:#ff8a93}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 18px 64px}.text{max-width:690px}
+h1,h2,h3{font-family:"Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia,serif;font-weight:500;text-wrap:balance}
+h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:44px 0 8px}h3{font-size:22px;line-height:1.3;margin:22px 0 2px}
+p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:7px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;max-width:100%}
+:focus-visible{outline:3px solid var(--v0);outline-offset:2px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:12px 0}
+.list button{border-radius:8px;text-align:left;padding:8px 12px;line-height:1.35}.list button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.list small{display:block;font-size:14px;opacity:.75}
+.c0{color:var(--v0)}.c1{color:var(--v1)}.c2{color:var(--v2)}.c3{color:var(--v3)}h3 span{white-space:normal}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#play{min-width:104px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;margin-left:-1.5px;padding:7px 13px}.seg button:first-child{border-radius:22px 0 0 22px;margin-left:0}.seg button:last-child{border-radius:0 22px 22px 0}
+#say{min-height:1.6em;margin:4px 0;font-weight:600}
+#roll{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow:hidden}#roll svg{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+#roll text{font:15px Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",sans-serif}#roll .chord{font-weight:700;fill:var(--dim);font-size:14px}#roll .row+.row{border-top:1px solid var(--line)}
+.off{opacity:.13}.hit{stroke:var(--now);stroke-width:2}
+#sheet{background:#fff;color:#000;border-radius:8px;padding:8px;margin:12px 0;overflow-x:auto}#sheet:empty{display:none}
+pre{white-space:pre-wrap;font:14px/1.45 "Source Code Pro","DejaVu Sans Mono",Consolas,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.game{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}details summary{cursor:pointer;min-height:32px}
+@media (max-width:640px){h1{font-size:32px}.list{grid-template-columns:1fr 1fr}.list button{padding:7px 9px;font-size:15px}main{padding:18px 12px 48px}#roll{padding:4px 6px}#roll text{font-size:13px}.seg button{padding:7px 10px}}
+@media print{.tools,.list,.game,#say,button{display:none}}
+</style></head><body><main>
+<header class="text"><h1>Two songs at once</h1>
+/*INTRO*/
+</header>
+<section aria-label="The player">
+<h2>Pairs</h2><div class="list" id="pairs" role="group" aria-label="Choose a pair of songs"></div>
+<h2>Songs that chase themselves</h2><p class="text dim">/*ROUNDS*/</p><div class="list" id="rounds" role="group" aria-label="Choose a round"></div>
+<h2>Look for a partner yourself</h2><p class="text dim">/*MORE*/</p><p><button id="openmore">Show all songs</button><select id="song" hidden aria-label="Choose a song"></select></p><div class="list" id="partners" role="group" aria-label="Its best partners"></div>
+<div id="player"><h3 id="name"></h3><p class="dim text" id="about"></p>
+<div class="tools"><button id="play">Play</button><div class="seg" id="who" role="group" aria-label="Who sings"></div></div>
+<p id="say" aria-live="polite"></p>
+<div id="roll"></div>
+<div class="tools"><div class="seg" id="pace" role="group" aria-label="Speed"><button data-v=".75">Slower</button><button data-v="1">Normal</button><button data-v="1.25">Faster</button></div>
+<div class="seg" role="group" aria-label="Key"><button id="down" aria-label="Lower by a half tone">Lower</button><button id="up" aria-label="Higher by a half tone">Higher</button></div>
+<button id="chords" aria-pressed="false">With chords</button><button id="notes" aria-pressed="false">Show as notes</button></div>
+<div id="sheet"></div><div id="abc" hidden><p class="dim">The same as ABC text, which most music programs can read:</p><pre></pre></div>
+<p class="dim text" id="key"></p></div></section>
+/*GAME*/
+<section class="text">/*TEXT*/</section>
+</main>
+<script>/*DATA*/</script>
+<script>/*PARTNER*/
+/*PLAYER*/</script>
+</body></html>
