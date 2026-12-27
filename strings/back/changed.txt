@@ -1,0 +1,90 @@
+# The 89 figures of the first list, what came of them: movements as first published | movements that hands can do (= the same; - no way found; ~ left out, too tangled)
+drop 5;3 takes 1f;5 takes 1f;drop 3 | 3 takes 1f;drop 5;5 takes 3n;drop 3
+drop 5;5 takes 1f;drop 1;2 takes 5n | =
+drop 5;2 takes 1n over 1f;5 takes 1f over 2n 2f | drop 5;2 takes 1n over 1f;5 takes 1f over 2f^ 2f_ 2n_
+3 takes 2n;drop 1;1 takes 5f over 2n 2f 5n;drop 2;drop 3 | 3 takes 2n;drop 1;1 takes 5f over 2n 2f 3n 5n;drop 2;drop 3
+drop 5;2 takes 1n;3 takes 1f;slip 2;drop 1 | drop 5;2 takes 1n;3 takes 1f over 2n^;slip 2;drop 1
+drop 5;1 takes 2f;slip 1 | =
+5 takes 2f;drop 2;3 takes 1n;slip 5;drop 1 | =
+5 takes 2f;2 takes 5f^;3 takes 5n_;slip 2;slip 5;drop 1 | -
+2 takes 5n;slip 2;1 takes 5n over 2n 2f;slip 1;drop 5 | =
+1 takes 5f;drop 5;slip 1 | =
+5 takes 2f;1 takes 5n_ over 2n 2f;3 takes 1n^ over 2n 2f;drop 5;drop 1 | 1 takes 5n over 2n;slip 1;3 takes 1n over 2f 2n;drop 1;drop 5
+drop 5;3 takes 1f over 2n 2f;drop 1;5 takes 2f over 3n 3f | =
+5 takes 1f over 2n 2f;3 takes 5f^ over 5n;drop 1 | 5 takes 1f over 2f 2n;3 takes 5f^ over 5n^ 5n_ 5f_;drop 1
+drop 5;5 takes 1f over 2n 2f;drop 1;2 takes 5f;slip 2;5 takes 2f over 5n;slip 5 | =
+1 takes 2n;drop 2;5 takes 1n_;2 takes 5f^ over 5n;3 takes 2n;drop 1 | -
+2 takes 5n;5 takes 2n^ over 2f;slip 5;drop 1 | 2 takes 5n;5 takes 2n^ over 2f^ 2f_ 2n_;slip 5;drop 1
+drop 5;2 takes 1f;5 takes 2f^;5 takes 1n;3 takes 2n^;slip 5;drop 2 | -
+1 takes 2f;drop 2;slip 1;5 takes 1n;slip 5 | =
+2 takes 1n;slip 2;1 takes 2n;drop 5;slip 1 | =
+drop 1;2 takes 5n;1 takes 2n^;drop 2;5 takes 1n over 5n 1f;slip 5 | 2 takes 5n;slip 2;5 takes 2n over 2f;slip 5;drop 1
+3 takes 1f;drop 1;5 takes 3f;slip 5 | =
+1 takes 2n over 1f;drop 5;slip 1;1 takes 2f over 1f 2n;slip 1 | =
+1 takes 2n;2 takes 5f;3 takes 1f^ over 2n 2f;slip 1;slip 2;drop 3;drop 5 | 1 takes 2n;2 takes 5f;slip 2;drop 5;2 takes 1f^;slip 1;slip 2
+1 takes 5f over 1f;5 takes 2n over 5n 2f;drop 1 | -
+1 takes 5f over 2n 2f 1f 5n;slip 1;drop 5;2 takes 1n;slip 2 | =
+1 takes 5f over 2n 2f 5n;5 takes 1n^ over 2n 2f 5n;3 takes 5n_;slip 5;slip 1;drop 1 | -
+1 takes 5f over 2n 2f;3 takes 5f over 5n;slip 1;drop 3 | 1 takes 5f over 2n 2f;slip 1
+1 takes 5n over 2n 2f 1f;3 takes 1n_ over 2n 2f 1f;slip 1;drop 1 | =
+2 takes 1n;drop 5;1 takes 2f_ over 2n;slip 2 | =
+2 takes 5f over 2f 5n;1 takes 5n over 2n 2f;slip 1;3 takes 2n^ over 2f;drop 5;drop 2 | 1 takes 2f;slip 1;5 takes 1n;slip 5;drop 1
+2 takes 5f over 2f;5 takes 1n over 2n 2f;drop 1;1 takes 5n^ over 2n 2f;1 takes 2f^;drop 2;slip 1;slip 5 | -
+2 takes 5f;1 takes 2n_ over 1f;5 takes 1n_;drop 1;1 takes 2f_ over 2n;slip 2;drop 5 | 2 takes 5f;drop 1;1 takes 2f_ over 2n^ 2n_;slip 2;drop 5
+2 takes 5f;5 takes 1f;drop 1;slip 5 | -
+2 takes 5n over 2f;5 takes 1n;1 takes 5f^;slip 1;slip 2;3 takes 2n;drop 5;drop 1 | -
+2 takes 5n;1 takes 5n;slip 2;slip 1;1 takes 2n;slip 1 | -
+2 takes 5n;slip 2;5 takes 2f;drop 1;3 takes 5f_ over 5n;drop 5 | =
+2 takes 5n;slip 2;drop 1;5 takes 2n over 2f;1 takes 5n^;slip 5 | -
+3 takes 1n over 2n 2f;drop 1;drop 5;1 takes 3n;3 takes 2f;slip 3 | -
+3 takes 2n over 2f;drop 2;1 takes 3n;slip 1;drop 1;2 takes 5f over 5n | =
+3 takes 5f;drop 5;drop 1;2 takes 3f;1 takes 2n^;slip 2 | -
+5 takes 1f over 2n 2f;2 takes 1n over 1f;1 takes 2f^ over 2n;slip 1;3 takes 1f;slip 2;drop 5;drop 1 | 2 takes 1n;1 takes 2f^ over 2n^ 2n_ 2f_;slip 2;3 takes 1f^;drop 1;drop 5
+5 takes 1f over 5n;drop 1;1 takes 2n;slip 5;drop 2;2 takes 5f over 5n | =
+5 takes 1f over 5n;slip 5;5 takes 1n;2 takes 5n^;drop 1;3 takes 5f^;1 takes 3n;drop 5 | -
+5 takes 1n over 2n 2f 1f;1 takes 2n over 1f;slip 1;3 takes 2f;slip 5;drop 5;drop 3 | -
+5 takes 1n over 2n 2f;2 takes 5n_;3 takes 5n_;drop 1;drop 2 | ~ =
+5 takes 1n over 2n 2f;3 takes 1f over 2n 2f;slip 5;drop 1;drop 5;2 takes 3n;slip 2 | drop 5;5 takes 1n over 2f 2n;3 takes 5f over 5n;drop 1;2 takes 3n;slip 2;drop 5
+5 takes 1n over 2n 2f;slip 5;2 takes 1n;slip 2;3 takes 2f;drop 2;drop 1;1 takes 5n over 3n 3f | =
+5 takes 1n;slip 5;1 takes 2n;slip 1 | =
+5 takes 2f over 5n;slip 5;5 takes 2n over 2f;1 takes 2n;slip 1;drop 5 | 3 takes 2n over 2f;1 takes 3f;slip 1;drop 3;drop 5
+5 takes 2f;drop 2;2 takes 5f^;3 takes 5f_;drop 5 | -
+5 takes 2f;slip 5;5 takes 1n;slip 5;3 takes 5n;drop 5;drop 1;2 takes 3f | =
+5 takes 2f;slip 5;drop 2;5 takes 1n | =
+5 takes 2n over 5n 2f;3 takes 1f over 2n 2f;drop 5;1 takes 3n over 1f;3 takes 2n;slip 3 | 3 takes 1f over 2f 2n;drop 1;3 takes 2n;slip 3;drop 5
+5 takes 2n over 5n 2f;slip 5;5 takes 1f;drop 1 | ~ =
+5 takes 2n over 5n;1 takes 5f_ over 2n 2f 5n;drop 2;2 takes 5f_ over 5n;drop 1;slip 5;5 takes 2n over 2f;slip 5 | -
+5 takes 2n;1 takes 5n^ over 2n 2f;slip 1;3 takes 5n_;drop 5;drop 3 | 3 takes 2n;1 takes 3f over 2n 2f 3n;slip 1;drop 3;drop 5
+5 takes 2n;drop 1;1 takes 5f_ over 2n 2f 5n;slip 5 | =
+drop 1;1 takes 2n;5 takes 2n;slip 5;3 takes 2f;drop 1 | -
+drop 1;1 takes 2n;drop 2;1 takes 5n;slip 1;5 takes 1n;slip 5 | 2 takes 5n;slip 2;5 takes 2n;slip 5;drop 1
+drop 1;1 takes 5f;drop 2;2 takes 5f;5 takes 1f over 2n 2f 5n;slip 5 | -
+drop 1;2 takes 5f over 5n;3 takes 2n_;slip 2;5 takes 3n over 5n;slip 5;drop 5 | 2 takes 5f over 5n;drop 1;3 takes 2n_ over 2f^;slip 2;drop 5
+drop 1;2 takes 5f;3 takes 2n_;drop 2 | 2 takes 5f;drop 1;1 takes 2f_ over 2n^ 2n_;drop 2
+drop 1;2 takes 5f;slip 2;1 takes 5f;drop 5 | =
+drop 1;2 takes 5n over 2f;slip 2;2 takes 5f over 2f;slip 2;5 takes 2n over 2f;1 takes 5n^ over 2n 2f;drop 2 | -
+drop 1;2 takes 5n;slip 2;3 takes 2n;drop 2;5 takes 3n over 5n 3f | -
+drop 1;3 takes 5f over 5n;2 takes 5f over 3n 3f;slip 2 | 3 takes 5f over 5n;2 takes 3f over 3n;slip 2;drop 1
+drop 1;5 takes 2f;1 takes 5f_ over 2n 2f 5n;3 takes 5f^;slip 5;drop 1 | 5 takes 2f;drop 1;1 takes 5f_;3 takes 5f^ over 5n^;slip 5;drop 1
+drop 1;5 takes 2f;slip 5;5 takes 2n;slip 5 | =
+drop 1;5 takes 2n over 2f;slip 5;5 takes 2f over 5n;slip 5 | =
+drop 1;5 takes 2n;slip 5;3 takes 2f | 1 takes 2f over 2n;5 takes 2n;slip 5;3 takes 1n^ over 1f_ 1n_;drop 1
+drop 1;5 takes 2n;slip 5;5 takes 2f;1 takes 5f^ over 2n 2f 5n;drop 2 | -
+drop 1;5 takes 2n;slip 5;5 takes 2n over 5n;1 takes 5f_ over 2n 2f 5n;drop 5 | -
+drop 1;5 takes 2n;slip 5 | =
+drop 2;1 takes 5n;2 takes 5f;2 takes 5n;slip 2;5 takes 2n over 5n 2f;slip 5 | -
+drop 2;3 takes 5f;1 takes 5f over 3n 3f;slip 1;drop 3 | ~ 3 takes 1f over 2f 2n;drop 1;1 takes 5n over 2n 3n 3f;drop 2;drop 5
+drop 5;1 takes 2f;5 takes 1f_ over 2n 2f;drop 1 | drop 5;1 takes 2f;5 takes 1f_ over 2f 2n 1f^;drop 1
+drop 5;1 takes 2n over 1f;2 takes 1n_ over 1f;5 takes 1f^;5 takes 2n;slip 5 | -
+drop 5;1 takes 2n over 1f;5 takes 1f_;slip 1;5 takes 1f over 2n 2f;slip 5;drop 1 | 1 takes 2f;slip 1;1 takes 2n;slip 1;3 takes 1n;drop 1;drop 5
+drop 5;1 takes 2n over 1f;5 takes 1n_;drop 2;2 takes 1f_;slip 1 | -
+drop 5;1 takes 2n;5 takes 1n^;3 takes 2n over 2f;drop 1 | -
+drop 5;2 takes 1f;5 takes 1n over 1f;slip 2;5 takes 2f over 5n;slip 5;1 takes 2f | -
+drop 5;2 takes 1n over 2n;slip 2;5 takes 2f | =
+drop 5;2 takes 1n;1 takes 2f_;5 takes 2n_;slip 2;slip 1;drop 2 | drop 5;2 takes 1n;1 takes 2f_ over 2n^;5 takes 2n_ over 2f_;slip 2;slip 1;drop 2
+drop 5;2 takes 1n;1 takes 2n_;5 takes 2n_ over 2f;drop 1;1 takes 2n^;1 takes 2f_;drop 1 | -
+drop 5;3 takes 1n over 1f;1 takes 2n | =
+drop 5;3 takes 1n over 2n 2f;3 takes 2f over 3n;slip 3 | 3 takes 1n over 2n;drop 5
+drop 5;3 takes 2f;1 takes 2f over 1f;slip 1 | 1 takes 2f;drop 5;5 takes 2f;slip 1
+drop 5;5 takes 1n over 1f;5 takes 2f;slip 5;1 takes 5n;2 takes 5n over 2f;drop 5;slip 2 | -
+drop 5;5 takes 2f;3 takes 1f;drop 2;5 takes 1f over 3n 3f;drop 1;slip 5 | 1 takes 2f;drop 2;2 takes 1n^ over 1f^ 1f_ 1n_;slip 1;drop 5
