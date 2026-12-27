@@ -72,6 +72,8 @@ Two tomahawks (plate XI, 8) came with four fetches, and there `string.js` doesn'
 
 `python3 back/loop_check.py` asks of each tracing whether the string is a plain loop when the fingers are gone, by the Alexander polynomial and, independently, by the Jones polynomial (`back/jones.py`). It must be, or no hand has made the figure from a loop of string. In 18 drawings it can be, and where the drawing hides a crossing this sometimes decides how it lies. The giant crane, the eels, the zamia nuts and the boomerang are knots as they are printed. `back/turned.py` finds the fewest crossings that would have to lie the other way round (two, three, one and one) and writes these versions down for the search, which found none of the crane, the nuts and the boomerang either. I should have asked this before the search and not after it.
 
+`python3 back/one_chief.py` solves the giant crane: without one of two crossings beside the right hand it is Jayne's "One Chief" (Fig. 600), as she had said, crossing by crossing. `back/touched.py` tries this kind of slip on the other three, where it explains nothing.
+
 `python3 back/jayne_said.py` tests two remarks of Jayne: the four-prong spear is the Leashing of Lochiel's Dogs with a half turn in each of the four loops, and the clouded sun is the pattern of her Fig. 359 but for one crossing in the middle.
 
 `back/duck.cpp` goes through the ways to exchange two loops between the hands (for the duck); `back/swaps.cpp` finds movements after which two loops on one finger have changed places in `string.js`, which they don't do on a real finger. The pictures in `roth/` are cut out of the scan by `back/cutout.py`.
