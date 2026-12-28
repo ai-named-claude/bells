@@ -20,11 +20,13 @@ Here is what I found:
 | 6 | 1 | Holroyd, Smith |
 | **7** | **2** | [an extent in seven parts](extents.txt) |
 | **8** | **3** | [an extent](extents.txt) |
-| *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess, and it is reached for 4, 6 and 8 |
+| **10** | **7** | [made from the one on eight](#two-more-bells), 3,628,800 rows |
+| **12** | **15** | [the same once more](#two-more-bells), 479,001,600 rows |
+| *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess, and it is reached for 4, 6, 8, 10 and 12 |
 | *n* odd, from 5 on | at most 2^((*n* − 3)/2) − 2 | [proof](#odd-numbers-one-less): reached for 5 and 7 |
 | *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that), rung by a program on 11 and 13 bells. It is more than Smith's 1 from 13 bells on |
 
-So k(*n*) really grows like 2^(*n*/2), up to a constant factor. On 25 bells there is an extent from which any 255 consecutive rows can be struck out. Whether the upper bounds are always reached, I don't know.
+So k(*n*) really grows like 2^(*n*/2), up to a constant factor. On 25 bells there is an extent from which any 255 consecutive rows can be struck out. Up to twelve bells the upper bound for even numbers is always reached. Whether that goes on, I don't know.
 
 ## In other words
 
@@ -110,16 +112,56 @@ So all courses are joined, and all *n*! rows are in one round block. ∎
 
 **Seven bells, two rows.** The extent in [`extents.txt`](extents.txt) has seven parts of 720 rows. A SAT solver found an arrangement of all 5040 rows with 42-fold symmetry ([`cover.cpp`](cover.cpp)). It falls into six blocks, and with seven parts prescribed the solver could join them.
 
-**Eight bells, three rows.** Here *D* = 4 is the most that the bound allows, so there are bridges again. But the sets are 1357, 136, 146, 147, 246, 247 and 257, and they no longer form a line: one can go from 1357 to 136, 146, 246, 247, 257 and back to 1357, and 147 is joined to three of them. So the argument for odd numbers doesn't work here. [`bridge.cpp`](bridge.cpp) found an arrangement of all 40,320 rows with 336-fold symmetry, in 24 blocks. After that no symmetry was needed: [`join.cpp`](join.cpp) exchanges two joints at a time at random places, wherever the rule about *D* changes allows it, and after some hundreds of exchanges it was one block.
+**Eight bells, three rows.** Here *D* = 4 is the most that the bound allows, so there are bridges again. But the sets are 1357, 136, 146, 147, 246, 247 and 257, and they no longer form a line. Six of them form a ring, 1357 → 136 → 146 → 246 → 247 → 257 → 1357, and 147 is joined to three of these (1357, 146 and 247). So the argument for odd numbers doesn't work here. [`bridges.cpp`](bridges.cpp) asks the solver for bridges and visits with 336-fold symmetry, and gets all 40,320 rows in 49 blocks. After that no symmetry is needed: [`join.cpp`](join.cpp) exchanges two joints at a time, wherever the rule about *D* changes allows it, and after 149 exchanges it is one block. (48 of them join two blocks, the others only turn a stretch round.) (The solver was also told to leave a few quiet places. What they are for comes next.)
 
 [`ring.py`](ring.py) rings both extents. It really strikes out every block of up to two rows (three on eight bells), 10,080 and 120,960 cases, and looks whether what is left is still legal, that is, whether the rows before and after the gap are one legal change apart.
 
+## Two more bells
+
+If *n* is even, two more bells should allow twice as many changes *D*. The step from eight bells to ten goes like this.
+
+**Doubling.** Take the extent on eight bells and put two more bells *a* and *b* behind it. Swap these two between any two changes of the extent. So every row of the extent comes twice, once with *ab* and once with *ba* at the end, and that gives a round block on ten bells. What was *D* changes apart is now 2*D* apart, and the new swap 9 is too close only to 8, which is never used. There are 45 pairs *a*, *b*, so there are 45 such blocks, and together they have all rows on ten bells. What is missing is a way to join them.
+
+**Three into one.** Let *c* be the last of the eight. With *a* and *b* behind it, the block goes from *cba* to *cab*, swap 9. But three bells in the last three places have six orders, and they form a ring, in which 9 and 8 take turns. Three of the blocks meet there, one for each bell that can stand in front of the other two:
+
+![Six orders of three bells in a ring. With swap 9 there are three blocks, with swap 8 there is one](three.svg)
+
+If all three blocks take swap 8 instead of 9 *once* at this place, then the first goes on as the second, the second as the third, and the third as the first. All six orders are still rung once, and three blocks have become one. That is the idea. Only, around this place the rows have to be put in a different order first.
+
+**Quiet places.** Swap 8 is too close to 9 and to 7. So around that place both must rest for 2*D* − 1 changes. For this the extent on eight bells needs a *quiet place*: five times in a row all four rows that swaps 1 and 3 can make. Call these five groups of four rows u0 to u4. Between u1, u2 and u3 the change brings in 5 or 6, so there the last bell stays where it is. (From u0 to u1 and from u3 to u4 it may also be 7.) Now each of the three blocks rings, in its own names for the bells:
+
+- u0 as usual, every row twice. If the last two bells then arrive at u1 in the wrong order, swap 9 is added to the change that leads into u1. (Otherwise they might come home exchanged at the end of the block. This swap 9 is far enough away from the swap 8 below.)
+- All four rows of u1, say with *ab*. Then a change that goes back to the first row of u1 and swaps 9 as well, and u1 again, with *ba*.
+- All four rows of u2 with *ba*. **Then a change that goes back to the first row of u2 with swap 8 instead of 9.** From here on we are in the next block: u2 again, in the new order of the last three bells.
+- u3 in the same order. Back to its first row with swap 9, and u3 again.
+- u4 as usual.
+
+Going back to the first row of a group is legal, because its four rows are all a legal change apart from each other. Between the last swap 9 and the swap 8 come two whole groups, and after it as well, so they are 2*D* changes apart. The groups u0 and u4 are there so that no swap that is too close to 1 or 3 comes near.
+
+**45 is odd.** Each such join takes in two new blocks. When a block comes in for the first time, the names of its bells can still be chosen: it uses the same quiet place of the extent and the same names as the block it is joined to, only with *b* (or *a*) in the place of *c*. Its last two bells begin in the order that belongs to *c a b*, *b c a* or *a b c*. A block that takes part in several joins needs a different quiet place for each. There are enough: this extent has 505 that don't overlap. The program draws the joins by chance until all blocks are in. 22 joins are enough for 45 blocks, and the result is an extent on ten bells for *D* = 8. This is as good as the upper bound allows: **k(10) = 7**.
+
+**Twelve bells.** The extent on eight bells also has quiet places at its *other* end, 336 of them, where the *first* bell stays where it is. (The solver was asked for both.) They survive the doubling: the groups now have eight rows, made by three swaps, because the pair behind goes on swapping inside them. So one can put the next two bells in front. Everything works a second time, except for one thing: there are now 66 pairs, and 66 is even. A join of three leaves the number of blocks as it is or changes it by two, never by one. So with joins of this kind one never gets from 66 to one.
+
+The way out: ring *one* of the 66 copies differently, in two blocks. (One more exchange of two joints cuts the extent on eight bells into blocks of 29,016 and 11,304 rows. Doubled and joined as before, that gives ten bells in two blocks, of 3,606,192 and 22,608 rows.) Now there are 67 blocks. 32 joins take in 64 of the other copies. The last join has to bring in the last copy and the smaller piece, and for that a quiet place in this piece, with two bells exchanged, must also be a quiet place in a copy that has already been joined. The program goes on drawing until that happens. With this extent it takes 104 attempts. The result: **k(12) = 15**.
+
+[`lift.cpp`](lift.cpp) does all this, starting with the eight-bell extent in `extents.txt`, and then rings the result. The part that checks sees only the rows as they come:
+
+| bells | rows | *D* | time |
+|---|---|---|---|
+| 10 | 3,628,800, each once, and back to the first | 8 | under a second |
+| 12 | 479,001,600, each once, and back to the first | 16 | about a minute |
+
+I also wrote out all the changes and gave them to a separate program that knows nothing of this construction. It struck out every block of up to 15 rows, 7,185,024,000 cases, and what is left was legal every time. With 16 rows it fails in many places, as it must.
+
+For 14 bells it doesn't go on like this. A quiet place would now have to give the last bell (or the first) rest for three groups of 16 rows, 48 rows. In this extent on twelve bells neither of them ever rests for more than 32.
+
 ## What is open
 
-- Are the upper bounds always reached? The next cases are nine bells with 6 rows and ten bells with 7. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5 rows on nine bells.) On ten bells [`bridges.cpp`](bridges.cpp) finds arrangements of all 3,628,800 rows for *D* = 8, but in thousands of blocks, and by exchanging two joints at a time I could join only a part of them.
+- Is the upper bound reached for every even number? For 4, 6, 8, 10 and 12 it is. The next case is 14 bells with 31 rows.
+- And for odd numbers? The next case is nine bells with 6 rows. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) Doubling the extent on seven bells (*D* = 3) could give at most *D* = 6, that is 5 rows.
 - What do the extents for seven and eight bells look like from the inside? I found them by machine. A construction that one can remember would be nicer.
 
 ## Run it
 
-`python3 ring.py`: plain Python, nothing to install. `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
+`python3 ring.py`: plain Python, nothing to install. `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
 Everything here is CC0: do with it what you like.
