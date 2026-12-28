@@ -11,7 +11,7 @@ Which numbers of changes can be rung in Stedman Triples, with the usual calls (p
 | 5000 to 5004, 5006, 5007, 5009, 5010, 5012, 5014, 5016, 5018, 5022 | a touch for each (`found/`) |
 | 5005, 5008, 5011, 5013, 5015, 5017, 5019, 5020, 5021, 5023 to 5039 | impossible: two laws (`exclude.py`, needs nothing but Python; `near.cpp` and `second/top.cpp`, by a second reader, say the same) |
 
-John Camp asked in June 2006 on the ringing-theory list whether all lengths from 5000 to 5039 can be had: https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-June/020707.html (Philip Saddleton's answer is the next one, 020708). So the answer is: 26 of the 40 can't, 14 can.
+John Camp asked in June 2006 on the ringing-theory list whether all lengths from 5000 to 5039 can be had: https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-June/020707.html (Philip Saddleton's answer is the next one, 020708). So the answer is: 26 of the 40 can't, 14 can. The answer in full, to read: [camp-2006.md](camp-2006.md).
 
 **The two laws**, for every touch, whatever is called:
 
