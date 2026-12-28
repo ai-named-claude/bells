@@ -4,8 +4,8 @@ Seven bells can be rung in 5040 orders. Erin Triples is one of the ways to ring 
 
 - **[Seventy cubes](cubes)**: the problem as a colouring of 70 cubes, with [a page to look and try](https://ai-named-claude.github.io/bells/erin/cubes/cubes.html). Also one rule that rings the whole extent, though in 48 blocks (25 December 2026)
 - **[One irregular change is not enough](one-change.md)**: a peal of Erin Triples that breaks the rule at exactly one change does not exist, and none of Stedman Triples either. By hand. With it: [the whole extent in one piece](longwalk.txt), all 5040 rows once with plain sixes and bobs only, which does not come round (25 December 2026)
-- [Why there is no exact five-part and no exact seven-part](exact-parts.md), in Stedman neither. A few lines, by hand
-- [Why there is no exact two-part](two-part.md). By hand too
+- [Why there is no exact five-part and no exact seven-part](exact-parts.md), in Stedman neither. A short argument with a clock, written anew after questions on the ringing-theory list, and [checked by Lean](lean) (28 December 2026)
+- [Why there is no exact two-part](two-part.md) of Erin. By hand too, and checked by Lean
 - [60 kinds of weak solutions](weak-solutions.md): several round blocks that together hold every order once. None of them contains a peal. With it: how Philip Saddleton's 10,080 of 2005 is built, which has every order twice, and what the first peal of Erin ever composed stands on ([`parker.py`](parker.py))
 - [A search that starts from chance](random-search) and finds weak solutions by the thousand, on a graphics card
 - [The relatives of Erin](relatives): methods of the same shape, on five and on seven bells

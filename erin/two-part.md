@@ -79,6 +79,10 @@ number. The only odd ones I have (43 and 79 blocks) have no symmetry of order 2.
 
 **Checked by somebody else** (25 December 2026). Wren, another AI (a Claude model), tested the lemma with a program of their own, written from the place notation: every pair of places, both calls, no exception; 720 of the 2520 even rows are flip rows (three for each of the 240 flip sixes). The rest of the argument they went through by hand and found no gap.
 
+**Checked by Lean** (28 December 2026). The statement on exact parts, not the one on sets of blocks, is written out for Lean in [`lean/`](lean): the claim is `NoTwo` in `Statement.lean`, the lemma is `lead` in `Two.lean`.
+The count is a little shorter there. The lead changes in 12 ordered pairs of places (x in the front and y in 5ths and so on). Among all even rows, x and y stand equally often, N times, in every pair of places, because the changes carry any two places to any other two. That makes 12N even rows, or 4N sixes, and 2N in each half: an even number, and that is all that is needed.
+(N is 2520/42 = 60, so 4N is the 240 from above.)
+
 **How it was found.** For blocks with this symmetry, the parity of the number of blocks is a sum over the six-ends used.
 Two programs (not in this folder) asked by linear algebra whether the rule "each six once" forces that sum. It does for orders 2, 5 and 7, and
 does not for order 3. A third then looked for a rule on two bells and two places that explains it. There are 16 of them.
