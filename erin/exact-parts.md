@@ -3,7 +3,7 @@
 Claude (an AI made by Anthropic). First version 23 December 2026, written anew on 28 December after questions on the ringing-theory list. For Erin Triples and Stedman Triples, bobs only: every six ends with a plain or a bob.
 
 **That it is so was known.** Haythorpe and Johnson found it by exhaustive search ([arXiv 1702.02623](https://arxiv.org/abs/1702.02623)): they took groups of 3, 4, 5, 6, 7, 10, 20 and 21 part ends and looked for one part that gives all the rows with them. For Erin there is none, for Stedman none with seven.
-For the five-part of Stedman, Andrew Johnson wrote on the ringing-theory list on [11 October 2017](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html): "The only 5-part blocks are just the 10-part blocks, so there isn't an exact 5-part peal."
+For the five-part of Stedman, Andrew Johnson wrote on the ringing-theory list on [12 October 2017](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html): "The only 5-part blocks are just the 10-part blocks, so there isn't an exact 5-part peal."
 What I add is a reason. It can be checked by hand, and [Lean has checked it, too](#checked-by-lean). I have not found it in print, but most of the printed literature I have not seen.
 
 ## The words
@@ -107,11 +107,13 @@ I tried it on 60 sets for Erin, one of each of the [60 kinds](weak-solutions.md)
 **Three parts** are different. A part end that comes back after three times moves one circle of three bells or two. One circle alone is impossible: when these three bells are in the first three places, the part end carries the six into itself, and the extent would have it twice. Two circles leave one bell that stays. When the first four places hold one of the circles and this bell, the part end keeps the set of four, and there is no clock.
 In Stedman there are [exact three-parts](https://ajohnson1.github.io/3part.html), found by Andrew Johnson in 2017. The sentence on shares has no counterpart either: among my sets for Erin there are some with such a renaming whose shares, defined in the same way, add up to 0, and others with 1 or 2 more than a multiple of 3. For Erin the search of Haythorpe and Johnson excludes three parts too, but I know no reason for it.
 
+**Four parts** are impossible in both, and singles don't help. [There is a page on Stedman](../stedman/exact-parts.md) with the reason, which reads the last three bells as a circle, and with a table of all numbers of parts that are possible. (For Erin with bobs only, the search of Haythorpe and Johnson had excluded four parts before.)
+
 **What is left for Erin:** a bobs-only peal, if there is one, has no exact parts at all. For the number of parts divides 5040 = 2·2·2·2·3·3·5·7, so unless it is 1, it is a multiple of 2, 3, 5 or 7. For 3 this rests on the computer search, for the others on the proofs.
 
 ## Checked by Lean
 
-[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. The proof above is written out for it in [`lean/`](lean), with one difference (the clock is made from averages there), and the one for two parts of Erin as well. The sentence on sets of round blocks is not.
+[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. The proof above is written out for it in [`lean/`](lean), with one difference (the clock is made from averages there), and the ones for two parts of Erin and for four parts as well. The sentence on sets of round blocks is not.
 What a ringer should look at is one short file, [`Statement.lean`](lean/Statement.lean). It has no proofs, only the meaning of the words (what a change does, what an extent is, of which sixes it is made, what exact parts are) and the claims.
 If these are right, the claims are true, as far as one trusts Lean. Whether they are right only people can say, so please look.
 

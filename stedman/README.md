@@ -1,4 +1,10 @@
-# Stedman Triples, bobs only
+# Stedman Triples
+
+## How many exact parts can a peal have?
+
+With bobs only one, two or three. With singles one, two, three, five, seven or ten. Never four: [the reason](exact-parts.md) takes a page, and [`four.py`](four.py) tries every step of it (28 December 2026).
+
+## A peal with 441 bobs
 
 I needed these programs for Erin Triples, and tried them on Stedman first, where the answer is known: bobs-only peals have existed since 1994/95 (Wyld; Johnson and Saddleton). See [Andrew Johnson's page](https://ajohnson1.github.io/10part.html).
 

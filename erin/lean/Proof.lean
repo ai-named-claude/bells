@@ -1,6 +1,7 @@
 import Statement
 import Core
 import Two
+import Four
 
 /-!
 # From the notation to the heart of the proof
@@ -227,20 +228,21 @@ theorem as_sixes (sixes : List (List Nat)) (Good : Six → Prop) (read : ∀ s �
   obtain ⟨t, ht, e⟩ := List.mem_map.1 (same.mem_iff.1 (ext.every _ (row_perm s hs)))
   exact show_inj e ▸ ht
 
+theorem read_stedman : ∀ s ∈ Ringing.stedman, ∃ t : Six, s = notation_of t ∧ True := by
+  intro s hs
+  simp only [Ringing.stedman, Ringing.erin, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl
+  · exact ⟨⟨false, false⟩, rfl, trivial⟩
+  · exact ⟨⟨false, true⟩, rfl, trivial⟩
+  · exact ⟨⟨true, false⟩, rfl, trivial⟩
+  · exact ⟨⟨true, true⟩, rfl, trivial⟩
+
 /-- **The first theorem.** -/
 theorem noFiveNoSeven : Ringing.NoFiveNoSeven := by
   intro pn n ext made parts
   suffices key : ∀ m, m = 5 ∨ m = 7 → m ∣ n → False from ⟨key 5 (.inl rfl), key 7 (.inr rfl)⟩
   intro m hm dvd
-  have read : ∀ s ∈ Ringing.stedman, ∃ t : Six, s = notation_of t ∧ True := by
-    intro s hs
-    simp only [Ringing.stedman, Ringing.erin, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hs
-    rcases hs with rfl | rfl | rfl | rfl
-    · exact ⟨⟨false, false⟩, rfl, trivial⟩
-    · exact ⟨⟨false, true⟩, rfl, trivial⟩
-    · exact ⟨⟨true, false⟩, rfl, trivial⟩
-    · exact ⟨⟨true, true⟩, rfl, trivial⟩
-  obtain ⟨r, v, hr, _, round, once, every⟩ := as_sixes _ _ read (fun _ h => h) (by omega) dvd ext made parts
+  obtain ⟨r, v, hr, _, round, once, every⟩ := as_sixes _ _ read_stedman (fun _ h => h) (by omega) dvd ext made parts
   exact Heart.no_five_seven hm r v hr round once every
 
 /-- **The second theorem.** -/
@@ -255,5 +257,66 @@ theorem noTwo : Ringing.NoTwo := by
   obtain ⟨r, v, hr, slow, round, once, every⟩ := as_sixes _ _ read (fun _ h => List.mem_append_left _ h) (by omega) dvd ext made parts
   exact Heart.no_two r v slow hr round once every
 
+/-! ## One, two or three -/
+
+theorem rows_length (l : List Nat) : ∀ r, (Ringing.rows r l).length = l.length := by
+  induction l with
+  | nil => intro r; rfl
+  | cons p l ih => intro r; simp only [Ringing.rows, List.length_cons, ih]
+
+theorem rows_show (l : List Nat) : ∀ r : Heart.Row, r.ok → ∀ x ∈ Ringing.rows (show_ r) l, ∃ s : Heart.Row, s.ok ∧ x = show_ s := by
+  induction l with
+  | nil => intro r _ x hx; simp [Ringing.rows] at hx
+  | cons p l ih =>
+    intro r h x hx
+    rcases List.mem_cons.1 hx with rfl | hx
+    · exact ⟨r, h, rfl⟩
+    · obtain ⟨s, hs, e⟩ := change_show p r h
+      rw [e] at hx; exact ih s hs x hx
+
+/-- An extent has 5040 changes. -/
+theorem extent_length {pn : List Nat} (ext : Ringing.Extent pn) : pn.length = 5040 := by
+  have p : (Ringing.rows Ringing.rounds pn).Perm (Heart.allRows.map show_) := by
+    refine (List.perm_ext_iff_of_nodup ext.once (Heart.allRows_nodup.map show_ fun a b ne e => ne (show_inj e))).2 fun x => ?_
+    rw [List.mem_map]
+    constructor
+    · intro hx
+      obtain ⟨s, hs, e⟩ := rows_show pn ⟨0,1,2,3,4,5,6⟩ (by decide) x hx
+      exact ⟨s, (Heart.mem_allRows s).2 hs, e.symm⟩
+    · rintro ⟨s, hs, rfl⟩; exact ext.every _ (row_perm s ((Heart.mem_allRows s).1 hs))
+  have n : Heart.allRows.length = 5040 := by rw [← Heart.same_rows]; decide +kernel
+  rw [← rows_length pn Ringing.rounds, p.length_eq, List.length_map, n]
+
+/-- Is `n` no divisor of 5040, or divisible by 4, 5, 6, 7 or 9, or 1, 2 or 3? -/
+def covered (n : Nat) : Bool :=
+  5040 % n != 0 || n % 4 == 0 || n % 5 == 0 || n % 6 == 0 || n % 7 == 0 || n % 9 == 0 || n == 1 || n == 2 || n == 3
+
+theorem covered_all : ((List.range 72).all fun a => (List.range 72).all fun b => covered (72 * a + b)) = true := by decide +kernel
+
+/-- What is left of the divisors of 5040 when those divisible by 4, 5, 6, 7 or 9 are taken out. -/
+theorem divisors (n : Nat) (h : n < 5041) (d : n ∣ 5040) :
+    4 ∣ n ∨ 5 ∣ n ∨ 6 ∣ n ∨ 7 ∣ n ∨ 9 ∣ n ∨ n = 1 ∨ n = 2 ∨ n = 3 := by
+  have c := List.all_eq_true.1 (List.all_eq_true.1 covered_all (n / 72) (List.mem_range.2 (by omega))) (n % 72) (List.mem_range.2 (by omega))
+  rw [Nat.div_add_mod n 72] at c
+  have z := Nat.mod_eq_zero_of_dvd d
+  simp only [covered, Bool.or_eq_true, bne_iff_ne, beq_iff_eq, ne_eq] at c
+  omega
+
+/-- **The third theorem.** -/
+theorem oneTwoThree : Ringing.OneTwoThree := by
+  intro pn n ext made parts
+  have len : n ∣ 5040 := by
+    obtain ⟨p, e⟩ := parts
+    exact ⟨p.length, by rw [← extent_length ext, e]; simp⟩
+  have six := fun {m : Nat} (hm : 2 ≤ m) (dvd : m ∣ n) => as_sixes _ _ read_stedman (fun _ h => h) hm dvd ext made parts
+  rcases divisors n (Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) len)) len with d | d | d | d | d | d
+  · obtain ⟨r, v, hr, _, round, once, every⟩ := six (by decide) d; exact (Heart.no_four r v hr round once every).elim
+  · exact ((noFiveNoSeven pn n ext made parts).1 d).elim
+  · obtain ⟨r, v, hr, _, round, once, every⟩ := six (by decide) d; exact (Heart.no_six r v hr round once every).elim
+  · exact ((noFiveNoSeven pn n ext made parts).2 d).elim
+  · obtain ⟨r, v, hr, _, round, once, every⟩ := six (by decide) d; exact (Heart.no_nine r v hr round once every).elim
+  · exact d
+
 #print axioms noFiveNoSeven
 #print axioms noTwo
+#print axioms oneTwoThree

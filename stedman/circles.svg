@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 384" width="900" height="384" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle">
+<title>The 70 circles in 18 rings, black and white in turn. The part end 2341657 goes one step along each arrow.</title>
+<rect width="900" height="384" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#777" stroke-width="1.6"/></marker></defs>
+<path d="M64.3 26.2 Q75.0 23.2 85.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M112.8 53.3 Q115.8 64.0 112.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M85.7 101.8 Q75.0 104.8 64.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M37.2 74.7 Q34.2 64.0 37.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="43.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="36.8" fill="#ffffff">123</text>
+<circle cx="106.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="36.8" fill="#222222">234</text>
+<circle cx="106.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="100.4" fill="#ffffff">134</text>
+<circle cx="43.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="100.4" fill="#222222">124</text>
+<path d="M214.3 26.2 Q225.0 23.2 235.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M262.8 53.3 Q265.8 64.0 262.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235.7 101.8 Q225.0 104.8 214.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M187.2 74.7 Q184.2 64.0 187.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="193.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="36.8" fill="#ffffff">125</text>
+<circle cx="256.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="36.8" fill="#222222">236</text>
+<circle cx="256.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="100.4" fill="#ffffff">345</text>
+<circle cx="193.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="100.4" fill="#222222">164</text>
+<path d="M364.3 26.2 Q375.0 23.2 385.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M412.8 53.3 Q415.8 64.0 412.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M385.7 101.8 Q375.0 104.8 364.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M337.2 74.7 Q334.2 64.0 337.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="343.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="36.8" fill="#ffffff">126</text>
+<circle cx="406.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="36.8" fill="#222222">235</text>
+<circle cx="406.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="100.4" fill="#ffffff">346</text>
+<circle cx="343.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="100.4" fill="#222222">154</text>
+<path d="M514.3 26.2 Q525.0 23.2 535.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M562.8 53.3 Q565.8 64.0 562.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M535.7 101.8 Q525.0 104.8 514.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M487.2 74.7 Q484.2 64.0 487.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="493.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="36.8" fill="#ffffff">127</text>
+<circle cx="556.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="36.8" fill="#222222">237</text>
+<circle cx="556.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="100.4" fill="#ffffff">347</text>
+<circle cx="493.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="100.4" fill="#222222">174</text>
+<path d="M664.3 26.2 Q675.0 23.2 685.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M712.8 53.3 Q715.8 64.0 712.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M685.7 101.8 Q675.0 104.8 664.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M637.2 74.7 Q634.2 64.0 637.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="643.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="36.8" fill="#ffffff">132</text>
+<circle cx="706.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="36.8" fill="#222222">243</text>
+<circle cx="706.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="100.4" fill="#ffffff">143</text>
+<circle cx="643.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="100.4" fill="#222222">142</text>
+<path d="M814.3 26.2 Q825.0 23.2 835.7 26.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M862.8 53.3 Q865.8 64.0 862.8 74.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M835.7 101.8 Q825.0 104.8 814.3 101.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M787.2 74.7 Q784.2 64.0 787.2 53.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="793.2" cy="32.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="793.2" y="36.8" fill="#ffffff">135</text>
+<circle cx="856.8" cy="32.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="856.8" y="36.8" fill="#222222">246</text>
+<circle cx="856.8" cy="95.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="856.8" y="100.4" fill="#ffffff">153</text>
+<circle cx="793.2" cy="95.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="793.2" y="100.4" fill="#222222">264</text>
+<path d="M64.3 154.2 Q75.0 151.2 85.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M112.8 181.3 Q115.8 192.0 112.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M85.7 229.8 Q75.0 232.8 64.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M37.2 202.7 Q34.2 192.0 37.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="43.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="164.8" fill="#ffffff">136</text>
+<circle cx="106.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="164.8" fill="#222222">245</text>
+<circle cx="106.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="228.4" fill="#ffffff">163</text>
+<circle cx="43.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="228.4" fill="#222222">254</text>
+<path d="M214.3 154.2 Q225.0 151.2 235.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M262.8 181.3 Q265.8 192.0 262.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235.7 229.8 Q225.0 232.8 214.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M187.2 202.7 Q184.2 192.0 187.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="193.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="164.8" fill="#ffffff">137</text>
+<circle cx="256.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="164.8" fill="#222222">247</text>
+<circle cx="256.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="228.4" fill="#ffffff">173</text>
+<circle cx="193.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="228.4" fill="#222222">274</text>
+<path d="M364.3 154.2 Q375.0 151.2 385.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M412.8 181.3 Q415.8 192.0 412.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M385.7 229.8 Q375.0 232.8 364.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M337.2 202.7 Q334.2 192.0 337.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="343.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="164.8" fill="#ffffff">145</text>
+<circle cx="406.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="164.8" fill="#222222">162</text>
+<circle cx="406.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="228.4" fill="#ffffff">253</text>
+<circle cx="343.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="228.4" fill="#222222">364</text>
+<path d="M514.3 154.2 Q525.0 151.2 535.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M562.8 181.3 Q565.8 192.0 562.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M535.7 229.8 Q525.0 232.8 514.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M487.2 202.7 Q484.2 192.0 487.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="493.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="164.8" fill="#ffffff">146</text>
+<circle cx="556.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="164.8" fill="#222222">152</text>
+<circle cx="556.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="228.4" fill="#ffffff">263</text>
+<circle cx="493.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="228.4" fill="#222222">354</text>
+<path d="M664.3 154.2 Q675.0 151.2 685.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M712.8 181.3 Q715.8 192.0 712.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M685.7 229.8 Q675.0 232.8 664.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M637.2 202.7 Q634.2 192.0 637.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="643.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="164.8" fill="#ffffff">147</text>
+<circle cx="706.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="164.8" fill="#222222">172</text>
+<circle cx="706.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="228.4" fill="#ffffff">273</text>
+<circle cx="643.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="228.4" fill="#222222">374</text>
+<path d="M814.3 154.2 Q825.0 151.2 835.7 154.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M862.8 181.3 Q865.8 192.0 862.8 202.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M835.7 229.8 Q825.0 232.8 814.3 229.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M787.2 202.7 Q784.2 192.0 787.2 181.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="793.2" cy="160.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="793.2" y="164.8" fill="#ffffff">156</text>
+<circle cx="856.8" cy="160.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="856.8" y="164.8" fill="#222222">265</text>
+<circle cx="856.8" cy="223.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="856.8" y="228.4" fill="#ffffff">356</text>
+<circle cx="793.2" cy="223.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="793.2" y="228.4" fill="#222222">465</text>
+<path d="M64.3 282.2 Q75.0 279.2 85.7 282.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M112.8 309.3 Q115.8 320.0 112.8 330.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M85.7 357.8 Q75.0 360.8 64.3 357.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M37.2 330.7 Q34.2 320.0 37.2 309.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="43.2" cy="288.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="292.8" fill="#ffffff">157</text>
+<circle cx="106.8" cy="288.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="292.8" fill="#222222">267</text>
+<circle cx="106.8" cy="351.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="106.8" y="356.4" fill="#ffffff">357</text>
+<circle cx="43.2" cy="351.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="43.2" y="356.4" fill="#222222">467</text>
+<path d="M214.3 282.2 Q225.0 279.2 235.7 282.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M262.8 309.3 Q265.8 320.0 262.8 330.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235.7 357.8 Q225.0 360.8 214.3 357.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M187.2 330.7 Q184.2 320.0 187.2 309.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="193.2" cy="288.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="292.8" fill="#ffffff">165</text>
+<circle cx="256.8" cy="288.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="292.8" fill="#222222">256</text>
+<circle cx="256.8" cy="351.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="256.8" y="356.4" fill="#ffffff">365</text>
+<circle cx="193.2" cy="351.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="193.2" y="356.4" fill="#222222">456</text>
+<path d="M364.3 282.2 Q375.0 279.2 385.7 282.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M412.8 309.3 Q415.8 320.0 412.8 330.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M385.7 357.8 Q375.0 360.8 364.3 357.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M337.2 330.7 Q334.2 320.0 337.2 309.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="343.2" cy="288.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="292.8" fill="#ffffff">167</text>
+<circle cx="406.8" cy="288.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="292.8" fill="#222222">257</text>
+<circle cx="406.8" cy="351.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="406.8" y="356.4" fill="#ffffff">367</text>
+<circle cx="343.2" cy="351.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="343.2" y="356.4" fill="#222222">457</text>
+<path d="M514.3 282.2 Q525.0 279.2 535.7 282.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M562.8 309.3 Q565.8 320.0 562.8 330.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M535.7 357.8 Q525.0 360.8 514.3 357.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M487.2 330.7 Q484.2 320.0 487.2 309.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="493.2" cy="288.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="292.8" fill="#ffffff">175</text>
+<circle cx="556.8" cy="288.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="292.8" fill="#222222">276</text>
+<circle cx="556.8" cy="351.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="556.8" y="356.4" fill="#ffffff">375</text>
+<circle cx="493.2" cy="351.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="493.2" y="356.4" fill="#222222">476</text>
+<path d="M664.3 282.2 Q675.0 279.2 685.7 282.2" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M712.8 309.3 Q715.8 320.0 712.8 330.7" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M685.7 357.8 Q675.0 360.8 664.3 357.8" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M637.2 330.7 Q634.2 320.0 637.2 309.3" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="643.2" cy="288.2" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="292.8" fill="#ffffff">176</text>
+<circle cx="706.8" cy="288.2" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="292.8" fill="#222222">275</text>
+<circle cx="706.8" cy="351.8" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="706.8" y="356.4" fill="#ffffff">376</text>
+<circle cx="643.2" cy="351.8" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="643.2" y="356.4" fill="#222222">475</text>
+<path d="M801.0 313.5 Q825.0 306.0 849.0 313.5" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M849.0 326.5 Q825.0 334.0 801.0 326.5" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="780.0" cy="320.0" r="19" fill="#222222" stroke="#222222" stroke-width="1.5"/><text x="780.0" y="324.6" fill="#ffffff">567</text>
+<circle cx="870.0" cy="320.0" r="19" fill="#ffffff" stroke="#222222" stroke-width="1.5"/><text x="870.0" y="324.6" fill="#222222">576</text>
+</svg>

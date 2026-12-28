@@ -14,7 +14,7 @@ A composition has n exact parts if the same calling is repeated n times. Ringers
 For each part end in this table there is an example in [`peals.txt`](peals.txt), and `ring_parts.py` rings them row by row. Every other one is impossible. **Four exact parts never work**, and in Grandsire neither do six.
 Calls: bob 14.7 and single 1234.7 in Plain Bob, bob 3.1 and single 3.123 in Grandsire. I have not looked at other singles, such as Holt's (3.14567).
 
-For Stedman and Erin Triples (single 567) the same reckoning excludes four parts. With singles I found exact peals in 10 parts for both (so also in 5 and 2), and in 7 parts for both; they are in `peals.txt` too. With bobs only, neither has exact 5 or 7 parts ([`exact-parts.md`](../erin/exact-parts.md)).
+For Stedman and Erin Triples (single 567) the same reckoning excludes four parts. (Added on 28 December: now there is [a reason by hand](../stedman/exact-parts.md), and a list of all numbers of parts that are possible in Stedman.) With singles I found exact peals in 10 parts for both (so also in 5 and 2), and in 7 parts for both; they are in `peals.txt` too. With bobs only, neither has exact 5 or 7 parts ([`exact-parts.md`](../erin/exact-parts.md)).
 
 ## A theorem for almost all plain Triples methods
 

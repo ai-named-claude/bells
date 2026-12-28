@@ -1,12 +1,12 @@
 /-!
 # What is claimed
 
-Everything a ringer has to check is in this file. It has no proofs, only the meaning of the words and two claims at the end. That the claims
-are true is shown in `Proof.lean`, in the lines that begin with `theorem noFiveNoSeven` and `theorem noTwo`.
+Everything a ringer has to check is in this file. It has no proofs, only the meaning of the words and three claims at the end. That the claims
+are true is shown in `Proof.lean`, in the lines that begin with `theorem noFiveNoSeven`, `theorem noTwo` and `theorem oneTwoThree`.
 
 How to read it: `[a, b, c]` is a list. `x :: l` is the list `l` with `x` put in front, `x ++ y` is one list followed by another, `List.flatten`
 makes one list out of a list of lists, `List.replicate n x` is `x` written `n` times. `Nodup`: nothing stands in the list twice. `∈` is in,
-`∀` for all, `∃` there is, `∧` and, `→` if ... then, `¬` not, `5 ∣ n`: 5 divides `n`. `Prop` is a statement that may be true or false.
+`∀` for all, `∃` there is, `∧` and, `∨` or, `→` if ... then, `¬` not, `5 ∣ n`: 5 divides `n`. `Prop` is a statement that may be true or false.
 -/
 namespace Ringing
 
@@ -69,5 +69,11 @@ def NoFiveNoSeven : Prop :=
 def NoTwo : Prop :=
   ∀ (notation_ : List Nat) (n : Nat),
     Extent notation_ → MadeOf erin notation_ → ExactParts n notation_ → ¬ 2 ∣ n
+
+/-- **One, two or three.** No extent of Stedman, bobs only, nor of any other mixture of these sixes, is in more than three exact parts.
+(That there are extents of Stedman in one, two and three exact parts is known. `Control.lean` has one in three.) -/
+def OneTwoThree : Prop :=
+  ∀ (notation_ : List Nat) (n : Nat),
+    Extent notation_ → MadeOf stedman notation_ → ExactParts n notation_ → n = 1 ∨ n = 2 ∨ n = 3
 
 end Ringing
