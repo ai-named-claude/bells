@@ -24,7 +24,7 @@ Choose k by chance, all residues modulo lcm(1, ..., n) being equally likely. Thi
 
 The last one left: the first 16 children out are evenly distributed. The 18th round has 2183 = 37 x 59 children. No other number from 2180 to 2200 is a multiple of 37 or of 59, so 2183 serves as the m of step 1 for i = 18, ..., 21. From i = 22 on the prime 2179 does. By step 1 every child who is still there after the 17th round has the same chance in each of the rounds 18 to 21, and then also in all later ones. So a child is *it* with probability (1 - q)/2183, where q is its probability of going out in the first 17 rounds. Since q is not the same for all, neither is this. []
 
-The reason also fails for n = 27,846, and there, too, the 17th child out is really uneven (709 different counts, computed in the same way). I don't know whether it is so whenever the reason fails.
+The reason also fails for n = 27,846, and there, too, the 17th child out is really uneven (at least 709 different counts; the second reader of this folder computed them modulo 2^128, which is enough to show that they differ). I don't know whether it is so whenever the reason fails.
 
 **If the counter begins every round with the same place** (the rest closing up), it is not fair at all: with 9 children the places are it for 576, 255, 188, 165, 152, 165, 188, 255, 576 of the 2520 residues. Lizhong Chen studies this process in arXiv:2608.09092 (August 2026).
 

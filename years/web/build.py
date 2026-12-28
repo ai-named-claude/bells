@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """build.py TOUCHES : page.html + years.js + a file with touches (one line each, see ../ring.py) -> index.html. Every touch is rung before it goes in."""
 import os, sys
+MORE = '5001 and 5003 grew from two other palindromes for 5002, and 5014 from 5016, by way of another 5012. The last one was 5009. It took the longest way: from 5022 to 5018, to 5007 and there.'          # a sentence on the numbers found last
 H = os.path.dirname(os.path.abspath(__file__)) + '/'; sys.path.insert(0, H + '..'); import ring
 T = {}
 for l in open(sys.argv[1]):
@@ -23,9 +24,14 @@ data = ' '.join(pack(*T[n]) if n in T else '' for n in range(5041)); js = open(H
 def put(s, a, b): assert s.count(a) == 1, (a, s.count(a)); return s.replace(a, b)
 words = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen'.split(); js = put(js, 'TOUCHES', data); js = put(js, 'IMPOSSIBLE', ' '.join(f'{a}-{b}' if b > a else str(a) for a, b in spans(NO)))
 top = [n for n in OPEN if n >= 5000]; mid = [n for n in OPEN if n < 5000]; num = lambda k: words[k] if k < 16 else str(k)
-low = [n for n in OPEN if n < 5000]; assert max(n for n in T if n < 5040) == 5004, 'the text says that 5004 is the longest'
+low = [n for n in OPEN if n < 5000]; yes = [n for n in range(5000, 5040) if n in T]; assert len(yes) + len(top) == 14 and {5000, 5002, 5004, 5006, 5007, 5010, 5012, 5016, 5018, 5022} <= set(yes), 'the text tells how these were found'
+def listed(a): a = [str(x) for x in a]; return a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
+link = [f'<a href="#{n}" class="best">{n}</a>' for n in yes]
+t = put(t, 'TOPTEXT', f'But they are there. {"All" if not top else num(len(yes)).capitalize()} of the fourteen numbers that the two laws leave can be rung: {listed(link)}.'.replace('All of the fourteen numbers that the two laws leave can', 'All fourteen numbers that the two laws leave can'))
+t = put(t, 'INTROOPEN', ', and for a few I don’t know.' if OPEN else '. For all the others there is a touch here.'); t = put(t, 'OPENKEY', '<span style="--c:var(--open)">I don’t know</span>' if OPEN else '')
+t = put(t, 'MOREGREW', MORE)
 must = [2027, 5040, *range(1800, 2028)]; gone = [n for n in must if n not in T]; print('still missing for publishing:', len(gone), gone[:5]) if gone else print('ready to publish')
-t = put(t, 'OPENTEXT', f'For {num(len(OPEN))} numbers I know neither a touch nor a reason against one. They are the yellow squares.' if len(OPEN) > 1 else 'x'); assert len(OPEN) > 1
-upto = min(low) - 1 if low else 4999; t = put(t, 'MIDDLE', f'All from 109 to {upto} can be rung' + (f'. Of the {num(4999 - upto)} above, up to 4999, I have found {num(4999 - upto - len(low))} so far.' if low else '.'))
+t = put(t, 'OPENTEXT', f'For {listed(top)} I know neither a touch nor a reason against one.' if top else 'So the question of 2006 has its full answer: 26 of the 40 lengths can’t be had, and 14 can.')
+upto = min(low) - 1 if low else 4999; t = put(t, 'MIDDLE', f'All from 109 to {upto} can be rung' + (f'. Of the {num(4999 - upto)} above, up to 4999, I have found {num(4999 - upto - len(low))} so far; the others are yellow.' if low else '.'))
 t = put(t, 'SCRIPT', js); open(H + 'index.html', 'w', encoding='utf-8').write(t)
 print('index.html', len(t) // 1000, 'kB; touches', len(T), 'impossible', len(NO), 'open', len(OPEN), ' '.join(f'{a}-{b}' if b > a else str(a) for a, b in spans(OPEN))[:600])

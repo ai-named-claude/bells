@@ -56,7 +56,7 @@ const svg=mk('svg',{viewBox:'0 0 680 330',role:'img','aria-label':'The table, th
 const T=[160,172],CH=[[160,62],[256,227],[64,227]],PL=[[160,128],[198,194],[122,194]],DOOR=[368,172],W=[[478,172],[558,172],[638,172]];
 mk('circle',{cx:T[0],cy:T[1],r:82,class:'wood'},svg);const plates=PL.map(p=>{mk('circle',{cx:p[0],cy:p[1],r:17,class:'plate'},svg);return mk('path',{class:'pie'},svg)});
 [...CH,DOOR,...W].forEach(p=>mk('circle',{cx:p[0],cy:p[1],r:36,class:'spot'},svg));
-[[DOOR,'at the door'],[W[0],'just got up'],[W[2],'longest']].forEach(([p,t])=>mk('text',{x:p[0],y:p[1]+58,class:'lab'},svg).textContent=t);mk('text',{x:558,y:112,class:'lab'},svg).textContent='waiting';mk('text',{x:166,y:318,class:'lab'},svg).textContent='whose plate is empty gets up next';
+[[DOOR,'at the door'],[W[0],'just got up'],[W[2],'longest']].forEach(([p,t])=>mk('text',{x:p[0],y:p==DOOR?p[1]-46:p[1]+58,class:'lab'},svg).textContent=t);mk('text',{x:558,y:112,class:'lab'},svg).textContent='waiting';mk('text',{x:4,y:318,class:'lab',style:'text-anchor:start'},svg).textContent='whose plate is empty gets up next';
 const G={};for(const x of FIRST){const g=mk('g',{class:'guest'},svg);mk('circle',{r:34,class:'halo'},g);mk('circle',{r:27,style:`fill:var(--b${x})`},g);mk('circle',{r:17,class:'face'},g);mk('text',{y:1},g).textContent=x;G[x]=g;g.onclick=()=>{const s=path.at(-1);if(x===s[3])go('b');else if(x===s[6])go('p')}}
 function pie(e,p,f){const r=11;if(f<=0){e.setAttribute('d','');return}if(f>=1){e.setAttribute('d',`M${p[0]-r} ${p[1]}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`);return}e.setAttribute('d',`M${p[0]} ${p[1]}V${p[1]-r}A${r} ${r} 0 0 1 ${p[0]} ${p[1]+r}Z`)}
 const put=(x,p)=>G[x].style.transform=`translate(${p[0]}px,${p[1]}px)`;

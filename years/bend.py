@@ -10,7 +10,7 @@ HOMESIX = six[at(3, 1)]
 def kissat(cl, nv, rnd, tag, sec):
     perm = list(range(1, nv + 1)); rnd.shuffle(perm); cl = cl[:]; rnd.shuffle(cl); f = f'/tmp/{tag}.{os.getpid()}.cnf'
     with open(f, 'w') as o: o.write(f'p cnf {nv} {len(cl)}\n' + ''.join(' '.join(str(perm[abs(x) - 1] * (1 if x > 0 else -1)) for x in c) + ' 0\n' for c in cl))
-    r = subprocess.run(['kissat', '-q', f'--time={sec}', f'--seed={rnd.randrange(10**6)}', f], capture_output=True, text=True).stdout
+    q = subprocess.run(['kissat', '-q', f'--time={max(1, int(sec))}', f'--seed={rnd.randrange(10**6)}', f], capture_output=True, text=True); r = q.stdout; assert q.returncode in (0, 10, 20) and 'error' not in q.stderr, q.stderr
     if 's SATISFIABLE' not in r: return None if 's UNSATISFIABLE' in r else 0
     on = {int(x) for l in r.splitlines() if l[0] == 'v' for x in l.split()[1:] if int(x) > 0}; return {i + 1 for i in range(nv) if perm[i] in on}
 BYSIX = [[] for _ in range(840)]

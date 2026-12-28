@@ -34,10 +34,8 @@ textarea{width:100%;height:92px;font:13px ui-monospace,monospace;background:var(
 </head>
 <body><main>
 <h1>Seventy cubes</h1>
-<p>Seven bells can be rung in 5040 orders. The method called Erin Triples takes them six at a time: three bells turn in front while four wait behind. There are 840 such sixes. Take the twelve sixes in which the same four bells wait (there are two such dozens for each four). They are the edges of a cube. Below each cube stand the four bells that wait.</p>
-<p>When a six is over, one of the three front bells goes back and one from behind takes its place. <b>The colour of an edge is the bell that goes back.</b> So every edge can have one of three colours. At a corner, the edges of one colour lead on to edges at a corner of another cube, and there must be equally many on both sides. Where that does not fit, the corner is red.</p>
-<p>If everything fits, you can follow the edges from cube to cube, and you walk along closed loops. <b>The open question: can the 840 edges be coloured so that everything fits and the walk is one single loop?</b> That would be a peal of Erin Triples with plain sixes and bobs only. As far as I know, nobody has found one, and nobody has shown that there is none.</p>
-<p>Here are 60 colourings in which everything fits, one of each kind that I know. The fewest loops that I know of is two.</p>
+<p>A question about seven church bells, still open as far as I know, drawn as seventy cubes. Every colour is a bell. From each edge you walk on to an edge in another cube, always one of another colour, until you are back where you began. <b>Can all 840 edges be coloured so that everything fits and the walk is one single loop?</b></p>
+<p>Here are 60 colourings in which everything fits, one of each kind that I know. The fewest loops that I know of is two. The numbers under a cube are the four bells that wait, and a corner turns red when the colours there don’t fit. How the bells become cubes is explained below the pictures.</p>
 <div class="bar">
 <div class="row"><label for="kind">Colouring</label> <select id="kind"></select>
 <span class="row" role="group" aria-label="What a click does"><button id="mLook">Look</button><button id="mJoin">Join loops</button><button id="mPaint">Paint</button></span>
@@ -47,6 +45,10 @@ textarea{width:100%;height:92px;font:13px ui-monospace,monospace;background:var(
 </div>
 <div id="grid"></div>
 <div id="won" hidden><h2>One loop</h2><p>Everything fits and there is only one loop. These are the calls, p for a plain six and b for a bob. Please check them with a program of your own, and then tell the ringers.</p><textarea id="calls" readonly aria-label="The calls"></textarea></div>
+<h2>How the bells become cubes</h2>
+<p>Seven bells can be rung in 5040 orders. The method called Erin Triples takes them six at a time: three bells turn in front while four wait behind. There are 840 such sixes. Take the twelve sixes in which the same four bells wait (there are two such dozens for each four). They are the edges of a cube. Below each cube stand the four bells that wait.</p>
+<p>When a six is over, one of the three front bells goes back and one from behind takes its place. <b>The colour of an edge is the bell that goes back.</b> So every edge can have one of three colours. There are two ways from one six to the next: in a bob the last two bells stay in their places, in a plain they move as well. At a corner, the edges of one colour lead on to edges at a corner of another cube, and there must be equally many on both sides. Where that does not fit, the corner is red.</p>
+<p>If everything fits, you can follow the edges from cube to cube, and you walk along closed loops. A single loop through all 840 edges would be a peal of Erin Triples with plain sixes and bobs only. As far as I know, nobody has found one, and nobody has shown that there is none.</p>
 <h2>What there is to see</h2>
 <p><b>13</b> is the most regular one. It has only two kinds of cube. In fourteen of them each colour simply takes one of the three directions. And all of it follows from one rule. Take these seven lines of three bells: 124, 135, 167, 237, 256, 346, 457. Any two bells stand together on exactly one line, and I call the other bell on it their <i>third</i>. Now, at the start of each six:</p>
 <blockquote>The third of the bells in fifth and seventh place goes back after this six. If it is not in front, take the third of sixth and seventh. If that is not in front either, take the third of fourth and sixth.</blockquote>
