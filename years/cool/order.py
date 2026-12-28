@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """order.py SYSTEM OUT.npz : the laws of an ordered touch. Plain and bob always join an end at an even row with one at an odd row, a single joins two of the same kind. Without singles every end is therefore a beginning or a stop, once and for all,
-and the 10080 ends fall into 1680 sets of 3 and 3, each of which must have as many beginnings as stops. For the 840 sixes, cut in one of 6 ways, that is a system over the integers: 2520 equations, 5040 unknowns.
+and the 10080 ends fall into 1680 sets of 3 and 3, each of which must have as many beginnings as stops. For the 839 sixes other than the one of rounds, cut in one of 6 ways, that is a system over the integers: 2519 equations, 5034 unknowns.
 This finds everything that it says modulo powers of 2, 3, 5 and 7: combinations y of the equations with y A = 0 modulo p^v. A selection of left-out sixes, the ends of the six of rounds and the singles must give 0 for each of them."""
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 import numpy as np
