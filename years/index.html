@@ -87,7 +87,7 @@ function bell(n) {
   for (const [h, a, d] of TONES) { const w = 2 * Math.PI * f * h / rate, down = Math.exp(-1 / (d * long * rate)), pair = 2 * Math.PI * .7 * h / rate; let v = a; if (f * h > rate * .45) continue; for (let i = 0; i < end; i++) { x[i] += v * Math.sin(w * i) * (1 + .18 * Math.cos(pair * i)); v *= down; } }
   const rise = .0025 * rate, fall = .4 * rate; for (let i = 0; i < rise; i++) x[i] *= i / rise; for (let i = 0; i < fall; i++) x[end - 1 - i] *= i / fall; return b;
 }
-function desk() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createDynamicsCompressor(); const g = ctx.createGain(), e = ctx.createGain(); out.threshold.value = -14; out.ratio.value = 6; g.gain.value = .2; e.gain.value = .75; g.connect(out); out.input = g; out.connect(e); e.connect(ctx.destination); } }
+function desk() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createDynamicsCompressor(); const g = ctx.createGain(), e = ctx.createGain(); out.threshold.value = -14; out.ratio.value = 6; g.gain.value = .2; e.gain.value = .46; g.connect(out); out.input = g; out.connect(e); e.connect(ctx.destination); } }
 function ready() { desk(); if (!bells) bells = SCALE.map((_, n) => bell(n)); }
 /* ---- running: P is the place in the touch, in rows; two rows of rounds before it when it is rung ---- */
 let N = 0, Q = null, P = 0, run = null, grow = null, timer = 0; const LEAD = 4;

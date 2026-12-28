@@ -227,7 +227,7 @@ async function ring() {
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (!out) {
-      const calm = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = 0.3; out.connect(calm); calm.connect(ctx.destination);
+      const calm = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = 0.3; out.connect(calm); const end = ctx.createGain(); end.gain.value = 0.45; calm.connect(end); end.connect(ctx.destination);
       bells = [null, ...[11, 9, 7, 5, 4, 2, 0].map(k => { const a = toll(523.25 * 2 ** (k / 12), ctx.sampleRate), b = ctx.createBuffer(1, a.length, ctx.sampleRate); b.copyToChannel(a, 0); return b; })];
     }
     await ctx.resume();

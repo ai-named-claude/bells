@@ -60,9 +60,10 @@ function sound(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext
  ctx.resume&&ctx.resume();return true}
 const LEVEL=[.2,.17,.13,.16];
 function tone(at,dur,m,v,quiet){const o=ctx.createOscillator(),g=ctx.createGain(),pan=ctx.createStereoPanner?ctx.createStereoPanner():null,f=440*2**((m+run.sh-69)/12),L=(quiet||LEVEL[v%4])/(run.n>2?1.25:1);
- if(v<4)o.setPeriodicWave(waves[v%4]);else o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(L,at+.02);
+ if(v<4)o.setPeriodicWave(waves[v%4]);else o.type='triangle';o.frequency.value=f;g.gain.value=0;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(L,at+.02);
  if(v>=9){g.gain.exponentialRampToValueAtTime(.001,at+Math.max(.3,dur))}else{g.gain.linearRampToValueAtTime(L*.75,at+Math.min(.18,dur*.5));g.gain.setValueAtTime(L*.75,at+Math.max(.03,dur-.05));g.gain.linearRampToValueAtTime(0,at+dur+.02)}
  o.connect(g);if(pan){pan.pan.value=v>=9?0:run.n==2?[-.55,.55][v]:run.n==3?[-.6,.6,0][v]:-.7+1.4*v/Math.max(1,run.n-1);g.connect(pan);pan.connect(out)}else g.connect(out);
+ // the tone starts a little before its time, so the volume must be 0 from the outset (a new gain stands at 1: that was a click before every note until 2026-12-28)
  // every tone begins on a whole wave counted from the same zero: otherwise two voices that meet on one note can cancel each other
  const w=Math.floor(at*f)/f;o.start(w<ctx.currentTime?w+1/f:w);o.stop(at+dur+(v>=9?.4:.06));run.src.add(o);o.onended=()=>run&&run.src.delete(o)}
 function triad(c){const m=c.match(/^([A-G][b#]?)(m?)(7?)$/),r=(FLAT.indexOf(m[1])>=0?FLAT.indexOf(m[1]):SHARP.indexOf(m[1])),q=[0,m[2]?3:4,7].concat(m[3]?[10]:[]);const b=48+r-(r>7?12:0);return [b-0,...q.map(x=>{let y=b+x;while(y<55)y+=12;return y})]}

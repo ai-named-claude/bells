@@ -264,7 +264,7 @@ async function ring() {
   const me = playing = { blow: ROW / (S.n + 0.5) / +$('speed').value, first, row: first, place: 0, zero: null, sources: new Set() };
   if (loud) {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (!out) { out = ctx.createDynamicsCompressor(); out.input = ctx.createGain(); out.input.connect(out); out.connect(ctx.destination); }
+    if (!out) { out = ctx.createDynamicsCompressor(); out.input = ctx.createGain(); out.input.connect(out); const end = ctx.createGain(); end.gain.value = 0.53; out.connect(end); end.connect(ctx.destination); }
     out.input.gain.value = level($('speed').value);
     try { await ctx.resume(); } catch (e) { /* silent then */ }
     if (buffers.length !== S.n + 1) bellsFor(S.n);
