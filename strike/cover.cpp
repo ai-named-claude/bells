@@ -1,0 +1,50 @@
+// cover N D SECONDS SEED [PARTENDS] : all rows on N bells in round blocks, such that any D consecutive changes fit together, that is, no two of their swaps have exactly one place in common. Then any D-1 consecutive rows or fewer may be struck out.
+// PARTENDS: rows with commas between them; the extent is looked for with the group of these part ends. SAT solver; blocks that close too early are forbidden as they turn up. Prints "none" (a complete answer), or the blocks.
+#include <cadical/cadical.hpp>
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+using namespace std;
+typedef string Row;
+struct Clock : CaDiCaL::Terminator { chrono::steady_clock::time_point end; bool terminate() { return chrono::steady_clock::now() > end; } };
+int main(int argc, char **v) {
+    int n = atoi(v[1]), D = atoi(v[2]); double sec = atof(v[3]); int seed = atoi(v[4]); vector<int> ch; for (int m = 1; m < 1<<(n-1); m++) if (!(m & m<<1)) ch.push_back(m); int C = ch.size();
+    auto fit = [](int a, int b) { return !((a<<1 | a>>1) & b); }; auto go = [&](Row r, int m) { for (int i = 0; i < n-1; i++) if (m>>i & 1) swap(r[i], r[i+1]); return r; };
+    vector<Row> all; Row r; for (int i = 0; i < n; i++) r += '1'+i; Row rounds = r; do all.push_back(r); while (next_permutation(r.begin(), r.end()));
+    set<Row> H = {rounds}; auto act = [&](const Row &h, Row x) { for (char &c : x) c = h[c-'1']; return x; }; if (argc > 5) { vector<Row> g; string s = v[5]; for (size_t i = 0; i < s.size(); i += n+1) g.push_back(s.substr(i, n)); bool more = true; while (more) { more = false; for (Row a : set<Row>(H)) for (Row &b : g) more |= H.insert(act(b, a)).second; } } 
+    map<Row, int> id; vector<Row> rep; map<Row, Row> by; for (Row &x : all) if (!id.count(x)) { for (const Row &h : H) { Row y = act(h, x); id[y] = rep.size(); by[y] = h; } rep.push_back(x); } int N = rep.size();
+    vector<vector<int>> to(N, vector<int>(C)), var(N, vector<int>(C)); vector<vector<Row>> turn(N, vector<Row>(C)); int V = 0; for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) { Row y = go(rep[a], ch[c]); to[a][c] = id[y]; turn[a][c] = by[y]; } for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) var[a][c] = to[a][c] >= a ? ++V : var[to[a][c]][c];
+    CaDiCaL::Solver s; s.set("seed", seed); Clock clock; clock.end = chrono::steady_clock::now()+chrono::milliseconds((long)(sec*1000)); s.connect_terminator(&clock); auto add = [&](vector<int> l) { for (int x : l) s.add(x); s.add(0); };
+    int V0 = V; long clauses = 0; for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) if (to[a][c] == a) add({-var[a][c]});                                          // a change that leads into the same class would turn the part round
+    for (int a = 0; a < N; a++) { add(var[a]); for (int c = 0; c < C; c++) { vector<int> l = {-var[a][c]}; for (int d = 0; d < C; d++) if (d != c && (D == 1 || fit(ch[c], ch[d]))) l.push_back(var[a][d]); add(l); }          // each row has two changes that fit together, and no third
+        for (int c = 0; c < C; c++) for (int d = c+1; d < C; d++) if (D > 1 && !fit(ch[c], ch[d])) add({-var[a][c], -var[a][d]}); else for (int e = d+1; e < C; e++) if (D == 1 || (fit(ch[c], ch[e]) && fit(ch[d], ch[e]))) add({-var[a][c], -var[a][d], -var[a][e]}); }
+    // longer windows: P[x][a][t]: swap a is used within t changes from row x, on one side or the other. If a change with swap a is used at x, no swap that is too close may be used within D-1 changes from x
+    if (D > 1) { int A = n-1, W = D-1, T = max(D-1, 1<<(n/2-1)); auto P = [&](int x, int a, int t) { return V0+((x*A+a)*T)+t; }; V += N*A*T; for (int x = 0; x < N; x++) for (int c = 0; c < C; c++) { int y = to[x][c]; if (y == x) continue; for (int a = 0; a < A; a++) { if (ch[c]>>a & 1) { add({-var[x][c], P(x, a, 1)}); for (int b : {a-1, a+1}) if (b >= 0 && b < A) add({-var[x][c], -P(x, b, W)}); }
+            for (int t = 1; t < T; t++) add({-var[x][c], -P(y, a, t), P(x, a, t+1)}); } } for (int x = 0; x < N; x++) for (int a = 0; a < A; a++) for (int t = 1; t < T; t++) add({-P(x, a, t), P(x, a, t+1)});
+        // 2t changes round a row make 2t+1 different rows. With s swaps that are separate one gets only 2^s. So if 2t >= 2^s, some other swap is used as well. This forbids all blocks that stay inside one set of separate swaps
+        // and P is true only with a reason
+        for (int x = 0; x < N; x++) for (int a = 0; a < A; a++) { vector<int> l = {-P(x, a, 1)}; for (int c = 0; c < C; c++) if (ch[c]>>a & 1) l.push_back(var[x][c]); add(l); }
+        for (int x = 0; x < N; x++) for (int c = 0; c < C; c++) for (int d = c+1; d < C; d++) if (fit(ch[c], ch[d]) && to[x][c] != x && to[x][d] != x) for (int a = 0; a < A; a++) for (int t = 1; t < T; t++) add({-var[x][c], -var[x][d], -P(x, a, t+1), P(x, a, t), P(to[x][c], a, t), P(to[x][d], a, t)});
+        for (int m : ch) { int t = 1<<(__builtin_popcount(m)-1); if (t > T) continue; for (int x = 0; x < N; x++) { vector<int> l; for (int a = 0; a < A; a++) if (!(m>>a & 1)) l.push_back(P(x, a, t)); add(l); } } clauses = V-V0; }
+    // blocks of three and four changes that fit together come round too early
+    if (D > 1) for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) for (int d = 0; d < C; d++) if (c != d && fit(ch[c], ch[d])) for (int e = 0; e < C; e++) if (e != d && fit(ch[c], ch[e]) && fit(ch[d], ch[e])) { int x = to[a][c], y = to[x][d], f = ch[c]^ch[d]^ch[e], z = to[y][e]; if (!f) { if (z == a && a < x && a < y && x < y) add({-var[a][c], -var[x][d], -var[y][e]}); } else { auto q = find(ch.begin(), ch.end(), f); if (q == ch.end()) continue; int g = q-ch.begin(); if (g != c && g != e && to[z][g] == a && a < x && a < y && a < z && x < z) add({-var[a][c], -var[x][d], -var[y][e], -var[z][g]}); } }
+    fprintf(stderr, "%d bells, %d changes, any %d together, %zu parts: %d rows, %d unknowns, %ld of them for the distances\n", n, C, D, H.size(), N, V, clauses);
+    // FROM: a file with lines "row word": blocks from which the search starts
+    if (getenv("FROM")) { FILE *f = fopen(getenv("FROM"), "r"); static char buf[1<<20]; long marked = 0; set<int> on; while (fgets(buf, sizeof buf, f)) { char *q = strtok(buf, " \n"); Row x = q; while ((q = strtok(0, " \n"))) { int m = strtol(q, 0, 16), c = find(ch.begin(), ch.end(), m)-ch.begin(); on.insert(var[id[x]][c]); marked++; x = go(x, m); } } fclose(f); for (int i = 1; i <= V0; i++) s.phase(on.count(i) ? i : -i); fprintf(stderr, "starts from %zu edges of %d rows\n", on.size(), N); }
+    set<vector<int>> known; auto shape = [](vector<int> w) { vector<int> best; for (int f = 0; f < 2; f++) { for (size_t i = 0; i < w.size(); i++) { rotate(w.begin(), w.begin()+1, w.end()); if (best.empty() || w < best) best = w; } reverse(w.begin(), w.end()); } return best; };
+    for (int round = 1; ; round++) { int st = s.solve(); if (st == 20) { printf("n %d, any %d together, %zu parts: none, round %d\n", n, D, H.size(), round); return 0; } if (st != 10) { printf("n %d, any %d together, %zu parts: out of time, round %d\n", n, D, H.size(), round); return 2; }
+        vector<vector<int>> at(N); for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) if (s.val(var[a][c]) > 0) at[a].push_back(c); vector<int> comp(N, -1); vector<vector<int>> blocks; map<int, int> sizes;
+        vector<string> words; vector<Row> ends; for (int a = 0; a < N; a++) if (comp[a] < 0) { if (at[a].size() != 2) { puts("bug"); return 1; } vector<int> b; string w; Row h = rounds; int x = a, c = at[a][0]; do { comp[x] = blocks.size(); b.push_back(x); char t[8]; snprintf(t, 8, "%x ", ch[c]); w += t; h = act(h, turn[x][c]); x = to[x][c]; c = at[x][0] == c ? at[x][1] : at[x][0]; } while (x != a); sizes[b.size()]++; blocks.push_back(b); words.push_back(w); ends.push_back(h); }
+        if (round <= 3 || round % 50 == 0 || blocks.size() == 1) { fprintf(stderr, "round %d: %zu blocks:", round, blocks.size()); for (auto &p : sizes) fprintf(stderr, " %d(%d)", p.first, p.second); fprintf(stderr, "\n"); }
+        if (blocks.size() == 1) { set<Row> z; Row h = rounds; do { z.insert(h); h = act(h, ends[0]); } while (h != rounds); if (z.size() == H.size() || (int)N*(int)z.size() == (int)all.size()) { printf("n %d, any %d together: EXTENT, %zu parts, part end %s\n%s\n", n, D, H.size(), ends[0].c_str(), words[0].c_str()); return 0; } if (getenv("DUMP")) { printf("COVER %zu parts, part end %s, order %zu: %s\n", H.size(), ends[0].c_str(), z.size(), words[0].c_str()); fflush(stdout); } vector<int> l; for (int a = 0; a < N; a++) for (int c = 0; c < C; c++) if (to[a][c] > a && s.val(var[a][c]) > 0) l.push_back(-var[a][c]); add(l); continue; }
+        // every block that is closed too early is forbidden from every row (renaming the bells), not only where it was found
+        for (size_t k = 0; k < blocks.size(); k++) { vector<int> w; { const char *q = words[k].c_str(); int m, used; while (sscanf(q, "%x %n", &m, &used) == 1) { w.push_back(find(ch.begin(), ch.end(), m)-ch.begin()); q += used; } }
+            { vector<int> once = w; Row h = ends[k]; while (h != rounds && w.size() <= 200) { w.insert(w.end(), once.begin(), once.end()); h = act(h, ends[k]); } } bool local = w.size() <= 100; if (!local) w.resize(blocks[k].size()); if (!local && 2*blocks[k].size() > (size_t)N && blocks[k].size() != (size_t)N) continue; if (!known.insert(shape(w)).second && local) continue;
+            set<vector<int>> done; for (int a0 = local ? 0 : blocks[k][0]; a0 < (local ? N : blocks[k][0]+1); a0++) { vector<int> S, neg; int x = a0; for (int c : w) { S.push_back(x); neg.push_back(-var[x][c]); x = to[x][c]; } sort(S.begin(), S.end()); S.erase(unique(S.begin(), S.end()), S.end()); if (S.size() == (size_t)N || !done.insert(S).second) { if (w.size() <= 12) add(neg); continue; }
+                if (w.size() <= 12) add(neg); vector<int> l; for (int a : S) for (int c = 0; c < C; c++) if (!binary_search(S.begin(), S.end(), to[a][c])) l.push_back(var[a][c]); sort(l.begin(), l.end()); l.erase(unique(l.begin(), l.end()), l.end()); add(l); } } } }
