@@ -8,7 +8,7 @@ for l in open(sys.argv[1]):
     w = l.split()
     if len(w) != 4 or not w[0].isdigit(): continue
     n = int(w[0]); rows, used = ring.ring(n, w[1] == '1', int(w[2]), w[3]); assert len(rows) == len(set(rows)) == n and rows[-1] == '1234567' and used == len(w[3]), n
-    cost = lambda c: c.count('b') + 3 * c.count('s')
+    cost = lambda c: c.count('b') + 10 * c.count('s')
     if n not in T or cost(w[3]) < cost(T[n][2]): T[n] = (w[1], w[2], w[3])
 SMALL = [*range(1, 50), 51, 52, 53, 55, 57, 58, 59, 61, 64, 67, 89, 96, 97, 99, 108]; TOP = [5005, 5008, 5011, 5013, 5015, 5017, 5019, 5020, 5021, *range(5023, 5040)]; NO = SMALL + TOP
 assert len(TOP) == 26 and not set(NO) & set(T), set(NO) & set(T); OPEN = [n for n in range(1, 5041) if n not in T and n not in NO]
@@ -28,10 +28,13 @@ low = [n for n in OPEN if n < 5000]; yes = [n for n in range(5000, 5040) if n in
 def listed(a): a = [str(x) for x in a]; return a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
 link = [f'<a href="#{n}" class="best">{n}</a>' for n in yes]
 t = put(t, 'TOPTEXT', f'But they are there. {"All" if not top else num(len(yes)).capitalize()} of the fourteen numbers that the two laws leave can be rung: {listed(link)}.'.replace('All of the fourteen numbers that the two laws leave can', 'All fourteen numbers that the two laws leave can'))
-t = put(t, 'INTROOPEN', ', and for a few I don’t know.' if OPEN else '. For all the others there is a touch here.'); t = put(t, 'OPENKEY', '<span style="--c:var(--open)">I don’t know</span>' if OPEN else '')
+t = put(t, 'INTROOPEN', ', and for one I don’t know.' if len(OPEN) == 1 else ', and for a few I don’t know.' if OPEN else '. For all the others there is a touch here.'); t = put(t, 'OPENKEY', '<span style="--c:var(--open)">I don’t know</span>' if OPEN else '')
 t = put(t, 'MOREGREW', MORE)
 must = [2027, 5040, *range(1800, 2028)]; gone = [n for n in must if n not in T]; print('still missing for publishing:', len(gone), gone[:5]) if gone else print('ready to publish')
 t = put(t, 'OPENTEXT', f'For {listed(top)} I know neither a touch nor a reason against one.' if top else 'So the question of 2006 has its full answer: 26 of the 40 lengths can’t be had, and 14 can.')
-upto = min(low) - 1 if low else 4999; t = put(t, 'MIDDLE', f'All from 109 to {upto} can be rung' + (f'. Of the {num(4999 - upto)} above, up to 4999, I have found {num(4999 - upto - len(low))} so far; the others are yellow.' if low else '.'))
+upto = min(low) - 1 if low else 4999; t = put(t, 'MIDDLE', f'All from 109 to {upto} can be rung' + (f'. For {low[0]} I know neither a touch nor a reason against one; it is yellow.' if len(low) == 1 and upto == 4998 else f'. Of the {num(4999 - upto)} above, up to 4999, I have found {num(4999 - upto - len(low))} so far; the others are yellow.' if low else '.'))
+sing = {n: T[n][2].count('s') for n in T}; assert all((n - k) % 2 == 0 for n, k in sing.items()); least = sum(k < 2 for k in sing.values()); num0 = lambda k: 'none' if k == 0 else num(k); far = max((k, n) for n, k in sing.items() if n < 5000); top5 = T[5000][2]
+t = put(t, 'WORD4500', f'{num0(sing[4500])} and {T[4500][2].count("b")}'); assert sing[4998] <= 24; t = put(t, 'WORD4998', num0(sing[4998])); t = put(t, 'LEAST', f'Every change swaps three pairs of bells, only a single swaps two. So an odd number of changes needs an odd number of singles. {least} of the {len(T)} touches here have the fewest there can be, none or one. '
+  + f'Near the end it gets hard: the best that I have for 5000 changes has {top5.count("s")} singles and {top5.count("b")} bobs.')
 t = put(t, 'SCRIPT', js); open(H + 'index.html', 'w', encoding='utf-8').write(t)
 print('index.html', len(t) // 1000, 'kB; touches', len(T), 'impossible', len(NO), 'open', len(OPEN), ' '.join(f'{a}-{b}' if b > a else str(a) for a, b in spans(OPEN))[:600])

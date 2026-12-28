@@ -8,7 +8,7 @@ from ring import ring
 best = {}
 for l in open(sys.argv[1]):
     w = l.split()
-    if len(w) == 4 and w[0].isdigit(): c = w[3].count('b') + 3 * w[3].count('s'); n = int(w[0]); best[n] = min(best.get(n, (9e9,)), (c, w[1] == '1', int(w[2]), w[3]))
+    if len(w) == 4 and w[0].isdigit(): c = w[3].count('b') + 10 * w[3].count('s'); n = int(w[0]); best[n] = min(best.get(n, (9e9,)), (c, w[1] == '1', int(w[2]), w[3]))
 ks = sorted(best); some = sorted({ks[0], ks[1], ks[-1], 5004} | set(random.Random(5).sample(ks, 60)) & set(ks)); WANT = {}
 for n in some: rows, _ = ring(n, *best[n][1:]); t = ['1234567'] + rows; WANT[n] = t if n < 400 else [t[i] for i in range(0, n + 1, 97)] + [t[-1]]
 JS = r'''

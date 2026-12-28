@@ -2,12 +2,13 @@
 
 Which numbers of changes can be rung in Stedman Triples, with the usual calls (plain, bob 5, single 567), true, from rounds to rounds, with rounds at any row of a six? The page "Ring any number" (`web/`) rings one for every number that I have.
 
-**Results** (2026-12-27)
+**Results** (2026-12-28)
 
 | changes | |
 |---|---|
 | 1 to 49, 51, 52, 53, 55, 57, 58, 59, 61, 64, 67, 89, 96, 97, 99, 108 | impossible: complete searches (`middle.cpp` from both ends, up to 138; `second/short.cpp`, by a second reader, up to 120; `small.cpp` by rows, up to 84; they agree) |
-| all others up to 4836, and some of those up to 4999 | a touch for each, `touches.txt` |
+| all others up to 4998 | a touch for each, `touches.txt` |
+| 4999 | neither a touch nor a reason against one |
 | 5000 to 5004, 5006, 5007, 5009, 5010, 5012, 5014, 5016, 5018, 5022 | a touch for each (`found/`) |
 | 5005, 5008, 5011, 5013, 5015, 5017, 5019, 5020, 5021, 5023 to 5039 | impossible: two laws (`exclude.py`, needs nothing but Python; `near.cpp` and `second/top.cpp`, by a second reader, say the same) |
 
@@ -32,6 +33,8 @@ Together with the turns of quick and slow sixes they say as much as all counting
   - The lists of allowed sets: `mkdir sets; ./near < near.in` (some GB of memory, a few minutes). A name like `5038:1210.6` means: six sixes out, first six of kind 1 with rounds in row 2 (counted from 0), last six of kind 1 with rounds in row 0; it belongs to 5038 - 36 = 5002 changes.
   - `finish2.py` joins the round blocks (34 to 63 of them), often in less than a minute, by ringing windows again without directions.
 - `ring.py FILE` rings touches from their calls alone and shares no code with the rest.
+
+**Cooling instead of solving** ([cool/README.md](cool/README.md), night of 27 to 28 December). A touch settles like a metal that cools, without formulas; linear programs carry touches with few singles from one length to the next. All lengths below 5000 that were still missing, except 4999, and nearly all touches in `touches.txt` come from there. `shift2.py` and `lawsat.py` find the lawful selections of left-out sixes for it.
 
 **5016 has no symmetry that keeps the direction** (`symeq.py`). A closed set of 836 sixes that stays the same when bells are renamed, each round in its direction, must leave out whole orbits of sixes. Orders 3, 5 and 7 can't leave out four sixes; for order 2 the two laws leave nothing for one swap and 24 sets for two swaps, and the flows modulo 8 and 3 rule out all 24. That was true and of no use: 5016 was found two hours later without any symmetry, in one second, next to 5006.
 

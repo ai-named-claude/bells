@@ -18,6 +18,8 @@ TWIN = {}
 for k in (0, 1):
     e = end(HOME, k); t = TWIN[e] = 10080 + k; assert len(JOIN) == t == len(SIXOF); JOIN.append(JOIN[e]); SIXOF.append(HOMESIX); STOP[t] = STOP[e]
     for f in JOIN[e]: JOIN[f] += (t,)
+PLAINEND = lambda e: e if e < 10080 else end(HOME, e - 10080)
+def single(e, f): return JOIN[PLAINEND(e)][2] == PLAINEND(f)                                                       # is it a single that joins these two ends?
 def ends_of(w):
     """the two ends of the six of rounds for a way (stedman.ways); None: it is one like all others"""
     k, i, k2, j = w[:4]; e, f = FI[at(j, k2)], LA[at(i, k)]; return None if (k, i) == (k2, j) else (e, TWIN[e] if e == f else f)
@@ -42,8 +44,8 @@ def directed(way, mate, home):
     for x in sorted(way):
         if x not in st: go(x, FI[way[x]], LA[way[x]])
     assert len(st) == len(way) + bool(home); return st
-def ring_und(way, mate, home, R, most, rnd, tag, sec, drop=None, newhome=None, exact=False):
-    """ring the area R again; at most (or, if exact, just) 'most' of its sixes stay out (or exactly those of 'drop'). newhome: the six of rounds, in R, gets these ends. Returns the new way, mate"""
+def ring_und(way, mate, home, R, most, rnd, tag, sec, drop=None, newhome=None, exact=False, singles=None):
+    """ring the area R again; at most (or, if exact, just) 'most' of its sixes stay out (or exactly those of 'drop'). newhome: the six of rounds, in R, gets these ends. singles=k: at most k singles between the ends that are joined anew. Returns the new way, mate"""
     R = set(R); H = newhome or home; hin = H is not None and HOMESIX in R; V = {}; nv = 0; cl = []; ends = {}
     for x in sorted(R):
         if x == HOMESIX and H or drop and x in drop: continue
@@ -60,6 +62,16 @@ def ring_und(way, mate, home, R, most, rnd, tag, sec, drop=None, newhome=None, e
     for e, v in ends.items():
         a = at_[e]; cl.append(([-v] if v else []) + a); amo(a)
         if v: cl.extend([-l, v] for l in a)
+    if singles is not None:                                                                                    # c[a]: at least a + 1 of the singles so far
+        c = [None] * (singles + 1)
+        for (e, f), l in sorted(L.items()):
+            if not single(e, f): continue
+            d = list(c)
+            for a in range(singles + 1):
+                if a and c[a - 1] is None: break
+                nv += 1; cl.append([nv, -l] + ([-c[a - 1]] if a else [])); c[a] and cl.append([nv, -c[a]]); d[a] = nv
+            c = d
+            if c[singles]: cl.append([-c[singles]])
     U = []
     for x in sorted(R):
         if x == HOMESIX and H or drop and x in drop: continue
