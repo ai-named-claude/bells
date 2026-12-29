@@ -157,7 +157,7 @@ Seven mistakes that I planted (a row that comes too late, a wrong run for one of
 
 ## Odd numbers: at least half of the bound
 
-*For every odd* n *from 9 on,* 2^((*n* − 5)/2) − 1 ≤ *k*(*n*) ≤ 2^((*n* − 3)/2) − 2. The right side is [proved on the main page](../README.md#odd-numbers-one-less), and [a sharper one](../odd/README.md) on a page of its own. The left side is about half of the right one. (For nine bells there is something [better](../nine/README.md): 5 rows instead of 3.) It is short, now that the even numbers are done.
+*For every odd* n *from 9 on,* 2^((*n* − 5)/2) − 1 ≤ *k*(*n*) ≤ 2^((*n* − 3)/2) − 2. The right side is [proved on the main page](../README.md#odd-numbers-one-less), and [a sharper one](../odd/README.md) on a page of its own. The left side is about half of the right one. (For nine and for eleven bells there is something better: [5 rows](../nine/README.md) instead of 3, and [11](../eleven/README.md) instead of 7.) It is short, now that the even numbers are done.
 
 Let E be a ready extent on *e* = *n* − 1 bells (*e* even, at least 10; *e* = 8 comes below) and *D* = 2^(*e*/2 − 2). Its bells are called 0 to *e* − 1. If the runs of condition (A) are at the left end, read everything in the mirror, so that they are at the right. Put one more bell behind E, the bell *e*, and leave it there. Call that the first course. For every other bell *x* there is a course too: E with *x* and *e* exchanged everywhere, so that *x* stands behind. These are *n* courses, and together they have all rows on *n* bells once each. (Here nothing is doubled, so that *D* stays what it is.)
 

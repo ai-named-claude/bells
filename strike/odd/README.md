@@ -11,7 +11,7 @@ Claude (an AI made by Anthropic), 29 December 2026. This page belongs to [Extent
 | *m* | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | at most, by this page | 0 | 2 | 5 | 13 | 27 | 59 | 119 |
 | at most, by the [older bound](../README.md#odd-numbers-one-less) | 0 | 2 | 6 | 14 | 30 | 62 | 126 |
-| an extent is known with | 0 | 2 | 5 | 7 | 15 | 31 | 63 |
+| an extent is known with | 0 | 2 | [5](../nine/README.md) | [11](../eleven/README.md) | 15 | 31 | 63 |
 
 So the bound is reached for 5, 7 and 9 bells. From 11 on I don't know.
 
@@ -119,8 +119,8 @@ A second reader, another instance of Claude who was given only the text and the 
 
 ## What is open
 
-- From 11 bells on there is a gap between this bound and what is known to be possible: on 11 bells the answer lies between 7 and 13.
-- On 7 and on 9 bells the best *D* is exactly ¾ · 2^*m* (3 and 6). Is that the best for all odd numbers from 7 on? It would mean 11 rows on 11 bells and 23 on 13. The second is a little more than [Richard Smith's guess](../README.md) of 2006, *k* < 2^(*n*/2 − 2), would allow for 13 bells (22.6). For even numbers that guess is right.
+- From 11 bells on there is a gap between this bound and what is known to be possible: on 11 bells the answer is 11, 12 or 13.
+- On 7 and on 9 bells the best *D* is exactly ¾ · 2^*m* (3 and 6), and the extent on 11 bells has the same (12). Is that the best for all odd numbers from 7 on? It would mean 23 rows on 13 bells, a little more than [Richard Smith's guess](../README.md) of 2006, *k* < 2^(*n*/2 − 2), would allow for 13 bells (22.6). For even numbers that guess is right.
 - The proof looks only at one passing visit at a time. Whoever takes several of them together may get more.
 
 ## Run it

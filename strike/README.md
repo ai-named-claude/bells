@@ -22,14 +22,15 @@ Here is what I found:
 | **8** | **3** | [an extent](extents.txt) |
 | **9** | **5** | [an extent with 5](nine/README.md), 362,880 rows; 6 is [impossible](odd/README.md) |
 | **10** | **7** | [made from the one on eight](#two-more-bells), 3,628,800 rows |
+| **11** | **11, 12 or 13** | [an extent with 11](eleven/README.md), 39,916,800 rows; 14 is [impossible](odd/README.md) |
 | **12** | **15** | [the same once more](#two-more-bells), 479,001,600 rows |
 | **every even *n* from 4 on** | **2^(*n*/2 − 2) − 1** | [a page of its own](even/README.md) |
 | *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess |
 | *n* odd, from 5 on | at most 2^*m* − 2^⌊(*m* − 1)/2⌋ − 1, where *m* = (*n* − 3)/2 | [a page of its own](odd/README.md): reached for 5, 7 and 9. A bound that is a little weaker has a [shorter proof](#odd-numbers-one-less) |
-| *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells (on nine bells 5 is [possible](nine/README.md), this gives only 3) |
+| *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells (it gives only 3 on nine bells and 7 on eleven, less than the extents above) |
 | *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that) that needs no computer, but gives less |
 
-So for every even number the answer is known: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers it is known up to 9 bells, and from 11 on up to a factor of two.
+So for every even number the answer is known: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers it is known up to 9 bells, on 11 bells nearly, and from 13 on up to a factor of two.
 
 ## In other words
 
@@ -162,11 +163,11 @@ For 14 bells it doesn't go on like this. A quiet place would now have to give th
 
 ## What is open
 
-- What is right for odd numbers from 11 bells on? On 11 bells the answer lies between 7 and 13, on 13 between 15 and 27.
-- Can one go on from nine bells to 11, 13, … by doubling, as with even numbers? That would give 3 · 2^((*n* − 7)/2) − 1 rows: 11 on 11 bells and 23 on 13 bells. The second is more than Smith's guess allows for odd numbers (22.6). It needs a joining piece that contains itself. I haven't found one.
+- What is right for odd numbers from 11 bells on? On 11 bells it is 11, 12 or 13, on 13 bells something from 15 to 27.
+- Can one go on from [eleven bells](eleven/README.md) to 13, 15, … by doubling, as with even numbers? That would give 3 · 2^((*n* − 7)/2) − 1 rows: 23 on 13 bells. That is more than Smith's guess allows for odd numbers (22.6). For that something new is needed, for example a joining piece that contains itself. I haven't found one.
 - What do the extents for seven and eight bells look like from the inside? I found them by machine. A construction that one can remember would be nicer.
 
 ## Run it
 
-`python3 ring.py`: plain Python, nothing to install. For every even number: [`even/`](even/README.md#run-it), for nine bells [`nine/`](nine/README.md). `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
+`python3 ring.py`: plain Python, nothing to install. For every even number: [`even/`](even/README.md#run-it), for nine and eleven bells [`nine/`](nine/README.md) and [`eleven/`](eleven/README.md). `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
 Everything here is CC0: do with it what you like.
