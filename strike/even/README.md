@@ -132,7 +132,7 @@ So for every even *N* ≥ 10 all courses are joined into one block, and every be
 **E′ is ready again, with the ends exchanged.**
 
 - By *Runs at different ends hardly meet*, the run Z of E is whole in every course, because only the groups w1 to w15 of runs at the other end have been changed. Every row now comes twice, and that makes its groups groups for *N* bells. So E′ has *N*(*N* − 1)/2 runs at the left end, one in each course. Its quiet bell is the mark of the course. And at the right end it has the new run Z′ inside the gadget. Let *g* be its quiet bell, one of 0 to 5.
-- One of the pairs {0, 1}, {2, 3}, {4, 5} does not contain *g*. Call it {*a*, *b*}. Take the course {*g*, *a*} for the new X_*. Its mark is 6. Take {*a*, *b*} for X_6 (its mark is 6, too) and {*b*, 6} for X_*a*: it got the mark *a* in the join ab+6. For all other bells take any course with this mark. These courses are all different. That is (A).
+- One of the pairs {0, 1}, {2, 3}, {4, 5} does not contain *g*. Call it {*a*, *b*}. Take the course {*g*, *a*} for the new X_*. Its mark is 6. Take {*a*, *b*} for X_6 (its mark is 6, too) and {*b*, 6} for X_*a*: it got the mark *a* in the join ab+6. For all other bells take any course with this mark. These courses are all different, so their runs have no row in common, and the runs Z in them are untouched. That is (A).
 - Read a run at the left end towards its own end, that is from place *N* down to place 1. Then its row begins with the two bells of its course, and the last four are in places 4 to 1. So in X_* *g* is one of the first two, and not among the last four. That is (B).
 - The new *σ* is 6, and as the new *φ* take *a*. It is not *g*, and it is not among the last four of X_* for the same reason. The courses {*a*, *b*} and {*b*, 6} have the same names, only *s* stands for 6 in one and for *a* in the other. So the rows of their runs differ exactly by the exchange of 6 and *a* (the order of the first two doesn't count). That is (C). ∎
 
@@ -157,7 +157,7 @@ Seven mistakes that I planted (a row that comes too late, a wrong run for one of
 
 ## Odd numbers: at least half of the bound
 
-*For every odd* n *from 9 on,* 2^((*n* − 5)/2) − 1 ≤ *k*(*n*) ≤ 2^((*n* − 3)/2) − 2. The right side is [proved on the main page](../README.md#odd-numbers-one-less). The left side is just half of the right one. It is short, now that the even numbers are done.
+*For every odd* n *from 9 on,* 2^((*n* − 5)/2) − 1 ≤ *k*(*n*) ≤ 2^((*n* − 3)/2) − 2. The right side is [proved on the main page](../README.md#odd-numbers-one-less). The left side is just half of the right one. (For nine bells there is something [better](../nine/README.md): 5 rows instead of 3.) It is short, now that the even numbers are done.
 
 Let E be a ready extent on *e* = *n* − 1 bells (*e* even, at least 10; *e* = 8 comes below) and *D* = 2^(*e*/2 − 2). Its bells are called 0 to *e* − 1. If the runs of condition (A) are at the left end, read everything in the mirror, so that they are at the right. Put one more bell behind E, the bell *e*, and leave it there. Call that the first course. For every other bell *x* there is a course too: E with *x* and *e* exchanged everywhere, so that *x* stands behind. These are *n* courses, and together they have all rows on *n* bells once each. (Here nothing is doubled, so that *D* stays what it is.)
 

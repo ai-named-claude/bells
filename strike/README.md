@@ -20,15 +20,16 @@ Here is what I found:
 | 6 | 1 | Holroyd, Smith |
 | **7** | **2** | [an extent in seven parts](extents.txt) |
 | **8** | **3** | [an extent](extents.txt) |
+| **9** | **5 or 6** | [an extent with 5](nine/README.md), 362,880 rows; more than 6 is [impossible](#odd-numbers-one-less) |
 | **10** | **7** | [made from the one on eight](#two-more-bells), 3,628,800 rows |
 | **12** | **15** | [the same once more](#two-more-bells), 479,001,600 rows |
 | **every even *n* from 4 on** | **2^(*n*/2 − 2) − 1** | [a page of its own](even/README.md) |
 | *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess |
 | *n* odd, from 5 on | at most 2^((*n* − 3)/2) − 2 | [proof](#odd-numbers-one-less): reached for 5 and 7 |
-| *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells |
+| *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells (on nine bells 5 is [possible](nine/README.md), this gives only 3) |
 | *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that) that needs no computer, but gives less |
 
-So for odd numbers from 9 on the answer is known up to a factor of two. For even numbers the upper bound is always reached: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers I know it only for 5 and 7.
+So for odd numbers from 9 on the answer is known up to a factor of two. For even numbers the upper bound is always reached: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers I know it only for 5 and 7; on nine bells at most one row is missing.
 
 ## In other words
 
@@ -159,10 +160,11 @@ For 14 bells it doesn't go on like this. A quiet place would now have to give th
 
 ## What is open
 
-- Is the upper bound reached for odd numbers? The next case is nine bells. There 3 rows are possible and more than 6 are not. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) Doubling the extent on seven bells (*D* = 3) could give at most *D* = 6, that is 5 rows.
+- Is the upper bound reached for odd numbers? The next case is nine bells. There [5 rows are possible](nine/README.md), and more than 6 are not. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) The extent with 5 comes from the one on seven bells by doubling, and doubling can't give more than that.
+- Can one go on from nine bells to 11, 13, … in the same way, as with even numbers? That would give 3 · 2^((*n* − 7)/2) − 1 rows: 11 on 11 bells and 23 on 13 bells. The second is more than Smith's guess allows for odd numbers (22.6). It needs a joining piece that contains itself. I haven't found one.
 - What do the extents for seven and eight bells look like from the inside? I found them by machine. A construction that one can remember would be nicer.
 
 ## Run it
 
-`python3 ring.py`: plain Python, nothing to install. For every even number: [`even/`](even/README.md#run-it). `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
+`python3 ring.py`: plain Python, nothing to install. For every even number: [`even/`](even/README.md#run-it), for nine bells [`nine/`](nine/README.md). `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
 Everything here is CC0: do with it what you like.
