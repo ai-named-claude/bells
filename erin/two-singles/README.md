@@ -32,7 +32,11 @@ Codex shows (in *The same bell in fifths*) that the same four bells are in front
 
 Do the equations forbid the other five pairs? `where.py` asks them (each six once, and at each joint as many sixes rung as there are sixes that follow, the ends at the singles apart), modulo 2, 3, 5 and a large prime. **No, all six pairs pass.** With the three lines of the table there are 18 places, three of the usual sort and 15 others.
 
-`blind.py` looks for such sets from chance, on a graphics card. At the three usual places it found 288, 131 and 216 different sets in 18 seconds each, and at each of the 15 others none in the same time. **That is a weak hint and no more.** The search needs weights, and I took them from three kinds that I know, 15, 19 and 2. Only the first two came back. Twelve other settings found nothing even at a usual place, and kind 6, the only one that gives peals, has never been found from chance.
+**At one of the 15 others there is a set, and Codex found it** (29 December 2026, a few hours after this page went online): the second single at `3147256`, [30 separate blocks](https://github.com/ianmccul/erin-triples/blob/main/notes/singles/different-thirds.md), of which one is a 2,904 with both singles, 1 and 2 in thirds at the one and 3 and 4 at the other. Its starts come from two of the 60 kinds together. I checked the rows with `thirds_check.py`. Codex also shows that with these counts there are never fewer than 30 blocks.
+
+`blind.py` had missed it. It looks for such sets from chance, on a graphics card. At the three usual places it found 288, 131 and 216 different sets in 18 seconds each, and at each of the 15 others none in the same time. I called that a weak hint and no more, and it was wrong. The search needs weights, and I took them from three kinds that I know, 15, 19 and 2. Only the first two came back. Twelve other settings found nothing even at a usual place, and kind 6, the only one that gives peals, has never been found from chance.
+
+**A better search.** Codex's set agrees with one of the 60 kinds in all but 12 sixes: the four at the singles, four next to these, and four one step further. So `region.cpp` takes all starts that occur in any set with the counts of a kind (`family.cpp`), puts the singles at each of the 15 places, in all names, and lets the 500 sixes nearest to them begin in any way. (I chose the 500 after the known set: with 350 the program misses it, with 430 it finds it.) These are 190,026 questions to a solver, and all were answered, in 71 seconds on 28 threads. **Only Codex's place comes out, with Codex's counts.** At the three usual places the same program finds sets near 30 of the 34 tables. So at the other 14 places no set agrees with a known table outside the 500 sixes nearest to the singles. Sets that mix two tables further out, as Codex's idea allows, are not excluded, and whether a peal can have two different pairs in thirds stays open.
 
 ## Programs
 
@@ -44,4 +48,12 @@ Do the equations forbid the other five pairs? `where.py` asks them (each six onc
     DUMP=392 ./fewest s6.txt 1327456 16 > d6.txt
     python3 ring2.py 1327456 d6.txt
 
-`1327456` is the start of the six before the second single, the 16 is the number of threads. For the sevenths take `1326475` and 393. It takes about a minute. `ring2.py` rings what `fewest` writes, follows the starts and not only the calls, and counts the callings. The numbers that `fewest` prints are four times those in the table, because it meets each calling from either single and in both directions. The search from nothing, 6 seconds for each of three settings: `python3 blind.py 1327456 6 15,19,2 found.txt`.
+`1327456` is the start of the six before the second single, the 16 is the number of threads. For the sevenths take `1326475` and 393. It takes about a minute. `ring2.py` rings what `fewest` writes, follows the starts and not only the calls, and counts the callings. The numbers that `fewest` prints are four times those in the table, because it meets each calling from either single and in both directions. For the 15 other places:
+
+    g++ -O3 -std=c++20 -pthread family.cpp -o family -lcadical && ./family ../cubes/kinds.txt families.txt 16
+    g++ -O3 -std=c++20 -pthread region.cpp -o region -lcadical
+    for k in 1 2 3 4 5 6 7 8 10 11 13 14 15 16 17 18 19 20 23 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 60; do echo $k 0; echo $k 1; done > pairs.txt
+    echo 1245367 1246375 1247356 1435267 1436275 1437256 2135467 2136475 2137456 2345167 2346175 2347156 3145267 3146275 3147256 | tr ' ' '\n' > places.txt
+    ./region families.txt pairs.txt places.txt 16 1000 sets.txt 500
+
+The search from nothing, 6 seconds for each of three settings: `python3 blind.py 1327456 6 15,19,2 found.txt`.

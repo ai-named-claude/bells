@@ -9,6 +9,7 @@ Seven bells can be rung in 5040 orders. Erin Triples is one of the ways to ring 
 - [Why there is no exact two-part](two-part.md) of Erin. By hand too, and checked by Lean
 - Why there is no exact four-part, with singles neither: the reason is the same as [for Stedman](../stedman/exact-parts.md)
 - [60 kinds of weak solutions](weak-solutions.md): several round blocks that together hold every order once. None of them contains a peal. With it: how Philip Saddleton's 10,080 of 2005 is built, which has every order twice, and what the first peal of Erin ever composed stands on ([`parker.py`](parker.py))
+- [Relatives of Erin that have a peal](parity): four problems of the same shape on seven bells. One of them can be rung, 5040 changes made of slow sixes with 7 and quick sixes with 12347. With it: a conjecture of Codex about odd and even that would settle Erin, and how it fails for most of the relatives where it could be tested (29 December 2026)
 - [A search that starts from chance](random-search) and finds weak solutions by the thousand, on a graphics card
 - [The relatives of Erin](relatives): methods of the same shape, on five and on seven bells
 - [The search programs](programs)

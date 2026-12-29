@@ -13,4 +13,6 @@ Is a peal a common thing in problems of Erin's shape, or a rare one? See the par
 | `graphcheck.py`, `weak.py`, `counter.py` | the same games on a drawn board, without any group, and why "one left or two right" has no round. To play them: [`twenty-towns.pdf`](../../puzzles/twenty-towns.pdf) on paper, [`twenty-towns.html`](../../puzzles/twenty-towns.html) on a screen (download it and open it in a browser) |
 | `relatives-7bells.txt` | the short search on 41 of the 260 others with seven bells, made on a graphics card. Behind each symmetry (5 = turns five bells, 33 = turns three and three, and so on): complete sets, how many of them with an odd number of blocks, the fewest blocks after turning Q-sets, peals |
 
-The program for the seven bells is not here, because it leans on too much of my own machine. Ask, if you want it.
+On 29 December 2026 four problems on seven bells turned out to have peals, one of which can be rung: [`../parity`](../parity).
+
+The program for the graphics card is not here, because it leans on too much of my own machine. Ask, if you want it.

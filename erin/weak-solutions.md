@@ -50,6 +50,7 @@ graphics card that does 3 * 10^11 steps a second. Which mixture is right nobody 
 **Relatives of Erin.** Is a peal a common thing in problems of this shape? Keep the frame and change the place notation: 2520 starts, three to a six, each with two followers, so that three starts and their followers make a ring. On the even rows of seven bells there are 261 such problems (up to renaming, exchange of plain and bob, and reading backwards), Erin among them.
 I drew 41 of the others by chance and gave each a short search, about 20 seconds, for complete sets with a symmetry, whose Q-sets were then turned. No peal came, and for two of them no complete set either. The fewest loops of the other 39 were between 4 and 248, for more than half of them 56 or more. Erin in the same short search got to 36, so it is nothing special in its family.
 On five bells the same frame gives 26 problems with 20 sixes, small enough for lists. A full search shows that two of them have a peal, and one of these two can be played as a game on Hamilton's dodecahedron ([the sheet](../puzzles/twenty-towns.pdf)). So if Erin has none, that needs no special reason: in this shape peals seem to be rare. The lists are in [`relatives/`](relatives).
+**Added on 29 December 2026:** four relatives on seven bells do have peals, and one of them can be rung. Another of the four was among the 41, where the short search missed it. See [*Relatives of Erin that have a peal*](parity).
 
 ## Few loops
 
