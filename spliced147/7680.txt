@@ -1,67 +1,67 @@
 # 7680 Spliced 4ths place Delight and Treble Bob Minor, 64 methods, all the work
-# One part of five; ring it five times. Part ends: 145623, 162345, 134562, 156234, 123456
+# One part of five; ring it five times. Part ends: 135642, 154263, 146325, 162534, 123456
 # number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
-  1 | 123456 | Combermere Delight
-  2 | 164523 | Killamarsh Treble Bob
-  3 | 123456 | Kingston Treble Bob
-  4 | 156342 | Duke of Norfolk Treble Bob
-  5 | 123456 | Berwyn Treble Bob
-  6 | 156342 | Elston Delight
-  7 | 135264 | Newdigate Delight
-  8 | 123456 | Nelson Treble Bob
-  9 | 135264 | British Scholars' Pleasure Treble Bob
- 10 | 142635 | Oxford Treble Bob
- 11 | 164523 | Kirkstall Delight
- 12 | 135264 | Abbeyville Delight
- 13 | 156342 | London Victory Delight
- 14 | 142635 | Woodcock's Victory Treble Bob
- 15 | 135264 | Waterford Treble Bob | -
- 16 | 156423 | Ockley Treble Bob
- 17 | 134256 | Fountains Delight
- 18 | 156423 | Cheviot Treble Bob
- 19 | 134256 | Clarence Delight
- 20 | 162534 | Burton Treble Bob
- 21 | 145362 | Marple Delight
- 22 | 123645 | Norbury Treble Bob
- 23 | 156423 | Canterbury Delight | s
- 24 | 165234 | College Bob IV Delight
- 25 | 126453 | Snowdon Treble Bob
- 26 | 153642 | College Exercise Treble Bob
- 27 | 126453 | Taxal Delight
- 28 | 134526 | Burnaby Delight
- 29 | 142365 | Southwark Delight
- 30 | 134526 | Merton Delight
- 31 | 142365 | Quantock Treble Bob
- 32 | 153642 | Charlwood Delight | -
- 33 | 126534 | Morning Star Treble Bob
- 34 | 163245 | Norton-le-Moors Treble Bob
- 35 | 126534 | Wragby Delight
- 36 | 145326 | Kent Treble Bob
- 37 | 134652 | Humber Delight
- 38 | 152463 | Chiltern Treble Bob
- 39 | 134652 | St Albans Delight
- 40 | 126534 | Tintern Delight
- 41 | 145326 | Sherborne Delight
- 42 | 126534 | Bedford Delight | -
- 43 | 163452 | Vale Royal Delight
- 44 | 124563 | Braintree Delight
- 45 | 163452 | Rochester Treble Bob
- 46 | 146235 | Cotswold Treble Bob | s
- 47 | 164352 | London Scholars' Pleasure Treble Bob
- 48 | 152436 | Capel Treble Bob
- 49 | 136245 | Melrose Delight
- 50 | 164352 | Burslem Delight
- 51 | 152436 | Glastonbury Delight
- 52 | 123564 | Trinity Sunday Treble Bob
- 53 | 145623 | Crowland Delight
- 54 | 136245 | Mendip Treble Bob
- 55 | 145623 | St Werburgh Delight
- 56 | 136245 | Sandal Treble Bob
- 57 | 145623 | Old Oxford Delight
- 58 | 164352 | Neasden Delight
- 59 | 123564 | Waltham Delight
- 60 | 136245 | Evesham Delight
- 61 | 152436 | Chadkirk Treble Bob
- 62 | 136245 | Willesden Delight
- 63 | 123564 | Pennine Treble Bob
- 64 | 152436 | Tewkesbury Delight
+  1 | 123456 | Quantock Treble Bob
+  2 | 164523 | Burnaby Delight | -
+  3 | 164235 | Kent Treble Bob | s
+  4 | 162435 | College Exercise Treble Bob
+  5 | 154362 | Rochester Treble Bob
+  6 | 135246 | Melrose Delight
+  7 | 154362 | Duke of Norfolk Treble Bob
+  8 | 123654 | Marple Delight
+  9 | 146523 | Canterbury Delight
+ 10 | 162435 | Elston Delight
+ 11 | 146523 | Cheviot Treble Bob | -
+ 12 | 123546 | Nelson Treble Bob
+ 13 | 134265 | British Scholars' Pleasure Treble Bob
+ 14 | 152634 | Sandal Treble Bob
+ 15 | 134265 | Waterford Treble Bob
+ 16 | 146352 | Killamarsh Treble Bob
+ 17 | 152634 | Neasden Delight
+ 18 | 146352 | London Victory Delight
+ 19 | 152634 | Woodcock's Victory Treble Bob
+ 20 | 134265 | Abbeyville Delight
+ 21 | 146352 | Clarence Delight
+ 22 | 123546 | Vale Royal Delight
+ 23 | 165423 | Evesham Delight
+ 24 | 134265 | London Scholars' Pleasure Treble Bob
+ 25 | 165423 | Norbury Treble Bob
+ 26 | 134265 | Chadkirk Treble Bob
+ 27 | 165423 | Fountains Delight
+ 28 | 123546 | Ockley Treble Bob
+ 29 | 165423 | Trinity Sunday Treble Bob
+ 30 | 134265 | Tewkesbury Delight
+ 31 | 123546 | Wragby Delight
+ 32 | 165423 | Willesden Delight
+ 33 | 146352 | Pennine Treble Bob
+ 34 | 134265 | Glastonbury Delight
+ 35 | 146352 | Burslem Delight
+ 36 | 152634 | Waltham Delight
+ 37 | 123546 | Combermere Delight
+ 38 | 165423 | Mendip Treble Bob
+ 39 | 123546 | St Werburgh Delight
+ 40 | 165423 | Kirkstall Delight
+ 41 | 134265 | College Bob IV Delight
+ 42 | 123546 | Berwyn Treble Bob
+ 43 | 146352 | Kingston Treble Bob
+ 44 | 152634 | Oxford Treble Bob | s
+ 45 | 156234 | Burton Treble Bob
+ 46 | 142356 | Braintree Delight
+ 47 | 156234 | Crowland Delight
+ 48 | 142356 | Cotswold Treble Bob | -
+ 49 | 142563 | Capel Treble Bob
+ 50 | 163254 | Southwark Delight
+ 51 | 126435 | Newdigate Delight
+ 52 | 142563 | Merton Delight
+ 53 | 126435 | Morning Star Treble Bob
+ 54 | 163254 | Snowdon Treble Bob
+ 55 | 154326 | Sherborne Delight
+ 56 | 126435 | Tintern Delight
+ 57 | 154326 | Charlwood Delight
+ 58 | 163254 | Norton-le-Moors Treble Bob
+ 59 | 126435 | Bedford Delight
+ 60 | 135642 | Old Oxford Delight
+ 61 | 163254 | Taxal Delight
+ 62 | 142563 | Chiltern Treble Bob
+ 63 | 135642 | Humber Delight
+ 64 | 142563 | St Albans Delight

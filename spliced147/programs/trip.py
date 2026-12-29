@@ -2,8 +2,9 @@
 SET: a json list of [anything, rows], rows = 24 numbers of setup.ROWS (rows up to the part end); or a text file 'half lead, first row, last row' (unpack.py).
 Methods that ring the same rows may change places: a method only has to stand on rows that it can ring.  Every lead can be rung from either end; after it comes the method's own lead end, a bob 14 or a single 1234.
 Rows up to the part end with the treble leading are 24 points.  Wanted: as many arrows into every point as out of it, everything that is visited in one piece, a part end that is not rounds.
+Methods that differ only in the lead end (2nds or 6ths place) must each have a lead without a call, as is the custom (PLAIN=0: not asked for).
 calls: 14 (bobs only) or 14,1234.  OUT is written with the names (names.txt), one line per lead, ready for page/check.py."""
-import sys, json, collections, random, setup as S, methods as M
+import os, sys, json, collections, random, setup as S, methods as M
 from ortools.sat.python import cp_model
 SW=dict(M.S); SW['1234']=(0,1,2,3,5,4); ap=lambda r,c: tuple(r[i] for i in SW[c])
 def point(r):
@@ -11,7 +12,7 @@ def point(r):
     for t in range(5):
         if x==o: return o,t                                                     # turned t times the row becomes the point
         x=tuple(S.C[b] for b in x)
-NAMES={}
+NAMES={}; PLAIN=os.environ.get('PLAIN','1')=='1'
 for l in open('names.txt'):
     if l[0]!='#': n,k,h,e,_=l.rstrip('\n').split(' | '); NAMES[tuple(h.split('.')),e]=n+' '+k
 def read(p):
@@ -30,7 +31,8 @@ def main(path,out,title,calls=('14','1234'),sec=120,nw=8,seed=1):
                 for c in (e,)+calls: q,t=point(ap(rs[23],c)); arcs.append(((ch,e),key,h,c if c in calls else '',q,t))
     m=cp_model.CpModel(); n=sum(places.values()); X=[m.new_int_var(0,places[a[1]],'') for a in arcs]; meth=sorted(must); pts=sorted({a[2] for a in arcs}|{a[4] for a in arcs})
     for k in places: m.add(sum(x for x,a in zip(X,arcs) if a[1]==k)==places[k])
-    for g in meth: m.add(sum(x for x,a in zip(X,arcs) if a[0]==g)>=1)
+    two={g for g in meth if (g[0],{'12':'16','16':'12'}[g[1]]) in must}                # methods with a 2nds and a 6ths place variant: by custom each needs a lead that ends without a call
+    for g in meth: m.add(sum(x for x,a in zip(X,arcs) if a[0]==g and not (g in two and PLAIN and a[3]))>=1)
     for p in pts: m.add(sum(x for x,a in zip(X,arcs) if a[2]==p)==sum(x for x,a in zip(X,arcs) if a[4]==p))
     q=m.new_int_var(-500,500,''); t=m.new_int_var(1,4,''); m.add(sum(x*a[5] for x,a in zip(X,arcs))==5*q+t)
     # in one piece: from a root a tree of used arrows leads to every point that is visited

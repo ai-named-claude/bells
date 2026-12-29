@@ -11,13 +11,15 @@ Each method needs five leads of 24 changes. So nothing under 120 changes for eac
 It exists, and so does the minimum:
 
 - **[All 147 in 17,640](17640.txt)**: five equal parts of 147 leads, one of each method, two bobs in a part and no other calls.
-- **[All 147 in 18,000](18000.txt)**: five equal parts of 150 leads, four bobs and four singles in a part. Every row comes exactly 25 times.
+- **[All 147 in 18,000](18000.txt)**: five equal parts of 150 leads, three bobs and four singles in a part. Every row comes exactly 25 times.
 
-The 41 Surprise alone in [4,920 changes](4920.txt) are here too. That it can be done, with every row six or seven times, Holroyd wrote in 2021; the leads are my own. And because 4,920 falls just short of a peal: [all 41 in 5,160](5160-surprise.txt), 43 leads in a part and no other method.
+The 41 Surprise alone in [4,920 changes](4920.txt) are here too. That it can be done, with every row six or seven times, Holroyd wrote in 2021; the leads are my own. And because 4,920 falls just short of a peal: [all 41 in 5,160](5160-surprise.txt), 43 leads in a part, no other method, and one bob and two singles in a part.
 
 The method changes at every lead. Each file has a line for each lead, with its first row, the name of the method, and the call if there is one. `python3 check.py 4920.txt 5160-surprise.txt 17640.txt 18000.txt` rings them.
 
 Holroyd's 18,720 [was rung on tower bells](https://bb.ringingworld.co.uk/view.php?id=1791477) on 30 November 2024, in 8 hours 57 minutes. At that pace 17,640 would save half an hour. It is no replacement, though: Holroyd's composition also has a *plain* lead of each method. With only one lead of each method in a part that can't be had, because a method whose lead is called has no plain lead left. In the 17,640 that is two methods.
+
+102 of the 147 come in pairs that differ only in the lead end, 2nds place or 6ths place, like Cambridge and Primrose. If the lead of such a method is called, nobody can hear which of the two it was. So by custom they count only if they have a lead without a call; [Holroyd explains it here](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2022-July/027305.html). All compositions in this folder keep to that, but for two: in [4,200](4200.txt) and in the [5,160 of Delight](5160-delight.txt) a few methods of such pairs have only a called lead, and with these sets of leads it can't be helped.
 
 (For readers who don't ring. A *row* is an order of the six bells; there are 720, and all of them together are an *extent*. A *method* is a recipe that goes from row to row, and a *lead* is one round of it, here 24 rows. Bell 1, the *treble*, has a path of its own: it goes out to the last place and back, but in each pair of places it steps forward, back and forward again, 1 2 1 2 3 4 3 4 5 6 5 6, and home the same way. That is *treble dodging*. The other five are the *working bells*. After each lead they have changed their roles; five leads are a *plain course*. A *call*, bob or single, is a different change at the end of a lead. *Spliced* means that the method may change at the end of a lead. A row is *in course* if it comes from rounds, 123456, by an even number of swaps.)
 
@@ -32,22 +34,22 @@ Two places decide what kind of treble dodging method it is: whether a place is m
 | methods | number | lower limit, 120 for each | found | calls in a part | shortest with every row equally often |
 |---|---|---|---|---|---|
 | all | 147 | 17,640 | **[17,640](17640.txt)** | 2 bobs | **[18,000](18000.txt)**: the least possible |
-| S, 3D, 4D (Surprise and Delight) | 118 | 14,160 | **[14,160](14160.txt)** | 3 bobs, 10 singles | |
-| S, 3D, TB | 112 | 13,440 | **[13,440](13440.txt)** | 3 bobs, 4 singles | |
+| S, 3D, 4D (Surprise and Delight) | 118 | 14,160 | **[14,160](14160.txt)** | 6 bobs, 6 singles | |
+| S, 3D, TB | 112 | 13,440 | **[13,440](13440.txt)** | 2 bobs, 4 singles | |
 | 3D, 4D, TB (Delight and Treble Bob) | 106 | 12,720 | **[12,720](12720.txt)** | 2 bobs | |
-| S, 4D, TB | 105 | 12,600 | **[12,600](12600.txt)** | 8 singles | |
-| S, 3D | 83 | 9,960 | **[9,960](9960.txt)** | 2 bobs, 4 singles | |
+| S, 4D, TB | 105 | 12,600 | **[12,600](12600.txt)** | 2 bobs, 4 singles | |
+| S, 3D | 83 | 9,960 | **[9,960](9960.txt)** | 3 bobs, 2 singles | |
 | 3D, 4D (all Delight) | 77 | 9,240 | **[9,240](9240.txt)** | 2 bobs, 4 singles | not 9,360 in five parts |
-| S, 4D | 76 | 9,120 | **[9,120](9120.txt)** | 2 bobs, 4 singles | 9,360, Holroyd: the least possible |
-| 3D, TB | 71 | 8,520 | **[8,520](8520.txt)** | 3 bobs, 2 singles | 9,360, Holroyd: the least possible in five parts |
+| S, 4D | 76 | 9,120 | **[9,120](9120.txt)** | 3 bobs, 4 singles | 9,360, Holroyd: the least possible |
+| 3D, TB | 71 | 8,520 | **[8,520](8520.txt)** | 4 bobs, 2 singles | 9,360, Holroyd: the least possible in five parts |
 | S, TB | 70 | 8,400 | **[8,400](8400.txt)** | 2 bobs, 4 singles | |
 | 4D, TB | 64 | 7,680 | **[7,680](7680.txt)** | 3 bobs, 2 singles | |
 | 3D | 42 | 5,040, but that is [impossible](#a-rule-of-three) | **[5,160](5160-delight.txt)**: the least possible in five parts | 3 bobs, 4 singles | 5,760, [Warboys](http://warboys.org.uk/comps/comp06.htm): the least possible |
 | S | 41 | 4,920 | [4,920](4920.txt), as Holroyd in 2021 | 3 bobs, 2 singles | 5,760, Warboys: the least possible in five parts |
 | 4D | 35 | 4,200 | **[4,200](4200.txt)** | 1 bob, 4 singles | 5,040, Warboys: the least possible in five parts |
-| TB | 29 | 3,480 | **[3,720](3720.txt)**; 3,600 is impossible in five parts, 3,480 I don't know | 4 bobs, 2 singles | 5,040, Warboys: the least possible in five parts |
+| TB | 29 | 3,480 | **[3,720](3720.txt)**; 3,600 is impossible in five parts, 3,480 I don't know | 3 bobs, 4 singles | 5,040, Warboys: the least possible in five parts |
 
-"Warboys" means that it stands on John Warboys's page of compositions (last changed in May 2026), "Holroyd" the messages of April 2022. The bold ones are new here, as far as I can tell: I have not found them on the ringing-theory list, on Warboys's page, or with a web search. If somebody had them before, please tell me. An empty field on the right: open, I hardly looked. I tried to make the calls few. For the 17,640, 12,720, 5,160 (Surprise), 4,920 and 4,200 a complete search says that these leads can't do with fewer.
+"Warboys" means that it stands on John Warboys's page of compositions (last changed in May 2026), "Holroyd" the messages of April 2022. The bold ones are new here, as far as I can tell: I have not found them on the ringing-theory list, on Warboys's page, or with a web search. If somebody had them before, please tell me. An empty field on the right: open, I hardly looked. I tried to make the calls few. For the 17,640, 12,720, 5,160 (Surprise), 4,920, 4,200 and 3,720 a complete search says that these leads can't do with fewer, if the custom about the lead ends is kept.
 
 ## A rule of three
 
@@ -158,6 +160,8 @@ and the 41 Surprise in 5,160, which takes a minute or two:
 python3 cover.py S 43 mirror highs 900 set.json
 python3 trip.py set.json 5160.txt "a title" 14,1234
 ```
+
+[`trip.py`](programs/trip.py) keeps to the custom about the lead ends. For some sets of leads that is impossible, and it says `INFEASIBLE`; with `PLAIN=0` in front it doesn't ask.
 
 As a test, `check.py` also rang Holroyd's 18,720, typed out from the message of 2022 (it is not in this folder): each row 26 times, all the work, 769 changes of method and a plain lead of all 147, as it says there.
 

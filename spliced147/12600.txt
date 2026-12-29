@@ -1,108 +1,108 @@
 # 12600 Spliced Treble Dodging Minor, 105 methods (Surprise, 4ths place Delight, Treble Bob), all the work
-# One part of five; ring it five times. Part ends: 145623, 162345, 134562, 156234, 123456
+# One part of five; ring it five times. Part ends: 134562, 145623, 156234, 162345, 123456
 # number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
-  1 | 123456 | Kelso Surprise
-  2 | 164523 | British Scholars' Pleasure Treble Bob
-  3 | 135264 | Morning Star Treble Bob
-  4 | 156342 | Burslem Delight
-  5 | 142635 | Waltham Delight
-  6 | 123456 | Sandal Treble Bob
-  7 | 156342 | Fountains Delight
-  8 | 142635 | Nelson Treble Bob
-  9 | 123456 | Capel Treble Bob
- 10 | 156342 | Neasden Delight
- 11 | 123456 | Hexham Surprise
+  1 | 123456 | Waterford Treble Bob
+  2 | 135264 | Rochester Treble Bob
+  3 | 123456 | St Werburgh Delight
+  4 | 164523 | British Scholars' Pleasure Treble Bob
+  5 | 135264 | Beverley Surprise
+  6 | 164523 | Northumberland Surprise
+  7 | 123456 | Kingston Treble Bob
+  8 | 156342 | Woodcock's Victory Treble Bob
+  9 | 142635 | Melrose Delight
+ 10 | 123456 | Surfleet Surprise
+ 11 | 156342 | Pennine Treble Bob
  12 | 135264 | Tintern Delight
- 13 | 142635 | Norwich Surprise
- 14 | 164523 | Burton Treble Bob
- 15 | 135264 | Rochester Treble Bob
- 16 | 123456 | Netherseale Surprise
- 17 | 164523 | Kingston Treble Bob
- 18 | 123456 | St Werburgh Delight
- 19 | 164523 | Whitley Surprise
- 20 | 142635 | Kirkstall Delight
- 21 | 156342 | Woodcock's Victory Treble Bob
- 22 | 142635 | Sherborne Delight
- 23 | 135264 | Berwick Surprise
- 24 | 156342 | Wearmouth Surprise
- 25 | 142635 | Oxford Treble Bob
- 26 | 164523 | Charlwood Delight
- 27 | 135264 | Abbeyville Delight
- 28 | 156342 | Pennine Treble Bob | s
- 29 | 132564 | London Scholars' Pleasure Treble Bob
- 30 | 164253 | Hull Surprise
- 31 | 153426 | Norbury Treble Bob
- 32 | 164253 | Newdigate Delight
- 33 | 126345 | Kent Treble Bob
- 34 | 132564 | Coldstream Surprise
- 35 | 164253 | Merton Delight
- 36 | 145632 | Canterbury Delight
- 37 | 153426 | Bamborough Surprise
- 38 | 145632 | Bedford Delight
- 39 | 132564 | Taxal Delight
- 40 | 145632 | York Surprise
- 41 | 153426 | Surfleet Surprise
- 42 | 126345 | Killamarsh Treble Bob
- 43 | 145632 | Duke of Norfolk Treble Bob
- 44 | 126345 | Willesden Delight
- 45 | 132564 | Wooler Surprise | s
- 46 | 154326 | Bourne Surprise
- 47 | 163254 | Ockley Treble Bob
- 48 | 142563 | Berwyn Treble Bob
- 49 | 163254 | Mendip Treble Bob
- 50 | 154326 | Cheviot Treble Bob
- 51 | 163254 | Old Oxford Delight
- 52 | 126435 | Melrose Delight | s
- 53 | 136542 | Durham Surprise
- 54 | 164325 | Westminster Surprise
- 55 | 142653 | Bacup Surprise
- 56 | 136542 | Burnaby Delight
- 57 | 164325 | Lincoln Surprise
- 58 | 125436 | Glastonbury Delight | s
- 59 | 152364 | Chadkirk Treble Bob
- 60 | 164235 | Cunecastre Surprise
- 61 | 143652 | Lightfoot Surprise
- 62 | 152364 | Rossendale Surprise
- 63 | 126543 | Newcastle Surprise
- 64 | 135426 | Cambridge Surprise
- 65 | 126543 | Waterford Treble Bob
- 66 | 164235 | Quantock Treble Bob
- 67 | 152364 | London Victory Delight
- 68 | 164235 | Carlisle Surprise
- 69 | 143652 | Stamford Surprise
- 70 | 135426 | College Bob IV Delight
- 71 | 143652 | Evesham Delight
- 72 | 126543 | Chiltern Treble Bob
- 73 | 135426 | Northumberland Surprise
- 74 | 126543 | Annable's London Surprise
- 75 | 143652 | London Surprise
- 76 | 164235 | Chester Surprise
- 77 | 143652 | Southwark Delight
- 78 | 164235 | Wragby Delight
- 79 | 152364 | Snowdon Treble Bob | s
- 80 | 146352 | Vale Royal Delight
- 81 | 123546 | Humber Delight
- 82 | 146352 | Crowland Delight
- 83 | 123546 | Sandiacre Surprise
- 84 | 152634 | Wells Surprise
- 85 | 165423 | Canterbury Surprise
- 86 | 123546 | Clarence Delight
- 87 | 165423 | College Exercise Treble Bob
- 88 | 134265 | Warkworth Surprise | s
- 89 | 132465 | Combermere Delight
- 90 | 154632 | Norfolk Surprise
- 91 | 126354 | Cotswold Treble Bob
- 92 | 165243 | Tewkesbury Delight
- 93 | 126354 | Primrose Surprise
- 94 | 165243 | Allendale Surprise
- 95 | 154632 | St Albans Delight
- 96 | 126354 | Ipswich Surprise
- 97 | 132465 | Munden Surprise | s
- 98 | 123654 | Braintree Delight
- 99 | 154362 | Marple Delight
-100 | 123654 | Alnwick Surprise
-101 | 146523 | Norton-le-Moors Treble Bob
-102 | 154362 | Elston Delight
-103 | 135246 | Morpeth Surprise
-104 | 146523 | Beverley Surprise
-105 | 123654 | Trinity Sunday Treble Bob | s
+ 13 | 142635 | London Victory Delight
+ 14 | 135264 | Berwyn Treble Bob
+ 15 | 164523 | St Albans Delight
+ 16 | 135264 | Kirkstall Delight
+ 17 | 142635 | Quantock Treble Bob
+ 18 | 156342 | Chadkirk Treble Bob
+ 19 | 142635 | Nelson Treble Bob
+ 20 | 123456 | Cheviot Treble Bob
+ 21 | 164523 | Cambridge Surprise
+ 22 | 123456 | Newcastle Surprise
+ 23 | 164523 | Capel Treble Bob
+ 24 | 123456 | Annable's London Surprise
+ 25 | 156342 | Lightfoot Surprise
+ 26 | 142635 | Burslem Delight
+ 27 | 135264 | Carlisle Surprise
+ 28 | 156342 | Fountains Delight
+ 29 | 142635 | Norwich Surprise | s
+ 30 | 146235 | Coldstream Surprise
+ 31 | 135624 | Burnaby Delight
+ 32 | 152346 | Glastonbury Delight
+ 33 | 124563 | Bamborough Surprise
+ 34 | 152346 | Allendale Surprise
+ 35 | 124563 | Durham Surprise
+ 36 | 146235 | Kent Treble Bob | -
+ 37 | 124635 | Merton Delight
+ 38 | 143256 | Marple Delight
+ 39 | 162543 | Berwick Surprise
+ 40 | 124635 | Hull Surprise
+ 41 | 135462 | Norton-le-Moors Treble Bob
+ 42 | 143256 | Elston Delight
+ 43 | 124635 | Vale Royal Delight
+ 44 | 156324 | Clarence Delight
+ 45 | 143256 | Canterbury Delight
+ 46 | 135462 | Wells Surprise
+ 47 | 143256 | Alnwick Surprise
+ 48 | 162543 | Braintree Delight
+ 49 | 143256 | Bedford Delight
+ 50 | 156324 | Lincoln Surprise | s
+ 51 | 126435 | Evesham Delight
+ 52 | 154326 | London Scholars' Pleasure Treble Bob
+ 53 | 126435 | London Surprise
+ 54 | 142563 | Willesden Delight
+ 55 | 154326 | Bourne Surprise
+ 56 | 163254 | Neasden Delight
+ 57 | 142563 | Munden Surprise
+ 58 | 126435 | Newdigate Delight
+ 59 | 142563 | Abbeyville Delight
+ 60 | 126435 | Rossendale Surprise
+ 61 | 163254 | Norbury Treble Bob
+ 62 | 142563 | Burton Treble Bob
+ 63 | 135642 | Stamford Surprise
+ 64 | 154326 | Kelso Surprise
+ 65 | 163254 | Charlwood Delight
+ 66 | 142563 | Morning Star Treble Bob
+ 67 | 126435 | Wearmouth Surprise
+ 68 | 135642 | Waltham Delight
+ 69 | 154326 | Netherseale Surprise
+ 70 | 163254 | Whitley Surprise
+ 71 | 135642 | Snowdon Treble Bob
+ 72 | 142563 | Cunecastre Surprise
+ 73 | 126435 | Southwark Delight
+ 74 | 142563 | Sherborne Delight
+ 75 | 163254 | Mendip Treble Bob
+ 76 | 154326 | Chiltern Treble Bob | s
+ 77 | 162354 | Trinity Sunday Treble Bob
+ 78 | 143562 | College Exercise Treble Bob
+ 79 | 125643 | Bacup Surprise
+ 80 | 136425 | Old Oxford Delight
+ 81 | 143562 | College Bob IV Delight
+ 82 | 154236 | Taxal Delight
+ 83 | 162354 | York Surprise
+ 84 | 125643 | Humber Delight
+ 85 | 143562 | Hexham Surprise
+ 86 | 136425 | Combermere Delight
+ 87 | 154236 | Ockley Treble Bob
+ 88 | 162354 | Sandiacre Surprise
+ 89 | 136425 | Morpeth Surprise
+ 90 | 125643 | Sandal Treble Bob
+ 91 | 143562 | Killamarsh Treble Bob
+ 92 | 162354 | Canterbury Surprise
+ 93 | 154236 | Wooler Surprise
+ 94 | 162354 | Duke of Norfolk Treble Bob
+ 95 | 143562 | Warkworth Surprise | s
+ 96 | 145362 | Ipswich Surprise
+ 97 | 134256 | Wragby Delight
+ 98 | 162534 | Tewkesbury Delight
+ 99 | 156423 | Crowland Delight
+100 | 134256 | Norfolk Surprise
+101 | 162534 | Primrose Surprise
+102 | 123645 | Cotswold Treble Bob
+103 | 134256 | Oxford Treble Bob
+104 | 123645 | Westminster Surprise
+105 | 134256 | Chester Surprise | -
