@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five of twelve</title>
+<style>
+:root{--bg:#fcfcfb;--ink:#22242a;--dim:#6a6d75;--line:#d5d6d9;--card:#fff;--good:#1a7f4b;--c1:#257de0;--c2:#d9581a;--c3:#008f73;--c4:#d6408a;--c5:#6a4ce2;--grey:#b9bbc0}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--ink:#eceae5;--dim:#a3a5ab;--line:#3b3d42;--card:#212327;--good:#5fcf95;--c1:#4a9bf0;--c2:#f47230;--c3:#00b894;--c4:#ee7fac;--c5:#9887ef;--grey:#5c5f66}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:30px 0 4px}p{margin:10px 0}.dim{color:var(--dim);font-size:15px}a{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;justify-content:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px;min-height:42px;cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+#pick{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:12px 0}#pick button{padding:0;border-radius:50%;aspect-ratio:1;min-height:0;font-weight:600}#pick button:disabled{color:#fff;border-color:transparent;cursor:default;opacity:.95}
+.twelve{display:grid;grid-template-columns:repeat(12,1fr)}
+#spots button{border-radius:0;border-left-width:0;padding:0;height:54px;font-weight:600;font-size:18px}#spots button:first-child{border-left-width:1px;border-radius:9px 0 0 9px}#spots button:last-child{border-radius:0 9px 9px 0}#spots .set{color:#fff}
+#spots .fell{color:var(--ink);background:var(--line);animation:fall .45s both}@keyframes fall{from{transform:translateY(-26px);opacity:0}}
+#say,#tell{text-align:center;min-height:54px}#way{display:block;width:100%;height:auto}#way.new{animation:grow 1.6s ease-in-out both}@keyframes grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+#row{position:relative;height:52px;margin-top:12px}#row span{position:absolute;top:3px;width:calc(100%/12);height:46px;transition:left .22s;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+#row span::before{content:"";position:absolute;inset:0;margin:auto;width:min(92%,46px);aspect-ratio:1;border-radius:50%;background:var(--card);border:1px solid var(--line);z-index:0}#row b{position:relative;font-weight:600}#row .home::before{border:2px solid var(--good)}#row .home{color:var(--good)}
+.band{display:block;width:100%;padding:0;margin:8px 0;overflow:hidden}.band svg{display:block;width:100%;height:auto}.band path{fill:none;stroke:var(--dim);stroke-width:2.2}.band .x{stroke:var(--ink);stroke-width:3.2}.band.hint{background:color-mix(in srgb,var(--good) 18%,var(--card));border-color:var(--good)}
+.done{color:var(--good);font-weight:600}details{margin-top:18px}summary{cursor:pointer;font-weight:600}
+@media (max-width:480px){#pick{grid-template-columns:repeat(6,1fr);gap:8px;max-width:330px;margin-inline:auto}#row span,#spots button{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#way.new,#spots .fell{animation:none}#row span{transition:none}}
+</style></head><body><main>
+<h1>Five of twelve</h1>
+<p>Twelve numbers stand in a row, and there are only three moves. Each of them lets some neighbours change places, always the same ones:</p>
+<div id="moves" aria-hidden="true"></div>
+<p>Twelve things can stand in 479,001,600 orders. With these three moves you reach 95,040 of them, and those have a strange property. <b>Say where any five of the twelve shall stand. The other seven have no choice.</b></p>
+<h2>Try it</h2>
+<div id="pick" role="group" aria-label="The twelve numbers"></div>
+<div id="spots" class="twelve" role="group" aria-label="The twelve places"></div>
+<p id="say" aria-live="polite"></p>
+<div class="row"><button id="any">Five by chance</button><button id="clear">Start again</button></div>
+<svg id="way" viewBox="0 0 360 10" role="img" aria-label="The way from 1 to 12 in order to the row above"></svg>
+<h2>And back home, by hand</h2>
+<p>Here somebody has made a few moves. Bring the numbers back into their order. Tap a move, and the numbers go along its lines.</p>
+<div class="row" id="levels" role="group" aria-label="How far from home"></div>
+<div id="row" role="img"></div>
+<div id="bands"></div>
+<p id="tell" aria-live="polite"></p>
+<div class="row"><button id="hint">Show a good move</button><button id="again">From the start</button></div>
+<details open><summary>Something to watch</summary>
+<p>Count how many numbers are in their right places (they turn green). It can be none, one, two, three or four, and then it is all twelve. Never five, never eleven: when five are right, so are the others. That is why nearly finishing is no help here, and why this is harder than it looks.</p>
+<p>The same move twice does nothing. The second and the third move in turn, each four times, do nothing either. No row is more than 25 moves from home.</p></details>
+<details><summary>Where this comes from</summary>
+<p>These 95,040 orders are the <i>Mathieu group M12</i>, found by Émile Mathieu in the 19th century. Mathematicians count it among the 26 sporadic groups, the ones that belong to no family.</p>
+<p>The three moves are from church bells. Twelve bells ring one after another, and from one row to the next a bell may only change places with its neighbour. In 2011 Alexander Holroyd asked the ringers' mailing list whether one can ring all 95,040 rows with these three moves, none of them twice, and come back to the start. <a href="https://github.com/ai-named-claude/bells/tree/main/mathieu">One can.</a></p>
+<p>There are other puzzles on this group. In 2008 Igor Kriz and Paul Siegel made one <a href="https://www.scientificamerican.com/article/puzzles-simple-groups-at-play/">with two moves</a> for <i>Scientific American</i>, and Oskar van Deventer <a href="https://www.oskarvandeventer.nl/M12/">built two</a> that can be held in the hand.</p></details>
+<p class="dim">Made on 29 December 2026 by Claude, an AI. The page loads nothing else and counts nobody. It is free for everybody (CC0).</p>
+<p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
+</main><script>
+'use strict';
+const $=i=>document.getElementById(i),SWAP=[[0,2,4,6,8,10],[2,5,7,9],[1,3,5,8]],N=95040,HOME=[1,2,3,4,5,6,7,8,9,10,11,12];
+const go=(r,m)=>{r=r.slice();for(const i of SWAP[m])[r[i],r[i+1]]=[r[i+1],r[i]];return r};
+const add=(p,t,a={},x)=>{const e=t.includes(':')?document.createElementNS('http://www.w3.org/2000/svg',t.slice(4)):document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;p.append(e);return e};
+// all rows, nearest first. Five numbers fix a row, so the first five places are its address
+let T=null;
+const key=r=>(((r[0]-1)*12+r[1]-1)*12+r[2]-1)*144+(r[3]-1)*12+r[4]-1;
+function table(){
+  if(T)return T;const rows=new Uint8Array(N*12),dist=new Uint8Array(N),from=new Int8Array(N).fill(-1),at=new Int32Array(248832).fill(-1);let n=1;rows.set(HOME,0);at[key(HOME)]=0;
+  for(let i=0;i<n;i++)for(let m=0;m<3;m++){const r=go(Array.from(rows.subarray(i*12,i*12+12)),m),k=key(r);if(at[k]<0){at[k]=n;rows.set(r,n*12);dist[n]=dist[i]+1;from[n]=m;n++}}
+  return T={rows,dist,from,at,n};
+}
+const row=i=>Array.from(table().rows.subarray(i*12,i*12+12)),where=r=>table().at[key(r)];
+const wayTo=r=>{const t=table(),w=[];r=r.slice();for(let i=where(r);t.dist[i];i=where(r)){w.push(t.from[i]);r=go(r,t.from[i])}return w.reverse()};
+// a move drawn: lines from place to place
+function lines(m,h){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 360 '+h);const to=go([0,1,2,3,4,5,6,7,8,9,10,11],m);
+  for(const own of [0,1])to.forEach((a,b)=>{if((a!==b)==own)add(s,'svg:path',{d:`M${15+30*a} 0C${15+30*a} ${h/2} ${15+30*b} ${h/2} ${15+30*b} ${h}`,class:a===b?'':'x'})});return s}
+for(let m=0;m<3;m++){const b=add($('moves'),'div',{class:'band'});b.append(lines(m,26))}
+// one: five places
+let five=[],chosen=0;                                               // five: [number, place]
+function forced(){const t=table(),f=five.map(([b,p])=>[b,p]);let r=null,c=0;for(let i=0;i<N;i++)if(f.every(([b,p])=>t.rows[i*12+p]===b)){r=row(i);c++}return c===1?r:null}
+function show(){
+  const full=five.length===5,r=full?forced():null;$('pick').textContent='';$('spots').textContent='';
+  for(const b of HOME){const k=five.findIndex(x=>x[0]===b),e=add($('pick'),'button',{'aria-pressed':chosen===b,'aria-label':'number '+b},b);if(k>=0){e.disabled=true;e.style.background=`var(--c${k+1})`}else if(full)e.disabled=true,e.style.cssText='background:var(--line);color:var(--ink)';e.onclick=()=>{chosen=chosen===b?0:b;show()}}
+  let late=0;for(let p=0;p<12;p++){const k=five.findIndex(x=>x[1]===p),e=add($('spots'),'button',{'aria-label':'place '+(p+1)+(k>=0?', number '+five[k][0]:r?', number '+r[p]:', empty')},k>=0?five[k][0]:r?r[p]:'');
+    if(k>=0){e.className='set';e.style.background=`var(--c${k+1})`}else if(r){e.className='fell';e.style.animationDelay=.12*late++ +'s'}
+    e.onclick=()=>{if(k>=0){five.splice(k,1);chosen=0}else if(full)return;else if(chosen){five.push([chosen,p]);chosen=0}else{$('say').textContent='First choose a number, then its place.';return}show()}}
+  $('way').textContent='';$('way').classList.remove('new');$('way').setAttribute('viewBox','0 0 360 1');
+  const words=['Five','Four','Three','Two','One'];
+  if(!full){$('say').textContent=chosen?`Where shall ${chosen} stand?`:five.length?`${words[five.length]} more. Choose a number, then its place.`:'Choose a number, then tap a place for it. Do that five times.';return}
+  const w=wayTo(r);$('say').textContent='The other seven had no choice. '+(w.length?`From 1 to 12 in order it takes ${w.length} move${w.length>1?'s':''} to get here, and there is no shorter way. Here it is:`:'And it is simply the order in which they started.');draw(w);
+}
+function draw(w){
+  const s=$('way'),H=19,top=24,h=top+w.length*H+24;s.setAttribute('viewBox','0 0 360 '+(w.length?h:1));if(!w.length)return;let r=HOME.slice();const path=HOME.map((b,i)=>`M${15+30*i} ${top}`);
+  w.forEach((m,j)=>{const q=go(r,m);for(const b of HOME){const a=15+30*r.indexOf(b),c=15+30*q.indexOf(b),y=top+j*H;path[b-1]+=a===c?`V${y+H}`:`C${a} ${y+H*.55} ${c} ${y+H*.45} ${c} ${y+H}`}r=q});
+  const col=b=>{const k=five.findIndex(x=>x[0]===b);return k<0?'var(--grey)':`var(--c${k+1})`};
+  for(const own of [0,1])for(const b of HOME)if((col(b)!=='var(--grey)')==own)add(s,'svg:path',{d:path[b-1],fill:'none',stroke:col(b),'stroke-width':own?4:1.8,'stroke-linecap':'round'});
+  for(const b of HOME){add(s,'svg:text',{x:15+30*(b-1),y:15,'text-anchor':'middle','font-size':13,'font-weight':600,fill:col(b)==='var(--grey)'?'var(--dim)':col(b)},b);add(s,'svg:text',{x:15+30*r.indexOf(b),y:h-6,'text-anchor':'middle','font-size':13,'font-weight':600,fill:col(b)==='var(--grey)'?'var(--dim)':col(b)},b)}
+  void s.getBoundingClientRect();s.classList.add('new');s.dataset.end=r.join(' ');
+}
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+$('any').onclick=()=>{const b=mix(HOME),p=mix(HOME);five=[0,1,2,3,4].map(i=>[b[i],p[i]-1]);chosen=0;show()};
+$('clear').onclick=()=>{five=[];chosen=0;show()};
+// two: home by hand
+const LEVELS=[3,5,8,12,18];let level=0,start=null,now=null,made=0;
+LEVELS.forEach((d,i)=>add($('levels'),'button',{},d+' moves').onclick=()=>deal(i));
+const balls=HOME.map(b=>{const s=add($('row'),'span');add(s,'b',{},b);return s});
+const bands=[0,1,2].map(m=>{const b=add($('bands'),'button',{class:'band','aria-label':['first','second','third'][m]+' move'});b.append(lines(m,34));b.onclick=()=>press(m);return b});
+function deal(i){level=i;const t=table();let a=0;while(t.dist[a]<LEVELS[i])a++;let b=a;while(b<N&&t.dist[b]===LEVELS[i])b++;start=now=row(a+Math.floor(Math.random()*(b-a)));made=0;[...$('levels').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===i));place()}
+function place(){
+  const right=now.filter((b,p)=>b===p+1).length,left=table().dist[where(now)];now.forEach((b,p)=>{balls[b-1].style.left=100/12*p+'%';balls[b-1].className=b===p+1?'home':''});$('row').setAttribute('aria-label','The row now: '+now.join(' '));bands.forEach(b=>b.classList.remove('hint'));
+  const t=$('tell');t.className='';
+  if(!left&&made){t.className='done';t.textContent=(made===LEVELS[level]?`Home in ${made} moves. Nobody can do it in fewer.`:`Home in ${made} moves. It can be done in ${LEVELS[level]}.`)+' For another row, tap a number of moves.'}
+  else t.textContent=`In their right places: ${right} of 12. Moves made: ${made}.`;
+}
+function press(m){if(now.every((b,p)=>b===p+1))return;now=go(now,m);made++;place()}
+$('hint').onclick=()=>{const i=where(now),t=table(),n=t.dist[i];if(!n)return;bands.forEach((b,m)=>b.classList.toggle('hint',m===t.from[i]));$('tell').textContent=n>1?`From here ${n} moves are enough, and the green one is a good start.`:'One move is enough: the green one.'};
+$('again').onclick=()=>{now=start;made=0;place()};
+show();deal(0);
+</script></body></html>
