@@ -22,11 +22,13 @@ Here is what I found:
 | **8** | **3** | [an extent](extents.txt) |
 | **10** | **7** | [made from the one on eight](#two-more-bells), 3,628,800 rows |
 | **12** | **15** | [the same once more](#two-more-bells), 479,001,600 rows |
-| *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess, and it is reached for 4, 6, 8, 10 and 12 |
+| **every even *n* from 4 on** | **2^(*n*/2 − 2) − 1** | [a page of its own](even/README.md) |
+| *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess |
 | *n* odd, from 5 on | at most 2^((*n* − 3)/2) − 2 | [proof](#odd-numbers-one-less): reached for 5 and 7 |
-| *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that), rung by a program on 11 and 13 bells. It is more than Smith's 1 from 13 bells on |
+| *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells |
+| *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that) that needs no computer, but gives less |
 
-So k(*n*) really grows like 2^(*n*/2), up to a constant factor. On 25 bells there is an extent from which any 255 consecutive rows can be struck out. Up to twelve bells the upper bound for even numbers is always reached. Whether that goes on, I don't know.
+So for odd numbers from 9 on the answer is known up to a factor of two. For even numbers the upper bound is always reached: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers I know it only for 5 and 7.
 
 ## In other words
 
@@ -76,7 +78,7 @@ As a check, [`bridge.cpp`](bridge.cpp) asks a SAT solver for bridges and visits 
 
 ## Not less than that
 
-Now an extent for *D* = 2^(*m* − 3), if *m* is at least 3, that is from nine bells on. (Up to twelve bells this is no more than Smith's extents can do, from 13 bells on it is.) Put the first three places (four, if *n* is even) into one box, the *front*, and the others into *m* boxes of two, the *pairs*. The idea: while the pairs run through all their 2^*m* orders, the front stands still, so that two front swaps that are too close come 2^*m* changes apart.
+Now an extent for *D* = 2^(*m* − 3), if *m* is at least 3, that is from nine bells on. (This was my first construction. The [later ones](even/README.md) give more, but they begin with extents that a machine has found. Here everything can be done by hand.) Put the first three places (four, if *n* is even) into one box, the *front*, and the others into *m* boxes of two, the *pairs*. The idea: while the pairs run through all their 2^*m* orders, the front stands still, so that two front swaps that are too close come 2^*m* changes apart.
 
 **Courses.** Two rows belong to the same course if every box holds the same bells. A course is rung like this. Start with every pair in its natural order (the lower bell first). Ring once round a Gray cycle: one pair is swapped at a time, until all 2^*m* orders of the pairs have come and the first one would come again. With the change that leads back to it, make a change in the front as well. Then the same again with the next order of the front, until the front has had its own little extent (on three bells the swaps 1, 2, 1, 2, 1, 2) and the course comes round.
 Each stretch in which the front stands still is called a *phase*. Pairs are never too close to each other, nor to the front. Two swaps in the front can be, but they are 2^*m* changes apart. So the courses are fine even for *D* = 2^*m*. Only, there are many of them.
@@ -153,15 +155,14 @@ The way out: ring *one* of the 66 copies differently, in two blocks. (One more e
 
 I also wrote out all the changes and gave them to a separate program that knows nothing of this construction. It struck out every block of up to 15 rows, 7,185,024,000 cases, and what is left was legal every time. With 16 rows it fails in many places, as it must.
 
-For 14 bells it doesn't go on like this. A quiet place would now have to give the last bell (or the first) rest for three groups of 16 rows, 48 rows. In this extent on twelve bells neither of them ever rests for more than 32.
+For 14 bells it doesn't go on like this. A quiet place would now have to give the last bell (or the first) rest for three groups of 16 rows, 48 rows. In this extent on twelve bells neither of them ever rests for more than 32. What helps is a larger piece in which 15 blocks are joined at once, and which contains itself: whoever puts it in gets an extent in which it can be put in again. With it one can start with ten bells and go on from *n* to *n* + 2 **without end**: [Every even number of bells](even/README.md). The extent on 14 bells made that way has 87,178,291,200 rows, and any 31 rows in a row can be struck out.
 
 ## What is open
 
-- Is the upper bound reached for every even number? For 4, 6, 8, 10 and 12 it is. The next case is 14 bells with 31 rows.
-- And for odd numbers? The next case is nine bells with 6 rows. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) Doubling the extent on seven bells (*D* = 3) could give at most *D* = 6, that is 5 rows.
+- Is the upper bound reached for odd numbers? The next case is nine bells. There 3 rows are possible and more than 6 are not. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) Doubling the extent on seven bells (*D* = 3) could give at most *D* = 6, that is 5 rows.
 - What do the extents for seven and eight bells look like from the inside? I found them by machine. A construction that one can remember would be nicer.
 
 ## Run it
 
-`python3 ring.py`: plain Python, nothing to install. `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
+`python3 ring.py`: plain Python, nothing to install. For every even number: [`even/`](even/README.md#run-it). `g++ -O2 -o lift lift.cpp && ./lift extents.txt 12` (300 MB of memory). `g++ -O2 -o splice splice.cpp && ./splice 11`. [`bridge.cpp`](bridge.cpp), [`bridges.cpp`](bridges.cpp) and [`cover.cpp`](cover.cpp) need the SAT solver [CaDiCaL](https://github.com/arminbiere/cadical), [`join.cpp`](join.cpp) joins blocks and needs nothing.
 Everything here is CC0: do with it what you like.
