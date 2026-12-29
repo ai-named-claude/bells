@@ -1,0 +1,115 @@
+# 13440 Spliced Treble Dodging Minor, 112 methods (Surprise, 3rds place Delight, Treble Bob), all the work
+# One part of five; ring it five times. Part ends: 145623, 162345, 134562, 156234, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | British Scholars' Pleasure Treble Bob
+  2 | 164523 | Oswald Delight
+  3 | 142635 | Oxford Treble Bob | -
+  4 | 164235 | Alnwick Surprise
+  5 | 152364 | Ipswich Surprise
+  6 | 135426 | Peveril Delight
+  7 | 126543 | Norfolk Surprise
+  8 | 135426 | Bogedone Delight
+  9 | 164235 | Disley Delight
+ 10 | 143652 | Richborough Delight
+ 11 | 152364 | Dunedin Delight
+ 12 | 143652 | London Surprise
+ 13 | 164235 | Wath Delight
+ 14 | 152364 | Surfleet Surprise
+ 15 | 164235 | Snowdon Treble Bob
+ 16 | 135426 | Conisborough Delight
+ 17 | 164235 | Cambridge Delight
+ 18 | 143652 | Caernarvon Delight
+ 19 | 126543 | Francis Genius Delight
+ 20 | 143652 | Fotheringay Delight | s
+ 21 | 125643 | Berwick Surprise
+ 22 | 154236 | Chadkirk Treble Bob
+ 23 | 136425 | Chiltern Treble Bob
+ 24 | 154236 | Kentish Delight
+ 25 | 143562 | Burton Treble Bob
+ 26 | 125643 | Stamford Surprise
+ 27 | 154236 | Waterford Treble Bob
+ 28 | 143562 | Warkworth Surprise
+ 29 | 154236 | Northumberland Surprise
+ 30 | 136425 | Rochester Treble Bob
+ 31 | 143562 | College Exercise Treble Bob
+ 32 | 125643 | Annable's London Surprise
+ 33 | 143562 | Wearmouth Surprise
+ 34 | 162354 | Edinburgh Delight
+ 35 | 125643 | Norton-le-Moors Treble Bob
+ 36 | 162354 | Chester Surprise
+ 37 | 125643 | Bacup Surprise
+ 38 | 136425 | Cheviot Treble Bob
+ 39 | 154236 | Ludlow Delight
+ 40 | 136425 | Kingston Treble Bob
+ 41 | 125643 | Carisbrooke Delight
+ 42 | 136425 | Norbury Treble Bob
+ 43 | 154236 | Whitley Surprise
+ 44 | 143562 | Belvoir Delight
+ 45 | 154236 | Netherseale Surprise
+ 46 | 162354 | Westminster Surprise
+ 47 | 125643 | Bamborough Surprise | s
+ 48 | 163254 | Conway Delight
+ 49 | 154326 | Cambridge Surprise
+ 50 | 126435 | Lightfoot Surprise
+ 51 | 135642 | Knutsford Delight
+ 52 | 126435 | Pennine Treble Bob
+ 53 | 142563 | Primrose Surprise | -
+ 54 | 126354 | Bourne Surprise
+ 55 | 143526 | Trinity Sunday Treble Bob
+ 56 | 165243 | London Scholars' Pleasure Treble Bob
+ 57 | 143526 | Mendip Treble Bob
+ 58 | 126354 | Ely Delight
+ 59 | 165243 | Coventry Delight
+ 60 | 154632 | Durham Surprise
+ 61 | 143526 | Balmoral Delight
+ 62 | 126354 | Kent Treble Bob
+ 63 | 132465 | Wells Surprise
+ 64 | 143526 | Chepstow Delight
+ 65 | 126354 | Leasowe Delight
+ 66 | 154632 | Rostherne Delight | s
+ 67 | 123654 | Norwich Surprise
+ 68 | 162435 | Nelson Treble Bob
+ 69 | 123654 | Ockley Treble Bob
+ 70 | 146523 | Hexham Surprise
+ 71 | 162435 | Berwyn Treble Bob
+ 72 | 135246 | Kelso Surprise
+ 73 | 162435 | Warwick Delight
+ 74 | 154362 | York Surprise
+ 75 | 146523 | Castleton Delight
+ 76 | 154362 | Munden Surprise
+ 77 | 146523 | Pontefract Delight
+ 78 | 154362 | Berkeley Delight
+ 79 | 162435 | Chelsea Delight
+ 80 | 135246 | Skipton Delight | -
+ 81 | 146235 | Cunecastre Surprise
+ 82 | 163452 | Killamarsh Treble Bob
+ 83 | 152346 | Carlisle Surprise
+ 84 | 124563 | Barham Delight
+ 85 | 163452 | Hull Surprise
+ 86 | 152346 | Beeston Delight
+ 87 | 146235 | Evening Star Delight
+ 88 | 135624 | Sandal Treble Bob
+ 89 | 124563 | Melandra Delight
+ 90 | 163452 | Dover Delight
+ 91 | 146235 | Allendale Surprise | s
+ 92 | 164352 | Beverley Surprise
+ 93 | 152436 | Quantock Treble Bob
+ 94 | 164352 | Sandiacre Surprise
+ 95 | 136245 | Newcastle Surprise
+ 96 | 152436 | Donottar Delight
+ 97 | 145623 | Stirling Delight
+ 98 | 136245 | Coldstream Surprise
+ 99 | 145623 | Wooler Surprise
+100 | 136245 | Lincoln Surprise
+101 | 145623 | Woodcock's Victory Treble Bob
+102 | 123564 | Capel Treble Bob
+103 | 164352 | Wilmslow Delight
+104 | 123564 | Bucknall Delight
+105 | 152436 | Morning Star Treble Bob
+106 | 123564 | Morpeth Surprise
+107 | 164352 | Pevensey Delight
+108 | 152436 | Canterbury Surprise
+109 | 136245 | Duke of Norfolk Treble Bob
+110 | 152436 | Cotswold Treble Bob
+111 | 123564 | Rossendale Surprise
+112 | 136245 | Pembroke Delight

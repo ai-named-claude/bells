@@ -1,0 +1,86 @@
+# 9960 Spliced Surprise and 3rds place Delight Minor, 83 methods, all the work
+# One part of five; ring it five times. Part ends: 162345, 156234, 145623, 134562, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Rossendale Surprise
+  2 | 135264 | Canterbury Surprise
+  3 | 164523 | Oswald Delight
+  4 | 142635 | Dunedin Delight
+  5 | 156342 | Bourne Surprise
+  6 | 123456 | Stirling Delight
+  7 | 164523 | Chelsea Delight
+  8 | 123456 | Hexham Surprise
+  9 | 135264 | Carlisle Surprise | s
+ 10 | 153642 | Fotheringay Delight
+ 11 | 142365 | Northumberland Surprise
+ 12 | 165234 | Berwick Surprise
+ 13 | 153642 | Newcastle Surprise
+ 14 | 126453 | Lincoln Surprise
+ 15 | 153642 | Kelso Surprise
+ 16 | 126453 | Knutsford Delight
+ 17 | 134526 | Ely Delight
+ 18 | 142365 | Surfleet Surprise
+ 19 | 165234 | Stamford Surprise
+ 20 | 153642 | Morpeth Surprise
+ 21 | 142365 | London Surprise
+ 22 | 134526 | Cunecastre Surprise
+ 23 | 142365 | Carisbrooke Delight
+ 24 | 153642 | Wath Delight
+ 25 | 126453 | Wooler Surprise
+ 26 | 134526 | Munden Surprise
+ 27 | 142365 | Bucknall Delight
+ 28 | 134526 | Bacup Surprise
+ 29 | 165234 | Ipswich Surprise
+ 30 | 126453 | Coldstream Surprise
+ 31 | 153642 | Rostherne Delight | -
+ 32 | 142653 | Wilmslow Delight
+ 33 | 136542 | Leasowe Delight
+ 34 | 142653 | Richborough Delight
+ 35 | 153264 | Warkworth Surprise
+ 36 | 125436 | Coventry Delight
+ 37 | 153264 | Norwich Surprise
+ 38 | 125436 | Disley Delight
+ 39 | 153264 | Primrose Surprise
+ 40 | 136542 | Francis Genius Delight
+ 41 | 142653 | Conisborough Delight
+ 42 | 136542 | Chester Surprise | s
+ 43 | 163425 | Pevensey Delight
+ 44 | 125346 | Chepstow Delight
+ 45 | 146532 | Melandra Delight
+ 46 | 132654 | Beverley Surprise
+ 47 | 154263 | Hull Surprise
+ 48 | 163425 | Bogedone Delight
+ 49 | 154263 | Kentish Delight
+ 50 | 146532 | Caernarvon Delight
+ 51 | 125346 | Alnwick Surprise
+ 52 | 163425 | Edinburgh Delight
+ 53 | 132654 | Balmoral Delight | -
+ 54 | 154632 | Evening Star Delight
+ 55 | 132465 | Cambridge Surprise
+ 56 | 165243 | Barham Delight
+ 57 | 143526 | York Surprise
+ 58 | 132465 | Peveril Delight
+ 59 | 165243 | Cambridge Delight
+ 60 | 154632 | Durham Surprise
+ 61 | 143526 | Belvoir Delight | s
+ 62 | 145326 | Wearmouth Surprise
+ 63 | 126534 | Berkeley Delight
+ 64 | 134652 | Skipton Delight
+ 65 | 152463 | Pontefract Delight
+ 66 | 145326 | Dover Delight
+ 67 | 134652 | Beeston Delight
+ 68 | 152463 | Pembroke Delight
+ 69 | 163245 | Annable's London Surprise
+ 70 | 145326 | Norfolk Surprise
+ 71 | 163245 | Whitley Surprise
+ 72 | 134652 | Netherseale Surprise
+ 73 | 126534 | Bamborough Surprise
+ 74 | 152463 | Warwick Delight
+ 75 | 134652 | Sandiacre Surprise
+ 76 | 163245 | Donottar Delight
+ 77 | 126534 | Allendale Surprise | s
+ 78 | 162345 | Ludlow Delight
+ 79 | 145236 | Wells Surprise
+ 80 | 124653 | Westminster Surprise
+ 81 | 145236 | Castleton Delight
+ 82 | 124653 | Lightfoot Surprise
+ 83 | 153462 | Conway Delight

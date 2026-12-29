@@ -1,0 +1,34 @@
+# 3720 Spliced Treble Bob Minor, all 29 methods, all the work
+# One part of five; ring it five times. Part ends: 145623, 162345, 134562, 156234, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Capel Treble Bob
+  2 | 156342 | Norton-le-Moors Treble Bob
+  3 | 135264 | Ockley Treble Bob
+  4 | 142635 | London Scholars' Pleasure Treble Bob
+  5 | 135264 | Duke of Norfolk Treble Bob | -
+  6 | 164235 | Kingston Treble Bob
+  7 | 135426 | Oxford Treble Bob
+  8 | 143652 | Quantock Treble Bob
+  9 | 126543 | Cheviot Treble Bob
+ 10 | 135426 | Snowdon Treble Bob
+ 11 | 126543 | Berwyn Treble Bob
+ 12 | 143652 | Sandal Treble Bob
+ 13 | 152364 | Killamarsh Treble Bob
+ 14 | 164235 | Waterford Treble Bob
+ 15 | 143652 | Pennine Treble Bob
+ 16 | 164235 | Trinity Sunday Treble Bob | s
+ 17 | 153264 | Rochester Treble Bob
+ 18 | 125436 | Nelson Treble Bob
+ 19 | 153264 | Cotswold Treble Bob | -
+ 20 | 153642 | Chadkirk Treble Bob
+ 21 | 142365 | Kent Treble Bob
+ 22 | 134526 | Chadkirk Treble Bob
+ 23 | 126453 | British Scholars' Pleasure Treble Bob
+ 24 | 134526 | Morning Star Treble Bob
+ 25 | 142365 | Woodcock's Victory Treble Bob | s
+ 26 | 156342 | Norbury Treble Bob
+ 27 | 123456 | Chiltern Treble Bob | -
+ 28 | 156423 | College Exercise Treble Bob
+ 29 | 134256 | Mendip Treble Bob
+ 30 | 156423 | Burton Treble Bob
+ 31 | 134256 | Waterford Treble Bob | -

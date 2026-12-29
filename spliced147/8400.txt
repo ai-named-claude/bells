@@ -1,0 +1,73 @@
+# 8400 Spliced Surprise and Treble Bob Minor, 70 methods, all the work
+# One part of five; ring it five times. Part ends: 134562, 145623, 156234, 162345, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Cheviot Treble Bob
+  2 | 164523 | Mendip Treble Bob
+  3 | 123456 | Capel Treble Bob | -
+  4 | 156423 | Oxford Treble Bob
+  5 | 145362 | Wells Surprise
+  6 | 134256 | Coldstream Surprise
+  7 | 156423 | Duke of Norfolk Treble Bob
+  8 | 134256 | Carlisle Surprise
+  9 | 145362 | Waterford Treble Bob
+ 10 | 156423 | Norfolk Surprise | s
+ 11 | 143562 | Kent Treble Bob
+ 12 | 154236 | Annable's London Surprise
+ 13 | 136425 | Chadkirk Treble Bob
+ 14 | 125643 | Netherseale Surprise
+ 15 | 136425 | Wooler Surprise
+ 16 | 154236 | Whitley Surprise
+ 17 | 143562 | Sandiacre Surprise | -
+ 18 | 125436 | Norbury Treble Bob
+ 19 | 164325 | Ockley Treble Bob
+ 20 | 153264 | Trinity Sunday Treble Bob
+ 21 | 142653 | Cotswold Treble Bob | s
+ 22 | 124536 | Beverley Surprise
+ 23 | 136452 | Durham Surprise
+ 24 | 165324 | Pennine Treble Bob
+ 25 | 136452 | Canterbury Surprise
+ 26 | 152643 | Newcastle Surprise
+ 27 | 136452 | York Surprise
+ 28 | 165324 | British Scholars' Pleasure Treble Bob
+ 29 | 143265 | Bourne Surprise
+ 30 | 152643 | Woodcock's Victory Treble Bob
+ 31 | 143265 | Killamarsh Treble Bob
+ 32 | 165324 | College Exercise Treble Bob
+ 33 | 143265 | Rochester Treble Bob
+ 34 | 124536 | Alnwick Surprise
+ 35 | 165324 | Rossendale Surprise
+ 36 | 152643 | Snowdon Treble Bob | s
+ 37 | 134652 | Berwyn Treble Bob
+ 38 | 152463 | Nelson Treble Bob
+ 39 | 126534 | Bamborough Surprise
+ 40 | 152463 | Chiltern Treble Bob
+ 41 | 134652 | Sandal Treble Bob
+ 42 | 152463 | Hull Surprise
+ 43 | 163245 | Hexham Surprise
+ 44 | 134652 | Bacup Surprise
+ 45 | 126534 | Allendale Surprise
+ 46 | 163245 | Norton-le-Moors Treble Bob
+ 47 | 126534 | Morning Star Treble Bob
+ 48 | 163245 | London Scholars' Pleasure Treble Bob
+ 49 | 145326 | Warkworth Surprise
+ 50 | 134652 | Lincoln Surprise
+ 51 | 152463 | Primrose Surprise
+ 52 | 126534 | Chester Surprise
+ 53 | 163245 | Ipswich Surprise
+ 54 | 126534 | Cambridge Surprise
+ 55 | 134652 | Stamford Surprise
+ 56 | 145326 | Berwick Surprise | s
+ 57 | 125634 | Quantock Treble Bob
+ 58 | 146325 | Munden Surprise
+ 59 | 162453 | Kingston Treble Bob
+ 60 | 153246 | Surfleet Surprise
+ 61 | 146325 | Cunecastre Surprise
+ 62 | 162453 | London Surprise
+ 63 | 146325 | Westminster Surprise
+ 64 | 162453 | Lightfoot Surprise
+ 65 | 153246 | Norwich Surprise
+ 66 | 125634 | Wearmouth Surprise
+ 67 | 134562 | Kelso Surprise
+ 68 | 125634 | Morpeth Surprise
+ 69 | 134562 | Burton Treble Bob
+ 70 | 125634 | Northumberland Surprise

@@ -1,0 +1,46 @@
+# 5160 Spliced 3rds place Delight Minor, all 42 methods, all the work
+# One part of five; ring it five times. Part ends: 145623, 162345, 134562, 156234, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Rostherne Delight
+  2 | 164523 | Balmoral Delight | s
+  3 | 132564 | Coventry Delight
+  4 | 126345 | Pevensey Delight
+  5 | 145632 | Carisbrooke Delight
+  6 | 126345 | Kentish Delight
+  7 | 164253 | Ludlow Delight
+  8 | 153426 | Pontefract Delight | s
+  9 | 146532 | Bogedone Delight
+ 10 | 125346 | Chepstow Delight
+ 11 | 146532 | Conisborough Delight
+ 12 | 125346 | Ely Delight
+ 13 | 154263 | Richborough Delight
+ 14 | 163425 | Wilmslow Delight
+ 15 | 154263 | Fotheringay Delight
+ 16 | 163425 | Peveril Delight
+ 17 | 125346 | Melandra Delight
+ 18 | 146532 | Chelsea Delight | -
+ 19 | 163254 | Skipton Delight
+ 20 | 154326 | Stirling Delight | -
+ 21 | 126354 | Francis Genius Delight
+ 22 | 154632 | Bucknall Delight
+ 23 | 165243 | Oswald Delight
+ 24 | 154632 | Disley Delight
+ 25 | 143526 | Belvoir Delight
+ 26 | 154632 | Castleton Delight
+ 27 | 165243 | Evening Star Delight | s
+ 28 | 145326 | Dunedin Delight
+ 29 | 163245 | Conway Delight
+ 30 | 145326 | Edinburgh Delight
+ 31 | 152463 | Warwick Delight
+ 32 | 134652 | Caernarvon Delight
+ 33 | 126534 | Donottar Delight
+ 34 | 152463 | Pevensey Delight | -
+ 35 | 163452 | Berkeley Delight
+ 36 | 152346 | Knutsford Delight
+ 37 | 163452 | Wath Delight
+ 38 | 124563 | Pembroke Delight | s
+ 39 | 164352 | Dover Delight
+ 40 | 136245 | Cambridge Delight
+ 41 | 164352 | Leasowe Delight
+ 42 | 152436 | Beeston Delight
+ 43 | 136245 | Barham Delight

@@ -1,0 +1,38 @@
+# 4200 Spliced 4ths place Delight Minor, all 35 methods, all the work
+# One part of five; ring it five times. Part ends: 134562, 145623, 156234, 162345, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Burslem Delight
+  2 | 156342 | Merton Delight
+  3 | 164523 | Old Oxford Delight
+  4 | 156342 | Clarence Delight
+  5 | 123456 | Charlwood Delight
+  6 | 164523 | St Werburgh Delight
+  7 | 135264 | Kirkstall Delight
+  8 | 142635 | Elston Delight
+  9 | 164523 | Newdigate Delight
+ 10 | 156342 | Vale Royal Delight
+ 11 | 123456 | Taxal Delight
+ 12 | 164523 | Marple Delight
+ 13 | 135264 | Wragby Delight
+ 14 | 142635 | Combermere Delight
+ 15 | 156342 | Braintree Delight
+ 16 | 142635 | Humber Delight
+ 17 | 135264 | St Albans Delight
+ 18 | 142635 | Bedford Delight
+ 19 | 135264 | Crowland Delight
+ 20 | 142635 | Willesden Delight
+ 21 | 164523 | Burnaby Delight | s
+ 22 | 146235 | Melrose Delight | -
+ 23 | 163524 | Evesham Delight
+ 24 | 145263 | Fountains Delight
+ 25 | 163524 | Sherborne Delight
+ 26 | 124356 | Tewkesbury Delight
+ 27 | 132645 | Southwark Delight
+ 28 | 163524 | London Victory Delight
+ 29 | 124356 | Glastonbury Delight
+ 30 | 145263 | Canterbury Delight | s
+ 31 | 154632 | Waltham Delight
+ 32 | 143526 | College Bob IV Delight
+ 33 | 154632 | Neasden Delight
+ 34 | 126354 | Abbeyville Delight | s
+ 35 | 162543 | Tintern Delight | s

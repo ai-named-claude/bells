@@ -1,0 +1,44 @@
+# 4920 Spliced Surprise Minor, all 41 methods, all the work
+# One part of five; ring it five times. Part ends: 134562, 145623, 156234, 162345, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Kelso Surprise | s
+  2 | 165423 | Cunecastre Surprise
+  3 | 152634 | Bourne Surprise
+  4 | 146352 | Annable's London Surprise
+  5 | 152634 | Lincoln Surprise
+  6 | 134265 | Rossendale Surprise
+  7 | 146352 | Whitley Surprise
+  8 | 165423 | Northumberland Surprise
+  9 | 123546 | Hull Surprise
+ 10 | 146352 | Cambridge Surprise
+ 11 | 152634 | Lightfoot Surprise
+ 12 | 134265 | Coldstream Surprise
+ 13 | 165423 | Primrose Surprise | -
+ 14 | 152346 | Carlisle Surprise
+ 15 | 124563 | Ipswich Surprise | s
+ 16 | 153246 | Alnwick Surprise
+ 17 | 162453 | London Surprise
+ 18 | 146325 | Bacup Surprise
+ 19 | 153246 | Warkworth Surprise
+ 20 | 125634 | Beverley Surprise
+ 21 | 134562 | Morpeth Surprise
+ 22 | 162453 | Norfolk Surprise
+ 23 | 134562 | Hexham Surprise
+ 24 | 146325 | Canterbury Surprise
+ 25 | 125634 | Berwick Surprise
+ 26 | 153246 | Munden Surprise
+ 27 | 134562 | Netherseale Surprise
+ 28 | 125634 | Bamborough Surprise
+ 29 | 162453 | Westminster Surprise
+ 30 | 125634 | Chester Surprise
+ 31 | 153246 | Wearmouth Surprise
+ 32 | 146325 | Sandiacre Surprise
+ 33 | 134562 | Allendale Surprise
+ 34 | 146325 | Durham Surprise
+ 35 | 162453 | Stamford Surprise
+ 36 | 125634 | Wooler Surprise
+ 37 | 146325 | Surfleet Surprise | -
+ 38 | 162534 | York Surprise
+ 39 | 123645 | Wells Surprise
+ 40 | 162534 | Newcastle Surprise
+ 41 | 145362 | Norwich Surprise | -

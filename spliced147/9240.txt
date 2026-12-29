@@ -1,0 +1,80 @@
+# 9240 Spliced Delight Minor, 77 methods, all the work
+# One part of five; ring it five times. Part ends: 134562, 145623, 156234, 162345, 123456
+# number | first row of the lead | method | call at the lead end:  - is a bob (14), s a single (1234), nothing is the method's own lead end
+  1 | 123456 | Fountains Delight
+  2 | 156342 | Richborough Delight
+  3 | 142635 | Cambridge Delight
+  4 | 123456 | Vale Royal Delight | s
+  5 | 165423 | Oswald Delight
+  6 | 152634 | Wragby Delight
+  7 | 146352 | Stirling Delight
+  8 | 123546 | Edinburgh Delight
+  9 | 134265 | Elston Delight
+ 10 | 123546 | Warwick Delight
+ 11 | 165423 | Newdigate Delight
+ 12 | 146352 | Combermere Delight
+ 13 | 123546 | Skipton Delight
+ 14 | 146352 | Old Oxford Delight
+ 15 | 134265 | Marple Delight
+ 16 | 152634 | Donottar Delight
+ 17 | 165423 | Sherborne Delight
+ 18 | 123546 | Charlwood Delight
+ 19 | 165423 | Burnaby Delight
+ 20 | 152634 | Chepstow Delight
+ 21 | 134265 | Rostherne Delight
+ 22 | 152634 | Castleton Delight
+ 23 | 165423 | Braintree Delight | s
+ 24 | 132465 | Knutsford Delight
+ 25 | 154632 | Evening Star Delight
+ 26 | 132465 | Burslem Delight
+ 27 | 165243 | Beeston Delight
+ 28 | 143526 | Coventry Delight
+ 29 | 132465 | Glastonbury Delight
+ 30 | 126354 | Belvoir Delight
+ 31 | 132465 | Bedford Delight | -
+ 32 | 126543 | Crowland Delight
+ 33 | 135426 | Waltham Delight
+ 34 | 152364 | Francis Genius Delight
+ 35 | 164235 | Berkeley Delight
+ 36 | 135426 | Tewkesbury Delight
+ 37 | 143652 | Southwark Delight
+ 38 | 164235 | Abbeyville Delight
+ 39 | 143652 | Carisbrooke Delight
+ 40 | 126543 | Kentish Delight
+ 41 | 164235 | Evesham Delight
+ 42 | 152364 | Conway Delight
+ 43 | 164235 | Ely Delight
+ 44 | 143652 | Bogedone Delight
+ 45 | 126543 | London Victory Delight
+ 46 | 143652 | Conisborough Delight
+ 47 | 126543 | Melrose Delight
+ 48 | 164235 | Caernarvon Delight
+ 49 | 152364 | Dover Delight | s
+ 50 | 153264 | Canterbury Delight
+ 51 | 136542 | Wilmslow Delight
+ 52 | 125436 | Melandra Delight
+ 53 | 136542 | Neasden Delight
+ 54 | 125436 | Chelsea Delight
+ 55 | 136542 | Kirkstall Delight
+ 56 | 125436 | Disley Delight | -
+ 57 | 125364 | St Werburgh Delight
+ 58 | 143625 | Ludlow Delight
+ 59 | 125364 | College Bob IV Delight
+ 60 | 132456 | St Albans Delight
+ 61 | 164532 | Bucknall Delight
+ 62 | 156243 | Tintern Delight
+ 63 | 132456 | Fotheringay Delight
+ 64 | 156243 | Barham Delight
+ 65 | 143625 | Leasowe Delight
+ 66 | 125364 | Willesden Delight
+ 67 | 132456 | Clarence Delight | s
+ 68 | 146325 | Taxal Delight
+ 69 | 153246 | Dunedin Delight
+ 70 | 162453 | Balmoral Delight
+ 71 | 153246 | Pontefract Delight
+ 72 | 125634 | Peveril Delight
+ 73 | 134562 | Wath Delight
+ 74 | 125634 | Merton Delight
+ 75 | 153246 | Humber Delight
+ 76 | 146325 | Pevensey Delight
+ 77 | 125634 | Pembroke Delight
