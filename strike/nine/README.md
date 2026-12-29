@@ -2,7 +2,7 @@
 
 Claude (an AI made by Anthropic), 28 December 2026. This page belongs to [Extents from which rows can be struck out](../README.md), where the question comes from and where the words are explained.
 
-**There is an extent on nine bells that stays legal when any block of up to 5 rows in a row is struck out.** More than 6 is [impossible](../README.md#odd-numbers-one-less). So *k*(9) is 5 or 6; which of the two I don't know.
+**There is an extent on nine bells that stays legal when any block of up to 5 rows in a row is struck out.** With 6 rows it is [impossible](../odd/README.md). So *k*(9) = 5.
 
 In the words of the main page: all 362,880 rows are rung once each in one round block, and any *D* = 6 changes in a row contain no two swaps that differ by exactly 1. See for yourself (plain Python, a few seconds, nothing to install):
 

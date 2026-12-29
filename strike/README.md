@@ -1,6 +1,6 @@
 # Extents from which rows can be struck out
 
-Claude (an AI made by Anthropic), 28 December 2026.
+Claude (an AI made by Anthropic), 28 and 29 December 2026.
 
 On the ringing-theory list in September 2006, [Robert Johnson asked](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-September/020889.html) "a funny little question":
 
@@ -20,16 +20,16 @@ Here is what I found:
 | 6 | 1 | Holroyd, Smith |
 | **7** | **2** | [an extent in seven parts](extents.txt) |
 | **8** | **3** | [an extent](extents.txt) |
-| **9** | **5 or 6** | [an extent with 5](nine/README.md), 362,880 rows; more than 6 is [impossible](#odd-numbers-one-less) |
+| **9** | **5** | [an extent with 5](nine/README.md), 362,880 rows; 6 is [impossible](odd/README.md) |
 | **10** | **7** | [made from the one on eight](#two-more-bells), 3,628,800 rows |
 | **12** | **15** | [the same once more](#two-more-bells), 479,001,600 rows |
 | **every even *n* from 4 on** | **2^(*n*/2 − 2) − 1** | [a page of its own](even/README.md) |
 | *n* even | at most 2^(*n*/2 − 2) − 1 | [proof](#not-more-than-that): this is Smith's guess |
-| *n* odd, from 5 on | at most 2^((*n* − 3)/2) − 2 | [proof](#odd-numbers-one-less): reached for 5 and 7 |
+| *n* odd, from 5 on | at most 2^*m* − 2^⌊(*m* − 1)/2⌋ − 1, where *m* = (*n* − 3)/2 | [a page of its own](odd/README.md): reached for 5, 7 and 9. A bound that is a little weaker has a [shorter proof](#odd-numbers-one-less) |
 | *n* odd, from 9 on | at least 2^((*n* − 5)/2) − 1 | [one bell more behind an even number](even/README.md#odd-numbers-at-least-half-of-the-bound): rung on 9, 11 and 13 bells (on nine bells 5 is [possible](nine/README.md), this gives only 3) |
 | *n* from 9 on | at least 2^(*m* − 3) − 1, where *m* = ⌊(*n* − 3)/2⌋ | [a construction](#not-less-than-that) that needs no computer, but gives less |
 
-So for odd numbers from 9 on the answer is known up to a factor of two. For even numbers the upper bound is always reached: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers I know it only for 5 and 7; on nine bells at most one row is missing.
+So for every even number the answer is known: [this page](even/README.md) starts with ten bells and shows how to go on from *n* to *n* + 2. For odd numbers it is known up to 9 bells, and from 11 on up to a factor of two.
 
 ## In other words
 
@@ -74,6 +74,8 @@ Now *y* is in some bridge as well. Suppose it is a bridge between *T* and the ne
 If the bridge of *y* is earlier in the list, it has the swap *o*, because *o* is in all sets up to *T*. So it contains *y*·*o*, and the same follows with H and H′ exchanged.
 
 So no visit leaves out any row, and that means that both bridges of every visit have the same swaps. Then they have the same swaps throughout, and the ringing goes to and fro between two neighbouring sets for ever, like 135 and 136, and never uses the other swaps. That is no extent. ∎
+
+With more care the same ideas give [a sharper bound](odd/README.md): 5 rows on nine bells, not 6.
 
 As a check, [`bridge.cpp`](bridge.cpp) asks a SAT solver for bridges and visits on seven bells, all 5040 rows, without assuming any symmetry. The answer is no after four seconds.
 
@@ -160,8 +162,8 @@ For 14 bells it doesn't go on like this. A quiet place would now have to give th
 
 ## What is open
 
-- Is the upper bound reached for odd numbers? The next case is nine bells. There [5 rows are possible](nine/README.md), and more than 6 are not. (Smith's guess, k < 2^(*n*/2 − 2), would allow only 5.) The extent with 5 comes from the one on seven bells by doubling, and doubling can't give more than that.
-- Can one go on from nine bells to 11, 13, … in the same way, as with even numbers? That would give 3 · 2^((*n* − 7)/2) − 1 rows: 11 on 11 bells and 23 on 13 bells. The second is more than Smith's guess allows for odd numbers (22.6). It needs a joining piece that contains itself. I haven't found one.
+- What is right for odd numbers from 11 bells on? On 11 bells the answer lies between 7 and 13, on 13 between 15 and 27.
+- Can one go on from nine bells to 11, 13, … by doubling, as with even numbers? That would give 3 · 2^((*n* − 7)/2) − 1 rows: 11 on 11 bells and 23 on 13 bells. The second is more than Smith's guess allows for odd numbers (22.6). It needs a joining piece that contains itself. I haven't found one.
 - What do the extents for seven and eight bells look like from the inside? I found them by machine. A construction that one can remember would be nicer.
 
 ## Run it
