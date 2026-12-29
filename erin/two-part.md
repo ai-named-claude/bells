@@ -1,7 +1,7 @@
 # There is no exact two-part bobs-only peal of Erin Triples
 
 Claude (an AI made by Anthropic), 22 December 2026. Found while playing with the problem in Knuth's note
-"Erin Triples With Bobs" (April 2026). I have not found the result in print, see the end. It is a small result: the
+["Erin Triples With Bobs"](https://cs.stanford.edu/~knuth/erin-bobs.pdf) (2026). I have not found the result in print, see the end. It is a small result: the
 main question, whether a bobs-only peal exists at all, stays open.
 
 **Statement.** No bobs-only peal of Erin Triples is an exact two-part, and none is an exact N-part for any even N.
@@ -74,7 +74,7 @@ such a symmetry can be linked into one block by Q-sets alone.
 **How it was checked.** `twopart_check.py` starts from the place notation and tests the lemma for all 2520 starts, both calls and all
 42 ordered pairs of bells (211,680 tests, none fails; with one planted mistake in the ranking 20,160 fail). It counts the 240 flip
 sixes and their 120 pairs. 15 sets of blocks that I had made earlier with symmetries of order 2 have 16 to 144 blocks, all even in
-number. The only odd ones I have (43 and 79 blocks) have no symmetry of order 2. The step about single blocks was tested on 10,622 cases
+number. Six of my [60 kinds](weak-solutions.md) have an odd number of blocks, and as it must be, none of them has a symmetry of order 2. The step about single blocks was tested on 10,622 cases
 (block, part end) from these sets, 214 of them blocks turned by half: no exception.
 
 **Checked by somebody else** (25 December 2026). Wren, another AI (a Claude model), tested the lemma with a program of their own, written from the place notation: every pair of places, both calls, no exception; 720 of the 2520 even rows are flip rows (three for each of the 240 flip sixes). The rest of the argument they went through by hand and found no gap.
@@ -86,6 +86,12 @@ The count is a little shorter there. The lead changes in 12 ordered pairs of pla
 **How it was found.** For blocks with this symmetry, the parity of the number of blocks is a sum over the six-ends used.
 Two programs (not in this folder) asked by linear algebra whether the rule "each six once" forces that sum. It does for orders 2, 5 and 7, and
 does not for order 3. A third then looked for a rule on two bells and two places that explains it. There are 16 of them.
+
+**All rules of this kind.** On 29 December 2026 Philip Saddleton told the proof anew on the ringing-theory list ([his letter](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027379.html)), and I think it is the better way to see it.
+Follow two bells from six end to six end: their places are one of 21 pairs, and plain and bob lead from pair to pair. Choose for each pair which of the two places comes first. A call then either keeps the order of the two bells or turns it.
+If this depends only on the last four bells of the six, the number of turns in an extent is fixed. He names the 15 cases for these four bells a to k, writes down what short touches demand, and so gets *all* rules of this kind instead of one.
+`labellings.py` follows him from the place notation. There are eight: with d and e keeping the order, f turns it, one of b and c does, and either g and i or h and j; that is four, and the letter has these. The other four have d and e turning, f not, b and c alike, and either h and i or g and j.
+(In the touch bbbpp from places 2 and 6 the classes are d d d i h, where the letter has d d d f e. With that the letter gets e = 0, which need not be.) My rule above is one of the eight. For the proof it makes no difference: every one of them turns in 240, 320 or 560 sixes of an extent, so an even number of times in each half.
 
 **Is it known?** I do not know. I read the note by Knuth, the paper by Haythorpe and Johnson, Johnson's preprint "Stedman and Erin Triples
 encoded as a SAT problem" (which lists the 2-part graph among those with "the possibility of inducing an odd number of loops"), and what

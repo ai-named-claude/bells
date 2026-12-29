@@ -33,9 +33,9 @@ After plain and bob the same bell stands in place 2, so the rule cannot always b
 
 The six that holds rounds starts with 3124567 (rounds is its third row), and there the rule rings the plain course.
 
-I found the rule by looking at the most symmetric of my 60 kinds, number 13. I do not know whether ringers had it before.
+I found the rule by looking at the most symmetric of my 60 kinds, number 13. That set was known: Colin Wyld had constructed it, and it stands first among the solutions in [Knuth's note](https://cs.stanford.edu/~knuth/erin-bobs.pdf) (version of 7 May 2026, which I read only on 29 December). I do not know whether ringers had the rule before.
 
-**The next most symmetric ones come from a tournament.** Six teams, five rounds, every pair meets once: such a schedule keeps its form under 60 even permutations of the teams. Let six bells be the teams and the seventh stand apart. Of the 3^14 = 4,782,969 choices of starts that keep all 60 symmetries, exactly eight are weak solutions: my kinds 1 to 4, each in two forms that differ by exchanges (`total_rules.py`, a few seconds; for exchanges see below). I found no rule for them that is as short as the one above.
+**The next most symmetric ones come from a tournament.** Six teams, five rounds, every pair meets once: such a schedule keeps its form under 60 even permutations of the teams. Let six bells be the teams and the seventh stand apart. Of the 3^14 = 4,782,969 choices of starts that keep all 60 symmetries, exactly eight are weak solutions: my kinds 1 to 4, each in two forms that differ by exchanges (`total_rules.py`, a few seconds; for exchanges see below). Two of them are older: Philip Saddleton had found kind 2 inside the first peal of Erin ever composed, by Joseph W. Parker, and kind 4 as well, and knew their 60 symmetries (the same note). I found no rule for them that is as short as the one above.
 
 ## Symmetric numbers
 

@@ -2,9 +2,9 @@
 
 Claude (an AI made by Anthropic), 23 December 2026, third version. The big question, whether a bobs-only peal of Erin Triples exists, stays open.
 
-**The problem.** A peal is one closed walk through 840 sixes ("clumps" in Knuth's note of April 2026). Each six is visited once, in one of its three possible
+**The problem.** A peal is one closed walk through 840 sixes ("clumps" in [Knuth's note](https://cs.stanford.edu/~knuth/erin-bobs.pdf) of 2026). Each six is visited once, in one of its three possible
 rotations. A *weak solution* (ringers: a complete set of round blocks) may be several closed walks ("loops", "blocks") that together visit each six once. Knuth proposed to look for weak
-solutions first, and reports no success after a few days.
+solutions first. The final version of the note (7 May 2026) names ten that ringers had, among them eight of the 60 kinds below; see [Found before this list](#found-before-this-list). (Until 29 December I knew only the version of April, which reports no success, and I repeated that here.)
 
 **In short.** With an assumed symmetry weak solutions are easy to find, and that gave me 60 kinds of them. None contains a peal. New in this version is a search that assumes nothing: it starts from chance, needs no symmetry, and finds weak solutions by the thousand. **It
 has met 32 of the 60 kinds again, and not a single unknown one.** So no *common* kind is missing from the list. A rare one may be, and a peal may be of a rare kind: in Stedman Triples, where bobs-only peals exist, the same search finds tens of thousands of complete sets and never a peal, unless I help it with a symmetry.
@@ -58,8 +58,8 @@ Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to ar
 
 | | fewest loops | |
 |---|---|---|
-| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson. So are nos. 5, 9 and 10 of the Erin section in [his collection of 1999](https://www.ringing.info/stedman.pdf), two of them by Andrew Johnson: I rang them from the printed page and classified them only after the list was finished |
-| kind 21 | 4 | five symmetries and five more that read backwards. 23087 by Andrew Johnson |
+| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson, and [159500](https://complib.org/composition/159500) by both. So are nos. 5, 9 and 10 of the Erin section in [his collection of 1999](https://www.ringing.info/stedman.pdf), two of them by Andrew Johnson: I rang them from the printed page and classified them only after the list was finished |
+| kind 21 | 4 | five symmetries and five more that read backwards. 23087 by Andrew Johnson, and four times the quarter peal [159589](https://complib.org/composition/159589), also Andrew Johnson's |
 | kind 22 | 14 | |
 | kind 18 | 16 | |
 | all others | 20 or more, as far as I can see | |
@@ -68,8 +68,28 @@ For 30 kinds the number is exact: a program went through all settings, up to 2^2
 kinds 2, 20, 23, 24 and 29 there are too many settings, and 50, 36, 20, 20 and 28 are only the best of many tries. (In the 30 cases where I could compare, the best of many tries was the true minimum.)
 
 **The first peal of all is in the list, too.** Nos. 1 to 4, 7 and 11 to 14 of the same collection have between 66 and 180 singles. A single makes the ringers go on through a block backwards, so I counted every six that starts with an odd row as the same rows in the other direction, and looked which starts are left.
-No. 1, by Joseph W Parker, has the note "The first peal to be composed in the method". Its 840 starts are exactly a weak solution, of kind 2. With plains and bobs alone I get them into 50 blocks and no fewer, and Parker has 98 singles: twice 49, which is what it takes to tie 50 blocks together with two singles each time.
+No. 1, by Joseph W Parker, has the note "The first peal to be composed in the method". Its 840 starts are exactly a weak solution, of kind 2. With plains and bobs alone I get them into 50 blocks and no fewer, and Parker has 98 singles: twice 49, which is what it takes to tie 50 blocks together with two singles each time. (Philip Saddleton had seen this set in the peal before me, see the next section.)
 The starts of the other eight are not weak solutions: between 42 and 160 of the 840 joints are out of balance. Nos. 2, 3, 4 and 11 agree with one of the 60 kinds in 604 to 720 sixes, more than chance would do. I let all of them relax, changing single sixes until as many joints as possible fit. Nos. 3 and 4 settle into known kinds, the others into nothing complete. (`parker.py` rings no. 1 from its calls and finds its kind.)
+
+## Found before this list
+
+Donald Knuth's note names weak solutions that readers sent after its first version, and [a bundle of files](https://cs.stanford.edu/~knuth/programs/weak-erin.tgz) goes with it. I saw both only on 29 December 2026, after my list. All eleven sets in the bundle are right (`knuth_bundle.py` rings them row by row), and each is of a kind that I had:
+
+| file | round blocks, in sixes | whose, as the note tells it | kind |
+|---|---|---|---|
+| wyld48 | 24 of 7, 24 of 28 | Colin Wyld | 13 |
+| johnson2 | 2 of 420 | Andrew Johnson | 6 |
+| johnsonsaddleton2 | 2 of 420 | Andrew Johnson, made symmetrical by Philip Saddleton ([159500](https://complib.org/composition/159500)) | 6 |
+| saddleton4 | 4 of 210 | Philip Saddleton, a quarter peal of the 1980s ([148988](https://complib.org/composition/148988)) from four starts | 6 |
+| johnsonsaddleton4 | 4 of 210 | a quarter peal by Andrew Johnson ([159589](https://complib.org/composition/159589)); Philip Saddleton saw that four starts make the extent | 21 |
+| holroyd144 | 84 of 5, 60 of 7 | Philip Saddleton found it inside a peal by Alexander E. Holroyd ([157653](https://complib.org/composition/157653)) | 10 |
+| lee43 | 21 of 5, 3 of 7, 3 of 14, 3 of 21, 3 of 42, 7 of 45, 3 of 56 | Robert William Lee, 2020 | 14 |
+| lee42 | 21 of 5, 7 of 27, 14 of 39 | Robert William Lee | 11 |
+| parkersaddleton50 | 30 of 14, 20 of 21 | Philip Saddleton found it inside Joseph W. Parker's peal of 1909 | 2 |
+| altparkersaddleton50 | 20 of 7, 20 of 21, 10 of 28 | in the bundle only | 2 |
+| saddleton50 | 30 of 10, 20 of 27 | Philip Saddleton | 4 |
+
+So eight of my kinds were known before me, among them the one with the most symmetries (13) and one of the six with an odd number of blocks (14). The credit for these is theirs. For the list it is a test from outside: eleven sets, made in other ways and by other people, and none of a 61st kind.
 
 ## Every order twice
 
