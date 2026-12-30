@@ -10,7 +10,7 @@ h1,h2{font-family:"Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia
 h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:40px 0 8px}
 p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
 #scene{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a1020}
-canvas{display:block;width:100%}#night{height:520px}#rows{height:520px;border-left:1px solid var(--line);background:#0e1528}
+canvas{display:block;width:100%}#spiral{aspect-ratio:1;margin:14px 0 4px;cursor:pointer}#night{height:520px}#rows{height:520px;border-left:1px solid var(--line);background:#0e1528}
 #where{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:14px 0 4px;min-height:1.6em}#clock{font-size:26px;font-variant-numeric:tabular-nums;min-width:112px}#what{color:var(--dim)}
 input[type=range]{width:100%;height:32px;accent-color:var(--warm);margin:0;display:block;cursor:pointer}
 .ends{display:flex;justify-content:space-between;color:var(--dim);font-size:14px;margin-top:-2px}
@@ -31,6 +31,9 @@ details{margin:10px 0}summary{cursor:pointer;min-height:32px}
 <div class="tools"><button id="play">Ring</button><button data-t="begin">From the beginning</button><button data-t="-62">The last minute of 2026</button><button data-t="-6">Midnight</button><button data-t="end">The last minute of all</button><button id="live" aria-pressed="false">Go by my clock</button></div>
 <p class="dim" id="note"></p>
 <section class="text">
+<h2>The night as a clock</h2>
+<p>One turn is an hour, and midnight is at the top. Each line is a bell, and where two lines cross, two bells change places. Inside is the old year with its muffled bells, outside the new one. The star in the gap is the clock striking twelve. Touch a line anywhere, and the tower rings from there. If you would like to send it to somebody, here it is <a href="card.jpg">as a card</a>.</p>
+<canvas id="spiral" tabindex="0" role="slider" aria-label="The night as a clock: a spiral of seven lines, one turn to the hour, grey-blue up to midnight and coloured afterwards"></canvas>
 <h2>What you hear</h2>
 <p>Eight bells, and each turns full circle for every stroke. Until just before midnight every bell has a leather pad on one side of its clapper. One stroke rings out, and the next is only its echo. In some towers this is how the old year is rung out, half-muffled, “for the death of the old year”; then the ringers wait for the clock to strike twelve and ring in the new year with open bells. <a href="https://jaharrison.me.uk/thb/9-6.html">The Tower Handbook</a>, which I am quoting, adds: “This causes a problem taking the muffles off.” Here it takes twenty seconds, and no real band could do that.</p>
 <h2>A touch for one year only</h2>

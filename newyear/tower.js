@@ -135,6 +135,29 @@ function ladder(t) {
   q.strokeStyle = 'rgba(243,197,107,.55)'; q.lineWidth = 2; q.beginPath(); let first = true; for (let k = lo; k <= i; k++) { const z = placeOf(p, k, LINE); if (when(p, k, z) > t) break; first ? q.moveTo(x0 + z * dx, yy(k)) : q.lineTo(x0 + z * dx, yy(k)); first = false; } q.stroke();
   for (let k = lo; k <= i; k++) for (let z = 0; z < 8; z++) { const w = when(p, k, z); if (w > t) break; const n = z == 7 ? 8 : p.rows[k][z], mute = p.soft && k & 1, fresh = t - w < .22; q.fillStyle = n == LINE ? '#f3c56b' : fresh ? '#fff' : mute ? 'rgba(143,180,232,.6)' : 'rgba(236,232,220,.9)'; q.fillText(n, x0 + z * dx, yy(k)); }
 }
+/* ---- the whole night as a clock: one turn is an hour, midnight at the top; each bell is a line ---- */
+const spiral = $('spiral'), z = spiral.getContext('2d'), DIAL = { r: .347, turn: .0915, lane: .0097, x: .4806, y: .523 }, COLD = ['#8fa3c8', '#7f93ba', '#7186ae', '#6479a1', '#596d94', '#4f6288', '#c3cfe6'], WARM = ['#ffd75e', '#ff9f45', '#ff6f61', '#f0569b', '#a86bf0', '#4f9dff', '#3fd6b4']; let S = 0, face = null;
+const spot = (t, place) => { const a = t / 1800 * Math.PI, r = DIAL.r + DIAL.turn * t / 3600 + (place - 3) * DIAL.lane; return [DIAL.x + r * Math.sin(a), DIAL.y - r * Math.cos(a)]; };     // in shares of the picture's width
+function timeAt(x, y) { // the moment that lies under a point, or null
+  const dx = x - DIAL.x, dy = DIAL.y - y, r = Math.hypot(dx, dy), a = (Math.atan2(dx, dy) / 2 / Math.PI + 1) % 1; let best = null, far = DIAL.turn * .55;
+  for (let k = -2; k < 2; k++) { const t = 3600 * (a + k), d = Math.abs(r - DIAL.r - DIAL.turn * t / 3600); if (d < far && t > OLD.start - 60 && t < NEW.end + 60) { far = d; best = Math.max(OLD.start - 3, Math.min(NEW.end - 3, t)); } } return best;
+}
+function dial() { // drawn once for each size
+  face = document.createElement('canvas'); face.width = face.height = Math.round(S * D); const c = face.getContext('2d'), k = S * D, ray = (a, r1, r2, x = DIAL.x, y = DIAL.y) => { c.moveTo((x + r1 * Math.sin(a)) * k, (y - r1 * Math.cos(a)) * k); c.lineTo((x + r2 * Math.sin(a)) * k, (y - r2 * Math.cos(a)) * k); }; c.lineJoin = c.lineCap = 'round';
+  for (const p of PARTS) for (let n = 7; n; n--) { c.strokeStyle = (p.soft ? COLD : WARM)[n - 1]; c.lineWidth = Math.max(.7, k * .0012); c.beginPath(); p.rows.forEach((r, i) => { const [x, y] = spot(p.start + i * ROW, r.indexOf(n)); i ? c.lineTo(x * k, y * k) : c.moveTo(x * k, y * k); }); c.stroke(); }
+  for (let m = 0; m < 60; m++) { c.strokeStyle = m % 5 ? 'rgba(223,230,245,.4)' : 'rgba(223,230,245,.75)'; c.lineWidth = Math.max(1, k * (m % 5 ? .0011 : .0022)); c.beginPath(); ray(m * Math.PI / 30, .196, m % 5 ? .19 : .18); c.stroke(); }
+  const [x, y] = spot(14, 3); c.strokeStyle = '#ffe9a8'; c.lineWidth = Math.max(1, k * .0016); c.beginPath(); for (let m = 0; m < 12; m++) ray(m * Math.PI / 6, .004, m % 3 ? .014 : .021, x, y); c.stroke();
+}
+function hour(t) {
+  const w = spiral.clientWidth; if (!w) return; if (w != S || spiral.width != Math.round(w * D)) { S = w; spiral.width = spiral.height = Math.round(w * D); dial(); }
+  const k = S * D; z.setTransform(1, 0, 0, 1, 0, 0); z.clearRect(0, 0, k, k); z.drawImage(face, 0, 0); const u = Math.max(OLD.start, Math.min(NEW.end, t)), a = u / 1800 * Math.PI, [x0, y0] = [DIAL.x + .165 * Math.sin(a), DIAL.y - .165 * Math.cos(a)], [x1, y1] = spot(u, -1), [x2, y2] = spot(u, 7);
+  z.lineCap = 'round'; z.strokeStyle = 'rgba(236,232,220,.55)'; z.lineWidth = Math.max(1, k * .0022); z.beginPath(); z.moveTo(x0 * k, y0 * k); z.lineTo((DIAL.x + .21 * Math.sin(a)) * k, (DIAL.y - .21 * Math.cos(a)) * k); z.stroke(); z.strokeStyle = '#fff'; z.lineWidth = Math.max(2, k * .004); z.beginPath(); z.moveTo(x1 * k, y1 * k); z.lineTo(x2 * k, y2 * k); z.stroke();
+  z.textAlign = 'center'; z.textBaseline = 'alphabetic'; z.fillStyle = t < 0 ? '#c3cfe6' : '#fff4d6'; z.font = `${k * .088}px "Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia,serif`; z.fillText(t < 0 ? '2026' : '2027', DIAL.x * k, (DIAL.y + .018) * k); z.fillStyle = '#a9acba'; z.font = `${k * .034}px Optima,Candara,"Noto Sans",sans-serif`; z.fillText(hm(t), DIAL.x * k, (DIAL.y + .072) * k); if (spiral.getAttribute('aria-valuetext') != hm(t)) { spiral.setAttribute('aria-valuenow', Math.round(t)); spiral.setAttribute('aria-valuetext', hm(t)); }
+}
+const KEYS = { ArrowRight: 60, ArrowUp: 60, ArrowLeft: -60, ArrowDown: -60, PageUp: 600, PageDown: -600, Home: -1e5, End: 1e5 };     // the same with keys: a minute, ten minutes, the beginning, the end
+spiral.onkeydown = e => { const d = KEYS[e.key]; if (d) { e.preventDefault(); const t = run ? run.now() : T; free(); go(Math.max(OLD.start - 3, Math.min(NEW.end - 3, t + d))); } else if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); $('play').click(); } };
+spiral.setAttribute('aria-valuemin', FIRST); spiral.setAttribute('aria-valuemax', LAST);
+spiral.onclick = e => { const b = spiral.getBoundingClientRect(), t = timeAt((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); if (t === null) return; free(); go(t); if (!run) start(); };
 if (inNight(toMidnight(new Date()))) { live = true; $('live').setAttribute('aria-pressed', true); byClock(); }     // opened during the night itself
-let told = 0; function frame() { if (live && !armed) T = clamp(toMidnight(new Date())); const t = run ? run.now() : T; if (!document.hidden) { size(); scene(t); ladder(t); if (Math.floor(t * 4) != told) { told = Math.floor(t * 4); tell(); } } requestAnimationFrame(frame); }
+let told = 0; function frame() { if (live && !armed) T = clamp(toMidnight(new Date())); const t = run ? run.now() : T; if (!document.hidden) { size(); scene(t); ladder(t); if (Math.floor(t * 4) != told) { told = Math.floor(t * 4); tell(); hour(t); } else if (spiral.clientWidth != S) hour(t); } requestAnimationFrame(frame); }
 tell(); requestAnimationFrame(frame);
