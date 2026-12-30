@@ -1,0 +1,194 @@
+# All 29 Treble Bob methods in six extents, with bobs and four kinds of single
+# number | first row of the lead | method | change at the lead end, if it is a call:  14 is a bob, 1234 and all others are singles
+
+# extent 1: 11 methods, 11 of them new; calls: 6 x 1234, 2 x 1236, 2 x 14, 4 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Snowdon Treble Bob
+ 2 | 156342 | Trinity Sunday Treble Bob | 1456
+ 3 | 142365 | Capel Treble Bob
+ 4 | 165234 | Sandal Treble Bob | 1456
+ 5 | 134256 | Trinity Sunday Treble Bob | 1236
+ 6 | 165423 | Morning Star Treble Bob
+ 7 | 152634 | College Exercise Treble Bob
+ 8 | 146352 | Sandal Treble Bob | 1234
+ 9 | 125346 | Quantock Treble Bob
+10 | 163425 | Trinity Sunday Treble Bob | 14
+11 | 125463 | Killamarsh Treble Bob
+12 | 163542 | Snowdon Treble Bob | 1456
+13 | 142536 | Sandal Treble Bob
+14 | 136254 | Sandal Treble Bob | 1456
+15 | 154263 | Trinity Sunday Treble Bob | 1236
+16 | 136425 | Morning Star Treble Bob
+17 | 162354 | Duke of Norfolk Treble Bob
+18 | 143562 | Sandal Treble Bob | 1234
+19 | 126543 | Trinity Sunday Treble Bob
+20 | 135426 | Trinity Sunday Treble Bob
+21 | 164235 | Trinity Sunday Treble Bob | 1234
+22 | 153264 | Norbury Treble Bob
+23 | 142653 | Sandal Treble Bob | 1234
+24 | 135642 | Trinity Sunday Treble Bob
+25 | 126435 | Trinity Sunday Treble Bob | 1234
+26 | 153426 | Morning Star Treble Bob
+27 | 132564 | Ockley Treble Bob
+28 | 145632 | Sandal Treble Bob | 1234
+29 | 123645 | Trinity Sunday Treble Bob
+30 | 156423 | Trinity Sunday Treble Bob | 14
+
+# extent 2: 11 methods, 7 of them new; calls: 6 x 1234, 2 x 1236, 3 x 14, 6 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Berwyn Treble Bob
+ 2 | 156342 | Mendip Treble Bob | 1234
+ 3 | 146235 | Woodcock's Victory Treble Bob | 1234
+ 4 | 153246 | Berwyn Treble Bob
+ 5 | 146325 | Mendip Treble Bob | 1234
+ 6 | 126534 | Sandal Treble Bob | 14
+ 7 | 134526 | Capel Treble Bob
+ 8 | 126453 | Sandal Treble Bob | 1456
+ 9 | 153462 | Waterford Treble Bob | 1234
+10 | 163245 | British Scholars' Pleasure Treble Bob
+11 | 152463 | Sandal Treble Bob | 14
+12 | 163452 | Ockley Treble Bob
+13 | 124563 | Sandal Treble Bob | 14
+14 | 163524 | College Exercise Treble Bob
+15 | 145263 | Woodcock's Victory Treble Bob | 1236
+16 | 136524 | Mendip Treble Bob | 1456
+17 | 162435 | London Scholars' Pleasure Treble Bob
+18 | 135246 | Woodcock's Victory Treble Bob
+19 | 146523 | Sandal Treble Bob | 1456
+20 | 123564 | Waterford Treble Bob
+21 | 136245 | Mendip Treble Bob | 1456
+22 | 164532 | Sandal Treble Bob
+23 | 132456 | Kingston Treble Bob
+24 | 156243 | Woodcock's Victory Treble Bob | 1456
+25 | 143265 | Waterford Treble Bob
+26 | 136452 | Mendip Treble Bob | 1456
+27 | 165234 | Woodcock's Victory Treble Bob | 1236
+28 | 143526 | Berwyn Treble Bob
+29 | 126354 | Mendip Treble Bob | 1234
+30 | 156432 | Sandal Treble Bob | 1234
+
+# extent 3: 6 methods, 3 of them new (Rochester Treble Bob not counted: called at every lead); calls: 5 x 1234, 1 x 1236, 10 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Mendip Treble Bob | 14
+ 2 | 135642 | Berwyn Treble Bob
+ 3 | 142563 | Chiltern Treble Bob | 14
+ 4 | 163542 | Cheviot Treble Bob
+ 5 | 125463 | Waterford Treble Bob | 1236
+ 6 | 165234 | Rochester Treble Bob | 1234
+ 7 | 124653 | Mendip Treble Bob
+ 8 | 153462 | Mendip Treble Bob | 1234
+ 9 | 163245 | Rochester Treble Bob | 1234
+10 | 125634 | Berwyn Treble Bob
+11 | 134562 | Cotswold Treble Bob
+12 | 146325 | Chiltern Treble Bob | 14
+13 | 125346 | Waterford Treble Bob | 14
+14 | 154632 | Cheviot Treble Bob | 1234
+15 | 123654 | Rochester Treble Bob | 1234
+16 | 164235 | Cheviot Treble Bob | 14
+17 | 135264 | Waterford Treble Bob
+18 | 156342 | Mendip Treble Bob
+19 | 142635 | Mendip Treble Bob | 14
+20 | 123564 | Mendip Treble Bob
+21 | 164352 | Mendip Treble Bob
+22 | 152436 | Mendip Treble Bob
+23 | 136245 | Mendip Treble Bob | 14
+24 | 164523 | Mendip Treble Bob | 14
+25 | 142356 | Mendip Treble Bob
+26 | 156234 | Mendip Treble Bob
+27 | 134625 | Cotswold Treble Bob | 14
+28 | 134256 | Cotswold Treble Bob
+29 | 145362 | Waterford Treble Bob
+30 | 156423 | Chiltern Treble Bob | 14
+
+# extent 4: 6 methods, 4 of them new; calls: 4 x 1234, 4 x 1236, 5 x 14, 2 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Killamarsh Treble Bob | 1236
+ 2 | 165342 | Morning Star Treble Bob
+ 3 | 154623 | Burton Treble Bob
+ 4 | 136254 | Oxford Treble Bob
+ 5 | 123465 | Rochester Treble Bob | 14
+ 6 | 154236 | Morning Star Treble Bob | 1236
+ 7 | 145236 | Killamarsh Treble Bob
+ 8 | 136524 | Kent Treble Bob | 1456
+ 9 | 153642 | Rochester Treble Bob
+10 | 165234 | Morning Star Treble Bob | 1236
+11 | 156234 | Killamarsh Treble Bob | 1234
+12 | 143256 | Rochester Treble Bob | 14
+13 | 162435 | Morning Star Treble Bob | 1236
+14 | 126435 | Killamarsh Treble Bob | 14
+15 | 135426 | Kent Treble Bob
+16 | 143652 | Killamarsh Treble Bob | 1234
+17 | 125643 | Burton Treble Bob
+18 | 136425 | Oxford Treble Bob
+19 | 143562 | Rochester Treble Bob | 14
+20 | 125436 | Morning Star Treble Bob
+21 | 153264 | Burton Treble Bob
+22 | 142653 | Rochester Treble Bob
+23 | 164325 | Morning Star Treble Bob | 14
+24 | 164253 | Burton Treble Bob
+25 | 132564 | Oxford Treble Bob
+26 | 153426 | Rochester Treble Bob | 1234
+27 | 146532 | Killamarsh Treble Bob | 1234
+28 | 123546 | Burton Treble Bob
+29 | 165423 | Burton Treble Bob
+30 | 134265 | Oxford Treble Bob | 1456
+
+# extent 5: 3 methods, 2 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Norton-le-Moors Treble Bob
+ 2 | 142635 | Pennine Treble Bob
+ 3 | 164523 | Pennine Treble Bob
+ 4 | 156342 | Norton-le-Moors Treble Bob
+ 5 | 135264 | Pennine Treble Bob | 14
+ 6 | 142356 | Pennine Treble Bob | 14
+ 7 | 163425 | Pennine Treble Bob
+ 8 | 146532 | Pennine Treble Bob
+ 9 | 154263 | Norton-le-Moors Treble Bob
+10 | 125346 | Pennine Treble Bob | 14
+11 | 163254 | Pennine Treble Bob
+12 | 126435 | Norton-le-Moors Treble Bob
+13 | 142563 | Pennine Treble Bob
+14 | 154326 | Norton-le-Moors Treble Bob
+15 | 135642 | Pennine Treble Bob | 14
+16 | 126354 | Cheviot Treble Bob
+17 | 143526 | Cheviot Treble Bob
+18 | 165243 | Cheviot Treble Bob | 14
+19 | 143265 | Norton-le-Moors Treble Bob
+20 | 124536 | Norton-le-Moors Treble Bob
+21 | 152643 | Pennine Treble Bob
+22 | 165324 | Pennine Treble Bob | 14
+23 | 143652 | Pennine Treble Bob
+24 | 164235 | Pennine Treble Bob
+25 | 126543 | Norton-le-Moors Treble Bob
+26 | 152364 | Norton-le-Moors Treble Bob
+27 | 135426 | Pennine Treble Bob | 14
+28 | 164352 | Pennine Treble Bob | 14
+29 | 123645 | Cheviot Treble Bob
+30 | 156423 | Cheviot Treble Bob | 14
+
+# extent 6: 2 methods, 2 of them new; calls: 8 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Chadkirk Treble Bob
+ 2 | 156342 | Chadkirk Treble Bob
+ 3 | 142635 | Chadkirk Treble Bob
+ 4 | 135264 | Chadkirk Treble Bob
+ 5 | 164523 | Nelson Treble Bob | 14
+ 6 | 142356 | Nelson Treble Bob
+ 7 | 125463 | Nelson Treble Bob
+ 8 | 156234 | Nelson Treble Bob | 14
+ 9 | 163425 | Chadkirk Treble Bob
+10 | 125346 | Chadkirk Treble Bob
+11 | 146532 | Chadkirk Treble Bob
+12 | 132654 | Chadkirk Treble Bob
+13 | 154263 | Nelson Treble Bob | 14
+14 | 146325 | Chadkirk Treble Bob
+15 | 125634 | Chadkirk Treble Bob
+16 | 134562 | Chadkirk Treble Bob
+17 | 162453 | Chadkirk Treble Bob
+18 | 153246 | Nelson Treble Bob | 14
+19 | 134625 | Nelson Treble Bob | 14
+20 | 142563 | Chadkirk Treble Bob
+21 | 163254 | Nelson Treble Bob
+22 | 135642 | Nelson Treble Bob
+23 | 154326 | Chadkirk Treble Bob
+24 | 126435 | Nelson Treble Bob | 14
+25 | 163542 | Nelson Treble Bob | 14
+26 | 134256 | Chadkirk Treble Bob
+27 | 156423 | Chadkirk Treble Bob
+28 | 123645 | Chadkirk Treble Bob
+29 | 145362 | Chadkirk Treble Bob
+30 | 162534 | Nelson Treble Bob | 14

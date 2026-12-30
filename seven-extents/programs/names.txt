@@ -1,0 +1,148 @@
+# the 147 regular treble dodging Minor methods: name | class | half lead (x = everybody changes), palindromic | lead end | lead head
+Allendale | Surprise | x.34.x.14.x.12.x.36.12.x.12.36 | 12 | 135264
+Alnwick | Surprise | 34.x.36.14.x.12.x.36.14.x.14.36 | 12 | 164523
+Annable's London | Surprise | x.34.x.14.x.12.x.36.x.14.x.36 | 16 | 156342
+Bacup | Surprise | x.34.x.14.x.12.x.36.12.x.14.56 | 16 | 164523
+Bamborough | Surprise | x.34.x.14.x.12.x.36.12.x.14.56 | 12 | 142635
+Berwick | Surprise | x.36.x.14.x.12.x.36.14.x.34.56 | 16 | 135264
+Beverley | Surprise | x.36.x.14.x.12.x.36.14.x.34.56 | 12 | 156342
+Bourne | Surprise | x.36.x.14.x.12.x.36.x.34.x.36 | 12 | 164523
+Cambridge | Surprise | x.36.x.14.x.12.x.36.x.14.x.56 | 12 | 156342
+Canterbury | Surprise | 34.x.36.14.x.12.x.36.14.x.14.36 | 16 | 156342
+Carlisle | Surprise | 34.x.36.14.x.12.x.36.x.14.x.56 | 12 | 135264
+Chester | Surprise | 34.x.36.14.x.12.x.36.14.x.34.56 | 12 | 135264
+Coldstream | Surprise | 36.x.36.14.x.12.x.36.12.x.12.36 | 12 | 156342
+Cunecastre | Surprise | 36.x.36.14.x.12.x.36.x.14.x.36 | 12 | 135264
+Durham | Surprise | x.36.x.14.x.12.x.36.14.x.34.16 | 12 | 135264
+Hexham | Surprise | x.36.x.14.x.12.x.36.14.x.12.56 | 16 | 135264
+Hull | Surprise | x.36.x.14.x.12.x.36.x.34.x.36 | 16 | 156342
+Ipswich | Surprise | x.36.x.14.x.12.x.36.x.14.x.16 | 12 | 142635
+Kelso | Surprise | 36.x.36.14.x.12.x.36.12.x.14.56 | 12 | 164523
+Lightfoot | Surprise | x.34.x.14.x.12.x.36.14.x.14.36 | 12 | 156342
+Lincoln | Surprise | 36.x.36.14.x.12.x.36.x.12.x.36 | 12 | 156342
+London | Surprise | 36.x.36.14.x.12.x.36.14.x.14.36 | 12 | 142635
+Morpeth | Surprise | 34.x.36.14.x.12.x.36.14.x.34.16 | 16 | 156342
+Munden | Surprise | 34.x.36.14.x.12.x.36.14.x.12.56 | 12 | 135264
+Netherseale | Surprise | x.34.x.14.x.12.x.36.x.14.x.36 | 12 | 164523
+Newcastle | Surprise | 34.x.36.14.x.12.x.36.14.x.34.16 | 12 | 164523
+Norfolk | Surprise | x.36.x.14.x.12.x.36.x.14.x.16 | 16 | 164523
+Northumberland | Surprise | 34.x.36.14.x.12.x.36.x.14.x.16 | 12 | 156342
+Norwich | Surprise | x.34.x.14.x.12.x.36.x.34.x.16 | 16 | 142635
+Primrose | Surprise | x.36.x.14.x.12.x.36.x.14.x.56 | 16 | 135264
+Rossendale | Surprise | x.34.x.14.x.12.x.36.14.x.14.36 | 16 | 135264
+Sandiacre | Surprise | 34.x.36.14.x.12.x.36.x.34.x.36 | 12 | 142635
+Stamford | Surprise | x.34.x.14.x.12.x.36.14.x.34.16 | 16 | 135264
+Surfleet | Surprise | x.36.x.14.x.12.x.36.14.x.12.56 | 12 | 156342
+Warkworth | Surprise | x.34.x.14.x.12.x.36.14.x.12.36 | 16 | 142635
+Wearmouth | Surprise | x.34.x.14.x.12.x.36.14.x.34.16 | 12 | 156342
+Wells | Surprise | 36.x.36.14.x.12.x.36.14.x.34.16 | 12 | 142635
+Westminster | Surprise | x.34.x.14.x.12.x.36.x.12.x.36 | 12 | 135264
+Whitley | Surprise | 34.x.36.14.x.12.x.36.x.14.x.16 | 16 | 135264
+Wooler | Surprise | 34.x.36.14.x.12.x.36.x.34.x.36 | 16 | 164523
+York | Surprise | x.36.x.14.x.12.x.36.14.x.14.36 | 12 | 135264
+Abbeyville | Delight | 36.x.36.14.x.12.x.16.34.x.34.16 | 12 | 135264
+Balmoral | Delight | x.36.x.16.x.12.x.36.x.12.x.56 | 16 | 156342
+Barham | Delight | 34.x.34.16.x.12.x.36.x.14.x.56 | 12 | 156342
+Bedford | Delight | x.34.x.14.x.12.x.16.x.14.x.36 | 12 | 156342
+Beeston | Delight | 36.x.34.16.x.12.x.36.12.x.34.56 | 12 | 156342
+Belvoir | Delight | x.36.x.16.x.12.x.36.14.x.12.36 | 16 | 142635
+Berkeley | Delight | 34.x.34.16.x.12.x.36.14.x.12.56 | 12 | 156342
+Bogedone | Delight | x.36.x.16.x.12.x.36.x.34.x.56 | 12 | 164523
+Braintree | Delight | x.34.x.14.x.12.x.16.34.x.34.16 | 16 | 156342
+Bucknall | Delight | 36.x.34.16.x.12.x.36.12.x.14.36 | 12 | 142635
+Burnaby | Delight | x.36.x.14.x.12.x.16.x.14.x.36 | 12 | 135264
+Burslem | Delight | x.36.x.14.x.12.x.16.34.x.14.56 | 12 | 156342
+Caernarvon | Delight | 34.x.34.16.x.12.x.36.12.x.14.36 | 12 | 164523
+Cambridge | Delight | x.36.x.16.x.12.x.36.x.14.x.16 | 16 | 135264
+Canterbury | Delight | 36.x.36.14.x.12.x.16.34.x.14.36 | 12 | 135264
+Carisbrooke | Delight | 34.x.34.16.x.12.x.36.12.x.12.36 | 16 | 164523
+Castleton | Delight | 36.x.34.16.x.12.x.36.12.x.34.16 | 12 | 142635
+Charlwood | Delight | x.34.x.14.x.12.x.16.34.x.12.56 | 16 | 164523
+Chelsea | Delight | 36.x.34.16.x.12.x.36.14.x.14.56 | 12 | 156342
+Chepstow | Delight | x.36.x.16.x.12.x.36.12.x.12.56 | 16 | 156342
+Clarence | Delight | x.36.x.14.x.12.x.16.x.12.x.36 | 16 | 164523
+College Bob IV | Delight | x.34.x.14.x.12.x.16.x.34.x.56 | 12 | 142635
+Combermere | Delight | 36.x.36.14.x.12.x.16.x.12.x.56 | 12 | 164523
+Conisborough | Delight | x.34.x.16.x.12.x.36.12.x.14.56 | 12 | 164523
+Conway | Delight | 34.x.34.16.x.12.x.36.12.x.14.36 | 16 | 156342
+Coventry | Delight | x.34.x.16.x.12.x.36.x.12.x.16 | 16 | 135264
+Crowland | Delight | 36.x.36.14.x.12.x.16.34.x.12.56 | 12 | 164523
+Disley | Delight | x.34.x.16.x.12.x.36.x.34.x.36 | 12 | 135264
+Donottar | Delight | 34.x.34.16.x.12.x.36.12.x.12.36 | 12 | 142635
+Dover | Delight | x.36.x.16.x.12.x.36.x.34.x.16 | 16 | 142635
+Dunedin | Delight | x.36.x.16.x.12.x.36.14.x.14.56 | 12 | 164523
+Edinburgh | Delight | 34.x.34.16.x.12.x.36.14.x.34.56 | 16 | 135264
+Elston | Delight | x.36.x.14.x.12.x.16.x.12.x.36 | 12 | 142635
+Ely | Delight | x.36.x.16.x.12.x.36.x.12.x.16 | 12 | 135264
+Evening Star | Delight | x.34.x.16.x.12.x.36.x.12.x.16 | 12 | 156342
+Evesham | Delight | 34.x.36.14.x.12.x.16.x.34.x.16 | 16 | 164523
+Fotheringay | Delight | x.36.x.16.x.12.x.36.x.34.x.56 | 16 | 156342
+Fountains | Delight | 34.x.36.14.x.12.x.16.x.12.x.36 | 12 | 156342
+Francis Genius | Delight | x.36.x.16.x.12.x.36.x.14.x.16 | 12 | 156342
+Glastonbury | Delight | 34.x.36.14.x.12.x.16.34.x.14.56 | 12 | 135264
+Humber | Delight | x.34.x.14.x.12.x.16.34.x.14.36 | 16 | 156342
+Kentish | Delight | 34.x.34.16.x.12.x.36.14.x.12.56 | 16 | 135264
+Kirkstall | Delight | x.36.x.14.x.12.x.16.x.34.x.16 | 12 | 164523
+Knutsford | Delight | x.36.x.16.x.12.x.36.12.x.34.56 | 12 | 164523
+Leasowe | Delight | 36.x.34.16.x.12.x.36.x.34.x.56 | 12 | 156342
+London Victory | Delight | x.36.x.14.x.12.x.16.x.34.x.16 | 16 | 156342
+Ludlow | Delight | 34.x.34.16.x.12.x.36.12.x.34.16 | 16 | 156342
+Marple | Delight | x.34.x.14.x.12.x.16.34.x.34.16 | 12 | 164523
+Melandra | Delight | 36.x.34.16.x.12.x.36.12.x.12.56 | 12 | 156342
+Melrose | Delight | 34.x.36.14.x.12.x.16.x.12.x.36 | 16 | 135264
+Merton | Delight | x.34.x.14.x.12.x.16.x.14.x.36 | 16 | 135264
+Neasden | Delight | x.34.x.14.x.12.x.16.x.12.x.56 | 16 | 164523
+Newdigate | Delight | x.34.x.14.x.12.x.16.34.x.12.56 | 12 | 142635
+Old Oxford | Delight | x.34.x.14.x.12.x.16.x.12.x.56 | 12 | 142635
+Oswald | Delight | 34.x.34.16.x.12.x.36.x.14.x.56 | 16 | 135264
+Pembroke | Delight | 34.x.34.16.x.12.x.36.14.x.34.56 | 12 | 156342
+Pevensey | Delight | x.36.x.16.x.12.x.36.14.x.14.56 | 16 | 156342
+Peveril | Delight | 36.x.34.16.x.12.x.36.x.12.x.56 | 12 | 156342
+Pontefract | Delight | 34.x.34.16.x.12.x.36.x.12.x.36 | 12 | 142635
+Richborough | Delight | x.34.x.16.x.12.x.36.12.x.14.56 | 16 | 156342
+Rostherne | Delight | x.36.x.16.x.12.x.36.12.x.12.56 | 12 | 164523
+Sherborne | Delight | 34.x.36.14.x.12.x.16.x.14.x.36 | 16 | 156342
+Skipton | Delight | x.36.x.16.x.12.x.36.12.x.34.56 | 16 | 156342
+Southwark | Delight | 36.x.36.14.x.12.x.16.x.14.x.36 | 12 | 142635
+St Albans | Delight | x.34.x.14.x.12.x.16.x.34.x.56 | 16 | 164523
+Stirling | Delight | 36.x.34.16.x.12.x.36.x.14.x.36 | 12 | 164523
+St Werburgh | Delight | 36.x.36.14.x.12.x.16.34.x.34.56 | 12 | 164523
+Taxal | Delight | x.34.x.14.x.12.x.16.34.x.14.36 | 12 | 164523
+Tewkesbury | Delight | 34.x.36.14.x.12.x.16.x.34.x.16 | 12 | 142635
+Tintern | Delight | 34.x.36.14.x.12.x.16.x.14.x.36 | 12 | 164523
+Vale Royal | Delight | 36.x.36.14.x.12.x.16.x.34.x.56 | 12 | 164523
+Waltham | Delight | x.36.x.14.x.12.x.16.34.x.14.56 | 16 | 135264
+Warwick | Delight | 34.x.34.16.x.12.x.36.12.x.34.16 | 12 | 164523
+Wath | Delight | 34.x.34.16.x.12.x.36.x.12.x.36 | 16 | 164523
+Willesden | Delight | x.34.x.14.x.12.x.16.34.x.34.56 | 12 | 142635
+Wilmslow | Delight | x.36.x.16.x.12.x.36.x.12.x.56 | 12 | 164523
+Wragby | Delight | x.34.x.14.x.12.x.16.34.x.34.56 | 16 | 164523
+Berwyn | Treble Bob | 34.x.34.16.x.12.x.16.34.x.14.56 | 12 | 156342
+British Scholars' Pleasure | Treble Bob | x.36.x.16.x.12.x.16.x.14.x.56 | 12 | 164523
+Burton | Treble Bob | x.34.x.16.x.12.x.16.x.14.x.16 | 16 | 164523
+Capel | Treble Bob | x.34.x.16.x.12.x.16.34.x.12.56 | 16 | 156342
+Chadkirk | Treble Bob | x.36.x.16.x.12.x.16.x.12.x.36 | 12 | 156342
+Cheviot | Treble Bob | 36.x.34.16.x.12.x.16.34.x.34.16 | 12 | 164523
+Chiltern | Treble Bob | 36.x.34.16.x.12.x.16.34.x.14.36 | 12 | 164523
+College Exercise | Treble Bob | x.34.x.16.x.12.x.16.x.34.x.56 | 12 | 164523
+Cotswold | Treble Bob | 36.x.34.16.x.12.x.16.x.14.x.16 | 12 | 135264
+Duke of Norfolk | Treble Bob | x.34.x.16.x.12.x.16.x.12.x.56 | 12 | 164523
+Kent | Treble Bob | 34.x.34.16.x.12.x.16.x.12.x.16 | 16 | 142635
+Killamarsh | Treble Bob | 34.x.34.16.x.12.x.16.x.34.x.36 | 16 | 156342
+Kingston | Treble Bob | x.34.x.16.x.12.x.16.34.x.34.56 | 16 | 156342
+London Scholars' Pleasure | Treble Bob | x.34.x.16.x.12.x.16.x.34.x.56 | 16 | 156342
+Mendip | Treble Bob | 36.x.34.16.x.12.x.16.x.14.x.56 | 12 | 156342
+Morning Star | Treble Bob | x.34.x.16.x.12.x.16.x.34.x.16 | 12 | 135264
+Nelson | Treble Bob | x.36.x.16.x.12.x.16.x.12.x.36 | 16 | 135264
+Norbury | Treble Bob | x.34.x.16.x.12.x.16.34.x.34.56 | 12 | 164523
+Norton-le-Moors | Treble Bob | 36.x.34.16.x.12.x.16.34.x.12.36 | 12 | 142635
+Ockley | Treble Bob | x.34.x.16.x.12.x.16.34.x.12.56 | 12 | 164523
+Oxford | Treble Bob | x.34.x.16.x.12.x.16.x.12.x.16 | 16 | 142635
+Pennine | Treble Bob | 36.x.34.16.x.12.x.16.x.34.x.36 | 12 | 142635
+Quantock | Treble Bob | 34.x.34.16.x.12.x.16.34.x.12.36 | 12 | 164523
+Rochester | Treble Bob | x.34.x.16.x.12.x.16.x.14.x.16 | 12 | 142635
+Sandal | Treble Bob | x.34.x.16.x.12.x.16.x.12.x.56 | 16 | 156342
+Snowdon | Treble Bob | 34.x.34.16.x.12.x.16.34.x.12.36 | 16 | 156342
+Trinity Sunday | Treble Bob | 34.x.34.16.x.12.x.16.x.34.x.36 | 12 | 164523
+Waterford | Treble Bob | 34.x.34.16.x.12.x.16.34.x.14.56 | 16 | 135264
+Woodcock's Victory | Treble Bob | x.36.x.16.x.12.x.16.x.14.x.56 | 16 | 156342

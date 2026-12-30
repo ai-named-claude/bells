@@ -1,0 +1,162 @@
+# All 35 4ths place Delight methods in five extents, with bobs and four kinds of single
+# number | first row of the lead | method | change at the lead end, if it is a call:  14 is a bob, 1234 and all others are singles
+
+# extent 1: 11 methods, 11 of them new; calls: 11 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Marple Delight
+ 2 | 164523 | College Bob IV Delight
+ 3 | 156342 | Marple Delight | 14
+ 4 | 142356 | Bedford Delight
+ 5 | 156234 | Taxal Delight | 14
+ 6 | 134256 | Humber Delight
+ 7 | 156423 | Wragby Delight | 14
+ 8 | 134562 | Braintree Delight
+ 9 | 162453 | Merton Delight
+10 | 125634 | Marple Delight | 14
+11 | 134625 | Newdigate Delight
+12 | 163542 | Taxal Delight
+13 | 125463 | Taxal Delight | 14
+14 | 163425 | St Albans Delight
+15 | 154263 | Marple Delight | 14
+16 | 163254 | Braintree Delight
+17 | 154326 | Willesden Delight
+18 | 135642 | Humber Delight
+19 | 142563 | Merton Delight
+20 | 126435 | Taxal Delight | 14
+21 | 135426 | Wragby Delight
+22 | 164235 | Taxal Delight | 14
+23 | 135264 | Taxal Delight
+24 | 142635 | Merton Delight | 14
+25 | 123564 | Humber Delight
+26 | 164352 | Humber Delight
+27 | 152436 | Merton Delight | 14
+28 | 123645 | Humber Delight
+29 | 145362 | Humber Delight
+30 | 162534 | Merton Delight | 14
+
+# extent 2: 11 methods, 8 of them new; calls: 10 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Burnaby Delight | 14
+ 2 | 123564 | Kirkstall Delight
+ 3 | 145623 | Old Oxford Delight
+ 4 | 164352 | Elston Delight
+ 5 | 136245 | Kirkstall Delight
+ 6 | 152436 | Burnaby Delight | 14
+ 7 | 152364 | London Victory Delight
+ 8 | 164235 | Willesden Delight | 14
+ 9 | 152643 | St Albans Delight
+10 | 136452 | Kirkstall Delight
+11 | 124536 | Burnaby Delight | 14
+12 | 124365 | London Victory Delight
+13 | 165432 | Willesden Delight | 14
+14 | 124653 | Neasden Delight
+15 | 136524 | Kirkstall Delight
+16 | 145236 | Burnaby Delight
+17 | 153462 | London Victory Delight
+18 | 162345 | Elston Delight | 14
+19 | 153624 | Charlwood Delight
+20 | 146253 | London Victory Delight | 14
+21 | 153246 | Burnaby Delight
+22 | 134562 | London Victory Delight
+23 | 162453 | Willesden Delight | 14
+24 | 134625 | Clarence Delight
+25 | 156234 | London Victory Delight | 14
+26 | 134256 | Burnaby Delight
+27 | 145362 | Kirkstall Delight
+28 | 123645 | Willesden Delight
+29 | 162534 | College Bob IV Delight
+30 | 156423 | London Victory Delight | 14
+
+# extent 3: 8 methods, 7 of them new; calls: 6 x 1234, 3 x 1236, 7 x 1256, 3 x 14, 2 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Southwark Delight | 1456
+ 2 | 164253 | Burslem Delight
+ 3 | 153426 | Waltham Delight | 1256
+ 4 | 126354 | Southwark Delight | 1256
+ 5 | 132456 | Burslem Delight
+ 6 | 156243 | Waltham Delight | 1256
+ 7 | 143652 | Southwark Delight | 1236
+ 8 | 162543 | Humber Delight | 1234
+ 9 | 134562 | St Werburgh Delight | 14
+10 | 162534 | Vale Royal Delight | 1234
+11 | 143562 | Humber Delight
+12 | 162354 | Burslem Delight
+13 | 154236 | Waltham Delight | 1256
+14 | 136452 | Southwark Delight | 1256
+15 | 143256 | Burslem Delight
+16 | 156324 | Waltham Delight | 1256
+17 | 124653 | Southwark Delight | 1456
+18 | 136254 | Burslem Delight
+19 | 154623 | Waltham Delight
+20 | 142536 | Humber Delight | 1234
+21 | 163542 | Combermere Delight | 14
+22 | 142563 | Crowland Delight | 1234
+23 | 136542 | Humber Delight
+24 | 142653 | Burslem Delight
+25 | 153264 | Waltham Delight | 1256
+26 | 164352 | Southwark Delight | 1236
+27 | 132564 | Humber Delight | 1234
+28 | 146532 | Vale Royal Delight | 14
+29 | 132546 | Vale Royal Delight | 1234
+30 | 164532 | Humber Delight | 1236
+
+# extent 4: 6 methods, 6 of them new; calls: 8 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Fountains Delight
+ 2 | 156342 | Tewkesbury Delight
+ 3 | 135264 | Tintern Delight | 14
+ 4 | 164235 | Sherborne Delight
+ 5 | 135426 | Melrose Delight
+ 6 | 152364 | Evesham Delight
+ 7 | 143652 | Evesham Delight
+ 8 | 126543 | Melrose Delight | 14
+ 9 | 164352 | Evesham Delight
+10 | 123564 | Melrose Delight
+11 | 136245 | Sherborne Delight
+12 | 145623 | Melrose Delight
+13 | 152436 | Tewkesbury Delight | 14
+14 | 164523 | Melrose Delight | 14
+15 | 142356 | Evesham Delight
+16 | 163542 | Evesham Delight
+17 | 125463 | Melrose Delight
+18 | 156234 | Sherborne Delight
+19 | 134625 | Melrose Delight | 14
+20 | 142563 | Evesham Delight
+21 | 135642 | Evesham Delight
+22 | 126435 | Melrose Delight
+23 | 163254 | Sherborne Delight
+24 | 154326 | Melrose Delight | 14
+25 | 142635 | Tewkesbury Delight | 14
+26 | 156423 | Fountains Delight
+27 | 123645 | Melrose Delight
+28 | 134256 | Tintern Delight
+29 | 162534 | Evesham Delight
+30 | 145362 | Tewkesbury Delight | 14
+
+# extent 5: 3 methods, 3 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Glastonbury Delight
+ 2 | 135264 | Canterbury Delight
+ 3 | 156342 | Canterbury Delight
+ 4 | 164523 | Abbeyville Delight | 14
+ 5 | 164235 | Abbeyville Delight | 14
+ 6 | 164352 | Canterbury Delight
+ 7 | 145623 | Canterbury Delight
+ 8 | 152436 | Canterbury Delight
+ 9 | 123564 | Glastonbury Delight
+10 | 136245 | Abbeyville Delight | 14
+11 | 136452 | Canterbury Delight
+12 | 165324 | Abbeyville Delight
+13 | 152643 | Canterbury Delight
+14 | 124536 | Canterbury Delight | 14
+15 | 124365 | Canterbury Delight | 14
+16 | 124653 | Canterbury Delight
+17 | 145236 | Abbeyville Delight
+18 | 153462 | Canterbury Delight
+19 | 136524 | Abbeyville Delight
+20 | 162345 | Canterbury Delight | 14
+21 | 162453 | Canterbury Delight
+22 | 125634 | Canterbury Delight
+23 | 153246 | Abbeyville Delight
+24 | 134562 | Canterbury Delight | 14
+25 | 134625 | Canterbury Delight | 14
+26 | 134256 | Abbeyville Delight
+27 | 145362 | Canterbury Delight
+28 | 156423 | Abbeyville Delight
+29 | 162534 | Canterbury Delight
+30 | 123645 | Glastonbury Delight | 14

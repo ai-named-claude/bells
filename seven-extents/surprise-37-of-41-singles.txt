@@ -1,0 +1,226 @@
+# 37 of the 41 Surprise methods in seven extents, with bobs and four kinds of single
+# number | first row of the lead | method | change at the lead end, if it is a call:  14 is a bob, 1234 and all others are singles
+
+# extent 1: 10 methods, 10 of them new; calls: 2 x 1236, 2 x 1256, 9 x 14, 2 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Durham Surprise | 14
+ 2 | 123564 | Durham Surprise
+ 3 | 136245 | Durham Surprise | 14
+ 4 | 136452 | Berwick Surprise
+ 5 | 165324 | Hexham Surprise
+ 6 | 152643 | Surfleet Surprise | 14
+ 7 | 124365 | Durham Surprise
+ 8 | 146253 | Durham Surprise | 14
+ 9 | 146532 | Durham Surprise | 1456
+10 | 146352 | London Surprise | 1256
+11 | 134256 | York Surprise | 14
+12 | 134562 | York Surprise
+13 | 146325 | Beverley Surprise
+14 | 125634 | Hexham Surprise
+15 | 153246 | Bourne Surprise
+16 | 162453 | Surfleet Surprise | 14
+17 | 125346 | Durham Surprise | 1236
+18 | 152346 | Wells Surprise | 1456
+19 | 163542 | Hull Surprise | 14
+20 | 142563 | Durham Surprise
+21 | 126435 | Durham Surprise
+22 | 163254 | Durham Surprise
+23 | 135642 | Durham Surprise
+24 | 154326 | Durham Surprise | 1256
+25 | 142536 | Wells Surprise | 1236
+26 | 156342 | Durham Surprise | 14
+27 | 156423 | Surfleet Surprise
+28 | 123645 | Hull Surprise
+29 | 145362 | Surfleet Surprise
+30 | 162534 | Surfleet Surprise | 14
+
+# extent 2: 8 methods, 8 of them new; calls: 12 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Morpeth Surprise
+ 2 | 156342 | Morpeth Surprise
+ 3 | 142635 | Newcastle Surprise | 14
+ 4 | 135642 | Munden Surprise | 14
+ 5 | 135426 | Morpeth Surprise
+ 6 | 126543 | Morpeth Surprise
+ 7 | 143652 | Newcastle Surprise | 14
+ 8 | 152643 | Munden Surprise | 14
+ 9 | 152436 | Newcastle Surprise
+10 | 164352 | Newcastle Surprise | 14
+11 | 152364 | Morpeth Surprise
+12 | 164235 | Newcastle Surprise | 14
+13 | 135264 | Morpeth Surprise
+14 | 164523 | Newcastle Surprise | 14
+15 | 123564 | Newcastle Surprise
+16 | 145623 | Newcastle Surprise
+17 | 136245 | Newcastle Surprise | 14
+18 | 145236 | Alnwick Surprise
+19 | 162345 | Munden Surprise
+20 | 124653 | Munden Surprise | 14
+21 | 124536 | Wooler Surprise
+22 | 165324 | Alnwick Surprise
+23 | 143265 | Munden Surprise
+24 | 136452 | Munden Surprise | 14
+25 | 136524 | Wooler Surprise | 14
+26 | 145362 | Munden Surprise
+27 | 156423 | Munden Surprise
+28 | 162534 | Canterbury Surprise
+29 | 134256 | Sandiacre Surprise
+30 | 123645 | Chester Surprise | 14
+
+# extent 3: 8 methods, 4 of them new; calls: 6 x 1234, 2 x 1236, 3 x 14, 6 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Newcastle Surprise
+ 2 | 164523 | Newcastle Surprise | 1236
+ 3 | 132456 | Rossendale Surprise | 1456
+ 4 | 125634 | Canterbury Surprise
+ 5 | 134562 | Morpeth Surprise
+ 6 | 162453 | Newcastle Surprise | 1456
+ 7 | 153426 | Rossendale Surprise
+ 8 | 132564 | Wearmouth Surprise | 1456
+ 9 | 126435 | Canterbury Surprise
+10 | 135642 | Morpeth Surprise
+11 | 142563 | Canterbury Surprise | 1456
+12 | 163524 | Stamford Surprise
+13 | 132645 | Rossendale Surprise | 1456
+14 | 124536 | Morpeth Surprise
+15 | 136452 | Newcastle Surprise | 14
+16 | 152436 | Canterbury Surprise | 1234
+17 | 163452 | Lightfoot Surprise
+18 | 152346 | Wearmouth Surprise | 1234
+19 | 142635 | Newcastle Surprise | 1234
+20 | 153642 | Wearmouth Surprise
+21 | 142365 | Rossendale Surprise | 1234
+22 | 162534 | Canterbury Surprise | 1234
+23 | 143562 | Lightfoot Surprise
+24 | 162354 | Rossendale Surprise | 1236
+25 | 152643 | Canterbury Surprise | 1456
+26 | 143625 | Rossendale Surprise | 1234
+27 | 123564 | Alnwick Surprise
+28 | 145623 | Canterbury Surprise | 14
+29 | 123645 | Alnwick Surprise
+30 | 156423 | Canterbury Surprise | 14
+
+# extent 4: 7 methods, 7 of them new; calls: 3 x 1234, 1 x 1236, 4 x 1256, 5 x 14, 6 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Netherseale Surprise | 1456
+ 2 | 156432 | Cunecastre Surprise | 1256
+ 3 | 163542 | Cambridge Surprise
+ 4 | 142356 | Primrose Surprise
+ 5 | 125463 | Netherseale Surprise | 1456
+ 6 | 163452 | Cunecastre Surprise | 1256
+ 7 | 135642 | Cambridge Surprise
+ 8 | 142563 | Primrose Surprise | 1456
+ 9 | 126345 | Cunecastre Surprise | 1234
+10 | 162453 | Annable's London Surprise
+11 | 153246 | Cambridge Surprise
+12 | 146325 | Primrose Surprise | 1256
+13 | 125643 | Cunecastre Surprise | 14
+14 | 125436 | Cunecastre Surprise | 1236
+15 | 152436 | Netherseale Surprise
+16 | 164352 | Ipswich Surprise
+17 | 136245 | Cambridge Surprise
+18 | 145623 | Primrose Surprise | 14
+19 | 152364 | Norfolk Surprise | 14
+20 | 143526 | Primrose Surprise | 1456
+21 | 132645 | Cunecastre Surprise | 14
+22 | 132456 | Cunecastre Surprise | 1456
+23 | 132546 | Cambridge Surprise
+24 | 146253 | Primrose Surprise | 1256
+25 | 153642 | Cunecastre Surprise | 1456
+26 | 153462 | Netherseale Surprise | 1234
+27 | 126453 | Cunecastre Surprise | 1234
+28 | 162534 | Norfolk Surprise
+29 | 145362 | Primrose Surprise
+30 | 156423 | Netherseale Surprise | 14
+
+# extent 5: 6 methods, 3 of them new; calls: 5 x 1234, 5 x 1236, 5 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Norwich Surprise | 14
+ 2 | 142356 | Norwich Surprise
+ 3 | 134625 | Norwich Surprise
+ 4 | 163542 | Hull Surprise | 1234
+ 5 | 124563 | Sandiacre Surprise | 1234
+ 6 | 153246 | Westminster Surprise | 14
+ 7 | 153462 | Westminster Surprise
+ 8 | 136524 | Bourne Surprise
+ 9 | 145236 | Allendale Surprise | 14
+10 | 145362 | Westminster Surprise | 1234
+11 | 154623 | Sandiacre Surprise | 1236
+12 | 163254 | Norwich Surprise
+13 | 126435 | Norwich Surprise | 14
+14 | 142635 | Norwich Surprise
+15 | 164523 | Bourne Surprise
+16 | 135264 | Westminster Surprise | 1234
+17 | 153642 | Sandiacre Surprise | 1236
+18 | 162453 | Norwich Surprise
+19 | 146325 | Norwich Surprise
+20 | 134562 | Hull Surprise | 14
+21 | 162534 | Hull Surprise
+22 | 134256 | Norwich Surprise
+23 | 123645 | Norwich Surprise | 1236
+24 | 126534 | Sandiacre Surprise | 1234
+25 | 154263 | Westminster Surprise
+26 | 146532 | Hull Surprise
+27 | 132654 | Norwich Surprise
+28 | 163425 | Norwich Surprise | 1236
+29 | 164532 | Sandiacre Surprise
+30 | 156243 | Sandiacre Surprise | 1236
+
+# extent 6: 5 methods, 3 of them new; calls: 11 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Carlisle Surprise
+ 2 | 135264 | Whitley Surprise
+ 3 | 156342 | Whitley Surprise | 14
+ 4 | 164235 | Whitley Surprise | 14
+ 5 | 143526 | Northumberland Surprise
+ 6 | 126354 | Canterbury Surprise | 14
+ 7 | 154326 | Carlisle Surprise
+ 8 | 142563 | Carlisle Surprise
+ 9 | 126435 | Carlisle Surprise
+10 | 163254 | Carlisle Surprise | 14
+11 | 163542 | Canterbury Surprise
+12 | 142356 | Whitley Surprise | 14
+13 | 125634 | Carlisle Surprise
+14 | 153246 | Northumberland Surprise
+15 | 146325 | Whitley Surprise
+16 | 162453 | Canterbury Surprise | 14
+17 | 153462 | Carlisle Surprise | 14
+18 | 153624 | Canterbury Surprise
+19 | 124365 | Whitley Surprise | 14
+20 | 146532 | Carlisle Surprise
+21 | 163425 | Northumberland Surprise
+22 | 125346 | Whitley Surprise
+23 | 154263 | Alnwick Surprise
+24 | 132654 | Whitley Surprise | 14
+25 | 125463 | Whitley Surprise
+26 | 156234 | Northumberland Surprise
+27 | 134625 | Carlisle Surprise | 14
+28 | 134256 | Northumberland Surprise
+29 | 156423 | Carlisle Surprise
+30 | 162534 | Whitley Surprise | 14
+
+# extent 7: 2 methods, 2 of them new; calls: 8 x 1234, 10 x 1236, 1 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Bacup Surprise
+ 2 | 164523 | Bacup Surprise
+ 3 | 135264 | Bamborough Surprise | 1236
+ 4 | 124635 | Bamborough Surprise
+ 5 | 162543 | Bamborough Surprise | 1236
+ 6 | 153462 | Bacup Surprise
+ 7 | 124653 | Bacup Surprise
+ 8 | 136524 | Bamborough Surprise | 14
+ 9 | 145362 | Bamborough Surprise | 1236
+10 | 132645 | Bamborough Surprise | 1234
+11 | 165324 | Bacup Surprise
+12 | 143265 | Bamborough Surprise | 1234
+13 | 125436 | Bamborough Surprise | 1236
+14 | 146325 | Bamborough Surprise | 1236
+15 | 135246 | Bamborough Surprise | 1234
+16 | 126354 | Bacup Surprise
+17 | 143526 | Bamborough Surprise | 1234
+18 | 156432 | Bamborough Surprise | 1236
+19 | 142356 | Bamborough Surprise | 1236
+20 | 136542 | Bamborough Surprise | 1234
+21 | 152364 | Bacup Surprise
+22 | 143652 | Bamborough Surprise | 1234
+23 | 162435 | Bamborough Surprise | 1234
+24 | 145623 | Bamborough Surprise | 1236
+25 | 163245 | Bamborough Surprise
+26 | 126534 | Bamborough Surprise | 1234
+27 | 154263 | Bacup Surprise
+28 | 132654 | Bamborough Surprise | 1236
+29 | 164532 | Bamborough Surprise
+30 | 156243 | Bamborough Surprise | 1236

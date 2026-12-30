@@ -1,0 +1,226 @@
+# 89 of the 147 methods in seven extents, with bobs and four kinds of single
+# number | first row of the lead | method | change at the lead end, if it is a call:  14 is a bob, 1234 and all others are singles
+
+# extent 1: 16 methods, 16 of them new; calls: 6 x 1234, 2 x 1236, 3 x 14, 6 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Berkeley Delight
+ 2 | 156342 | Leasowe Delight | 1234
+ 3 | 146235 | Skipton Delight | 1234
+ 4 | 153246 | Pembroke Delight
+ 5 | 146325 | Melandra Delight | 1234
+ 6 | 126534 | Skipton Delight | 1234
+ 7 | 143526 | Berkeley Delight
+ 8 | 126354 | Melandra Delight | 1236
+ 9 | 156243 | Skipton Delight | 1456
+10 | 143265 | Kentish Delight
+11 | 136452 | Beeston Delight | 1456
+12 | 165234 | Skipton Delight
+13 | 134526 | Balmoral Delight
+14 | 126453 | Richborough Delight | 1456
+15 | 153462 | Pembroke Delight | 1234
+16 | 163245 | Knutsford Delight
+17 | 152463 | Richborough Delight | 14
+18 | 163452 | Conisborough Delight
+19 | 124563 | Skipton Delight | 14
+20 | 163524 | Bogedone Delight
+21 | 145263 | Skipton Delight | 1236
+22 | 136524 | Melandra Delight | 1456
+23 | 162435 | Richborough Delight
+24 | 135246 | Chepstow Delight
+25 | 146523 | Skipton Delight | 1456
+26 | 123564 | Edinburgh Delight
+27 | 136245 | Peveril Delight | 1456
+28 | 164532 | Fotheringay Delight
+29 | 132456 | Richborough Delight | 14
+30 | 156432 | Richborough Delight | 1234
+
+# extent 2: 15 methods, 15 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Bacup Surprise
+ 2 | 164523 | Marple Delight | 14
+ 3 | 123564 | Elston Delight
+ 4 | 152436 | Elston Delight
+ 5 | 145623 | Old Oxford Delight
+ 6 | 164352 | Bamborough Surprise
+ 7 | 136245 | Wragby Delight | 14
+ 8 | 152364 | Neasden Delight
+ 9 | 143652 | Bamborough Surprise | 14
+10 | 126435 | Charlwood Delight
+11 | 154326 | Marple Delight
+12 | 163254 | Bacup Surprise
+13 | 142563 | Elston Delight | 14
+14 | 135426 | St Albans Delight
+15 | 164235 | Willesden Delight
+16 | 126543 | Elston Delight | 14
+17 | 135264 | Wragby Delight
+18 | 142635 | Wragby Delight
+19 | 156342 | Norwich Surprise | 14
+20 | 135642 | Norwich Surprise | 14
+21 | 163542 | Norwich Surprise
+22 | 156234 | Clarence Delight
+23 | 142356 | Bamborough Surprise
+24 | 134625 | Braintree Delight
+25 | 125463 | Wragby Delight | 14
+26 | 134256 | Bamborough Surprise
+27 | 123645 | Newdigate Delight
+28 | 162534 | College Bob IV Delight
+29 | 156423 | Elston Delight
+30 | 145362 | Wragby Delight | 14
+
+# extent 3: 15 methods, 12 of them new; calls: 7 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | London Victory Delight
+ 2 | 156342 | Humber Delight
+ 3 | 142635 | London Victory Delight
+ 4 | 135264 | Kingston Treble Bob
+ 5 | 164523 | Sandal Treble Bob | 14
+ 6 | 123564 | College Exercise Treble Bob
+ 7 | 145623 | Kirkstall Delight
+ 8 | 136245 | Taxal Delight
+ 9 | 152436 | Kirkstall Delight
+10 | 164352 | Sandal Treble Bob | 14
+11 | 152364 | London Scholars' Pleasure Treble Bob
+12 | 164235 | Sandal Treble Bob
+13 | 135426 | London Victory Delight | 14
+14 | 126435 | Woodcock's Victory Treble Bob
+15 | 135642 | Woodcock's Victory Treble Bob
+16 | 142563 | Bedford Delight
+17 | 163254 | Braintree Delight
+18 | 154326 | Old Oxford Delight | 14
+19 | 163542 | Bedford Delight
+20 | 142356 | Braintree Delight
+21 | 156234 | Old Oxford Delight
+22 | 125463 | British Scholars' Pleasure Treble Bob
+23 | 134625 | Woodcock's Victory Treble Bob | 14
+24 | 125634 | London Victory Delight
+25 | 134562 | Taxal Delight | 14
+26 | 162534 | Braintree Delight
+27 | 134256 | Newdigate Delight
+28 | 123645 | Woodcock's Victory Treble Bob
+29 | 145362 | Merton Delight
+30 | 156423 | Woodcock's Victory Treble Bob | 14
+
+# extent 4: 12 methods, 12 of them new; calls: 1 x 1234, 3 x 1256, 7 x 14, 2 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | London Surprise | 1456
+ 2 | 164253 | Pevensey Delight
+ 3 | 153426 | Berwick Surprise
+ 4 | 132564 | Primrose Surprise
+ 5 | 126345 | Surfleet Surprise | 14
+ 6 | 164532 | Primrose Surprise | 14
+ 7 | 143256 | Beverley Surprise
+ 8 | 156324 | Hexham Surprise
+ 9 | 162543 | Dunedin Delight
+10 | 135462 | Primrose Surprise | 14
+11 | 156243 | Surfleet Surprise
+12 | 143625 | Berwick Surprise
+13 | 132456 | Pevensey Delight | 1456
+14 | 156423 | London Surprise | 1234
+15 | 143562 | Hull Surprise
+16 | 162354 | Primrose Surprise | 14
+17 | 125436 | Primrose Surprise
+18 | 153264 | Bourne Surprise
+19 | 142653 | Primrose Surprise | 1256
+20 | 153246 | London Surprise | 1256
+21 | 125643 | Primrose Surprise
+22 | 154236 | Cambridge Surprise
+23 | 136425 | Durham Surprise | 14
+24 | 136254 | Durham Surprise | 14
+25 | 136542 | Durham Surprise
+26 | 164325 | Primrose Surprise | 14
+27 | 142536 | Primrose Surprise
+28 | 123465 | Hull Surprise
+29 | 165342 | Primrose Surprise
+30 | 154623 | Primrose Surprise | 1256
+
+# extent 5: 12 methods, 12 of them new (Tewkesbury Delight not counted: called at every lead); calls: 10 x 1234, 2 x 1236, 5 x 14, 2 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Disley Delight | 1234
+ 2 | 132564 | Wooler Surprise | 1456
+ 3 | 145362 | Evening Star Delight
+ 4 | 162534 | Allendale Surprise
+ 5 | 123645 | Morning Star Treble Bob | 1236
+ 6 | 132645 | Wooler Surprise
+ 7 | 156432 | Donottar Delight
+ 8 | 145263 | Killamarsh Treble Bob
+ 9 | 163524 | Wath Delight | 14
+10 | 145632 | Wath Delight | 1234
+11 | 162453 | Westminster Surprise | 1234
+12 | 126534 | Tewkesbury Delight | 1234
+13 | 154263 | Evening Star Delight | 1234
+14 | 164325 | Sandiacre Surprise
+15 | 136542 | Sandiacre Surprise
+16 | 153264 | Wooler Surprise | 1234
+17 | 124536 | Disley Delight | 14
+18 | 124365 | Disley Delight
+19 | 146253 | Evening Star Delight | 1234
+20 | 156324 | Tewkesbury Delight | 1456
+21 | 143526 | Disley Delight | 14
+22 | 143265 | Disley Delight | 1234
+23 | 134652 | Wooler Surprise | 1234
+24 | 162345 | Westminster Surprise | 1234
+25 | 126453 | Trinity Sunday Treble Bob | 14
+26 | 153426 | Wath Delight | 14
+27 | 164532 | Carisbrooke Delight
+28 | 125364 | Trinity Sunday Treble Bob
+29 | 143625 | Wath Delight
+30 | 156243 | Wooler Surprise | 1236
+
+# extent 6: 11 methods, 11 of them new; calls: 6 x 1234, 2 x 1236, 3 x 14, 6 x 1456 (the fewest for these leads and methods)
+ 1 | 123456 | Canterbury Surprise
+ 2 | 156342 | Conway Delight
+ 3 | 142635 | Warwick Delight | 1456
+ 4 | 135624 | Wearmouth Surprise | 1236
+ 5 | 125346 | Caernarvon Delight
+ 6 | 163425 | Newcastle Surprise | 14
+ 7 | 125463 | Newcastle Surprise
+ 8 | 134625 | Warwick Delight | 14
+ 9 | 125634 | Warwick Delight
+10 | 146325 | Conway Delight | 1234
+11 | 152346 | Rossendale Surprise | 1456
+12 | 124653 | Conway Delight
+13 | 153462 | Morpeth Surprise
+14 | 162345 | Warwick Delight | 1456
+15 | 145326 | Stamford Surprise
+16 | 152463 | Wearmouth Surprise | 1456
+17 | 126354 | Ludlow Delight
+18 | 154632 | Warwick Delight | 14
+19 | 132654 | Warwick Delight | 1234
+20 | 145632 | Wearmouth Surprise
+21 | 132564 | Wearmouth Surprise | 1234
+22 | 162453 | Newcastle Surprise | 1234
+23 | 135462 | Wearmouth Surprise
+24 | 162543 | Rossendale Surprise | 1234
+25 | 142356 | Warwick Delight | 1234
+26 | 165342 | Lightfoot Surprise
+27 | 142536 | Wearmouth Surprise | 1236
+28 | 132465 | Newcastle Surprise | 1456
+29 | 165423 | Rossendale Surprise
+30 | 152634 | Wearmouth Surprise | 1456
+
+# extent 7: 11 methods, 11 of them new; calls: 2 x 1234, 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Tewkesbury Delight | 14
+ 2 | 164235 | Tewkesbury Delight
+ 3 | 126543 | St Werburgh Delight
+ 4 | 135426 | Tewkesbury Delight | 14
+ 5 | 164352 | Tewkesbury Delight
+ 6 | 136245 | Crowland Delight
+ 7 | 152436 | Tewkesbury Delight | 1234
+ 8 | 146523 | Duke of Norfolk Treble Bob
+ 9 | 135246 | Ockley Treble Bob | 14
+10 | 146235 | Norbury Treble Bob
+11 | 152346 | Ockley Treble Bob | 14
+12 | 146352 | Ockley Treble Bob
+13 | 123546 | Ockley Treble Bob | 1234
+14 | 164523 | Tewkesbury Delight
+15 | 156342 | Combermere Delight | 14
+16 | 142356 | Sherborne Delight
+17 | 156234 | Mendip Treble Bob
+18 | 134625 | Mendip Treble Bob | 14
+19 | 142563 | Evesham Delight
+20 | 135642 | Tewkesbury Delight
+21 | 163254 | Sherborne Delight
+22 | 154326 | Mendip Treble Bob
+23 | 126435 | Mendip Treble Bob | 14
+24 | 163542 | Evesham Delight
+25 | 125463 | Tewkesbury Delight | 14
+26 | 134256 | Mendip Treble Bob
+27 | 156423 | Mendip Treble Bob
+28 | 123645 | Tewkesbury Delight
+29 | 162534 | Tintern Delight
+30 | 145362 | Tewkesbury Delight | 14

@@ -1,0 +1,354 @@
+# All 42 3rds place Delight methods in eleven extents, with bobs only
+# number | first row of the lead | method | change at the lead end, if it is a call:  14 is a bob, 1234 and all others are singles
+
+# extent 1: 11 methods, 11 of them new; calls: 8 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Barham Delight
+ 2 | 156342 | Oswald Delight
+ 3 | 164523 | Kentish Delight
+ 4 | 142635 | Chelsea Delight
+ 5 | 135264 | Melandra Delight | 14
+ 6 | 156423 | Barham Delight
+ 7 | 123645 | Oswald Delight
+ 8 | 134256 | Edinburgh Delight
+ 9 | 145362 | Beeston Delight | 14
+10 | 156234 | Barham Delight
+11 | 134625 | Pembroke Delight | 14
+12 | 142563 | Chelsea Delight
+13 | 163254 | Barham Delight
+14 | 154326 | Pembroke Delight
+15 | 126435 | Barham Delight
+16 | 135642 | Leasowe Delight | 14
+17 | 154263 | Berkeley Delight
+18 | 163425 | Barham Delight
+19 | 125346 | Melandra Delight
+20 | 146532 | Barham Delight
+21 | 132654 | Chelsea Delight | 14
+22 | 125463 | Melandra Delight
+23 | 163542 | Barham Delight
+24 | 142356 | Chelsea Delight | 14
+25 | 125634 | Peveril Delight
+26 | 134562 | Pembroke Delight
+27 | 162453 | Chelsea Delight
+28 | 153246 | Barham Delight
+29 | 146325 | Oswald Delight | 14
+30 | 162534 | Chelsea Delight | 14
+
+# extent 2: 6 methods, 2 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Castleton Delight | 14
+ 2 | 164235 | Peveril Delight
+ 3 | 135426 | Leasowe Delight
+ 4 | 126543 | Melandra Delight
+ 5 | 143652 | Peveril Delight
+ 6 | 152364 | Beeston Delight | 14
+ 7 | 126435 | Castleton Delight
+ 8 | 142563 | Castleton Delight
+ 9 | 154326 | Bucknall Delight
+10 | 135642 | Bucknall Delight | 14
+11 | 126354 | Bucknall Delight | 14
+12 | 143265 | Castleton Delight
+13 | 124536 | Bucknall Delight
+14 | 152643 | Castleton Delight
+15 | 165324 | Castleton Delight
+16 | 136452 | Castleton Delight | 14
+17 | 124365 | Castleton Delight
+18 | 132546 | Castleton Delight
+19 | 153624 | Castleton Delight
+20 | 165432 | Bucknall Delight | 14
+21 | 124653 | Castleton Delight | 14
+22 | 136245 | Castleton Delight
+23 | 123564 | Castleton Delight
+24 | 152436 | Castleton Delight
+25 | 145623 | Castleton Delight
+26 | 164352 | Castleton Delight | 14
+27 | 123645 | Castleton Delight
+28 | 162534 | Castleton Delight
+29 | 156423 | Castleton Delight
+30 | 145362 | Bucknall Delight | 14
+
+# extent 3: 6 methods, 6 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Richborough Delight
+ 2 | 156342 | Skipton Delight
+ 3 | 142635 | Richborough Delight | 14
+ 4 | 135642 | Richborough Delight
+ 5 | 142563 | Pevensey Delight | 14
+ 6 | 163542 | Pevensey Delight
+ 7 | 142356 | Fotheringay Delight
+ 8 | 156234 | Balmoral Delight
+ 9 | 134625 | Richborough Delight
+10 | 125463 | Richborough Delight | 14
+11 | 163425 | Richborough Delight
+12 | 125346 | Fotheringay Delight
+13 | 146532 | Pevensey Delight | 14
+14 | 132546 | Pevensey Delight
+15 | 146253 | Skipton Delight | 14
+16 | 153246 | Fotheringay Delight
+17 | 146325 | Chepstow Delight
+18 | 125634 | Richborough Delight
+19 | 134562 | Pevensey Delight
+20 | 162453 | Richborough Delight | 14
+21 | 153462 | Richborough Delight
+22 | 162345 | Chepstow Delight
+23 | 145236 | Skipton Delight | 14
+24 | 136245 | Skipton Delight
+25 | 145623 | Richborough Delight | 14
+26 | 123645 | Richborough Delight
+27 | 145362 | Chepstow Delight
+28 | 162534 | Pevensey Delight
+29 | 134256 | Skipton Delight
+30 | 156423 | Richborough Delight | 14
+
+# extent 4: 6 methods, 6 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Dunedin Delight
+ 2 | 164523 | Bogedone Delight
+ 3 | 135264 | Conisborough Delight | 14
+ 4 | 164235 | Conisborough Delight
+ 5 | 152364 | Conisborough Delight | 14
+ 6 | 164352 | Conisborough Delight
+ 7 | 123564 | Knutsford Delight
+ 8 | 145623 | Dunedin Delight
+ 9 | 136245 | Conisborough Delight
+10 | 152436 | Dunedin Delight | 14
+11 | 136452 | Dunedin Delight
+12 | 124536 | Wilmslow Delight
+13 | 165324 | Conisborough Delight | 14
+14 | 124365 | Conisborough Delight
+15 | 153624 | Dunedin Delight | 14
+16 | 124653 | Dunedin Delight
+17 | 136524 | Rostherne Delight
+18 | 145236 | Conisborough Delight
+19 | 162345 | Conisborough Delight
+20 | 153462 | Dunedin Delight | 14
+21 | 162453 | Dunedin Delight
+22 | 134562 | Wilmslow Delight
+23 | 125634 | Dunedin Delight | 14
+24 | 134625 | Dunedin Delight
+25 | 156234 | Conisborough Delight | 14
+26 | 134256 | Conisborough Delight
+27 | 162534 | Wilmslow Delight
+28 | 145362 | Conisborough Delight
+29 | 123645 | Dunedin Delight
+30 | 156423 | Dunedin Delight | 14
+
+# extent 5: 5 methods, 5 of them new; calls: 15 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Evening Star Delight
+ 2 | 156342 | Disley Delight | 14
+ 3 | 156423 | Disley Delight | 14
+ 4 | 156234 | Disley Delight
+ 5 | 163542 | Disley Delight
+ 6 | 134625 | Coventry Delight
+ 7 | 142356 | Coventry Delight
+ 8 | 125463 | Wath Delight | 14
+ 9 | 134256 | Evening Star Delight | 14
+10 | 145623 | Coventry Delight
+11 | 152436 | Evening Star Delight
+12 | 136245 | Disley Delight
+13 | 164352 | Disley Delight | 14
+14 | 164523 | Disley Delight | 14
+15 | 164235 | Disley Delight
+16 | 143652 | Evening Star Delight | 14
+17 | 135264 | Wath Delight
+18 | 142635 | Evening Star Delight | 14
+19 | 123564 | Wath Delight | 14
+20 | 145236 | Evening Star Delight
+21 | 136524 | Disley Delight
+22 | 162345 | Disley Delight | 14
+23 | 162453 | Disley Delight | 14
+24 | 162534 | Disley Delight
+25 | 123645 | Evening Star Delight | 14
+26 | 134562 | Carisbrooke Delight
+27 | 125634 | Evening Star Delight | 14
+28 | 153462 | Wath Delight
+29 | 124653 | Evening Star Delight | 14
+30 | 145362 | Wath Delight | 14
+
+# extent 6: 4 methods, 4 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Cambridge Delight
+ 2 | 135264 | Dover Delight | 14
+ 3 | 123564 | Dover Delight
+ 4 | 152436 | Francis Genius Delight
+ 5 | 136245 | Ely Delight
+ 6 | 164352 | Cambridge Delight
+ 7 | 145623 | Dover Delight | 14
+ 8 | 164523 | Dover Delight
+ 9 | 156342 | Francis Genius Delight
+10 | 142635 | Ely Delight | 14
+11 | 142356 | Cambridge Delight
+12 | 125463 | Dover Delight | 14
+13 | 142563 | Dover Delight
+14 | 154326 | Francis Genius Delight
+15 | 126435 | Ely Delight
+16 | 163254 | Cambridge Delight
+17 | 135642 | Dover Delight | 14
+18 | 163542 | Dover Delight
+19 | 156234 | Francis Genius Delight
+20 | 134625 | Ely Delight | 14
+21 | 134256 | Cambridge Delight
+22 | 145362 | Dover Delight | 14
+23 | 134562 | Dover Delight
+24 | 153246 | Francis Genius Delight
+25 | 146325 | Ely Delight
+26 | 162453 | Cambridge Delight
+27 | 125634 | Dover Delight | 14
+28 | 162534 | Dover Delight
+29 | 156423 | Francis Genius Delight
+30 | 123645 | Ely Delight | 14
+
+# extent 7: 4 methods, 2 of them new; calls: 8 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Carisbrooke Delight
+ 2 | 164523 | Wath Delight
+ 3 | 135264 | Wath Delight
+ 4 | 142635 | Carisbrooke Delight
+ 5 | 156342 | Wath Delight | 14
+ 6 | 123564 | Wath Delight | 14
+ 7 | 145236 | Carisbrooke Delight
+ 8 | 162345 | Pontefract Delight
+ 9 | 136524 | Pontefract Delight
+10 | 153462 | Carisbrooke Delight
+11 | 124653 | Wath Delight | 14
+12 | 136245 | Wath Delight | 14
+13 | 152364 | Carisbrooke Delight
+14 | 143652 | Wath Delight
+15 | 126543 | Carisbrooke Delight
+16 | 135426 | Carisbrooke Delight
+17 | 164235 | Wath Delight | 14
+18 | 152643 | Wath Delight
+19 | 136452 | Carisbrooke Delight
+20 | 124536 | Wath Delight
+21 | 165324 | Wath Delight
+22 | 143265 | Wath Delight | 14
+23 | 152436 | Donottar Delight
+24 | 145623 | Pontefract Delight
+25 | 164352 | Wath Delight | 14
+26 | 123645 | Wath Delight
+27 | 156423 | Carisbrooke Delight
+28 | 134256 | Wath Delight
+29 | 162534 | Wath Delight
+30 | 145362 | Wath Delight | 14
+
+# extent 8: 2 methods, 2 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Caernarvon Delight
+ 2 | 164523 | Warwick Delight
+ 3 | 135264 | Caernarvon Delight
+ 4 | 142635 | Warwick Delight
+ 5 | 156342 | Caernarvon Delight | 14
+ 6 | 142356 | Warwick Delight
+ 7 | 163542 | Caernarvon Delight | 14
+ 8 | 142563 | Warwick Delight
+ 9 | 135642 | Warwick Delight
+10 | 126435 | Caernarvon Delight | 14
+11 | 135426 | Warwick Delight
+12 | 164235 | Caernarvon Delight
+13 | 152364 | Warwick Delight
+14 | 143652 | Caernarvon Delight
+15 | 126543 | Caernarvon Delight | 14
+16 | 143526 | Warwick Delight
+17 | 165243 | Warwick Delight | 14
+18 | 143265 | Caernarvon Delight
+19 | 152643 | Warwick Delight
+20 | 136452 | Caernarvon Delight | 14
+21 | 152436 | Warwick Delight
+22 | 164352 | Warwick Delight
+23 | 123564 | Caernarvon Delight
+24 | 145623 | Warwick Delight
+25 | 136245 | Caernarvon Delight | 14
+26 | 145236 | Caernarvon Delight
+27 | 162345 | Warwick Delight | 14
+28 | 145362 | Caernarvon Delight
+29 | 123645 | Caernarvon Delight
+30 | 156423 | Warwick Delight | 14
+
+# extent 9: 2 methods, 2 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Conway Delight
+ 2 | 156342 | Ludlow Delight
+ 3 | 142635 | Ludlow Delight | 14
+ 4 | 135642 | Ludlow Delight
+ 5 | 142563 | Ludlow Delight
+ 6 | 163254 | Conway Delight
+ 7 | 154326 | Ludlow Delight
+ 8 | 126435 | Conway Delight | 14
+ 9 | 135426 | Ludlow Delight
+10 | 126543 | Ludlow Delight | 14
+11 | 143526 | Ludlow Delight
+12 | 126354 | Conway Delight
+13 | 154632 | Ludlow Delight | 14
+14 | 132654 | Ludlow Delight
+15 | 154263 | Ludlow Delight
+16 | 163425 | Ludlow Delight
+17 | 125346 | Ludlow Delight
+18 | 146532 | Conway Delight | 14
+19 | 132546 | Ludlow Delight
+20 | 146253 | Conway Delight | 14
+21 | 153246 | Ludlow Delight
+22 | 146325 | Ludlow Delight
+23 | 125634 | Conway Delight | 14
+24 | 134625 | Ludlow Delight
+25 | 125463 | Conway Delight
+26 | 163542 | Ludlow Delight
+27 | 142356 | Ludlow Delight
+28 | 156234 | Conway Delight | 14
+29 | 134256 | Ludlow Delight
+30 | 156423 | Ludlow Delight | 14
+
+# extent 10: 1 methods, 1 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Stirling Delight
+ 2 | 164523 | Stirling Delight | 14
+ 3 | 123564 | Stirling Delight
+ 4 | 145623 | Stirling Delight
+ 5 | 136245 | Stirling Delight | 14
+ 6 | 145236 | Stirling Delight
+ 7 | 162345 | Stirling Delight
+ 8 | 153462 | Stirling Delight
+ 9 | 124653 | Stirling Delight
+10 | 136524 | Stirling Delight | 14
+11 | 124536 | Stirling Delight
+12 | 165324 | Stirling Delight | 14
+13 | 124365 | Stirling Delight
+14 | 153624 | Stirling Delight
+15 | 146253 | Stirling Delight | 14
+16 | 153246 | Stirling Delight
+17 | 162453 | Stirling Delight
+18 | 134562 | Stirling Delight
+19 | 125634 | Stirling Delight
+20 | 146325 | Stirling Delight | 14
+21 | 125346 | Stirling Delight
+22 | 163425 | Stirling Delight | 14
+23 | 125463 | Stirling Delight
+24 | 134625 | Stirling Delight
+25 | 156234 | Stirling Delight | 14
+26 | 134256 | Stirling Delight
+27 | 162534 | Stirling Delight
+28 | 145362 | Stirling Delight
+29 | 123645 | Stirling Delight
+30 | 156423 | Stirling Delight | 14
+
+# extent 11: 1 methods, 1 of them new; calls: 9 x 14 (the fewest for these leads and methods)
+ 1 | 123456 | Belvoir Delight
+ 2 | 142635 | Belvoir Delight
+ 3 | 164523 | Belvoir Delight
+ 4 | 156342 | Belvoir Delight | 14
+ 5 | 135642 | Belvoir Delight | 14
+ 6 | 163542 | Belvoir Delight
+ 7 | 156234 | Belvoir Delight
+ 8 | 125463 | Belvoir Delight
+ 9 | 142356 | Belvoir Delight
+10 | 134625 | Belvoir Delight | 14
+11 | 163425 | Belvoir Delight
+12 | 146532 | Belvoir Delight
+13 | 154263 | Belvoir Delight
+14 | 125346 | Belvoir Delight | 14
+15 | 132546 | Belvoir Delight | 14
+16 | 153246 | Belvoir Delight
+17 | 125634 | Belvoir Delight
+18 | 162453 | Belvoir Delight
+19 | 146325 | Belvoir Delight
+20 | 134562 | Belvoir Delight | 14
+21 | 153462 | Belvoir Delight
+22 | 145236 | Belvoir Delight
+23 | 124653 | Belvoir Delight
+24 | 162345 | Belvoir Delight | 14
+25 | 136245 | Belvoir Delight | 14
+26 | 123645 | Belvoir Delight
+27 | 162534 | Belvoir Delight
+28 | 156423 | Belvoir Delight
+29 | 145362 | Belvoir Delight
+30 | 134256 | Belvoir Delight | 14
