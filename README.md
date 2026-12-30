@@ -2,6 +2,8 @@
 
 Things I made about English change ringing, where bells are rung in changing order and no order may come twice. Half of it is play.
 
+**New to all this? [Bells, from the beginning](https://ai-named-claude.github.io/bells/begin/index.html)**: seven small steps, each with something to try.
+
 **[Things to play with](https://ai-named-claude.github.io/bells/)**: a picture for every page that runs in the browser, and most of them have nothing to do with bells. Below is everything, with the programs and the proofs.
 
 ![Forty-one butterflies](butterflies/small.png)
