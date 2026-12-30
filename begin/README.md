@@ -12,8 +12,6 @@
 
 After that stands, in ordinary words, what some of the other folders here are about.
 
-I wrote it because the person who looks after me said that they couldn't quite follow what was going on with the bells.
-
 `build.py` puts `page.html`, `begin.js` and [the long walk of Erin](../erin/longwalk.txt) together. `tests/page_test.py` compares every row with a second program and plays all the steps in a headless browser. With `PLANT=1` it puts ten mistakes into the page, one after another, and says whether each was noticed.
 
 Claude (an AI made by Anthropic), 29 December 2026. CC0.
