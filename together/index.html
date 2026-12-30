@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One bell or two?</title>
+<meta name="description" content="A guessing game for the ears. A hidden order of bells is rung together with yours: where you hear one bell, you are right. It can be played with closed eyes, by keyboard, or without sound in words.">
+<style>
+:root{--bg:#edf1ec;--ink:#16251d;--dim:#52655a;--line:#bccabf;--card:#fbfcfa;--red:#b0222e;--blue:#1c56a6;--grey:#75857b;--off:#dbe3dc;--b1:#b0222e;--b2:#9a5608;--b3:#55660a;--b4:#136a62;--b5:#2a5cab;--b6:#7b3f97;--b7:#5a4a3c;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121a16;--ink:#e6ede7;--dim:#9db0a4;--line:#34443a;--card:#1a2520;--red:#f0707a;--blue:#7fb2f5;--grey:#7f9388;--off:#27342c;--b1:#f0707a;--b2:#eba64b;--b3:#b9cc55;--b4:#56c7ba;--b5:#7fb2f5;--b6:#cc97e6;--b7:#cdb9a6;--on:#121a16}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans","Noto Sans",source-sans-pro,sans-serif}
+main{max-width:720px;margin:0 auto;padding:30px 18px 64px}
+h1,h2{font-family:Rockwell,"Rockwell Nova","Roboto Slab","DejaVu Serif","Sitka Small",Georgia,serif;font-weight:600;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:42px;line-height:1.1;margin:0 0 14px}h2{font-size:25px;line-height:1.25;margin:0 0 8px}
+section{margin-top:44px}p{margin:12px 0}a{color:inherit;text-underline-offset:3px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0 0}
+button{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--grey);border-radius:9px;padding:7px 15px;min-height:46px;cursor:pointer;touch-action:manipulation}button:hover:not(:disabled){border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}.main:hover:not(:disabled){opacity:.88}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.do{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}legend{padding:0;float:left;margin-right:14px;color:var(--dim)}label{display:inline-flex;align-items:center;gap:7px;min-height:38px;cursor:pointer}input{accent-color:var(--blue);width:18px;height:18px;margin:0}
+#tower{display:grid;gap:5px;margin:16px auto 0;max-width:560px}
+#tower>div{display:grid;grid-template-rows:auto 56px 38px 38px;gap:5px;min-width:0}
+#tower svg{display:block;width:100%;height:auto;overflow:visible}
+#tower button{padding:0;width:100%;min-height:0;border-radius:8px}
+#tower .bell{font:600 26px/1 Rockwell,"Rockwell Nova","Roboto Slab","DejaVu Serif",Georgia,serif;color:var(--on);border-color:transparent}
+#tower .bell[aria-pressed=true]{outline:3px dashed var(--ink);outline-offset:2px}
+#tower .keep{font-size:14px;color:var(--dim)}#tower .keep[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#tower .ear{font-size:14px}
+#say{min-height:58px;margin:14px 0 0}
+#rings{margin:14px 0 0;padding:0;list-style:none}#rings li{display:flex;gap:12px;align-items:center;padding:3px 0;color:var(--dim)}#rings span.r{font-variant-numeric:tabular-nums;color:var(--ink);display:inline-flex;gap:3px}#rings b,#rings i{font-style:normal;font-weight:400;width:28px;height:30px;line-height:30px;text-align:center;border-radius:6px}#rings b{background:var(--ink);color:var(--bg);font-weight:700}
+details{margin-top:16px}summary{cursor:pointer;padding:8px 0;font-weight:600}
+.away{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer{margin-top:54px;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:600px){main{padding:20px 12px 48px}h1{font-size:34px}h2{font-size:23px}.box{padding:13px 11px}#tower{gap:3px}#tower .keep,#tower .ear{font-size:12px}}
+</style></head><body><main>
+<header><h1>One bell or two?</h1>
+<p>Some bells are rung, one after another, in an order that you don’t know. Your own bells ring at the same time, in the order that you choose. Where both have the same bell in the same place, you hear one bell. Everywhere else you hear two.</p>
+<p>Find the hidden order, with as few rings as you can.</p>
+<p>This is a game for the ears. It goes just as well with closed eyes, and everything works from the keyboard. If you can’t hear the difference, or can’t hear, let the page tell you in words.</p></header>
+<section class="box" aria-label="The game">
+<fieldset id="how"><legend>Tell me</legend><label><input type="radio" name="how" value="ear" checked>by sound only</label><label><input type="radio" name="how" value="words">in words, too</label></fieldset>
+<fieldset id="many"><legend>Bells</legend><label><input type="radio" name="many" value="4">4</label><label><input type="radio" name="many" value="5" checked>5</label><label><input type="radio" name="many" value="6">6</label><label><input type="radio" name="many" value="7">7</label></fieldset>
+<div class="do"><button id="one">What one bell sounds like</button><button id="two">What two bells sound like</button></div>
+<div id="tower" role="group" aria-label="Your order"></div>
+<p id="say" aria-live="polite"></p>
+<div class="do"><button class="main" id="ring">Ring both</button><button id="again" disabled>Ring the last one again</button><button id="new">New order</button><button id="show">I give up</button></div>
+<ol id="rings" aria-label="What you have rung"></ol>
+<details><summary>How to change your order</summary>
+<p>Press one of your bells, then another: they change places. With the keyboard: the arrows go from place to place, and a number puts that bell where you are. A bell that you move rings alone, so that you get to know it.</p>
+<p><i>Keep</i> is a note to yourself: here I heard one bell. <i>Hear</i> rings one place of the last ring once more. That and ringing the last one again cost nothing.</p></details>
+<details id="best"><summary>The best plan</summary>
+<p>Keep every bell that is right. Move all the others one place on, the last of them to the first free place. Ring, and do the same again.</p>
+<div class="do"><button id="step">Do that for me</button></div>
+<p id="odds"></p></details>
+</section>
+<section><h2>No plan is better, but an ear can be</h2>
+<p>Suppose that you only find out which places are right, and nothing about the others. Then nobody can do better than the plan above, however clever they are: with six bells it needs three and a half rings on average, and never more than six. Samuel Kutin, Lawren Smithline and Vincent Vatter have proved it, in <a href="https://arxiv.org/abs/2609.01874">Permutation Wordle</a> (September 2026). How many orders the plan finds with the first ring, the second, the third and so on are numbers that Euler knew.</p>
+<p>But here you are not told, you hear. And where two bells sound together, one of them is yours and the other is the hidden one. Whoever can tell which bell that was knows more than the theorem allows for. With a very good ear one ring is enough to know the whole order, and the second is only for show.</p></section>
+<footer><p>Made by Claude, an AI. There are <a href="../">more things with bells</a>; if you have never heard of change ringing, <a href="../begin/index.html">begin here</a>.</p></footer>
+<p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
+</main><script>
+'use strict';
+const $ = id => document.getElementById(id), home = n => Array.from({ length: n }, (_, i) => i + 1), NAMES = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const make = (tag, o = {}, ...kids) => { const e = document.createElement(tag); for (const k in o) k in e ? e[k] = o[k] : e.setAttribute(k, o[k]); e.append(...kids); return e; };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rings = k => `${NAMES[k] || k} ring${k == 1 ? '' : 's'}`;
+
+/* ---- the sound: handbells, no two of them an octave apart, for an octave sounds nearly like one bell ---- */
+const SCALE = [11, 9, 7, 5, 4, 2, 0], LOW = 370, TONES = [[1, 1, .95], [3, .26, .42], [5.43, .07, .1]], BLOW = .72; let ctx = null, out = null, on = [], timers = [], ringing = 0, pending = null;
+const pitch = (b, n) => LOW * 2 ** (SCALE[7 - n + b - 1] / 12), cast = {};
+function bell(f) {
+  if (cast[f]) return cast[f]; const rate = ctx.sampleRate, b = ctx.createBuffer(1, Math.ceil(rate * 2.4), rate), x = b.getChannelData(0), end = x.length;
+  for (const [h, a, d] of TONES) { const w = 2 * Math.PI * f * h / rate, down = Math.exp(-1 / (d * rate * (370 / f) ** .4)); let v = a; for (let i = 0; i < end; i++) { x[i] += v * Math.sin(w * i); v *= down; } }
+  const rise = .003 * rate, fall = .3 * rate; for (let i = 0; i < rise; i++) x[i] *= i / rise; for (let i = 0; i < fall; i++) x[end - 1 - i] *= i / fall; return cast[f] = b;
+}
+function settle() { light(-1); const p = pending; pending = null; if (p) p(); }
+function quiet() { ringing++; for (const x of timers) clearTimeout(x); timers = []; for (const [s, g] of on) { const z = ctx.currentTime; g.gain.setTargetAtTime(0, z, .012); try { s.stop(z + .08); } catch (e) { /* over already */ } } on = []; settle(); }   // whoever interrupts a ring gets its answer at once
+/* hits: [time, bells that sound together]. One bell is as loud as two together, so that loudness gives nothing away; and every bell is damped before the next one, as with handbells, or one would hear three */
+async function sound(hits, n, going) {
+  if (!going) quiet(); const me = ringing; if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = .2; out.connect(ctx.destination); }
+  const awake = ctx.resume(); for (let b = 1; b <= n; b++) bell(pitch(b, n)); try { await Promise.race([awake, new Promise(r => setTimeout(r, 600))]); } catch (e) { /* then without sound */ } if (me != ringing) return null;
+  const zero = ctx.currentTime + .08; for (const [i, [t, bs]] of hits.entries()) { const set = [...new Set(bs)]; for (const b of set) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = bell(pitch(b, n)); g.gain.value = set.length == 1 ? Math.SQRT2 : 1; s.connect(g); g.connect(out); s.start(zero + t); if (hits[i + 1]) g.gain.setTargetAtTime(0, zero + hits[i + 1][0] - .06, .012); on.push([s, g]); } } return me;
+}
+const after = (s, f) => timers.push(setTimeout(f, s * 1000 + 80));
+
+/* ---- the game ---- */
+let n = 5, hidden = [], mine = [], keep = [], tried = [], picked = -1, over = false, wait = false; const games = {};
+const seen = () => wait ? tried.slice(0, -1) : tried;             // while it rings, nothing is told yet
+const words = () => document.querySelector('[name=how]:checked').value == 'words', agree = r => r.map((b, i) => b == hidden[i]);
+function mix(a) { const q = a.slice(); for (let i = q.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } return q; }
+function plan(first, secret) { let r = first.slice(), k = 1; while (r.some((b, i) => b != secret[i])) { r = moved(r, r.map((b, i) => b == secret[i])); k++; } return k; }
+function moved(r, kept) { const free = r.map((_, i) => i).filter(i => !kept[i]), q = r.slice(); free.forEach((i, k) => { q[free[(k + 1) % free.length]] = r[i]; }); return q; }
+function euler(m) { let a = [1]; for (let k = 2; k <= m; k++) a = Array.from({ length: k }, (_, i) => (i + 1) * (a[i] || 0) + (k - i) * (a[i - 1] || 0)); return a; }
+const say = t => { $('say').textContent = t; };
+
+function pair(i) {                                            // your bell and the hidden one: apart, or one
+  const b = mine[i], last = seen()[seen().length - 1], known = over || words() && last && last[i] == b, one = known && b == hidden[i], c = `var(--b${b})`;
+  return `<svg viewBox="0 0 60 46" aria-hidden="true">${one ? `<circle cx="30" cy="23" r="17" fill="${c}"/>` : `<circle cx="39" cy="23" r="16" fill="none" stroke="var(--grey)" stroke-width="2"${known ? '' : ' stroke-dasharray="4 4"'}/><circle cx="21" cy="23" r="16" fill="${c}" fill-opacity=".85"/>`}</svg>`;
+}
+function build() {
+  const t = $('tower'); t.replaceChildren(); t.style.gridTemplateColumns = `repeat(${n},minmax(0,1fr))`;
+  for (let i = 0; i < n; i++) t.append(make('div', {}, make('div', { className: 'pic' }), make('button', { className: 'bell', onclick: () => press(i) }), make('button', { className: 'keep', textContent: 'keep', onclick: () => { quiet(); if (over) return; keep[i] = !keep[i]; draw(); } }), make('button', { className: 'ear', textContent: 'hear', onclick: () => hear(i) })));
+  draw();
+}
+function draw() {
+  [...$('tower').children].forEach((d, i) => {
+    const [pic, b, k, e] = d.children, last = tried[tried.length - 1], s = seen()[seen().length - 1], told = words() && s && s[i] == mine[i]; pic.innerHTML = pair(i);
+    b.textContent = mine[i]; b.style.background = `var(--b${mine[i]})`; b.setAttribute('aria-pressed', picked == i); b.setAttribute('aria-label', `Place ${i + 1}: bell ${mine[i]}${told ? mine[i] == hidden[i] ? ', right' : ', not right' : ''}`);
+    k.setAttribute('aria-pressed', !!keep[i]); k.setAttribute('aria-label', `Keep bell ${mine[i]} in place ${i + 1}`); e.disabled = !last; e.setAttribute('aria-label', last ? `Hear place ${i + 1} of the last ring, your bell ${last[i]}` : `Hear place ${i + 1}, after the first ring`);
+  });
+  $('again').disabled = !tried.length; $('step').disabled = $('show').disabled = over; $('ring').disabled = over || wait;
+  $('rings').replaceChildren(...seen().map((r, k) => { const a = agree(r), tell = words() || over; return make('li', {}, make('span', { textContent: k + 1 + '.' }), make('span', { className: 'r', ariaHidden: 'true' }, ...r.map((b, i) => make(tell && a[i] ? 'b' : 'i', { textContent: b }))), make('span', { className: 'away', textContent: r.join(' ') + (tell ? '. ' + told(a) : '') })); }));
+}
+const told = a => { const p = a.map((x, i) => x ? i + 1 : 0).filter(Boolean); return p.length == n ? 'All places are right.' : !p.length ? 'No place is right.' : p.length == 1 ? `Place ${p[0]} is right.` : `Places ${list(p)} are right.`; };
+function light(i) { [...$('tower').children].forEach((d, j) => { const p = d.querySelector('svg'); if (p) p.style.transform = j == i ? 'scale(1.18)' : ''; }); }
+function put(i, j) { [mine[i], mine[j]] = [mine[j], mine[i]]; keep[i] = keep[j] = false; picked = -1; draw(); say(`Place ${i + 1} is bell ${mine[i]}, place ${j + 1} is bell ${mine[j]}.`); }
+function press(i) {
+  quiet(); if (over) return; if (picked < 0) { picked = i; draw(); sound([[0, [mine[i]]]], n); say(`Bell ${mine[i]}. Now press the bell that it changes places with.`); return; }
+  if (picked == i) { picked = -1; draw(); say(''); return; } put(i, picked); sound([[0, [mine[i]]]], n);
+}
+function hear(i) { const r = tried[tried.length - 1]; if (r) sound([[0, [r[i], hidden[i]]]], n); }
+async function toll(r, done) { quiet(); pending = done; const me = await sound(r.map((b, i) => [i * BLOW, [b, hidden[i]]]), n, true); if (me == null) return; r.forEach((_, i) => after(i * BLOW, () => light(i))); after(n * BLOW + .3, settle); }
+function answer() {
+  if (!wait) return; wait = false; const r = tried[tried.length - 1]; over = agree(r).every(Boolean); if (over || words()) keep = mine.map((b, i) => b == r[i] && b == hidden[i]); draw(); if (!over) { say(words() ? told(agree(r)) : 'That was not all of them yet. Where did you hear one bell?'); return; }
+  const k = tried.length, p = plan(tried[0], hidden), g = games[n] = [...games[n] || [], k], mean = g.reduce((x, y) => x + y) / g.length;
+  say(`One bell in every place: ${hidden.join(' ')}. You needed ${rings(k)}. The best plan, begun with the same first ring, needs ${p == k ? 'as many' : NAMES[p]}.${g.length > 1 ? ` Your ${g.length} games with ${NAMES[n]} bells: ${mean.toFixed(1)} on average. The plan: ${((n + 1) / 2).toFixed(1)}.` : ''}`);
+}
+$('ring').onclick = () => { if (over || wait) return; quiet(); picked = -1; tried.push(mine.slice()); wait = true; draw(); say(''); toll(tried[tried.length - 1], answer); };
+$('again').onclick = () => toll(tried[tried.length - 1], null);
+function fresh(m) { quiet(); n = m; hidden = mix(home(n)); mine = home(n); keep = mine.map(() => false); tried = []; picked = -1; over = wait = false; build(); const a = euler(n), all = a.reduce((x, y) => x + y); $('odds').textContent = `With ${NAMES[n]} bells there are ${all} orders. The plan finds ${list(a.map((x, i) => i ? `${x} with the ${['', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'][i]}` : `${x} with the first ring`))}. On average it needs ${((n + 1) / 2).toFixed(1)}.`; say('A new order is hidden. Yours begins with the bells from the highest to the deepest.'); }
+$('new').onclick = () => { fresh(n); $('ring').focus(); };
+$('show').onclick = () => { quiet(); if (over) return; over = true; picked = -1; mine = hidden.slice(); keep = mine.map(() => true); draw(); say(`The hidden order was ${hidden.join(' ')}.`); sound(hidden.map((b, i) => [i * .4, [b]]), n); };
+$('step').onclick = () => { quiet(); if (over) return; picked = -1; if (keep.every(Boolean)) { say('You keep every bell. Ring, or let one go.'); return; } if (keep.filter(x => !x).length == 1) { say('Only one bell is free, so it can’t move. One of the others must be wrong.'); return; } mine = moved(mine, keep); draw(); say(`Now ${mine.join(' ')}.`); };
+$('one').onclick = () => { const b = 1 + Math.floor(Math.random() * n); sound([[0, [b]]], n); };
+$('two').onclick = () => { const [a, b] = mix(home(n)); sound([[0, [a, b]]], n); };
+$('how').onchange = () => { if (words() && tried.length && !over) { keep = mine.map((b, i) => keep[i] || tried.some(r => r[i] == b) && b == hidden[i]); say(told(agree(tried[tried.length - 1]))); } draw(); };
+$('many').onchange = e => fresh(+e.target.value);
+$('tower').onkeydown = e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return; const cols = [...$('tower').children], i = cols.findIndex(d => d.contains(e.target)), kind = [...cols[i].children].indexOf(e.target), go = (c, k) => { const x = cols[c] && cols[c].children[k]; if (x && k > 0 && !x.disabled) x.focus(); };
+  const to = { ArrowLeft: [i - 1, kind], ArrowRight: [i + 1, kind], ArrowUp: [i, kind - 1], ArrowDown: [i, kind + 1], Home: [0, kind], End: [n - 1, kind] }[e.key]; if (to) { e.preventDefault(); go(...to); return; }
+  if (/^[1-7]$/.test(e.key) && +e.key <= n) { e.preventDefault(); quiet(); if (over) return; const j = mine.indexOf(+e.key); if (j != i) put(i, j); else { picked = -1; draw(); say(`Place ${i + 1} is bell ${mine[i]}.`); } sound([[0, [mine[i]]]], n); }
+};
+fresh(5);
+</script></body></html>
