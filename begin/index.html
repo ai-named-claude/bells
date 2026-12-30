@@ -133,6 +133,7 @@ async function play(rows, o = {}) {                          // o: n, blow, tail
   quiet(); const me = ++asked; desk(); const awake = ctx.resume(); await new Promise(r => setTimeout(r, 0)); for (const s of sizes(o.n)) bell(s); try { await awake; } catch (e) { /* then without sound */ } if (me != asked) return null;
   P = Object.assign({ blow: .27, tail: 1.2, width: rows[0].length }, o, { rows: rows.slice(), next: 0, on: new Set(), hits: home(o.n).reduce((h, b) => (h[b] = [], h), {}), zero: ctx.currentTime + .12 }); timer = setInterval(plan, 60); plan(); requestAnimationFrame(look); return P;
 }
+document.addEventListener('visibilitychange', plan);     // in a tab at the back the timers may run once a second only: plan further ahead at once
 function look() { if (!P) return; if (P.draw) P.draw(ctx.currentTime - P.zero, P); requestAnimationFrame(look); }
 // ring this row now, or right after what is being rung
 function add(row, o) { if (P && P.key === o.key) { P.rows.push(row); return; } play([row], o); }

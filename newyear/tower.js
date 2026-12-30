@@ -48,7 +48,7 @@ async function start() {
 }
 async function awake() { if (wake || !(run || live && armed)) return; try { const w = await navigator.wakeLock.request('screen'); if (wake || !(run || live && armed)) return w.release(); wake = w; w.addEventListener('release', () => { if (wake === w) wake = null; }); } catch (e) { /* the screen may sleep */ } }
 function asleep() { if (wake && !run && !(live && armed)) { const w = wake; wake = null; w.release().catch(() => { }); } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { awake(); byClock(); } });
+document.addEventListener('visibilitychange', () => { plan(); if (!document.hidden) { awake(); byClock(); } });     // in the back the timers run once a second only: plan further ahead at once
 function stop() { if (!run) return; T = clamp(run.now()); for (const x of run.on) { try { x.stop(); } catch (e) { /* not begun */ } } run = null; clearInterval(timer); $('play').textContent = 'Ring'; asleep(); }
 function go(t) { const was = run; if (was) stop(); T = clamp(t); if (was) start(); tell(); }
 /* ---- by the visitor's clock ---- */
