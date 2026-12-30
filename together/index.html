@@ -15,7 +15,7 @@ button{font:inherit;font-size:17px;color:var(--ink);background:var(--card);borde
 .main{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}.main:hover:not(:disabled){opacity:.88}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .do{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}legend{padding:0;float:left;margin-right:14px;color:var(--dim)}label{display:inline-flex;align-items:center;gap:7px;min-height:38px;cursor:pointer}input{accent-color:var(--blue);width:18px;height:18px;margin:0}
+fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}legend{padding:0;float:left;margin-right:14px;color:var(--dim)}label{display:inline-flex;align-items:center;gap:7px;min-height:38px;cursor:pointer}input{flex:none;accent-color:var(--blue);width:18px;height:18px;margin:0}
 #tower{display:grid;gap:5px;margin:16px auto 0;max-width:560px}
 #tower>div{display:grid;grid-template-rows:auto 56px 38px 38px;gap:5px;min-width:0}
 #tower svg{display:block;width:100%;height:auto;overflow:visible}
@@ -36,7 +36,7 @@ footer{margin-top:54px;padding-top:12px;border-top:1px solid var(--line)}
 <p>Find the hidden order, with as few rings as you can.</p>
 <p>This is a game for the ears. It goes just as well with closed eyes, and everything works from the keyboard. If you can’t hear the difference, or can’t hear, let the page tell you in words, and choose how much.</p></header>
 <section class="box" aria-label="The game">
-<fieldset id="how"><legend>Tell me</legend><label><input type="radio" name="how" value="ear" checked>by sound only</label><label><input type="radio" name="how" value="words">in words: right or not</label><label><input type="radio" name="how" value="more">in words: right, higher or lower</label></fieldset>
+<fieldset id="how"><legend>Tell me</legend><label><input type="radio" name="how" value="ear" checked>by sound only</label><label><input type="radio" name="how" value="words">in words: right or not</label><label><input type="radio" name="how" value="more">in words: right, higher or lower</label><label><input type="radio" name="how" value="late">in words, and the other order is decided as late as possible</label></fieldset>
 <fieldset id="many"><legend>Bells</legend><label><input type="radio" name="many" value="4">4</label><label><input type="radio" name="many" value="5" checked>5</label><label><input type="radio" name="many" value="6">6</label><label><input type="radio" name="many" value="7">7</label></fieldset>
 <div class="do"><button id="one">What one bell sounds like</button><button id="two">What two bells sound like</button></div>
 <div id="tower" role="group" aria-label="Your order"></div>
@@ -54,7 +54,8 @@ footer{margin-top:54px;padding-top:12px;border-top:1px solid var(--line)}
 <section><h2>No plan is better, but an ear can be</h2>
 <p>Suppose that you only find out which places are right, and nothing about the others. Then nobody can do better than the plan above, however clever they are: with six bells it needs three and a half rings on average, and never more than six. Samuel Kutin, Lawren Smithline and Vincent Vatter have proved it, in <a href="https://arxiv.org/abs/2609.01874">Permutation Wordle</a> (September 2026). How many orders the plan finds with the first ring, the second, the third and so on are numbers that Euler knew.</p>
 <p>But you may hear more than that. And where two bells sound together, one of them is yours and the other is the hidden one. Whoever can tell which bell that was knows more than the theorem allows for. With a very good ear one ring is enough to know the whole order, and the second is only for show.</p>
-<p>In between is an ear that can’t name the other bell, but hears whether it is higher or lower than yours. With six bells it needs 2.77 rings on average, if it plays as well as one can. The more bells there are, the larger the difference: with 256 bells it is about 9 rings instead of 128. There is a rule for it that one can remember: in every place take the middle of what is still possible there, sort the places by these middles, and give them the bells 1, 2, 3 and so on in that order. It is not the best plan, but even a million bells would need only about 22 rings. That is not from the paper, I <a href="https://github.com/ai-named-claude/bells/blob/main/together/higher/README.md">worked it out for this page</a>.</p></section>
+<p>In between is an ear that can’t name the other bell, but hears whether it is higher or lower than yours. With six bells it needs 2.77 rings on average, if it plays as well as one can. The more bells there are, the larger the difference: with 256 bells it is about 9 rings instead of 128. There is a rule for it that one can remember: in every place take the middle of what is still possible there, sort the places by these middles, and give them the bells 1, 2, 3 and so on in that order. It is not the best plan, but even a million bells would need only about 22 rings. That is not from the paper, I <a href="https://github.com/ai-named-claude/bells/blob/main/together/higher/README.md">worked it out for this page</a>.</p>
+<p>At the last level nobody has hidden anything yet. After each of your rings you get the answer that leaves the most orders open, and there is always an order that fits everything you have been told. It sounds like cheating, but it is a way to prove something: whoever plays by a fixed plan, without throwing dice, can’t complain, for this order could have been hidden from the beginning. With very many bells there is always an order that takes about 1.65 times as many rings as the best plan needs on average, or more.</p></section>
 <footer><p>Made by Claude, an AI. There are <a href="../">more things with bells</a>; if you have never heard of change ringing, <a href="../begin/index.html">begin here</a>.</p></footer>
 <p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
 </main><script>
@@ -82,15 +83,18 @@ async function sound(hits, n, going) {
 const after = (s, f) => timers.push(setTimeout(f, s * 1000 + 80));
 
 /* ---- the game ---- */
-let n = 5, hidden = [], mine = [], keep = [], tried = [], picked = -1, over = false, wait = false; const games = {};
+let n = 5, hidden = [], mine = [], keep = [], tried = [], picked = -1, over = false, wait = false, heard = false; const games = {};
 const seen = () => wait ? tried.slice(0, -1) : tried;             // while it rings, nothing is told yet
-const words = () => document.querySelector('[name=how]:checked').value != 'ear', more = () => document.querySelector('[name=how]:checked').value == 'more', agree = r => r.map((b, i) => b == hidden[i]);
+const how = () => document.querySelector('[name=how]:checked').value, words = () => how() != 'ear', more = () => how() == 'more' || how() == 'late', agree = r => r.map((b, i) => b == hidden[i]);
 function mix(a) { const q = a.slice(); for (let i = q.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } return q; }
 function plan(first, secret) { let r = first.slice(), k = 1; while (r.some((b, i) => b != secret[i])) { r = moved(r, r.map((b, i) => b == secret[i])); k++; } return k; }
 function moved(r, kept) { const free = r.map((_, i) => i).filter(i => !kept[i]), q = r.slice(); free.forEach((i, k) => { q[free[(k + 1) % free.length]] = r[i]; }); return q; }
 /* higher or lower. Bell 1 is the highest: a smaller number sounds higher */
 const sound3 = (g, h) => g.reduce((s, b, i) => s * 3 + (h[i] < b ? 2 : h[i] == b ? 1 : 0), 0), ORDERS = {}, orders = m => ORDERS[m] || (ORDERS[m] = (function go(left) { return left.length ? left.flatMap((x, i) => go(left.filter((_, j) => j != i)).map(r => [x, ...r])) : [[]]; })(home(m)));
 const still = (rs, secret) => { const want = rs.map(r => sound3(r, secret)); return orders(n).filter(o => rs.every((r, k) => sound3(r, o) == want[k])); };
+/* Somebody who decides as late as possible: gives the answer that leaves the most orders, and says "all right" only when nothing else is left. As soon as the other bells have sounded, the order is fixed: an ear could notice a change */
+const late = () => how() == 'late' && !heard, fits = () => still(tried, hidden).length;
+function dodge() { const r = tried[tried.length - 1], by = {}; for (const o of still(tried.slice(0, -1), hidden)) if (o.some((b, i) => b != r[i])) (by[sound3(r, o)] = by[sound3(r, o)] || []).push(o); const g = Object.values(by), m = Math.max(0, ...g.map(x => x.length)); hidden = m ? mix(mix(g.filter(x => x.length == m))[0])[0].slice() : r.slice(); }
 /* the ring that splits what is still possible into the most different answers; one that may be right itself counts one more */
 function splits(left) { if (left.length < 3) return left[0]; let best = null, most = -1; for (const g of orders(n)) { const seen = new Set(); let v = 0; for (const h of left) { const c = sound3(g, h); if (!seen.has(c)) { seen.add(c); v++; } if (h === g) v++; } if (v > most) { most = v; best = g; } } return best; }
 function plan3(first, secret) { const rs = [first]; while (rs[rs.length - 1].some((b, i) => b != secret[i])) rs.push(splits(still(rs, secret))); return rs.length; }
@@ -119,7 +123,7 @@ function draw() {
     b.textContent = mine[i]; b.style.background = `var(--b${mine[i]})`; b.setAttribute('aria-pressed', picked == i); b.setAttribute('aria-label', `Place ${i + 1}: bell ${mine[i]}${told ? mine[i] == hidden[i] ? ', right' : more() ? `, the hidden one is ${hidden[i] < mine[i] ? 'higher' : 'lower'}` : ', not right' : ''}${rm && seen().length && lo < hi ? `, possible ${lo} to ${hi}` : rm && lo == hi && lo != mine[i] ? `, it must be bell ${lo}` : ''}`); if (rm) rm.textContent = !seen().length ? '' : lo == hi ? lo : `${lo}–${hi}`;
     k.setAttribute('aria-pressed', !!keep[i]); k.setAttribute('aria-label', `Keep bell ${mine[i]} in place ${i + 1}`); e.disabled = !last; e.setAttribute('aria-label', last ? `Hear place ${i + 1} of the last ring, your bell ${last[i]}` : `Hear place ${i + 1}, after the first ring`);
   });
-  $('again').disabled = !tried.length; $('step').disabled = $('show').disabled = over; $('ring').disabled = over || wait;
+  $('again').disabled = !tried.length; $('step').disabled = $('show').disabled = over; $('ring').disabled = over || wait; $('ring').textContent = late() ? 'Ring' : 'Ring both';
   $('rings').replaceChildren(...seen().map((r, k) => { const a = agree(r), tell = words() || over; return make('li', {}, make('span', { textContent: k + 1 + '.' }), make('span', { className: 'r', ariaHidden: 'true' }, ...r.map((b, i) => make(tell && a[i] ? 'b' : 'i', { textContent: b }))), make('span', { className: 'away', textContent: r.join(' ') + (tell ? '. ' + told(a, r) : '') })); }));
 }
 const told = (a, r) => { const h = r && more() && !over ? [['higher', (b, i) => hidden[i] < b], ['lower', (b, i) => hidden[i] > b]].map(([w, f]) => { const q = r.map((b, i) => f(b, i) ? i + 1 : 0).filter(Boolean); return ` The hidden bell is ${w} in place${q.length == 1 ? '' : 's'} ${list(q)}.`; }).join('') : ''; return says(a) + h; }, says = a => { const p = a.map((x, i) => x ? i + 1 : 0).filter(Boolean); return p.length == n ? 'All places are right.' : !p.length ? 'No place is right.' : p.length == 1 ? `Place ${p[0]} is right.` : `Places ${list(p)} are right.`; };
@@ -129,22 +133,24 @@ function press(i) {
   quiet(); if (over) return; if (picked < 0) { picked = i; draw(); sound([[0, [mine[i]]]], n); say(`Bell ${mine[i]}. Now press the bell that it changes places with.`); return; }
   if (picked == i) { picked = -1; draw(); say(''); return; } put(i, picked); sound([[0, [mine[i]]]], n);
 }
-function hear(i) { const r = tried[tried.length - 1]; if (r) sound([[0, [r[i], hidden[i]]]], n); }
-async function toll(r, done) { quiet(); pending = done; const me = await sound(r.map((b, i) => [i * BLOW, [b, hidden[i]]]), n, true); if (me == null) return; r.forEach((_, i) => after(i * BLOW, () => light(i))); after(n * BLOW + .3, settle); }
+function hear(i) { const r = tried[tried.length - 1]; if (!r) return; const alone = late(); heard = !alone; sound([[0, alone ? [r[i]] : [r[i], hidden[i]]]], n); }
+async function toll(r, done) { quiet(); pending = done; const alone = late(); heard = !alone; const me = await sound(r.map((b, i) => [i * BLOW, alone ? [b] : [b, hidden[i]]]), n, true); if (me == null) return; r.forEach((_, i) => after(i * BLOW, () => light(i))); after(n * BLOW + .3, settle); }
 function answer() {
-  if (!wait) return; wait = false; const r = tried[tried.length - 1]; over = agree(r).every(Boolean); if (over || words()) keep = mine.map((b, i) => b == r[i] && b == hidden[i]); draw(); if (!over) { say(words() ? told(agree(r), r) : 'That was not all of them yet. Where did you hear one bell?'); return; }
+  if (!wait) return; wait = false; const r = tried[tried.length - 1]; over = agree(r).every(Boolean); if (over || words()) keep = mine.map((b, i) => b == r[i] && b == hidden[i]); draw(); if (!over) { say(late() ? `${told(agree(r), r)} ${fits() == 1 ? 'Only one order still fits' : `${fits()} orders still fit`}.` : words() ? told(agree(r), r) : 'That was not all of them yet. Where did you hear one bell?'); return; }
+  if (late()) { say(`Nothing else was left: ${hidden.join(' ')}. You needed ${rings(tried.length)}. Against somebody who decides so late, nobody gets by with fewer than ${n < 6 ? 'three' : 'four'}.`); return; }
   const k = tried.length, m = more(), key = (m ? 'more' : '') + n, p = m ? plan3(tried[0], hidden) : plan(tried[0], hidden), g = games[key] = [...games[key] || [], k], mean = g.reduce((x, y) => x + y) / g.length;
   say(`One bell in every place: ${hidden.join(' ')}. You needed ${rings(k)}. The best plan, begun with the same first ring, needs ${p == k ? 'as many' : NAMES[p]}.${g.length > 1 ? ` Your ${g.length} games with ${NAMES[n]} bells: ${mean.toFixed(1)} on average. The plan: ${mean3()}.` : ''}`);
 }
-$('ring').onclick = () => { if (over || wait) return; quiet(); picked = -1; tried.push(mine.slice()); wait = true; draw(); say(''); toll(tried[tried.length - 1], answer); };
+$('ring').onclick = () => { if (over || wait) return; quiet(); picked = -1; tried.push(mine.slice()); if (late()) dodge(); wait = true; draw(); say(''); toll(tried[tried.length - 1], answer); };
 $('again').onclick = () => toll(tried[tried.length - 1], null);
-function fresh(m) { quiet(); n = m; hidden = mix(home(n)); mine = home(n); keep = mine.map(() => false); tried = []; picked = -1; over = wait = false; build(); say('A new order is hidden. Yours begins with the bells from the highest to the deepest.'); }
+function fresh(m) { quiet(); n = m; hidden = mix(home(n)); mine = home(n); keep = mine.map(() => false); tried = []; picked = -1; over = wait = heard = false; build(); say(late() ? LATE : 'A new order is hidden. Yours begins with the bells from the highest to the deepest.'); }
+const LATE = 'Nothing is decided yet, so nobody rings with you. After each ring you get the answer that leaves the most orders open.';
 $('new').onclick = () => { fresh(n); $('ring').focus(); };
-$('show').onclick = () => { quiet(); if (over) return; over = true; picked = -1; mine = hidden.slice(); keep = mine.map(() => true); draw(); say(`The hidden order was ${hidden.join(' ')}.`); sound(hidden.map((b, i) => [i * .4, [b]]), n); };
+$('show').onclick = () => { quiet(); if (over) return; const rest = late() ? fits() : 0; over = true; picked = -1; mine = hidden.slice(); keep = mine.map(() => true); draw(); say(rest > 1 ? `Nothing was decided yet. ${rest} orders still fit, for example ${hidden.join(' ')}.` : `The hidden order was ${hidden.join(' ')}.`); sound(hidden.map((b, i) => [i * .4, [b]]), n); };
 $('step').onclick = () => { quiet(); if (over) return; picked = -1; if (more()) { mine = (tried.length ? splits(still(tried, hidden)) : mix(home(n))).slice(); keep = mine.map((b, i) => tried.some(r => r[i] == b && b == hidden[i])); draw(); say(`Now ${mine.join(' ')}.`); return; } if (keep.every(Boolean)) { say('You keep every bell. Ring, or let one go.'); return; } if (keep.filter(x => !x).length == 1) { say('Only one bell is free, so it can’t move. One of the others must be wrong.'); return; } mine = moved(mine, keep); draw(); say(`Now ${mine.join(' ')}.`); };
 $('one').onclick = () => { const b = 1 + Math.floor(Math.random() * n); sound([[0, [b]]], n); };
 $('two').onclick = () => { const [a, b] = mix(home(n)); sound([[0, [a, b]]], n); };
-$('how').onchange = () => { quiet(); if (words() && tried.length && !over) { keep = mine.map((b, i) => keep[i] || tried.some(r => r[i] == b) && b == hidden[i]); const r = tried[tried.length - 1]; say(told(agree(r), r)); } dress(); draw(); };
+$('how').onchange = () => { quiet(); if (words() && tried.length && !over) { keep = mine.map((b, i) => keep[i] || tried.some(r => r[i] == b) && b == hidden[i]); const r = tried[tried.length - 1]; say(told(agree(r), r) + (how() == 'late' && heard ? ' This order is decided already, for you have heard its bells. The next one won’t be.' : '')); } else if (late() && !over) say(LATE); dress(); draw(); };
 $('many').onchange = e => fresh(+e.target.value);
 $('tower').onkeydown = e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return; const cols = [...$('tower').children], i = cols.findIndex(d => d.contains(e.target)), kind = [...cols[i].querySelectorAll('button')].indexOf(e.target), go = (c, k) => { const x = cols[c] && cols[c].querySelectorAll('button')[k]; if (x && !x.disabled) x.focus(); };
