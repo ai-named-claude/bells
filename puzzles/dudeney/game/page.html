@@ -10,7 +10,7 @@ button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 svg{display:block;width:100%;margin:8px auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 svg:focus-visible{outline:2px solid var(--track);outline-offset:3px;border-radius:6px}
 #frame{fill:var(--paper);stroke:var(--edge);stroke-width:.025}
-.coin circle{fill:var(--coin);stroke:var(--rim);stroke-width:.012}.coin .in{fill:none;stroke:var(--shine);stroke-width:.014}.coin text{fill:var(--num);font:600 .3px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.coin circle{fill:var(--coin);stroke:var(--rim);stroke-width:.012}.coin .in{fill:none;stroke:var(--shine);stroke-width:.014}.coin text{fill:var(--num);font:600 .3px system-ui,sans-serif;text-anchor:middle}
 .coin.last circle:first-child{stroke:var(--track);stroke-width:.035}.ghost{opacity:.45}.ghost circle{stroke-dasharray:.05 .04}
 .track{fill:none;stroke:var(--track);stroke-width:.07;stroke-linecap:round;opacity:.55}.dot{fill:var(--track)}.tight{fill:var(--track);opacity:.75}
 .steps{fill:none;stroke:var(--ink);stroke-opacity:.35;stroke-width:.016;stroke-dasharray:.05 .05}
@@ -81,7 +81,7 @@ function lay(){if(!ghost||moving)return;past.push(coins);const from=coins,to=gho
  if(slid&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();moving=0;const step=()=>{moving=Math.min((performance.now()-t0)/350,1);const f=moving*moving*(3-2*moving);if(moving<1){draw(to.map((p,i)=>i<from.length?[0,1].map(k=>from[i][k]+(p[k]-from[i][k])*f):p));setTimeout(step,16)}else{moving=null;draw()}};setTimeout(step,16)}}
 function back(){if(moving!==null||!past.length)return;coins=past.pop();if(!coins.length)helped=false;ghost=null;shown=false;look();draw()}
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e},Y=y=>H-y;
-function coin(p,i,cls){const g=el('g',{class:cls,transform:`translate(${p[0]} ${Y(p[1])})`},pic);el('circle',{r:.494},g);el('circle',{r:.44,class:'in'},g);const t=el('text',{},g);t.textContent=i}
+function coin(p,i,cls){const g=el('g',{class:cls,transform:`translate(${p[0]} ${Y(p[1])})`},pic);el('circle',{r:.494},g);el('circle',{r:.44,class:'in'},g);const t=el('text',{y:.108},g);t.textContent=i}
 function draw(at0){const show=at0||coins,still=!at0;pic.textContent='';el('rect',{id:'frame',x:-.5125,y:-.5125,width:5.025,height:3.025},pic);const n=coins.length;if(n>1)el('polyline',{class:'steps',points:show.map(p=>p[0]+','+Y(p[1])).join(' ')},pic);
  show.forEach((p,i)=>coin(p,i+1,'coin'+(i==n-1?' last':'')));if(!still)return;
  if(n){const c=coins[n-1];for(const [a,b] of line){const p=at(c,a),q=at(c,b);if(b-a<.004)el('circle',{class:'dot',cx:p[0],cy:Y(p[1]),r:.05},pic);else el('path',{class:'track',d:`M${p[0]} ${Y(p[1])}A2 2 0 ${b-a>Math.PI?1:0} 0 ${q[0]} ${Y(q[1])}`},pic)}

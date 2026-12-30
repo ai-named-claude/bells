@@ -23,6 +23,7 @@ FIG = r'''const k=KEY;choose(k);ok($('#name').textContent==FIGURES[k].name,'name
  $('#back').click();ok(!over&&step==steps.length-1&&phase=='before','back '+step);$('#back').click();ok(step==steps.length-2,'back twice');$('#next').click();run();ok(!over&&phase=='after','one on');$('#next').click();run();ok(over&&fig.crossings().length==c,'again '+fig.crossings().length+' '+c);
  const mid=steps.length>>1;document.querySelectorAll('#steps button')[mid].click();ok(step==mid&&going,'jump');run(1);$('#play').click();ok(!going,'pause');
  choose(k);document.querySelectorAll('#steps button')[mid].click();for(let i=0;i<400&&(rush>=0);i++)tick(then+16);ok(step==mid&&going,'jump ahead '+step);all();ok(over&&fig.crossings().length==c,'after the jump '+fig.crossings().length);
+ choose(k);ok(!fig.p.length&&$('#lap').disabled,'nothing to let go of before the string is there');$('#next').click();run();ok(fig.p.length>0&&step==0&&!$('#lap').disabled,'the first movement done: can let go '+$('#lap').disabled);
  if(!FIGURES[k].trick){choose(k);all();$('#lap').click();run();ok(/plain loop again/.test($('#hand').textContent),k+' let go: '+$('#hand').textContent);$('#back').click();ok(fig.crossings().length==c,'undo of letting go')}
  choose(k);$('#make').click();run();ok(fig.crossings().length==c,'from the box '+fig.crossings().length);ok(/^Made/.test($('#hand').textContent),'said '+$('#hand').textContent);
  if(k=='mouse'){$('#wrong').click();run();ok(/Caught/.test($('#hand').textContent)&&fig.crossings().length>9,'wrong twist '+fig.crossings().length)}

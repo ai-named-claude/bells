@@ -26,7 +26,7 @@ function choose(k, play = true) {
   else if (F && !F.found) { const a = el('a', `The page in the book`); a.href = SCAN + F.leaf + '/mode/1up'; const b = el('a', F.trick ? 'its pictures' : 'the finished figure'); b.href = SCAN + F.figLeaf + '/mode/1up'; p.append(a, ' (p. ' + F.page + '), and ', b, ` (${F.trick ? 'p. ' + F.figPage : 'Fig. ' + F.fig + ', p. ' + F.figPage}).`); }
   $('#steps').replaceChildren(...steps.map(([t], i) => { const l = el('li'), b = el('button', t); b.onclick = () => jump(i, true); l.append(b); return l; }));
   document.querySelectorAll('#names button, #found button, #roth button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k)); if (F) $('#box').value = (F.box || [...F.steps.flatMap(s => s[1]), ...F.end]).join('\n'); else $('#box').value = OPEN_A.join('\n') + '\n';
-  history.replaceState(null, '', F && k != 'osage' ? '#' + k : F ? location.pathname + location.search : '#own'); tell(); label(); dirty = true;
+  try{history.replaceState(null, '', F && k != 'osage' ? '#' + k : F ? location.pathname + location.search : '#own')}catch(e){/* opened as a file, or changed too often for Safari */} tell(); label(); dirty = true;
 }
 function reset() { job = anim = drag = last = null; phase = 'before'; pick = null; undo = []; over = false; rush = -1; wait = 0; for (const f in shown) if (f.length < 2) delete shown[f]; }
 // one step as a chain of small steps
@@ -90,7 +90,7 @@ function paint() {
 function size() { dpr = Math.min(2.5, devicePixelRatio || 1); W = $('#stage').clientWidth; Hi = Math.round(W * (W < 520 ? 0.72 : 0.61)); const c = $('#c'); c.width = W * dpr; c.height = Hi * dpr; c.style.height = Hi + 'px'; dirty = true; }
 /* ---- what is written ---- */
 function label() {
-  $('#play').textContent = going ? 'Pause' : over ? 'Again' : 'Play'; $('#play').disabled = free; $('#back').disabled = free ? !undo.length : step == 0 && phase == 'before'; $('#back').textContent = free ? 'Undo' : 'Back'; $('#next').disabled = free || over; $('#lap').disabled = !!fig.pegs.U;
+  $('#play').textContent = going ? 'Pause' : over ? 'Again' : 'Play'; $('#play').disabled = free; $('#back').disabled = free ? !undo.length : step == 0 && phase == 'before'; $('#back').textContent = free ? 'Undo' : 'Back'; $('#next').disabled = free || over; $('#lap').disabled = !!fig.pegs.U || !fig.p.length;     // let go already, or no string yet
   $('#about').classList.toggle('away', free && steps.length > 0);
   document.querySelectorAll('#steps button').forEach((b, i) => { const on = i == step && snaps.length > 0; if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', i < step); });
   $('#words').textContent = free ? '' : steps.length ? `${step + 1}. ${steps[step][0]}` : '';
@@ -142,8 +142,8 @@ function make(L, say = '') { going = false; fig = new Figure(); snaps = []; rese
 // a figure in the address: #made= and the movements, one after the other
 const toLink = L => '#made=' + L.map(s => encodeURIComponent(s).replace(/%20/g, '+').replace(/%2C/g, ',')).join(';'), fromLink = h => h.startsWith('#made=') ? h.slice(6).split(';').map(s => { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (_) { return s; } }).slice(0, 200) : null;
 const written = () => $('#box').value.split('\n').map(s => s.trim()).filter(Boolean);
-$('#link').onclick = () => { const h = toLink(written()), u = location.href.split('#')[0] + h; history.replaceState(null, '', h); const done = t => { $('#said').textContent = t; }; try { navigator.clipboard.writeText(u).then(() => done('Copied.'), () => done('It is in the address bar now.')); } catch (_) { done('It is in the address bar now.'); } };
-function visit() { const L = fromLink(location.hash), k = location.hash.slice(1); if (L) { const h = location.hash; choose('own'); $('#box').value = L.join('\n'); $('#name').textContent = 'From a link'; $('#from').textContent = 'Somebody wrote these movements down. They stand in the box below.'; history.replaceState(null, '', h); make(L); } else choose(known(k) || k == 'own' ? k : 'osage'); }
+$('#link').onclick = () => { const h = toLink(written()), u = location.href.split('#')[0] + h; try{history.replaceState(null, '', h)}catch(e){/* opened as a file, or changed too often for Safari */} const done = t => { $('#said').textContent = t; }; try { navigator.clipboard.writeText(u).then(() => done('Copied.'), () => done('It is in the address bar now.')); } catch (_) { done('It is in the address bar now.'); } };
+function visit() { const L = fromLink(location.hash), k = location.hash.slice(1); if (L) { const h = location.hash; choose('own'); $('#box').value = L.join('\n'); $('#name').textContent = 'From a link'; $('#from').textContent = 'Somebody wrote these movements down. They stand in the box below.'; try{history.replaceState(null, '', h)}catch(e){/* opened as a file, or changed too often for Safari */} make(L); } else choose(known(k) || k == 'own' ? k : 'osage'); }
 $('#cup').onclick = () => { const L = [...OPEN_A, '1 takes 2f over 2n', 'slip 1', 'drop 5', ...endOf([1, 2])]; choose('own'); $('#box').value = L.join('\n'); $('#name').textContent = 'The Cup and Saucer'; make(L, 'Made. The thumbs hold the saucer.'); toStage(); };
 $('#wrong').onclick = () => { choose('mouse', false); make([...FIGURES.mouse.steps.flatMap(s => s[1])].map(s => s.replace(/^(catch L\d) -2$/, '$1 2')), 'Caught. The mouse does not escape.'); toStage(); };
 /* ---- begin ---- */

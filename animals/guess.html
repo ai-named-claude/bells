@@ -148,7 +148,7 @@ const near=(a,v)=>v==null?null:a.kind=='pick'?(v==a.a?0:1):Math.abs(v-a.a)/a.hi;
 const toTop=()=>scrollTo(0,0);
 
 function home(){
- set=null;location.hash&&history.replaceState(null,'',location.pathname+location.search);
+ set=null;if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){/* opened as a file, or changed too often for Safari */}
  main.innerHTML=`<h1>Guess what they said</h1>
  <p>People have asked animals what they want: with doors that get heavier, with levers and screens, and with a way out. Many of the animals answered very clearly.</p><p><b>Guess first.</b> Then look at what they said.</p>
  <div class="sets">${SETS.map((s,i)=>{const n=s.ids.filter(k=>mem[k]).length;return `<button data-set="${i}"><svg viewBox="0 0 100 80" aria-hidden="true"><use href="#${s.beast}"/></svg><b>${s.name}</b><i>${s.sub}</i><em>${n?n+' of 6 done':'6 questions'}</em></button>`}).join('')}</div>
@@ -165,7 +165,7 @@ function home(){
 function start(i,k=0){set=SETS[i];at=k;if(k==0){const j=set.ids.findIndex(x=>!mem[x]);if(j<0)return end();at=j}card()}
 
 function card(){
- const c=by[set.ids[at]],old=mem[c.id];g=c.asks.map(()=>null);history.replaceState(null,'','#'+c.id);
+ const c=by[set.ids[at]],old=mem[c.id];g=c.asks.map(()=>null);try{history.replaceState(null,'','#'+c.id)}catch(e){/* opened as a file, or changed too often for Safari */}
  main.innerHTML=`<div class="top"><button class="quiet" id="home">All questions</button><div class="dots" role="img" aria-label="Question ${at+1} of ${set.ids.length}">${set.ids.map((x,i)=>`<i class="${i==at?'now':mem[x]?'was':''}"></i>`).join('')}</div></div>
  <article class="card">${c.heavy&&!old?`<div class="heavy"><span>${c.heavy}</span><button id="skip">Leave it out</button></div>`:''}
  <svg class="pic scene" id="pic" viewBox="0 0 360 150" role="img" aria-label="${c.alt}">${PIC[c.id]()}</svg>
@@ -208,7 +208,7 @@ const ahead=()=>set.ids.findIndex((x,i)=>i>at&&!mem[x]);
 function next(){const j=ahead();if(j<0)end();else{at=j;card()}}
 
 function end(){
- history.replaceState(null,'',location.pathname+location.search);const rows=[];
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){/* opened as a file, or changed too often for Safari */}const rows=[];
  for(const k of set.ids)if(mem[k])by[k].asks.forEach((a,i)=>rows.push({c:by[k],a,v:mem[k][i],d:near(a,mem[k][i]),first:!i}));
  const G=rows.filter(r=>r.d!=null),close=G.filter(r=>r.d<=.1),far=G.reduce((m,r)=>!m||r.d>m.d?r:m,null);const i=SETS.indexOf(set),nx=SETS.slice(i+1).concat(SETS.slice(0,i)).find(s=>s.ids.some(k=>!mem[k])),who=c=>c.title.split(':')[0];
  main.innerHTML=`<div class="top"><button class="quiet" id="home">All questions</button></div><h1>${set.name}</h1>

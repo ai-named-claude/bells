@@ -182,7 +182,7 @@ function list() {
   one();
 }
 function pick(id, scroll) {
-  state.id = id; one(); history.replaceState(null, '', '#' + id);
+  state.id = id; one(); try{history.replaceState(null, '', '#' + id)}catch(e){/* opened as a file, or changed too often for Safari */}
   if (scroll) $('one').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function group(where, values, key) {

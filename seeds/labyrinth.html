@@ -129,7 +129,7 @@ function draw() {
       const x = mix(c.x, c.X, o), y = mix(c.y, c.Y, o);
       g.globalAlpha = a; g.fillStyle = col('even'); g.fillRect(x - .47, y - .47, .94, .94);
       if (ODD(c.v)) { g.globalAlpha = a * gold; g.fillStyle = col('odd'); g.fillRect(x - .47 - .03 * seed, y - .47 - .03 * seed, .94 + .06 * seed, .94 + .06 * seed); }
-      g.globalAlpha = a; g.fillStyle = ODD(c.v) && gold > .5 ? col('oddink') : col('evenink'); g.font = '.42px Georgia, serif'; g.fillText(c.v, x, y + .02);
+      g.globalAlpha = a; g.fillStyle = ODD(c.v) && gold > .5 ? col('oddink') : col('evenink'); g.save(); g.translate(x, y + .02); g.scale(.01, .01); g.font = '42px Georgia, serif'; g.fillText(c.v, 0, 0); g.restore();     // in large letters, made small: Safari pulls the digits of tiny ones apart
     }
     g.globalAlpha = 1;
   }

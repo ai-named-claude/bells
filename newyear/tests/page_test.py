@@ -12,7 +12,7 @@ for l in open(H + 'touches.txt'):
 JS = r'''
 const LOG=[];let BAD=0,N=0;const ok=(c,t)=>{N++;if(!c){BAD++;if(LOG.length<40)LOG.push('BAD '+t)}};addEventListener('error',e=>{BAD++;LOG.push('ERROR '+e.message)});addEventListener('unhandledrejection',e=>{BAD++;LOG.push('REJECTED '+e.reason)});
 const strength=(x,rate,f,i,j)=>{const w=2*Math.cos(2*Math.PI*f/rate);let a=0,b=0;for(let k=i;k<j;k++){const c=x[k]+w*a-b;b=a;a=c}return Math.sqrt(a*a+b*b-w*a*b)/(j-i)};
-const HOLD=document.createElement('iframe');document.documentElement.append(HOLD);HOLD.contentDocument.open();HOLD.contentDocument.write('<p>wait');const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const HOLD=document.createElement('iframe');document.documentElement.append(HOLD);HOLD.contentDocument.open();HOLD.contentDocument.write('<p>wait');const nap=ms=>new Promise(r=>setTimeout(r,ms)),until=async(f,ms=5000)=>{const t=performance.now();while(!f()&&performance.now()-t<ms)await nap(50);return f()};
 (async()=>{try{
  const W0=WANT;for(const p of PARTS){const r=p.rows.map(r=>r.join('')),y=p.year;ok(r.slice(0,10).every(x=>x=='1234567'),'rounds before');ok(r.slice(10,10+y).join()==W0[y].join(),y+' other rows than check.py');ok(r.slice(10+y).every(x=>x=='1234567')&&r.length%2==0,y+' after: '+r.length);
   ok(Object.keys(p.said).length==[...CALLS[y][1]].filter(c=>c!='p').length,'words of the conductor')}
@@ -30,7 +30,7 @@ const HOLD=document.createElement('iframe');document.documentElement.append(HOLD
  // drawing at all kinds of moments
  for(let t=FIRST;t<=LAST;t+=37.3){size();scene(t);ladder(t)}
  // buttons, in real time
- T=-62;$('play').click();await nap(700);ok(run&&run.now()>-62&&run.now()<-59&&$('play').textContent=='Stop','play '+(run&&run.now()));for(const b of document.querySelectorAll('[data-t]')){b.click();await nap(250);const k=b.dataset.t,e=k=='begin'?OLD.start-3:k=='end'?NEW.end-60:+k;ok(run&&Math.abs(run.now()-e)<1.5,b.textContent+' leads to '+(run&&run.now()))}
+ T=-62;$('play').click();await until(()=>run);await nap(200);ok(run&&run.now()>-62&&run.now()<-59&&$('play').textContent=='Stop','play '+(run&&run.now()));for(const b of document.querySelectorAll('[data-t]')){b.click();await nap(250);const k=b.dataset.t,e=k=='begin'?OLD.start-3:k=='end'?NEW.end-60:+k;ok(run&&Math.abs(run.now()-e)<1.5,b.textContent+' leads to '+(run&&run.now()))}
  $('t').value=1000;$('t').dispatchEvent(new Event('input'));await nap(200);ok(run&&Math.abs(run.now()-1000)<1.5,'the bar while ringing');$('play').click();ok(!run&&Math.abs(T-1000)<2,'stop '+T);$('t').value=-2000;$('t').dispatchEvent(new Event('input'));ok(!run&&T==-2000,'the bar at rest');T=LAST-.5;start();await nap(50);ok(run&&run.now()<0,'at the end it begins again');stop();
  // other days: the page asks for new Date()
  const Real=Date;let shift=0;const at=(...a)=>{shift=new Real(...a)-Real.now()};Date=class extends Real{constructor(...a){a.length?super(...a):super(Real.now()+shift)}};

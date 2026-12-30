@@ -72,7 +72,7 @@ function board(id, n, moves, o) {
   const root = $(id), W = o.wheels ? wheels(n) : null, chips = make('div', { className: 'chips' }), line = make('div', { className: 'braid' }), say = make('p', { className: 'say', 'aria-live': 'polite' }), tools = make('div', { className: 'do' }), all = o.all ? make('div', { className: 'all' }) : null, list = o.all ? perms(n) : []; let rows = [home(n)], closed = false;
   const B = { n, moves, get rows() { return rows; }, get closed() { return closed; }, press, back, again, say, tools: {} };
   const ringO = { key: B, n, blow: o.blow || .27, draw: W ? W.draw : null };
-  if (all) { all.style.gridTemplateColumns = `repeat(${o.cols}, 1fr)`; list.forEach(r => all.append(make('span', { textContent: r.join('') }))); }
+  if (all) { all.style.gridTemplateColumns = `repeat(${o.cols}, minmax(0, 1fr))`; list.forEach(r => all.append(make('span', { textContent: r.join('') }))); }
   function render(no) {
     const r = rows[rows.length - 1], at = closed ? home(n) : r; chips.replaceChildren();
     r.forEach((_, i) => { chips.append(make('span', { className: 'chip', style: `--c:var(--b${at[i]})`, textContent: at[i] })); if (i < n - 1) chips.append(make('button', { className: 'gap', type: 'button', textContent: '⇄', 'aria-label': `${at[i]} and ${at[i + 1]} change places`, disabled: closed, onclick: () => press([i]) })); });

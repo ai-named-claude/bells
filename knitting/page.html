@@ -123,7 +123,7 @@ function pick(key,m=true){const p=LACES.find(x=>x.key==key);if(!p)return;mend=m;
  $('#name').textContent=p.name;const f=$('#from');f.textContent=`${p.by}, ${p.book}, ${p.year}, `;const a=el('a',`page ${p.page}`);a.href=`https://archive.org/details/${p.scan}/page/n${p.page+p.off}`;f.append(a,p.wide&&p.wide[2]&&p.wide[2]!=n?`. The book casts on ${p.wide[2]}; here it is ${n}, to fit the picture.`:`. Cast on ${n}.`);
  const t=$('#two');t.textContent='';t.hidden=!Object.keys(p.mend).length&&!p.whole&&!p.castm;if(!t.hidden)for(const [v,w] of [[false,'As printed'],[true,'Mended']]){const b=el('button',w);b.setAttribute('aria-pressed',v==m);b.onclick=()=>pick(key,v);t.append(b)}
  $('#note').textContent=p.note||'';$('#lace').setAttribute('aria-label',`${p.name}, knitted in white thread on dark blue`);
- show({...p,rows:m&&p.whole||p.rows,fixed:n},rows);$('#box').value=text(n,rows,p.first);if(location.hash!='#'+key)history.replaceState(null,'','#'+key)}
+ show({...p,rows:m&&p.whole||p.rows,fixed:n},rows);$('#box').value=text(n,rows,p.first);if(location.hash!='#'+key)try{history.replaceState(null,'','#'+key)}catch(e){/* opened as a file, or changed too often for Safari */}}
 const text=(n,rows,first)=>`Cast on ${n}\n`+rows.map((s,i)=>`${nth(first+i)} row: ${s}`).join('\n');
 function own(){const s=Knit.split($('#box').value);[...$('#names').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k=='own'));$('#name').textContent='Your pattern';$('#two').hidden=true;$('#note').textContent='';
  let n=s.cast;if(n==null&&s.rows.length)for(let k=1;k<=400&&n==null;k++){const c=Knit.check(k,s.rows,s.first);if(c.ok&&c.ends==k)n=k}                       // no number said: the first with which all fits

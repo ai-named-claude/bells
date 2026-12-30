@@ -98,6 +98,7 @@ function strokes(a, b) {
 function plan() { if (!run) return; const now = run.now(), to = now + (document.hidden ? 2.6 : .5); for (const [t, n, m] of strokes(run.done, to)) { const x = ctx.createBufferSource(); x.buffer = (m ? soft : bells)[n - 1]; x.connect(out.input); x.start(Math.max(ctx.currentTime, run.zero + t)); run.on.add(x); x.onended = e => run && run.on.delete(e.target); } run.done = Math.max(run.done, to); if (now > LAST) stop(); }
 async function start() {
   ready(); try { await ctx.resume(); } catch (e) { /* then without sound */ } if (run) stop();
+  if (live && armed && inNight(toMidnight(new Date()))) T = toMidnight(new Date()) + .12;     // the sound may have needed a moment: take the clock again
   if (T >= LAST - 1) T = -62; const zero = ctx.currentTime + .12 - T; run = { zero, now: () => ctx.currentTime - zero, done: T, on: new Set() }; timer = setInterval(plan, 100); plan(); $('play').textContent = 'Stop';
   awake();
 }
