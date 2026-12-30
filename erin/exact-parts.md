@@ -56,6 +56,38 @@ From one start to the next the hand of the clock moves. Count this *the shorter 
 
 If the number of parts is a multiple of 5 or 7, take several parts together as one. ∎
 
+## The same with labels on arcs
+
+On 29 December 2026 Philip Saddleton told [the proof for two parts](two-part.md) anew on the [ringing-theory list](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027379.html): points, arcs between them, and a label on each arc that depends only on the six. Five and seven parts can be told in the same way, and I find it shorter than the clock.
+
+**The graph.** Look at the last row of each six, the six end, and let all sixes start with even rows. Two six ends are the same point if the part end, done once or several times, turns one into the other. That makes 504 points for five parts and 360 for seven. A plain and a bob each lead from every point to a point: these are the arcs.
+A six has three possible ends, in three different points, so the points belong to 168 or 120 sixes. The first part of an extent in n exact parts goes once through each of these sixes and comes back to the point where it began, but to a row that is one part end further on.
+
+**The labels.** At every point choose one of its n rows as the first. If an arc leads from a first row to the row that is k part ends after a first row, its label is k. Along the first part the labels add up to 1, modulo n.
+
+**The choice.** The part end moves n bells in one circle, as we saw. Give them the numbers 0 to n - 1, so that the part end adds 1 to each of them, modulo n. At a six end take the bells in 4ths, 6ths and 7ths, and work out the average of their numbers modulo n.
+(With five parts two bells stay. They have no number and are left out; at least one bell is left. One can divide by 1, 2 and 3 modulo 5 and modulo 7.) The part end adds 1 to this average, so exactly one of the n rows of a point has the average 0. That one is the first.
+
+**The label depends only on the six that the arc leaves.** Whether a plain or a bob comes next, the bells that are in 5ths, 6ths and 7ths at one six end are in 4ths, 6ths and 7ths at the next. So the label is the average of the bells in 5, 6, 7 minus the average of the bells in 4, 6, 7. All three ends of a six have the same bells in 4, 5, 6 and 7, so the arcs from them have the same label.
+
+**The labels add up to 0.** Take the other six that has the same bells in 6ths and 7ths, and those in 4ths and 5ths exchanged. Its label is the negative. (It is another six in the graph, too, because no power of the part end swaps two bells.) So the labels of all sixes add up to 0. But along the first part they should add up to 1. ∎
+
+With seven parts all seven bells have numbers, and the label is simply the number in 5ths minus the number in 4ths, divided by 3. For quick sixes the same is true word for word, so the proof holds for Stedman and for every mixture.
+
+**All labellings.** There are many other choices for which the label depends only on the six. They are the solutions of linear equations modulo n ([`all_labellings.py`](labels/all_labellings.py)):
+
+| | two parts | three parts | five parts | seven parts |
+|---|---|---|---|---|
+| Erin | 2^46 | none | 5^18 | 7^12 |
+| Stedman | none | none | 5^13 | 7^9 |
+
+(For every mixture of slow and quick at once the numbers are those of Stedman.) Each labelling in the table would do for a proof. For Erin one sees it so: take the plain arcs from all points. Each point is left once and reached once, so another choice of first rows does not change the sum of their labels. This sum is three times the sum over the sixes, and one can divide by 3 modulo 2, 5 and 7. So the sum over the sixes is the same for all labellings, and it is 0.
+(For five and seven parts we have just seen a labelling with the sum 0. For two parts it follows from [the other page](two-part.md), or for all at once in the language of groups: the sum over all plain arcs is the transfer from the even renamings to the group of the part end. It is always 0, because the even renamings of seven things form a simple group that is not commutative.)
+
+Where the table says "none", there is no proof of this kind. For Stedman that is as it should be, because there are peals in two and in three exact parts ([two and three](#two-and-three-parts)). For Erin in three parts, where the part end moves two circles of three bells, it says only that this way is closed. It has to be: among my complete sets of round blocks with such a part end there are some where the labels would have to add up to 0, and others where it would have to be 1 or 2 (`shares.py` counts them).
+
+For two parts, Philip Saddleton's graph has only 21 points, because it is enough to follow two bells that swap with each other. For five and seven nothing of that kind is possible, 504 and 360 points are the fewest. To count more rows as one point, one would take a larger group of even renamings that contains the part end, and to have labels modulo n this group would need a quotient of order n in which the part end is not lost. There is no such group ([`smallest.py`](labels/smallest.py)). [`by_places.py`](labels/by_places.py) tries the sentences above on all rows.
+
 ## Where the proof stops, and why it has to
 
 Three things have been asked. With singles fact 2 breaks, and shorter touches lack the mates of fact 3.

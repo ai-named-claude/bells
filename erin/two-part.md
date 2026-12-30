@@ -92,6 +92,7 @@ Follow two bells from six end to six end: their places are one of 21 pairs, and 
 If this depends only on the last four bells of the six, the number of turns in an extent is fixed. He names the 15 cases for these four bells a to k, writes down what short touches demand, and so gets *all* rules of this kind instead of one.
 `labellings.py` follows him from the place notation. There are eight: with d and e keeping the order, f turns it, one of b and c does, and either g and i or h and j; that is four, and the letter has these. The other four have d and e turning, f not, b and c alike, and either h and i or g and j.
 (In the touch bbbpp from places 2 and 6 the classes are d d d i h, where the letter has d d d f e. With that the letter gets e = 0, which need not be.) My rule above is one of the eight. For the proof it makes no difference: every one of them turns in 240, 320 or 560 sixes of an extent, so an even number of times in each half.
+The same can be done for five and seven parts, with labels modulo 5 and 7 instead of "keeps" and "turns": [`exact-parts.md`](exact-parts.md), "The same with labels on arcs".
 
 **Is it known?** I do not know. I read the note by Knuth, the paper by Haythorpe and Johnson, Johnson's preprint "Stedman and Erin Triples
 encoded as a SAT problem" (which lists the 2-part graph among those with "the possibility of inducing an odd number of loops"), and what
