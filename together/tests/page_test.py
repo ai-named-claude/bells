@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""page_test.py : "One bell or two?" in a headless browser, five parts side by side, against a second program in Python that shares nothing with the page.
+"""page_test.py : "One bell or two?" in a headless browser, six parts side by side, against a second program in Python that shares nothing with the page.
 The plan and Euler's numbers; a whole game by mouse and by keyboard; that nothing on the page gives the hidden order away while "by sound only" is chosen; interruptions; what is sent to the loudspeaker.
-PLANT=1 puts mistakes into the page, one after another, and each must be noticed"""
+PLANT=1 puts 19 mistakes into the page, one after another, and each must be noticed"""
 import collections, html, itertools, json, os, random, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'; sys.path.insert(0, H + '../rounds')
@@ -19,6 +19,13 @@ rnd = random.Random(38); WANT = {}
 for n in range(4, 8):
     home = '1234567'[:n]; c = collections.Counter(len(way(home, ''.join(s))) for s in itertools.permutations(home)); assert [c[k + 1] for k in range(n)] == eulerian(n); assert sum(k * v for k, v in c.items()) * 2 == (n + 1) * sum(c.values())
     WANT[n] = dict(euler=eulerian(n), ways=[(w, len(w)) for w in (way(*[''.join(rnd.sample(home, n)) for _ in 'ab']) for _ in range(60))])
+MORE = []                                                     # higher or lower: hidden order, some guesses, and what must be told after the last one
+for n in (4, 5, 6, 7) * 5:
+    home = '1234567'[:n]; s = ''.join(rnd.sample(home, n)); gs = [''.join(rnd.sample(home, n)) for _ in range(rnd.randint(1, 3))]
+    if s in gs: continue
+    room = [[b for b in home if all((b < g[i]) == (s[i] < g[i]) and (b > g[i]) == (s[i] > g[i]) for g in gs)] for i in range(n)]; last = gs[-1]
+    MORE.append(dict(n=n, s=s, g=gs, higher=[i + 1 for i in range(n) if s[i] < last[i]], lower=[i + 1 for i in range(n) if s[i] > last[i]], right=[i + 1 for i in range(n) if s[i] == last[i]], room=['–'.join(sorted({r[0], r[-1]})) for r in room]))
+WANT['more'] = MORE; WANT['sums'] = {4: 52, 5: 300, 6: 1993, 7: 15016}      # from higher/best.cpp and higher/within.cpp
 JS = r'''
 const OK = [], BAD = []; const is = (what, a, b) => (JSON.stringify(a) === JSON.stringify(b) ? OK : BAD).push(what + (JSON.stringify(a) === JSON.stringify(b) ? '' : `: ${JSON.stringify(a)} instead of ${JSON.stringify(b)}`)), nap = ms => new Promise(r => setTimeout(r, ms));
 addEventListener('error', e => BAD.push('ERROR ' + e.message)); addEventListener('unhandledrejection', e => BAD.push('ERROR ' + e.reason));
@@ -28,6 +35,14 @@ const arrange = s => { for (let i = 0; i < s.length; i++) { const j = bells().in
 const key = (e, k) => e.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
 const rung = async () => { $('ring').click(); for (let i = 0; i < 300 && wait; i++) await nap(20); is('the ring ends', wait, false); };
 async function part(P) {
+  if (P == 5) {                                                // higher or lower
+    choose('how', 'more'); const nums = x => (x || '').match(/\d/g) || [], cut = w => (text().match(new RegExp(`The hidden bell is ${w} in places? ([^.]*)\\.`)) || [])[1];
+    for (const m of [4, 5, 6, 7]) { choose('many', m); const total = left => { if (!left.length) return 0; const g = splits(left), by = {}; for (const h of left) (by[g.map((b, i) => Math.sign(h[i] - b)).join()] = by[g.map((b, i) => Math.sign(h[i] - b)).join()] || []).push(h); let s = left.length; for (const k in by) if (/1/.test(k)) s += by[k].length == left.length ? 1e9 : total(by[k]); return s; }; const by = {}; for (const h of orders(m)) (by[h.map((b, i) => Math.sign(b - i - 1)).join()] = by[h.map((b, i) => Math.sign(b - i - 1)).join()] || []).push(h); let s = orders(m).length; for (const k in by) if (/1/.test(k)) s += total(by[k]); is('the best average, ' + m, s, WANT.sums[m]); is('the mean', Math.abs(MEAN[m] * orders(m).length - s) < 1e-9, true); }
+    for (const x of WANT.more) { choose('many', x.n); hide(x.s); for (const g of x.g) { arrange(g); await rung(); } is('higher', nums(cut('higher')), x.higher.map(String)); is('no empty list', /places? \.|places? $/.test(text()), false); is('lower', nums(cut('lower')), x.lower.map(String)); is('right', nums(text().split('.')[0]), x.right.map(String)); is('rooms', q('#tower .room').map(r => r.textContent), x.room);
+      is('circles', q('#tower svg').map((s, i) => { const c = [...s.querySelectorAll('circle')].map(c => +c.getAttribute('cy')); return c.length == 1 ? 'right' : c[0] < c[1] ? 'higher' : 'lower'; }), [...x.s].map((_, i) => x.right.includes(i + 1) ? 'right' : x.higher.includes(i + 1) ? 'higher' : 'lower')); is('names', q('#tower .bell').map(b => (b.getAttribute('aria-label').match(/right|higher|lower/) || [''])[0]), [...x.s].map((_, i) => x.right.includes(i + 1) ? 'right' : x.higher.includes(i + 1) ? 'higher' : 'lower'));
+      let k = 0; while (!over && k++ < 5) { $('step').click(); await rung(); } is('won in time', over && tried.length <= x.g.length + 4, true); is('says how the best plan does', /The best plan, begun with the same first ring, needs (as many|two|three|four)\./.test(text()), true); is('no more hints', /higher|lower/.test(text()), false); }
+    choose('many', 6); $('new').click(); hide('312465'); q('#tower .bell')[1].focus(); key(document.activeElement, 'ArrowDown'); is('past the room to keep', document.activeElement.className, 'keep'); key(document.activeElement, 'ArrowUp'); is('and back', document.activeElement.className, 'bell'); arrange('123456'); await rung(); choose('how', 'words'); is('less told', [q('#tower .room').length, /higher|lower/.test(text() + $('tower').innerHTML + $('rings').innerHTML), /cy="(15|31)"/.test($('tower').innerHTML)], [0, false, false]); choose('how', 'more'); is('more told again', [q('#tower .room').length, /higher/.test(text())], [6, true]); choose('how', 'ear'); is('nothing told', [q('#tower .room').length, /higher|lower|right/.test($('tower').innerHTML + $('rings').innerHTML)], [0, false]); is('the plan for this', $('plan').textContent.startsWith('Keep every bell'), true);
+  }
   if (P == 0) {                                                // the plan, Euler's numbers, the words about them
     for (const m of [4, 5, 6, 7]) { is('euler', euler(m), WANT[m].euler); for (const [w, k] of WANT[m].ways) { const a = [...w[0]].map(Number), s = [...w[w.length - 1]].map(Number); is('plan', plan(a, s), k); let r = a; for (const x of w) { is('step', r.join(''), x); r = moved(r, r.map((b, i) => b == s[i])); } }
       choose('many', m); is('bells', bells(), '1234567'.slice(0, m)); is('hidden', hidden.slice().sort().join(''), '1234567'.slice(0, m)); for (const x of WANT[m].euler) is('odds', new RegExp(`\\b${x} with`).test($('odds').textContent), true); is('average', $('odds').textContent.includes(`needs ${((m + 1) / 2).toFixed(1)}.`), true); }
@@ -37,7 +52,7 @@ async function part(P) {
     choose('how', 'words'); for (const m of [4, 5, 6, 7]) { choose('many', m); for (const [w] of WANT[m].ways.slice(0, 4)) { $('new').click(); hide(w[w.length - 1]); arrange(w[0]); let k = 0; for (const x of w) { is('order before the ring', bells(), x); await rung(); k++; const right = [...x].map((b, i) => b == w[w.length - 1][i]), p = right.map((y, i) => y ? i + 1 : 0).filter(Boolean);
         is('pictures', q('#tower svg').map(s => s.querySelectorAll('circle').length == 1), right); is('kept', q('#tower .keep').map(b => b.getAttribute('aria-pressed') == 'true'), right); is('names', q('#tower .bell').map(b => /, right$/.test(b.getAttribute('aria-label'))), right); is('list', q('#rings li').length, k); is('list marks', [...q('#rings li')[k - 1].querySelectorAll('.r > *')].map(e => e.tagName == 'B'), right);
         if (p.length < m) { is('told', text().match(/\d/g) || [], p.map(String)); is('told no', /^No place/.test(text()), !p.length); $('step').click(); }
-        else { is('won', text().startsWith(`One bell in every place: ${[...x].join(' ')}. You needed ${NAMES[k]} ring${k == 1 ? '' : 's'}.`), true); is('plan', text().includes('needs as many.'), true); is('closed', over_(), true); } } } }
+        else { is('won', text().startsWith(`One bell in every place: ${[...x].join(' ')}. You needed ${NAMES[k]} ring${k == 1 ? '' : 's'}.`), true); is('plan', text().includes('needs as many.'), true); is('not more than asked', /higher|lower/.test($('tower').innerHTML + text() + $('rings').innerHTML), false); is('closed', over_(), true); } } } }
   }
   if (P == 2) {                                                // by sound only: the page looks the same whatever is hidden
     const look = () => [$('tower').innerHTML, $('rings').innerHTML, text(), q('button').map(b => b.disabled)]; for (const m of [5, 7]) { choose('many', m); const all = []; for (const s of m == 5 ? ['21345', '23451', '13254'] : ['2134567', '7123456']) { $('new').click(); hide(s); const A = []; for (const g of ['12345', '54321', '12354'].map(x => x + '67'.slice(0, m - 5))) { arrange(g); $('ring').click(); await nap(30); A.push(look()); for (let i = 0; i < 300 && wait; i++) await nap(20); A.push(look()); q('#tower .ear')[2].click(); $('again').click(); await nap(20); A.push(look()); } all.push(A); } for (const A of all) is('gives nothing away', A, all[0]); is('asks', text(), 'That was not all of them yet. Where did you hear one bell?'); }
@@ -60,16 +75,18 @@ async function part(P) {
 }
 { const F = document.createElement('iframe'); document.body.append(F); F.contentDocument.open(); F.contentDocument.write('<p>wait'); setTimeout(async () => { try { await part(PART_); } catch (e) { BAD.push('ERROR ' + e.stack); } const p = document.createElement('pre'); p.id = 'RESULT'; p.textContent = JSON.stringify([OK.length, BAD.slice(0, 6), BAD.length]); document.body.replaceChildren(p); F.contentDocument.close(); }, 50); }
 '''
-SRC = open(H + 'index.html', encoding='utf-8').read(); assert SRC.count('BLOW = .72') == SRC.count('n * BLOW + .3, settle') == 1; COUNT = {0: 1066, 1: 518, 2: 25, 3: 40, 4: 80}   # so many checks at least, or something was left out
+SRC = open(H + 'index.html', encoding='utf-8').read(); assert SRC.count('BLOW = .72') == SRC.count('n * BLOW + .3, settle') == 1; COUNT = {0: 1066, 1: 534, 2: 25, 3: 40, 4: 80, 5: 309}   # so many checks at least, or something was left out
 def run(part, page=SRC, w=1200):
     d = tmp(); s = (page if part == 4 else page.replace('BLOW = .72', 'BLOW = .02').replace('n * BLOW + .3, settle', 'n * BLOW + .02, settle')).replace('</body>', '<script>' + JS.replace('WANT_', json.dumps(WANT)).replace('PART_', str(part)) + '</script></body>'); open(d + '/t.html', 'w', encoding='utf-8').write(s); r = real(d + '/t.html', w); shutil.rmtree(d); m = re.search(r'<pre id="RESULT">(.*?)</pre>', r, re.S)
     return json.loads(html.unescape(m[1])) if m else [0, ['no result ' + r[-300:]], 1]
 if not os.environ.get('PLANT'):
-    with ThreadPoolExecutor(10) as ex: jobs = [(p, w, ex.submit(run, p, SRC, w)) for w in (1200, 360) for p in COUNT]
+    with ThreadPoolExecutor(12) as ex: jobs = [(p, w, ex.submit(run, p, SRC, w)) for w in (1200, 360) for p in COUNT]
     fine = True
     for p, w, j in jobs: ok, bad, k = j.result(); good = not k and ok >= COUNT[p]; fine &= good; print(f'part {p} at {w}: {ok} checks', 'good' if good else f'BAD {k} {bad}')
     print('ALL GOOD' if fine else 'NOT GOOD'); sys.exit(not fine)
-PLANTS = [(0, "(k + 1) % free.length", "(k + free.length - 1) % free.length"), (0, "(k - i) * (a[i - 1] || 0)", "(k - i + 1) * (a[i - 1] || 0)"), (1, "one = known && b == hidden[i]", "one = known"), (1, "agree(r).every(Boolean)", "agree(r).filter(Boolean).length > 3"), (2, "known = over || words() && last && last[i] == b", "known = last && last[i] == b"), (2, "const tell_", ""), (2, "words() ? told(agree(r)) : ", "agree(r)[0] ? 'Place 1' : "), (3, "pending = null; if (p) p(); }\n", "pending = null; if (p && !timers) p(); }\n"), (3, "j != i", "j > i"), (3, "games[n] = [...games[n] || [], k]", "games[n] = [k]"), (4, "[b, hidden[i]]]), n, true)", "[b, hidden[n - 1 - i]]]), n, true)"), (4, "Math.SQRT2 : 1", "1 : 1"), (4, "[r[i], hidden[i]]", "[r[i], r[i]]")]
+PLANTS = [(0, "(k + 1) % free.length", "(k + free.length - 1) % free.length"), (0, "(k - i) * (a[i - 1] || 0)", "(k - i + 1) * (a[i - 1] || 0)"), (1, "one = known && b == hidden[i]", "one = known"), (1, "agree(r).every(Boolean)", "agree(r).filter(Boolean).length > 3"), (2, "known = over || words() && last && last[i] == b", "known = last && last[i] == b"), (2, "const tell_", ""), (2, "words() ? told(agree(r), r) : ", "agree(r)[0] ? 'Place 1' : "), (3, "pending = null; if (p) p(); }\n", "pending = null; if (p && !timers) p(); }\n"), (3, "if (j != i) put", "if (j > i) put"), (3, "games[key] = [...games[key] || [], k]", "games[key] = [k]"), (4, "[b, hidden[i]]]), n, true)", "[b, hidden[n - 1 - i]]]), n, true)"), (4, "Math.SQRT2 : 1", "1 : 1"), (4, "[r[i], hidden[i]]", "[r[i], r[i]]")]
+PLANTS += [(5, "hidden[i] < b ? 15 : 31", "hidden[i] < b ? 31 : 15"), (5, "if (h === g) v++;", ""), (5, "hi = Math.min(hi, r[i] - 1)", "hi = Math.min(hi, r[i])"), (5, "['higher', (b, i) => hidden[i] < b]", "['higher', (b, i) => hidden[i] <= b]"), (5, "lo = Math.max(lo, r[i] + 1)", "lo = Math.max(lo, r[i])"), (5, "querySelectorAll('button')[k]; if (x", "children[k + 1]; if (x")]
+for x in PLANTS: assert x[1] == 'const tell_' or SRC.count(x[1]) == 1, (SRC.count(x[1]), x[1])
 PLANTS = [x for x in PLANTS if x[1] != 'const tell_'] + [(2, "tell = words() || over; return", "tell = true; return")]
 def planted(x): assert SRC.count(x[1]) == 1, (SRC.count(x[1]), x[1]); return run(x[0], SRC.replace(x[1], x[2]))
 with ThreadPoolExecutor(12) as ex: res = list(ex.map(planted, PLANTS))
