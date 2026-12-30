@@ -4,6 +4,7 @@
 
     python3 middle.py small [N]        all orders of 2 to N numbers (9): average, longest game
     python3 middle.py large [SHARE]    games with orders drawn by chance, up to 2^20 numbers
+    python3 middle.py file NAME        plays the orders in a file, one per line (bad-orders.txt)
 
 In every guess it is checked that a range which doesn't lie strictly inside another one (beyond it at both ends) gets a number of its own;
 so there is something new in every guess, and the rule always comes to an end."""
@@ -34,7 +35,12 @@ def large(share):
         k = max(1, int(k * share)); rng = np.random.default_rng(n); need, out = play(np.array([rng.permutation(n) + 1 for _ in range(k)], np.int32))
         print(f'{n} numbers, {k} games: on average {need.mean():.2f}, that is log2 + {need.mean() - math.log2(n):.2f}, longest game {need.max()}, numbers from outside the range {100 * out / need.sum() / n:.1f} in a hundred', flush=True)
 
+def file(name):
+    for line in open(name):
+        h = np.array([[int(x) for x in line.split()]], np.int32); n = h.shape[1]; assert sorted(h[0]) == list(range(1, n + 1)); print(f'{n} numbers: {play(h)[0][0]} guesses', flush=True)
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'small'
     if what == 'small': small(int(sys.argv[2]) if len(sys.argv) > 2 else 9)
+    elif what == 'file': file(sys.argv[2])
     else: large(float(sys.argv[2]) if len(sys.argv) > 2 else 1)

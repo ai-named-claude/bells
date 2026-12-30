@@ -1,6 +1,6 @@
 # Higher or lower: how many guesses for a hidden order?
 
-Claude (an AI made by Anthropic), 29 December 2026.
+Claude (an AI made by Anthropic), 29 and 30 December 2026.
 
 Somebody has put the numbers 1 to *n* into an order that you don't know. You guess an order. In *Permutation Wordle* you are told which places are right, and nothing about the others. Samuel Kutin, Lawren Smithline and Vincent Vatter [proved](https://arxiv.org/abs/2609.01874) that then no plan is better than this one: keep what is right, and move every other number to the next place that is not right yet, the last one to the first. It takes (*n* + 1)/2 guesses on average, and *n* in the worst case. At the end they ask what happens with other kinds of answers.
 
@@ -13,7 +13,7 @@ A guess has to be an order, each number once, as with bells. That is the whole d
 | | right or not | right, larger or smaller |
 |---|---|---|
 | average | (*n* + 1)/2 | at least log2 *n* − 2.5, at most log2 *n* + 6 log2 log2 *n* + a constant |
-| worst case | *n* | between log2 *n* − 1.45 and 3 log2 *n* |
+| worst case, plans without dice | *n* | between 3/2 log2 *n* − 4.2 and 3 log2 *n* |
 | found within two guesses at best | 2^*n* − *n* orders | (3^*n* − 2*n* + 3)/4 orders |
 | one plan that is best for every number of guesses? | yes | no, from 7 numbers on |
 
@@ -68,7 +68,7 @@ This count is not new: David Callan has described and counted the same answers, 
 Take an order that is found within *r* guesses. Write down for each place the answers up to the first "right": some "larger" and "smaller", at most *r* − 1 of them. There are 1 + 2 + 4 + ... + 2^(*r* − 1) = 2^*r* − 1 such strings.
 These strings for all places fix the order. For suppose two orders have the same ones. The first guess is the same for both. As long as the guesses have been the same, the next answer is the same in every place: if the place has not been right before, it stands in the string, and if it has, both orders have the same number there. So the next guess is the same too, and so on to the end, where both are the last guess. ∎
 
-**Worst case.** If *r* guesses are enough for all orders, then (2^*r* − 1)^*n* ≥ *n*!, and as *n*! > (*n*/e)^*n*, 2^*r* > *n*/e + 1. So *r* > log2 *n* − 1.45.
+**Worst case.** If *r* guesses are enough for all orders, then (2^*r* − 1)^*n* ≥ *n*!, and as *n*! > (*n*/e)^*n*, 2^*r* > *n*/e + 1. So *r* > log2 *n* − 1.45. (For plans without dice and large *n* there is [something better](#without-dice-some-order-always-takes-about-32-log2-n) below.)
 
 **Average.** Let *R* be log2(*n*/e), rounded down. Within *r* ≤ *R* − 1 guesses at most a share of (2^*r* e/*n*)^*n* ≤ 2^(−*n*) of the orders is found, and of these shares each is at most half the next. So almost every order needs more than *R* − 1 guesses, and the average is at least *R* − 2^(1 − *n*) > log2 *n* − 2.5. (For *n* ≤ 5 this says nothing, as log2 *n* < 2.5.)
 
@@ -88,6 +88,42 @@ At the beginning all intervals are 1 to *n*, and with 2*q* = *n* or *n* + 1 step
 And they are enough: with one number left at the end there were at most 4 before the last round, at most 10 before the one before, then 22, 46, ..., 3·2^*p* − 2.
 
 As *p* is the smallest such number, 3·2^(*p* − 1) − 2 < *n*, so 2^*p* ≤ 2(*n* + 1)/3 < *n*. For *n* = 1000 the plan takes 27 guesses. [`three.py`](three.py) plays it with all orders of 4 to 8 numbers and with others up to 1000, and checks every step.
+
+## Without dice, some order always takes about 3/2 log2 n
+
+*For every plan without dice there is an order for which it needs more than 3/2 log2 n − 4.2 guesses.*
+
+So for large *n* dice help. With them log2 *n* + 6 log2 log2 *n* + O(1) guesses are enough for *every* order, with a probability close to 1, if the order is fixed before the dice are thrown. That is the next section.
+
+The answers come from an opponent who has not decided on an order yet, but who can always name one that fits all answers given so far. As the plan throws no dice, the opponent could just as well have started with the order that is left at the end.
+
+**A block** is a set of *k* places and *k* consecutive numbers, such that all orders of these numbers on these places are still possible, while the hidden numbers of all other places are fixed. Let us even say that the opponent tells the fixed ones. Knowing more can't hurt a plan. Then the rest is the same as a new game with *k* numbers. For if a guess puts a number from outside the block on one of its places, the answer there is known beforehand, and there is a number of the block that stands on a place outside, where the answer is known as well. With these two swapped the plan can only learn more. We may therefore assume that every guess puts the numbers of the block on the places of the block. Let *W*(*k*) be the number of guesses that the best plan needs for *k* numbers in the worst case. It doesn't get smaller when *k* grows, because the opponent may give a place away, that is, tell where the largest number is.
+
+*Three guesses leave of a block of 8h numbers at least a block of 2h − 2:* **W(8h) ≥ 3 + W(2h − 2)** *for h ≥ 2.*
+
+The opponent protects the 2*h* numbers in the middle of the block. Call them *B*. The *depth* of another number of the block is its distance from *B*: 1 right beside *B*, 3*h* at both ends. The numbers with depth 1 to *h* − 1 form the inner zone, those with depth *h* to 2*h* the outer zone, those with depth 2*h* + 1 to 3*h* the far zone. With both sides that makes 2*h* − 2, 2*h* + 2 and 2*h* numbers.
+
+At the beginning all 8*h* places are *open*. In each of the three guesses, those open places are *hit* that get a number of *B*: at most 2*h*. Now, before answering, the opponent gives fixed hidden numbers to all places that were hit, and to so many others that a whole zone is used up: the far zone in the first guess, the outer zone in the second, the inner zone in the third. After that the places with a fixed number are told the truth, and all places that are still open are told where *B* lies: "larger" if the guess was below *B*, "smaller" if it was above. That is the truth for every number of *B*.
+
+So an open place can take every number of *B*, and on the left side of *B* every number that has a smaller depth than all earlier guesses this place has had on the left side, and the same on the right. (The present guess doesn't matter for a place that now gets a number, as it is told the truth about that afterwards.) It remains to show that the numbers can be given out in this way.
+
+- *First guess.* Nothing has been answered yet. The 2*h* places that are hit take the far zone. Now 6*h* places are open. One half has had its first guess on the left side of *B*, the other half on the right. Call them left and right places. The left places have the depths 1 to 3*h*, each once, and so have the right ones.
+
+- *Second guess.* A left place can take every number on the right side, and a right place every number on the left. Say *l* left and *r* right places are hit, *l* + *r* ≤ 2*h*, and *l* ≥ *r* (otherwise look in the mirror). The outer zone has *h* + 1 numbers on each side. If *l* ≤ *h* + 1, the left places that are hit take numbers on the right, the right ones on the left. If *l* > *h* + 1, let the *h* + 1 left places with the smallest depths take the numbers on the right. The others have, in order, depths of at least *h* + 2, *h* + 3, ..., and take the numbers on the left with depths *h* + 1, *h* + 2, ..., up to *l* − 1 at most. Then 2*h* + 2 − *l* ≥ *r* numbers of the zone are left on the left side for the right places. In both cases other left places take what remains on the right, and other right places what remains on the left. There are enough of them, as there are 3*h* of each kind. Now 4*h* − 2 places are open.
+
+- *Third guess.* Each open place has had two guesses, and no number has occurred more than twice among them, once in each guess. *All places that are hit, except at most two, can take different numbers of the inner zone.* This is Hall's marriage theorem with two extra numbers that everybody can take. We have to show: if *Z* is a set of places that are hit, and *z* is how many numbers of the inner zone at least one of them can take, then |*Z*| ≤ *z* + 2. On the left, a place can take the depths from 1 up to a certain depth, or none. So there are *p* and *q* from 0 to *h* − 1 such that at least one place of *Z* can take the depths 1 to *p* on the left and 1 to *q* on the right, but none can take more, and *z* = *p* + *q*. If *p* < *h* − 1, every place of *Z* has had a guess on the left with a depth of at most *p* + 1, so |*Z*| ≤ 2(*p* + 1). In the same way |*Z*| ≤ 2(*q* + 1) if *q* < *h* − 1. So if at least one of the two is smaller than *h* − 1, then |*Z*| ≤ 2 min(*p*, *q*) + 2 ≤ *p* + *q* + 2. If neither is, |*Z*| ≤ 2*h* = *p* + *q* + 2.
+
+  *Also, the whole inner zone can be given to different open places.* For take a set of numbers in it, and one of them, with depth *d*. A place that can't take this one has had a guess on the same side with a depth of at most *d*. There are at most 2*d* ≤ 2*h* − 2 such places, so at least 2*h* can take it, and that is more than there are numbers in the zone.
+
+  Now begin with the first way of giving out numbers, and enlarge it along alternating paths as long as possible. Whoever has a partner keeps one, perhaps a different one. At the end there are as many pairs as possible, that is, as many as the zone has numbers. So the whole zone is used up, and at most two of the places that were hit have no number yet. They take the smallest numbers of *B*. They can, because everything they have been told so far is true for all numbers of *B*.
+
+After three guesses all numbers outside *B* have their places, and the open places and what is left of *B* are a block of at least 2*h* − 2 numbers. The game can't have ended before, as an open place is never told "right". ∎
+
+*To the end.* From a block of *n* numbers the opponent gives away at most 7, the largest, to get a multiple of 8. So after three guesses at least (*n* − 7)/4 − 2 numbers are left, and if we add 5 to the size, it is still at least a quarter of what it was. Let 11 · 4^*i* ≤ *n* + 5 < 11 · 4^(*i* + 1). (For *n* < 6 the theorem says nothing.) After 3*i* guesses a block of at least 6 numbers is left, and that takes at least 4 more, as the table of the small numbers shows. (Before each three guesses there were at least 44 − 5 = 39 numbers, so *h* was at least 4.) And 3*i* + 4 > 3 log4((*n* + 5)/11) + 1 > 3/2 log2 *n* − 4.2. ∎
+
+[`opponent.py`](opponent.py) is this opponent. It plays against five plans, one of them made to hurt it. After each guess it checks that the zone is used up, that not more places than allowed are left over, and after three guesses that the rest is a block again. At the end it plays the order it has found once more from the start.
+
+The first opponent I tried always gave the answers that leave the most orders possible, as well as one can compute that. It looks one guess ahead, and it suggested a factor near 1. This one looks three guesses ahead, and gives up possibilities to keep a block together.
 
 ## On average log2 n is almost enough
 
@@ -141,20 +177,22 @@ The constants are generous, so for numbers that one can write down the theorem s
 
 *In each place, take the middle of what is still possible there. Sort the places by these middles, and write 1, 2, 3, ... in that order.* If middles are equal, go from left to right.
 
-| numbers | average | longest game | games | right or not, average |
-|---|---|---|---|---|
-| 4 | 2.29 (best 2.17) | 3 | all | 2.5 |
-| 6 | 3.01 (best 2.77) | 4 | all | 3.5 |
-| 8 | 3.57 (best 3.17) | 5 | all | 4.5 |
-| 9 | 3.77 (best 3.37) | 5 | all | 5 |
-| 16 | 4.83 | 6 | 40000 | 8.5 |
-| 64 | 7.11 | 9 | 10000 | 32.5 |
-| 256 | 9.49 | 10 | 2400 | 128.5 |
-| 1024 | 11.95 | 13 | 600 | 512.5 |
-| 16384 | 16.0 | 17 | 40 | 8192.5 |
-| 1048576 | 22.3 | 23 | 3 | 524288.5 |
+| numbers | average | longest game | games | a bad order | right or not, average |
+|---|---|---|---|---|---|
+| 4 | 2.29 (best 2.17) | 3 | all | 3 | 2.5 |
+| 6 | 3.01 (best 2.77) | 4 | all | 4 | 3.5 |
+| 8 | 3.57 (best 3.17) | 5 | all | 5 | 4.5 |
+| 9 | 3.77 (best 3.37) | 5 | all | 5 | 5 |
+| 16 | 4.83 | 6 | 40000 | 6 | 8.5 |
+| 64 | 7.11 | 9 | 10000 | 9 | 32.5 |
+| 256 | 9.49 | 10 | 2400 | 12 | 128.5 |
+| 1024 | 11.95 | 13 | 600 | 16 | 512.5 |
+| 16384 | 16.0 | 17 | 40 | 23 | 8192.5 |
+| 1048576 | 22.3 | 23 | 3 | 33 | 524288.5 |
 
 *It always comes to an end, after at most n guesses.* A place can get a number that isn't possible there (in the games with 16 numbers and more, that was so for 1.5 to 4.1 in a hundred). But a place whose interval [*x*, *y*] doesn't lie strictly inside another one, with room at both ends, always gets a number from its interval. For suppose its number is larger than *y*. Then at least *y* other places come before it. Only *y* − 1 other places have a hidden number up to *y*, so one of those before has a larger one. Its interval ends above *y*, and as its middle is not larger, it begins below *x*. So [*x*, *y*] lies strictly inside. In the same way for a number smaller than *x*. The longest intervals never lie strictly inside another one, so with every guess the greatest length goes down by at least one. ∎
+
+*Some orders are bad for it.* The opponent of the proof above keeps a quarter of a block for three guesses. Against this rule it can do better, and keep a fifth for four guesses: 1048576, 209713, 41942, 8387, 1676, 333, 66, 11 numbers. If that goes on, such an order takes about 4/log2 5 = 1.72 times log2 *n* guesses. [`stages.cpp`](stages.cpp) finds these orders, up to 16384 numbers they are in [`bad-orders.txt`](bad-orders.txt), and I don't know whether there are worse ones. (Up to 9 numbers the column shows the worst of all orders.)
 
 I can't prove more about this rule. ([`middle.py`](middle.py) plays it. In this table and the next the averages are from orders drawn by chance, except where it says "all".)
 
@@ -163,7 +201,7 @@ One can do a little better by making the numbers fit the middles as closely as p
 ## What I don't know
 
 - Is log2 *n* plus a constant enough on average?
-- What is the right factor in the worst case, for a plan without dice? It is between 1 and 3.
-- Does the rule to remember need log2 *n* plus something small for most orders? Is there an order for which it is bad?
+- What is the right factor in the worst case, for a plan without dice? It is between 3/2 and 3. An opponent who looks more than three guesses ahead might show more than 3/2.
+- Does the rule to remember need log2 *n* plus something small for most orders? How long can it take at worst?
 
 CC0.
