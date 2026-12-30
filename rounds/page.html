@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two songs at once</title>
 <meta name="description" content="Old songs that fit together although nobody planned it: hear them one by one and then at the same time, with words and chords to sing from.">
 <style>
-:root{--bg:#f3eee2;--ink:#23211c;--dim:#6a6354;--line:#cfc5b0;--card:#fbf8f0;--v0:#1c5fae;--v1:#c2481a;--v2:#4b7f1f;--v3:#8a3f94;--now:#23211c;--rough:#b0202f}
+:root{--bg:#f3eee2;--ink:#23211c;--dim:#6a6354;--line:#cfc5b0;--card:#fbf8f0;--v0:#1c5fae;--v1:#b6400f;--v2:#4b7f1f;--v3:#8a3f94;--now:#23211c;--rough:#b0202f}
 @media (prefers-color-scheme:dark){:root{--bg:#191815;--ink:#ece6d8;--dim:#a49b88;--line:#46402f;--card:#23211b;--v0:#7db4f5;--v1:#ff9468;--v2:#a5d36e;--v3:#dd9be6;--now:#ece6d8;--rough:#ff8a93}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",source-sans-pro,sans-serif}
@@ -13,7 +13,7 @@ p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);
 button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:7px 16px;min-height:44px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
 select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;max-width:100%}
-:focus-visible{outline:3px solid var(--v0);outline-offset:2px}
+.step{display:flex;gap:8px;margin:8px 0}:focus-visible{outline:3px solid var(--v0);outline-offset:2px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:12px 0}
 .list button{border-radius:8px;text-align:left;padding:8px 12px;line-height:1.35}.list button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.list small{display:block;font-size:14px;opacity:.75}
 .c0{color:var(--v0)}.c1{color:var(--v1)}.c2{color:var(--v2)}.c3{color:var(--v3)}h3 span{white-space:normal}
@@ -39,7 +39,7 @@ pre{white-space:pre-wrap;font:14px/1.45 "Source Code Pro","DejaVu Sans Mono",Con
 <div id="player"><h3 id="name"></h3><p class="dim text" id="about"></p>
 <div class="tools"><button id="play">Play</button><div class="seg" id="who" role="group" aria-label="Who sings"></div></div>
 <p id="say" aria-live="polite"></p>
-<div id="roll"></div>
+<div id="roll"></div><div class="step"><button id="bback">◀ One bar back</button><button id="bon">One bar on ▶</button></div>
 <div class="tools"><div class="seg" id="pace" role="group" aria-label="Speed"><button data-v=".75">Slower</button><button data-v="1">Normal</button><button data-v="1.25">Faster</button></div>
 <div class="seg" role="group" aria-label="Key"><button id="down" aria-label="Lower by a half tone">Lower</button><button id="up" aria-label="Higher by a half tone">Higher</button></div>
 <button id="chords" aria-pressed="false">With chords</button><button id="notes" aria-pressed="false">Show as notes</button></div>

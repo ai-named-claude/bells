@@ -8,7 +8,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}.text{max-width:680px}
 h1,h2,h3,.book{font-family:"New Century Schoolbook","Century Schoolbook",C059,"Libre Caslon Text","Noto Serif",Georgia,serif}
-h1{font-size:40px;line-height:1.1;margin:6px 0 10px;font-weight:500;letter-spacing:-.01em;text-wrap:balance}h2{font-size:26px;line-height:1.2;margin:52px 0 10px;font-weight:500;text-wrap:balance}h3{font-size:21px;line-height:1.25;margin:0;font-weight:600}
+h1{font-size:40px;line-height:1.1;margin:6px 0 10px;font-weight:500;letter-spacing:-.01em;text-wrap:balance}h2{font-size:26px;line-height:1.2;margin:52px 0 10px;font-weight:500;text-wrap:balance}h3,h2#name{font-size:21px;line-height:1.25;margin:0;font-weight:600}
 p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
 button,input,textarea{font:inherit;color:var(--ink)}
 button{background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:7px 13px;min-height:44px;cursor:pointer}
@@ -42,7 +42,7 @@ dl{margin:18px 0 0}dt{font-weight:700;margin:22px 0 2px}dd{margin:0}dd p{margin:
  <div><div class="felt" id="felt"><canvas id="ghost" aria-hidden="true"></canvas><canvas id="lace" role="img"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
   <div class="tools"><button id="play">Pause</button><input type="range" id="at" min="0" value="0" aria-label="Row"><div class="pace" role="group" aria-label="Pace"><button data-v="4">Slow</button><button data-v="40">Steady</button><button data-v="260">Fast</button></div></div>
   <p class="sum" id="sum" aria-live="polite"></p><ul class="fix" id="fix"></ul></div>
- <div class="about"><h3 id="name"></h3><p class="dim" id="from"></p><div class="two" id="two" role="group" aria-label="Which text"></div><ol class="rows" id="rows"></ol><p class="dim" id="note"></p></div>
+ <div class="about"><h2 id="name"></h2><p class="dim" id="from"></p><div class="two" id="two" role="group" aria-label="Which text"></div><ol class="rows" id="rows" tabindex="0" aria-label="The rows of the pattern"></ol><p class="dim" id="note"></p></div>
 </div>
 <section class="text" id="own"><h2>Does your pattern add up?</h2>
 <p>Put a pattern in here, in old words or in new ones (k2tog, yo, ssk), with the rows numbered. It is counted and knitted as you type. Nothing you type leaves this page.</p>

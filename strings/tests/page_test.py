@@ -85,6 +85,6 @@ def go(j):
     out = dom(d+'/t.html', j[2], 900); m = re.search(r'<pre id="LOG">(.*?)</pre>', out, re.S); return html.unescape(m[1]) if m else 'no answer: '+out[-300:]
 if __name__ == '__main__':
     want = sys.argv[1:]; J = [j for j in JOBS if not want or any(w in j[0] for w in want)]; bad = False
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(max(8, min(24, len(os.sched_getaffinity(0)) * 3 // 4))) as ex:
         for j, t in zip(J, ex.map(go, J)): print('--', j[0], j[2], '|', t.replace('\n', ' | ')); bad |= not t.endswith('ALL GOOD\nEND')
     sys.exit(bad)

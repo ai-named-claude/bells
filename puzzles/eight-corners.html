@@ -62,6 +62,6 @@ function list(){const m=mem.get(),L=$('list');L.replaceChildren();DATA[shape].pu
  [...$('shapes').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===shape));$('next').disabled=shape===DATA.length-1&&no===DATA[shape].puzzles.length-1}
 DATA.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>open(k,0);$('shapes').appendChild(b)});
 $('undo').onclick=()=>{if(undo.length){col=undo.pop();draw()}};$('clear').onclick=()=>open(shape,no);$('next').onclick=()=>{if(no+1<DATA[shape].puzzles.length)open(shape,no+1);else open(shape+1,0)};
-names.forEach((n,c)=>{const w=document.createElement('span'),g=mk('svg',{viewBox:'0 0 60 20'});stripe(g,[10,10],[50,10],c);w.append(g,' '+n);$('key').appendChild(w)});
+names.forEach((n,c)=>{const w=document.createElement('span'),g=mk('svg',{viewBox:'0 0 60 20','aria-hidden':'true'});stripe(g,[10,10],[50,10],c);w.append(g,' '+n);$('key').appendChild(w)});
 open(0,0);
 </script></body></html>

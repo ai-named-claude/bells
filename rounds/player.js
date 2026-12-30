@@ -91,6 +91,8 @@ function key(){const p=P,k=chord((p.sh<0?FLAT:SHARP)[p.ton]),r=p.r.length;const 
 const count=n=>n==1?'one bar':(['','','two','three','four','five','six','seven','eight'][n]||n)+' bars';
 const live=()=>run&&!run.game;
 $('#play').onclick=()=>live()?stop():start(0);
+// the same as a click into the notes, for the keyboard: from bar to bar; when it is silent, from the first bar on
+const step=d=>{const B=bar(P),n=Math.ceil(P.e/B),t=live()?Math.max(0,(run.now()-run.t0+.16)/tick())%P.e:-B,k=d>0?Math.floor(t/B+1e-6)+1:Math.ceil(t/B-.35)-1;seek(Math.max(0,Math.min(n-1,k))*B)};$('#bback').onclick=()=>step(-1);$('#bon').onclick=()=>step(1);
 document.querySelectorAll('#pace button').forEach(b=>b.onclick=()=>{const was=live()?(run.now()-run.t0)/tick():null;speed=+b.dataset.v;press();if(was!=null)start(Math.max(0,was))});
 const turn=d=>{if(Math.abs(shift+d)>7)return;const was=live()?(run.now()-run.t0)/tick():null;shift+=d;draw();key();sheet();if(was!=null)start(Math.max(0,was))};$('#up').onclick=()=>turn(1);$('#down').onclick=()=>turn(-1);
 $('#chords').onclick=()=>{chordsOn=!chordsOn;press()};

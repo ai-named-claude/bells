@@ -24,7 +24,7 @@ button{font:inherit;font-size:17px;color:var(--ink);background:var(--card);borde
 .say{min-height:3.2em;margin:12px 0 0}.say b{white-space:nowrap}
 svg{display:block;max-width:100%}.wheels{width:100%;height:auto;margin-bottom:8px}
 .braid{overflow-x:auto;margin-top:10px}
-.all{display:grid;gap:4px;margin-top:12px;font-variant-numeric:tabular-nums;font-size:15px;text-align:center}.all span{border-radius:5px;background:var(--off);color:var(--dim);padding:1px 0;transition:background .2s}.all .on{background:var(--ink);color:var(--bg)}.all .no{background:var(--red);color:var(--card)}
+.all{display:grid;gap:4px;margin-top:12px;font-variant-numeric:tabular-nums;font-size:15px;text-align:center}.all span{border-radius:5px;background:var(--off);color:var(--dim);padding:1px 0}.all .on{background:var(--ink);color:var(--bg)}.all .no{background:var(--red);color:var(--card)}
 .hunt{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}.hunt svg{width:240px;height:auto;touch-action:manipulation}
 #mine{width:100%;min-height:116px;font-size:22px;font-weight:700;background:var(--blue);border-color:var(--blue);color:var(--card);user-select:none;-webkit-user-select:none}#mine:disabled{background:var(--off);border-color:var(--off);color:var(--dim);opacity:1}#mine:active:not(:disabled){transform:scale(.985)}
 .leads{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.lead{border:1px solid var(--line);border-radius:7px;padding:5px 4px 3px;text-align:center;font-size:14px;line-height:1.3;color:var(--dim);min-height:142px}.lead.bob{border-color:var(--red);color:var(--red);font-weight:700}.lead.now{border-style:dashed;border-color:var(--grey)}.lead svg{margin:0 auto 2px}
@@ -56,7 +56,7 @@ footer{margin-top:54px;padding-top:12px;border-top:1px solid var(--line)}
 <section><div class="sally"></div><h2>4. By heart</h2>
 <p>In a tower nobody reads from a sheet. Everybody has learned a path. The simplest one goes from the front to the back, one place at a time, and to the front again. All bells can walk it at once without getting in each other’s way, and after twelve rows six bells are home.</p>
 <p>The blue line is the path of one bell. Press another number at the top to see its path. Then ring that bell yourself: the computer rings the other five, and you press the button (or the space bar) whenever the red dot crosses your line.</p>
-<div class="box hunt"><svg id="hunt" viewBox="0 0 240 404" role="img" aria-label="Thirteen rows of six bells, with the path of one bell drawn as a line"></svg>
+<div class="box hunt"><svg id="hunt" viewBox="0 0 240 404" role="group" aria-label="Thirteen rows of six bells, with the path of one bell drawn as a line"></svg>
 <div><button id="mine" disabled>your bell</button><div class="do"><button class="main" id="ringme">I ring it</button><button id="ringall">Let me hear it first</button><button id="slow" aria-pressed="false">Slower</button></div><p class="say" id="huntsay" aria-live="polite"></p></div></div></section>
 
 <section><div class="sally"></div><h2>5. The conductor</h2>

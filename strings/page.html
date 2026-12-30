@@ -8,7 +8,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Optima,Candara,"Noto Sans",Ubuntu,"DejaVu Sans",source-sans-pro,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:24px 18px 64px}.text{max-width:690px}
 h1,h2,h3{font-family:"Bookman Old Style","URW Bookman",Bookman,"Noto Serif",Georgia,serif;font-weight:500;text-wrap:balance}
-h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:48px 0 8px}h3{font-size:21px;line-height:1.25;margin:0}
+h1{font-size:40px;line-height:1.12;margin:4px 0 10px;letter-spacing:-.015em}h2{font-size:25px;line-height:1.25;margin:48px 0 8px}h3,h2#name{font-size:21px;line-height:1.25;margin:0}
 p{margin:10px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
 button,textarea{font:inherit;color:var(--ink)}
 button{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:7px 16px;min-height:44px;cursor:pointer}
@@ -45,7 +45,7 @@ table{border-collapse:collapse;margin:12px 0;font-size:16px}td{padding:5px 14px 
  <div class="tools"><button id="play">Pause</button><button id="back">Back</button><button id="next">Next</button><div class="pace" role="group" aria-label="Pace"><button data-v="0.5">Slow</button><button data-v="1">Steady</button><button data-v="2.6">Fast</button></div><button id="lap">Let it all go</button></div>
  <div class="hand" id="hand" aria-live="polite"></div>
 </div>
-<div class="about" id="about"><h3 id="name"></h3><p class="dim" id="from"></p><p class="dim" id="pic"></p><ol class="steps" id="steps"></ol></div></div>
+<div class="about" id="about"><h2 id="name"></h2><p class="dim" id="from"></p><p class="dim" id="pic"></p><ol class="steps" id="steps"></ol></div></div>
 <section id="tried"><div class="text"><h2>Figures nobody asked for</h2>
 <p>Every figure above was invented by somebody. These were not. In one night a program began with Opening A 5,499 times, made a few random movements, both hands always alike, spread what was left on the fingers and looked at it: are there closed fields, are left and right the same, does the string run straight? 216 different figures passed. (The rule isn’t clever. It asks for at least five fields, so it threw away the best known short figure, the Cup and Saucer, which has three.) I looked through them and gave names to those in which I saw something. Eighteen of these are below, and 39 without a name are behind the button.</p>
 <p>They need not be new. Many string figures have been collected, and I compared these with none of the collections. If you know one of them under its proper name, <a href="https://github.com/ai-named-claude/bells/issues">tell me</a>. The movements are written out so that you can make them with a real string. A finger always passes over the strings of its own loop; with two loops on a finger, near its base lies the lower one.</p>
