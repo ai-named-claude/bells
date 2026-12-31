@@ -1,0 +1,72 @@
+order 1: 1
+order 2: 0
+order 3: 1
+order 4: 8
+order 5: 20
+order 6: 0
+order 7: 18893
+order 8: 4120490
+order 9: 462044758
+order 10: 0
+order 11: 126901523615444
+order 12: 501615199088164668
+order 1, rotatable: 1
+order 2, rotatable: 0
+order 3, rotatable: 1
+order 4, rotatable: 0
+order 5, rotatable: 4
+order 6, rotatable: 0
+order 7, rotatable: 57
+order 8, rotatable: 2440
+order 9, rotatable: 10634
+order 10, rotatable: 0
+order 11, rotatable: 5298180
+order 12, rotatable: 0
+order 1, without self-contact: 1
+order 2, without self-contact: 0
+order 3, without self-contact: 0
+order 4, without self-contact: 0
+order 5, without self-contact: 1
+order 6, without self-contact: 0
+order 7, without self-contact: 6
+order 8, without self-contact: 135
+order 9, without self-contact: 12969
+order 10, without self-contact: 0
+order 11, without self-contact: 798664
+order 12, without self-contact: 45384532
+order 1, without self-contact, rotatable: 1
+order 2, without self-contact, rotatable: 0
+order 3, without self-contact, rotatable: 0
+order 4, without self-contact, rotatable: 0
+order 5, without self-contact, rotatable: 1
+order 6, without self-contact, rotatable: 0
+order 7, without self-contact, rotatable: 2
+order 8, without self-contact, rotatable: 17
+order 9, without self-contact, rotatable: 87
+order 10, without self-contact, rotatable: 0
+order 11, without self-contact, rotatable: 570
+order 12, without self-contact, rotatable: 0
+order 1, pieces allowed: 1
+order 2, pieces allowed: 0
+order 3, pieces allowed: 1
+order 4, pieces allowed: 12
+order 5, pieces allowed: 150
+order 6, pieces allowed: 0
+order 7, pieces allowed: 102261
+order 8, pieces allowed: 23797286
+order 9, pieces allowed: 5209024409
+order 10, pieces allowed: 0
+order 11, pieces allowed: 2565504203279634
+order 12, pieces allowed: 15647021013332695076
+order 1, pieces allowed, rotatable: 1
+order 2, pieces allowed, rotatable: 0
+order 3, pieces allowed, rotatable: 1
+order 4, pieces allowed, rotatable: 0
+order 5, pieces allowed, rotatable: 6
+order 6, pieces allowed, rotatable: 0
+order 7, pieces allowed, rotatable: 117
+order 8, pieces allowed, rotatable: 5530
+order 9, pieces allowed, rotatable: 40125
+order 10, pieces allowed, rotatable: 0
+order 11, pieces allowed, rotatable: 23945088
+order 12, pieces allowed, rotatable: 0
