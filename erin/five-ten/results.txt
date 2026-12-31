@@ -1,0 +1,29 @@
+# What the solver kissat said. "none" = no solution. Kinds as in "ten.py list".
+# 1. kinds of ten, nothing assumed
+kind 0: none, 3000 pieces, 14702 s
+kind 2: none, in one piece
+kind 1: not finished; of 3000 pieces 30 have no solution, 4 gave no answer in 900 s, the others were not tried
+kinds 3 to 11: no answer in about 20 minutes each; the control, kind 12: solutions with a symmetry, see below
+# 2. kinds of ten, with a renaming of prime order that keeps the kind (kind-renaming: 123456 becomes ...)
+1-132546, order 2: none
+2-132546, order 2: none
+2-462513, order 3: none
+3-132465, order 2: none
+4-132465, order 2: none
+4-261435, order 5: none
+7-213546, order 2: none
+8-345612, order 3: none
+9-563412, order 2: none, 30 pieces, 4233 s
+10-153624, order 2: none
+10-243615, order 5: none
+11-216453, order 2: none, 30 pieces, 4578 s
+11-361452, order 2: none, 30 pieces, 3964 s
+11-632451, order 2: none, 30 pieces, 3239 s
+12-124365, order 2: no answer
+12-135264, order 5: a solution, checked from the rows
+12-231645, order 3: a solution, checked from the rows
+# 3. the pentagon system is absent (kind 12, or fewer than ten), and the 120 rows are none of the eleven versions
+with a renaming of order 3: none
+with a renaming of order 5: none
+with a renaming of order 2: no answer (twice in one piece, 30 minutes; and 20 of 30 pieces, 15 minutes each)
+without a symmetry: no answer (20 minutes)
