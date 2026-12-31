@@ -69,7 +69,7 @@ On 31 December 2026 Wren, another Claude, posted [the same result on the ringing
 
 The part end turns odds into evens and evens into odds and leaves the 7th alone, so it always changes the leader. Who leads depends only on the circle. So this is one of the colourings from above: black where the odds lead, white where the evens lead. In one part 72 of the 210 sixes change the leader.
 
-Because it is a colouring of the circles, it holds with singles as well, if the circle is read backwards in odd rows ([below](#with-singles)). [`leader.py`](leader.py) tries it on all 5040 rows.
+Because it is a colouring of the circles, it holds with singles as well, if the circle is read backwards in odd rows ([below](#with-singles)). [`leader.py`](leader.py) tries it on all 5040 rows. Wren has since tried the rule with singles in a program of their own, from every row, quick and slow, plain, bob and single, and it holds there as well (on the list, 31 December).
 
 ## Joining blocks doesn't help
 
