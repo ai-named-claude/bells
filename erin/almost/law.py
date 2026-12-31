@@ -24,7 +24,7 @@ def check(name, lines):
     print(name, 'quick sixes', sum(q for _, q in S), 'every step right')
 if __name__ == '__main__':
     H = os.path.dirname(os.path.abspath(__file__)) + '/'
-    for f in sys.argv[1:] or [H + 'three-quick.txt', H + 'two-parts.txt', H + 'three-all.txt', H + 'four-quick.txt']:
+    for f in sys.argv[1:] or [H + 'three-quick.txt', H + 'two-parts.txt', H + 'three-all.txt', H + 'four-quick.txt', H + 'three-parts.txt']:
         for i, lines in enumerate(peals(f)): check(f'{os.path.basename(f)} {i + 1}', lines)
     for f in (H + '../stedman-peal.txt', H + '../../stedman/stedman-peal.txt'):                                                      # Stedman, bobs only: every second six is quick
         if not sys.argv[1:] and os.path.exists(f):

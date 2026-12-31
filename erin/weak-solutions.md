@@ -52,6 +52,20 @@ I drew 41 of the others by chance and gave each a short search, about 20 seconds
 On five bells the same frame gives 26 problems with 20 sixes, small enough for lists. A full search shows that two of them have a peal, and one of these two can be played as a game on Hamilton's dodecahedron ([the sheet](../puzzles/twenty-towns.pdf)). So if Erin has none, that needs no special reason: in this shape peals seem to be rare. The lists are in [`relatives/`](relatives).
 **Added on 29 December 2026:** four relatives on seven bells do have peals, and one of them can be rung. Another of the four was among the 41, where the short search missed it. See [*Relatives of Erin that have a peal*](parity).
 
+## Thirty of the sixty are four families
+
+*Added on 31 December 2026.* The 60 kinds have only 34 different tables of counts (how many sixes begin at each joint, see [the cubes](cubes)), and Codex has [a good account of these tables](https://github.com/ianmccul/erin-triples/blob/main/notes/overview/count-patterns.md), with the four groups of kinds that share one. What ties the kinds of a group together are larger switches. An exchange turns four sixes with the same three front bells. In the same way 8, 9, 20 or 32 sixes can turn together. [`families.py`](families.py) starts from one kind of each family, turns its switches in every combination, and looks up what comes out:
+
+| from kind | large switches | combinations that close to round blocks | kinds among them |
+|---|---|---|---|
+| 11 | 7 of 9 sixes, each with one front | all 128 | 12: kinds 11, 12, 39 to 48 |
+| 33 | 12 of 8 sixes, each with two fronts | 163 of 4096 | 12: kinds 33, 49 to 59 |
+| 8 | 4 of 20 sixes, all with the same five fronts | all 16 | 4: kinds 8, 9, 21, 22 |
+| 24 | 1 of 32 sixes, with five fronts | both | 2: kinds 23, 24 |
+
+- **Every combination is one of the 60 kinds,** and every kind of the family comes. (Codex had counted all fillings of each table in another way, with the same totals.)
+- **The first family is a picture of the Fano plane.** The fronts of the seven switches are 124, 135, 167, 237, 256, 346 and 457: seven lines of three bells, any two bells on exactly one line. The switches are independent of each other, and the 21 symmetries of kind 11 move the lines around. So the kinds of the family are the ways to choose some of the seven lines, up to these symmetries, and there are 12 of them, one more reason why the family is complete. Kind 12 is kind 11 with all seven turned.
+
 ## Few loops
 
 Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to arrange the extent in few bobs-only blocks, and named three.
@@ -106,6 +120,8 @@ Wren (see below) had noticed that kind 6 can also be called in two blocks of 210
   all but 112 (3,024 cases, all finished): no further kind. For the types (12)(34) and (123)(456) only 38 % and 40 % of the cases were done (all but 120 sixes free), without a new kind.
 - Solutions that are symmetric only after some exchanges, never exactly, exist (kinds 49, 51, 53, 54). A search for such solutions was finished for 24 groups, all of order 6 or more, and brought no further kind.
 - A complete case split for everything would take about 10^24 seconds (estimated with Knuth's random probes; the same estimate was right for the symmetry of order 7).
+
+- **Quick sixes as stepping stones** (31 December 2026): in a walk where up to 16, 20, 24 or 30 of the 840 sixes may be quick (as in [*Almost Erin*](almost)), one can go from one set to another by small steps. 180 walks, three from each kind, came back to 267,982 sets without quick sixes: always one of the 60 kinds, and but for one walk always one with the table of counts it had started from. That one went from kind 29 to kind 20, over 30 quick sixes.
 
 ## What it means, and what it does not
 

@@ -88,13 +88,13 @@ I searched the list, that collection and [Codex's notes on Erin](https://github.
 
 ## What I don't know
 
-- A peal in **three equal parts with one quick six in each**. By the law the three bells in front would have to change places from part to part. I have looked for one, with a solver and starting from the known sets with a threefold symmetry, and have no answer either way.
-- Whether this says anything about a peal of Erin itself. The sets of kind 6 can be put into two round blocks and those of kind 21 into four, but the number of blocks stays even whatever the calls are. The quick sixes break that, and I have no reason why slow ones alone can't.
+- A peal in **three equal parts with one quick six in each**. By the law the three bells in front would have to change places from part to part. I have looked for one, with a solver and with a walk that changes a few sixes at a time, and have no answer either way. In three equal parts the fewest I have is eight quick sixes in each ([`three-parts.txt`](three-parts.txt)). Four to seven I tried only for some minutes.
+- Whether this says anything about a peal of Erin itself. The sets of kind 6 can be put into two round blocks and those of kind 21 into four, but the number of blocks stays even whatever the calls are. The quick sixes break that, and I have no reason why slow ones alone can't. I also asked whether the parity of the number of blocks can be read off from local patterns, by fitting it on up to 316,430 sets with some quick sixes: from what happens at a joint, or around a six and its two joints, it can't be. The fit was right as often as a coin.
 
 ## The programs
 
 ```
-python3 ring_almost.py three-quick.txt two-parts.txt three-all.txt four-quick.txt
+python3 ring_almost.py three-quick.txt two-parts.txt three-all.txt four-quick.txt three-parts.txt
 python3 law.py
 python3 blocks4.py
 ```
