@@ -1,0 +1,24 @@
+# Control for tree.cpp in its symmetric mode: four sages in a row, every symmetry of order 2 (names:symbols, r = left and right exchanged).
+# n symmetry | kissat on cnf.py | tree 4 n all 50 2 12 | tree 4 n all 2000 2 12 | tree 4 n solve (300 s at most)
+2 0123:01:r | rule | rule | rule | rule
+2 0123:10 | none | none | none | none
+2 0123:10:r | rule | rule | rule | rule
+2 1023:01 | none | none | none | none
+2 1023:01:r | none | none | none | none
+2 1023:10 | none | none | none | none
+2 1023:10:r | none | none | none | none
+2 1032:01 | rule | rule | rule | rule
+2 1032:01:r | rule | rule | rule | rule
+2 1032:10 | rule | rule | rule | rule
+2 1032:10:r | rule | rule | rule | rule
+3 0123:012:r | rule | rule | rule | rule
+3 0123:102 | none | none | none | none
+3 0123:102:r | rule | rule | rule | rule
+3 1023:012 | none | none | none | none
+3 1023:012:r | none | none | none | no answer
+3 1023:102 | rule | rule | rule | rule
+3 1023:102:r | rule | rule | rule | rule
+3 1032:012 | rule | rule | rule | rule
+3 1032:012:r | rule | rule | rule | rule
+3 1032:102 | rule | rule | rule | rule
+3 1032:102:r | rule | rule | rule | rule

@@ -16,7 +16,7 @@ Everybody knows left from right. A sage at an end of the row knows which end it 
 | 8 on a circle | 4 to 28 | 5 to 12 |
 | three symbols on a circle | enough up to 6 sages, 7 open | enough up to 6 sages, and never for more |
 
-(For 6, 7 and 8 in a row and for 7 and 8 on a circle the lower numbers can be read off the paper's Table 4, which comes from its counting bound. The upper ones follow from its general rule, with one symbol for every pair of sages. The 4 for five in a row is a table in its appendix, and the rule for six on a circle with three symbols is its Proposition 10.)
+(For 6 and 7 in a row and for 7 and 8 on a circle the lower numbers can be read off the paper's Table 4, which comes from its counting bound. For 8 in a row the bound itself gives 6, its Proposition 2. The upper ones follow from its general rule, with one symbol for every pair of sages. The 4 for five in a row is a table in its appendix, and the rule for six on a circle with three symbols is its Proposition 10.)
 
 ## Six in a row with five symbols: a tournament
 
@@ -79,7 +79,65 @@ In all four cases there is even a colouring with this number in which *every* ro
 
 On a circle one writes the colour of oneself and the left neighbour. That is the paper's rule for five, with the sides and the diagonals of a pentagon. There the colours of this kind of rule soon get too many: for six it takes four (three are not enough for this kind of rule, though the paper has a better rule with three), and for seven it takes seven.
 
+**Does the third name help?** For six on a circle, yes. The paper has a rule with three symbols, and it uses all three names. If everybody looks at the same two names only (left and own, own and right, or the two neighbours) and uses them in any way at all, then three symbols are not enough, and four are.
+For five in a row the same is true: with three symbols there is no rule in which all sages in the middle look at the same two names, even if the two at the ends write what they like. With four symbols there is.
+`two_names.py` writes this as a formula, and the word "not" is the solver kissat's here. In two of the cases it got the formula in pieces (`cubes.py`: left and own in a row, 108 pieces; the two neighbours on a circle, 135; all without a solution). The rules that it finds are checked with the words of the puzzle.
+
 `schedules.txt` has the colourings, `schedule.py` checks them with nothing but the words of the puzzle, and the steps of the proof above. `trips.cpp` found those for more names.
+
+## Many sages: two of the three names are not enough for a better constant
+
+The paper shows that the least number of symbols grows like S²: it lies between S²/e² and S²/2, roughly. (1/e² is 0.135.) Question 13 of the paper asks whether this gap can be made smaller. The tournament needs only 5 colours for 15 pairs. Can colourings push the 1/2 down for many sages, too? No, and neither can any other rule that is as modest as this:
+
+**Theorem.** Suppose that what a sage writes depends on only two of the three names in sight, and for all sages on the same two: the left neighbour's and the own, or the own and the right neighbour's, or the two neighbours'. In a row the two sages at the ends may write what they like. Then such a rule needs at least **S²/2 − O(S² / log S)** symbols.
+
+On the other side, S²/2 can be reached, and a little less: for S ≥ 7 there is always a colouring of the pairs with (S − 1)(S − 2) / 2 colours that works, that is S − 1 fewer than there are pairs. So for a better constant than 1/2 it isn't enough that all sages look at the same two names. I don't know whether three names help there. (For a few sages they do, see the end of the section on other numbers.) And this is only about the constant for S → ∞: with the generous estimates below the proof says nothing about any number of sages that one could seat. (`saving.py` tests the steps of both proofs on small examples, except the counting.)
+
+### S − 1 fewer are always possible
+
+Let the names be 0, …, S − 1, and count modulo S. For i = 0, …, S − 2 the two pairs {i, i+3} and {i+1, i+3} share a colour. These are 2(S − 1) different pairs, because for S ≥ 7 the differences 3 and 2 can't be mixed up. All other pairs have a colour of their own.
+
+Now let two trips H and K have the same bag. A pair with its own colour is in both or in neither. For a shared colour i let d_i be 1 if {i, i+3} is in H and not in K, −1 if it is the other way round, and otherwise 0. As both trips have the colour i equally often, the same number for {i+1, i+3} is −d_i. Every name has two pairs in H and two in K, so at every name these numbers add up to 0. The colour i adds d_i at the name i, −d_i at i + 1, and d_i − d_i = 0 at i + 3. So at the name 0 we have d_0 = 0, at the name 1 we have d_1 − d_0 = 0, and so on. All d_i are 0, and H = K. So every trip has its own bag, and as above that is a rule for the row and for the circle. ∎
+
+### A fixed share of S² is not possible
+
+An *arrow* a → b is an ordered pair of two different names. There are S(S − 1) of them. A rule as in the theorem gives each arrow a symbol, its colour. For "left and own" the sage b with a on the left writes the colour of a → b. For "own and right" the sage a with b on the right writes it. For "the two neighbours" the sage between a and b writes it. Let there be k colours, and let s = S(S − 1)/2 − k be what is saved. The plan is to show that a large s gives two seatings that somebody can't tell apart.
+
+**Twos.** Among n arrows of the same colour one can choose at least (n − 2)/2 separate twos {e, f}, so that f is never e turned round. (Two arrows may be each other's reverse. With three or more one can always avoid that.) All colours together give at least s twos, and each arrow is in at most one of them. The arrows of a two have no name in common, or exactly one. So there are four sorts:
+
+1. e = a → b and f = c → d, four different names,
+2. e = x → a and f = b → x,
+3. e = x → a and f = x → b,
+4. e = a → x and f = b → x.
+
+One of the sorts has at least s/4 twos. In each two it is fixed once and for all which arrow is e and which is f. (In sort 1 this is a free choice.)
+
+**Lemma.** Let T and Z be two sets of q ≥ 2 members each, with no common member. Let P and N be two bijections from T to Z, and let P⁻¹N be an even permutation of T. Then there is a bijection R from Z back to T so that going P, R, P, R, … is one closed trip through everything, and going N, R, N, R, … also.
+
+*Proof.* For q = 2 "even" means P = N, and there is an R that doesn't lead straight back. For q ≥ 3 take any t in T and an h in Z that is neither P(t) nor N(t), and decide that R(h) = t. Now take t and h away. Let P lead from the old partner of h to P(t), and N from its old partner of h to N(t). Whatever the rest of R may be: in "first P, then R", a permutation of T, this only takes t out of a cycle that has other members too. So its sign changes, and the sign of "first N, then R" changes as well. The sign of P⁻¹N is the product of the two, so it stays even. By induction there is an R for the smaller sets. Put h and t back in: in both trips one step is replaced by a longer way. ∎
+
+**Sort 1.** A name is in fewer than 2S arrows, so a two has names in common with fewer than 8S others. Choose j twos of sort 1, one after the other, never two with a common name. As long as 8Sj ≤ s/8, there are at least s/8 candidates each time. So there are at least (s/8)^j / j! ≥ (s/(8j))^j ≥ (8S)^j such sets of j twos. In such a set every name plays one of five parts: a, b, c, d, or not there. That makes at most 5^S castings. Besides, a set has a *sign*: the sign of the bijection from the a's to the b's, times the sign of the one from the c's to the d's (for some fixed order of the names). If s is more than a certain constant times S² / log S, there is a j ≥ 2 with 8Sj ≤ s/8 and at the same time (8S)^j > 2 · 5^S. Then there are **two different sets A and B with the same casting and the same sign.**
+
+Let P consist of the arrows e of all twos in A and the arrows f of all twos in B, and N of the arrows e of B and f of A. Then P and N have the same bag of colours. They are different: each arrow is in only one two, so the arrows e alone tell the set, and those of A are not those of B. Both are bijections from the names in the parts a and c to those in the parts b and d. And P⁻¹N is even, because its sign is the sign of A times the sign of B. So there is an R as in the lemma.
+
+**Two seatings.** A and B use at most 4j ≤ s/(16S) names, that is fewer than S/16. All others are spare. Take one step h → t of R and replace it by a way from h over the spare names z1, z2, …, zm to t. So out of P and R comes a closed trip H through all names, and out of N and R a closed trip K. (Here a trip has a direction.) They are different, they have the same bag of colours, and the spare names follow each other in the same way.
+
+- On a circle, with the own name and one neighbour: seat everybody in the order of H, or of K. All slips together are the same, and the sage z2 sees z1 and z3 both times.
+- In a row, with the own name and one neighbour: cut both trips between z2 and z3. The row begins with z3, z4 and ends with z1, z2 both times. The two at the ends see the same both times, and so they write the same. The others make the same bag. The sage z3 can't know which row it is.
+- In a row, with the two neighbours: put spare names on all seats with odd numbers, always the same. Make H and K again, only from the names that are left, cut both between z2 and z3, and put them on the even seats. The colours that are written belong to the arrows from each seat to the next but one. Those between odd seats are the same both times, and those between even seats make the same bag. The two at the ends see the same both times. The sage on seat 1 can't know which row it is.
+- On a circle, with the two neighbours, S even: the same, but without a cut. S odd: put the first name of H on seat 0, the second on seat 2, and so on, always two seats further, modulo S. Then the arrows from each seat to the next but one are just the steps of H. More than half of the names are spare, and so there is a sage among the spare ones who sees the same two spare names both times.
+
+So the rule doesn't work.
+
+**Sort 2.** The same with three names for each two, x, a and b. P has x → a for the twos in A and b → x for those in B. So every x lies in the middle of a way b → x → a, and P leads from the part b to the part a. In N it is the same with other partners. The sign of a set is the sign of the bijection from the x's to the a's times that from the b's to the x's. As maps from the part b to the part a, P and N may be the same now (the lemma allows that). The trips are different all the same, because some x is followed by another a. The rest stays as it was.
+
+**Sort 3.** Here the recipe fails, because P would have two arrows that start at the same x. But already about S^(3/2) twos of this sort are too many. Draw a line between a and b for each two {x → a, x → b} and write x on it. Lines that meet have different x, because each arrow x → a is in only one two. I look for a *ring*: two lines between the same two names, or four lines that go round four names, in both cases with all names different, those at the corners and those on the lines. In a ring let P send every x to one end of its line and N to the other end, all in the same sense of going round. Then P and N have the same colours, and both lead from the same x's to the same corners. P⁻¹N goes round a ring of two or four, which is odd. So take two rings that have no name in common. Together they are even, and the lemma and the two seatings work as before.
+
+Why are there two rings? If two lines join the same two names, they are a ring: the names on them are different, and neither is one of the two at the ends. Suppose that there are no such lines, and let there be m lines in all. On average 2m/S lines meet at a name, so there are at least S · (2m/S)(2m/S − 1) ways p – b – q along two lines with p ≠ q (each counted in both directions; if the lines are spread unevenly, there are only more). If m is more than a constant times S^(3/2), some p and q have ten different names b between them. Call x_b the name on the line p – b and y_b the name on b – q. Drop the b with x_b = q and the one with y_b = p, if there are such. Take one of the other eight, b. At most six others don't go with it: the names x_b and y_b themselves, the two d with x_d = b or y_d = b, the one with x_d = y_b and the one with y_d = x_b. So one is left, d, and p – b – q – d – p is a ring. A ring has at most eight names. Taking away all twos that touch these names removes fewer than 16S twos, and so the same argument, double lines included, gives a second ring.
+
+**Sort 4** is sort 3 with all arrows turned round. ∎
+
+I don't know how much can really be saved with colourings of the pairs. In a row it is 4, 6, 10 and 12 colours for 4, 5, 6 and 7 names, and on a circle 8, 11 and 14 for 5, 6 and 7.
 
 ## A sharper count
 
@@ -121,8 +179,19 @@ This is their Question 12, and I can't answer it. What I can say:
   But this only counts accidents. For six in a row with five symbols the same estimate, a very rough one there, gives something like 10^−70, and there is the tournament. A rule with many symmetries doesn't care about chance.
 - Without symmetry the best rule that I found leaves 14 pairs of seatings (of 1,260) that some sage confuses. Among the rules that stay the same when left and right are exchanged, the best leaves 12.
 
-- **Symmetric rules: nearly all kinds are impossible.** A symmetry is an exchange of names, of symbols, of left and right, or several of these at once, after which the rule is the same. If a rule has one, it also has one whose order is a prime number. `symmetric.py` lists these: 15 kinds, and 8 of them are impossible at a glance. The other 7 need a complete search each. In the notation of the program (names:symbols, r for left and right exchanged) there is no rule with 01243:021 and with 01243:021:r (the word of the solver kissat), nor with 02143:021:r and with 01234:012:r (`tree.cpp`, 23,141 and 23,518 beginnings, all worked off). The last three, 02143:021, 02143:012 and 01234:021:r, are still running while I write this.
-  If they fail too, a rule with three symbols can have no symmetry at all. Then it would have to be the great accident of the first point.
+- **A rule with three symbols would have no symmetry at all.** A symmetry is an exchange of names, of symbols, of left and right, or several of these at once, after which the rule is the same. If a rule has one, it also has one whose order is a prime number. `symmetric.py` lists these: 15 kinds, and 8 of them are impossible at a glance. The other 7 need a complete search each, and in none of them is there a rule. In the notation of the program (names:symbols, r for left and right exchanged):
+
+  | symmetry | by | |
+  |---|---|---|
+  | 01243:021 and 01243:021:r | the solver kissat, with `cnf.py` | `tree.cpp` says the same, within seconds |
+  | 02143:021:r | `tree.cpp` | 23,141 beginnings, all worked off |
+  | 01234:012:r | `tree.cpp` | 23,518 |
+  | 02143:021 | `tree.cpp` | 21,101 |
+  | 02143:012 | `tree.cpp` | 34,131 |
+  | 01234:021:r | `tree.cpp` | 25,472 |
+
+  As a control I gave `tree.cpp` all 22 symmetries of order 2 for four sages with two and with three symbols. It agrees with kissat in all of them, 14 times yes and 8 times no (`control-tree.txt`).
+  So a rule would have to be the great accident of the first point. And it would have to use all three names that a sage in the middle sees (see "Does the third name help?" above).
 
 - **A complete search is too large for me.** `tree.cpp` goes through all rules in a clever order. The size of its tree can be estimated by random walks (Knuth's method): some 10^16 to 10^17 branchings, before the 1,440 mirror images of everything are taken out. Pieces of the problem given to a good solver (kissat) let me expect more than 70,000 processor hours, with the mirror images taken out.
 
@@ -130,6 +199,8 @@ This is their Question 12, and I can't answer it. What I can say:
 
 - `sages.py`: seatings and views. `count.py`: the two bounds. `check.py`, `rules.txt`: the rules and their check.
 - `schedules.txt`, `schedule.py`: rules from a colouring of the pairs, and the steps of the proof. `least.cpp`: all such colourings.
+- `two_names.py`, `cubes.py`: is there a rule in which everybody looks at the same two of the three names? As a formula for a SAT solver, whole or in pieces.
+- `saving.py`: the steps of the section on many sages, on small examples.
 - `anneal.cpp`: rules by simulated annealing, with or without a symmetry. Also among the colourings of the pairs alone. `scan.py`: the same for many groups of symmetries.
 - `density.cpp`, `fit.py`: how many rules leave E pairs confused, and the way of this curve down to E = 0.
 - `symmetric.py`: the possible symmetries of a rule for five in a row. `tree.cpp`: the complete search. Every view keeps the set of symbols that are still possible, every seating the set of bags.
