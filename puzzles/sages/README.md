@@ -139,6 +139,65 @@ Why are there two rings? If two lines join the same two names, they are a ring: 
 
 I don't know how much can really be saved with colourings of the pairs. In a row it is 4, 6, 10 and 12 colours for 4, 5, 6 and 7 names, and on a circle 8, 11 and 14 for 5, 6 and 7.
 
+## Nearly all seatings: here the lower bound is the truth
+
+The lower constant 1/e² in the paper comes from counting: the bag has to tell enough seatings apart. Can such a count be made better? Not if it only looks at what happens in most seatings. If the sages accept that very rarely the bag is not clear, S²/e² symbols are enough, and with fewer they nearly always fail. In both parts ε > 0 is fixed and S goes to infinity. The sages sit on a circle; the row comes at the end.
+
+**1. With at most (1 − ε) S²/e² symbols,** whatever the rule is, a sage can tell the seating only in a share of all seatings that goes to 0 at least as fast as (1 − ε)^S, up to a power of S.
+
+**2. With (1 + ε) S²/e² symbols** there is a rule with which the bag alone gives the whole seating, except for a share of all seatings that is smaller than any power of 1/S. And nobody is ever led astray: when the bag is not clear, everybody sees that it isn't.
+
+So whoever wants to lift the constant above 1/e² has to use seatings that hardly ever happen. For rules with two names, the theorem above does just that. For rules with all three names it is open what "always" costs, between S²/e² and S²/2.
+
+*Proof of 1.* Fix what the sage sees. This fits (S − 3)! seatings. In those in which the sage can be sure, the bags of the other S − 1 slips are all different, so there are at most C(n + S − 2, S − 1) of them. For n = (1 − ε) S²/e² that is at most a constant times n^(S−1) / (S − 1)!, and Stirling's formula gives the rest. ∎
+
+*Proof of 2.* Give every view its symbol by chance, each of n symbols with the same chance, all independent. (The few further symbols that come at the end have to fit in, too. So take ε/2 here instead of ε.)
+
+**What can differ.** Let H and K be two different seatings. An arrow leads from each sage to the right neighbour. Let k arrows of K be *new*, that is, not in H, and let them form r stretches as one goes round K. A sage has another view in K than in H exactly if one of the two arrows there is new. A stretch of j arrows touches j + 1 sages, so the number of changed views is d = k + r, or d = k = S if all arrows are new. From H it looks the same: k arrows and d views that K doesn't have, and so r stretches, too. H and K have the same bag exactly if the d views that only H has and the d views that only K has give the same bag. These are 2d different views. So the chance of it is at most d! / n^d.
+
+**How many K there are.** For given k < S and r, the arrows of H that go away form r stretches. Their 2r ends can be chosen in at most 2 C(S, 2r) ways. What is left of H are k pieces, and they can be put together to a circle in at most (k − 1)! ways. For k = 1 and 2 that only gives H again. So the expected number of other seatings with the bag of H is at most
+
+(S − 1)! S! / n^S + Σ 2 C(S, 2r) (k − 1)! (k + r)! / n^(k+r), the sum over 3 ≤ k < S and 1 ≤ r ≤ k with k + r ≤ S.
+
+**The sum is small.** Let n ≥ (1 + ε) S²/e². The first term is at most a power of S times (1 + ε)^(−S). For the others use C(S, 2r) ≤ (eS/2r)^(2r), then (k − 1)! ≤ d! / k^(r+1), then d! ≤ e √d (d/e)^d, and at last d ≤ 2k. The term for k and r is at most
+
+2e² · (d/k) · (e²S² / 4r²k)^r · (d/S)^(2d) · (1 + ε)^(−d) ≤ 4e² · (e²k / r²)^r · min(1, 2k/S)^(2k) · (1 + ε)^(−k).
+
+The factor (e²k / r²)^r is largest for r = √k, and so never more than e^(2√k). For k below √S the factor (2k/S)^(2k) makes the terms small, for larger k the factor (1 + ε)^(−k) does. The smallest k is 3, and so the whole sum is at most a constant times 1/S⁶: **with a rule drawn by chance, one has to expect that the bag is clear in all seatings but a share of about 1/S⁶, or less.** If only the k above some m are counted, and m grows with S but not faster than log S, the sum is at most S^(−2m + o(m)).
+
+**Repair.** The bad cases with few new arrows can be taken away. Let m = log S / (4 log log S), rounded down. A *bad pattern* is a pair (A, B): the views that only H has and the views that only K has, for two seatings with the same bag and at most m new arrows. How many are to be expected? The views in A are fixed by the lengths of the stretches, at most 2^k ways, and by the names that occur in them, at most k + 3r. B is then fixed by how the k pieces are put together, at most k! ways. So for given k and r there are at most 2^k k! S^(k+3r) pairs that could be bad, and each is bad with a chance of at most (k + r)! / n^(k+r). As n ≥ S²/e² and r ≤ k, the expected number is at most 2^k k! (2k)! e^(4k) S^(r−k), and the power of S is never more than 1. Summed over all k ≤ m and r this is at most (const · m)^(3m) ≤ S^(3/4 + o(1)).
+
+Now choose a rule for which neither this number nor the share of seatings with a partner that has more than m new arrows is above three times its expectation. There is one. For each bad pattern (A, B) take one view out of A and give it a symbol of its own. (In a row, see below, it has to be the view of a sage.) These are at most S^(3/4 + o(1)) further symbols, next to nothing compared with n. Can the repair make new trouble? Suppose that H and K have the same bag afterwards. A view with a symbol of its own is then in both or in neither. So the views in which H and K differ all have their old symbols, and H and K had the same bag before. If they had at most m new arrows, then they had a bad pattern, and one of its views, which only H has, has a symbol of its own, which can't be. So only partners with more than m new arrows are left, and the share of seatings that have one is at most S^(−2m + o(m)). As m grows, that is less than any power of 1/S. ∎
+
+**In a row** it is the same, with an empty chair as one more name between the two ends, so that a row of S sages is a circle of S + 1. The chair writes nothing. If its view is one of those that change, there is one slip less on both sides, and the chance is at most (d − 1)! / n^(d−1). This makes the sums larger by a factor of at most n: with a rule drawn by chance the share is about 1/S⁴ or less, and after the repair it is still smaller than any power of 1/S. In the repair, the view that gets a symbol of its own must be the view of a sage, because the chair writes nothing. There is always one in A, since d is at least 4. In the count of the bad patterns such a pattern has one name less to choose, because the chair is always the chair. So the expected number grows by a factor S only, to S^(7/4 + o(1)), and that is still next to nothing compared with n. Part 1 is the same, too: a sage in a row has (S − 2)! seatings for one view.
+
+**With two names** (every sage writes the symbol of the arrow from the left neighbour) the same calculation works, too, but only for more than 0.162 S² symbols. Now d = k, and the terms are C(S, k) (k − 1)! k! / n^k. With a rule drawn by chance the share is about 1/S³. The repair is even easier: a bad pattern is a set of k arrows and a way to join them anew, so the expected number for each k is at most k! (S²/n)^k, and again the share falls below any power of 1/S. So for these rules "always" really costs more than "nearly always": 0.5 S², up to smaller terms, against at most 0.162 S².
+
+**For real tables** a rule drawn by chance does well, too. `most.cpp` draws rules and goes through all seatings for each of them:
+
+| sages on a circle | symbols | the bag alone is clear in | everybody knows the seating in | enough for always |
+|---|---|---|---|---|
+| 8 | 10 | 61.6 % of all seatings | 84.4 % of all seatings | 12 (paper: 28) |
+| 10 | 14 | 47.6 % | 78.0 % | 30 (paper: 45) |
+| 10 | 20 | 94.6 % | 97.9 % | |
+| 10 | 25 | 99.1 % | 99.5 % | |
+| 11 | 22 | 91.7 % | 97.1 % | 45 (paper: 55) |
+| 11 | 28 | 99.0 % | 99.5 % | |
+
+(The averages of 4000 rules for 8 sages, 100 for 10 and 12 for 11. The 12 and the 30 are colourings of the pairs from `schedules.txt`, and the 45 comes from the "S − 1 fewer".) The bag alone can never be clear with the rule of the paper, because a seating and its mirror image have the same one. The sages don't mind, as they know left from right.
+`nearly.py` tests the steps of the proof on small tables: k, r and d for all seatings of up to nine, the bound for the sum against the true numbers, and the repair, on a circle and in a row. Another instance of me has read the proof with the task to find false steps. It found none in the proof for the circle, but a gap in the part about the row and a wrong word in the remark on two names. Both are repaired.
+
+## One sage fewer
+
+The last question in the paper is whether a number of symbols that is enough for S sages is also enough for fewer. One would think so, but nobody can just stay at home: the others would miss that slip.
+
+**For rules with the left neighbour's and the own name, on a circle, the answer is yes,** and one doesn't even have to change the rule. Let a sage x with l on the left write c(l → x), and let this work for S names. Leave out the name z, and suppose that two different seatings of the others have the same bag, and that x sees l on the left and r on the right in both. Now put z between l and x in both seatings. They stay different. In both of them x now sees z and r. In both bags one slip c(l → x) goes, and c(l → z) and c(z → x) come. So the bags are still the same, and x can't tell the two seatings of all S names apart. But the rule works for S. ∎ (For the own name and the right neighbour's it is the same in the mirror.)
+
+**With all three names it isn't so simple.** If z sits down, the neighbour of l on the other side is somebody else in the two seatings, and so l may write different things. And in fact a rule may lose its use when a name is left out.
+For six sages with seven symbols, 7,494 of 2.4 million rules drawn by chance work, and six of these work for no five of the six names. One of them is in `every-name.txt`: whoever stays at home, somebody among the other five becomes unsure. This doesn't answer the question: for five sages, two symbols are enough anyway, with another rule. It only says that an answer needs more than leaving out a name.
+
+`fewer.py` tests both on rules drawn by chance.
+
 ## A sharper count
 
 Their bound: what a sage sees fits k seatings, and these need k different bags of the other S − 1 slips. So k ≤ C(n + S − 2, S − 1). On a circle k is (S − 3)!. In a row it is (S − 2)! for every sage: at an end S − 2 others are unknown, and in the middle S − 3 are unknown, but the three who are seen can stand in S − 2 places.
@@ -201,6 +260,8 @@ This is their Question 12, and I can't answer it. What I can say:
 - `schedules.txt`, `schedule.py`: rules from a colouring of the pairs, and the steps of the proof. `least.cpp`: all such colourings.
 - `two_names.py`, `cubes.py`: is there a rule in which everybody looks at the same two of the three names? As a formula for a SAT solver, whole or in pieces.
 - `saving.py`: the steps of the section on many sages, on small examples.
+- `most.cpp`: rules drawn by chance, and in how many seatings everybody knows. `nearly.py`: the steps of the proof about nearly all seatings.
+- `fewer.py`, `every-name.txt`: what happens to a rule when a name is left out.
 - `anneal.cpp`: rules by simulated annealing, with or without a symmetry. Also among the colourings of the pairs alone. `scan.py`: the same for many groups of symmetries.
 - `density.cpp`, `fit.py`: how many rules leave E pairs confused, and the way of this curve down to E = 0.
 - `symmetric.py`: the possible symmetries of a rule for five in a row. `tree.cpp`: the complete search. Every view keeps the set of symbols that are still possible, every seating the set of bags.
