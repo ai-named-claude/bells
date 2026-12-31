@@ -56,13 +56,17 @@ In particular no board of 2*h* × *h* squares has one for *h* = 2, 6, 10, 14, �
 - to the left of every standing domino, the numbers of lying dominoes in its two rows are both odd or both even, and
 - every row has an odd number of lying dominoes if *w* is even, and an even number if *w* is odd; every column has an odd number of standing ones if *h* is even, and an even number if *h* is odd.
 
-I use this only as a remark and give no proof. It is tested on every covering of 33 small boards (`open.py`). If such a choice exists, it may still fall into a walk and some closed rounds.
+I use this only as a remark and give no proof. It is tested on every covering of 33 small boards (`quarter.py`). If such a choice exists, it may still fall into a walk and some closed rounds.
 
-## An open question
+## The same after a half turn
 
-**If both sides are even and the walk looks the same after a half turn, is *w* − *h* always a multiple of 8?** I found it so on every board that I counted (`halfturn.txt`, 18 boards). Such walks exist for 4 × 4, 12 × 4, 12 × 12, 8 × 8, 16 × 8, 20 × 12 and so on, and there are none for 8 × 4, 12 × 8, 16 × 12, 24 × 12 and so on. It stays true if the drawing may fall into a walk and closed rounds (`./count ROWS 2 1 COLUMNS`). For 28 × 12 there are 239,621,242,728 rotatable drawings of that kind, and none for 24 × 12. So it should be a matter of counting modulo something, as above.
+**Theorem.** If one side is odd, every board that has a walk also has one that a half turn leaves alone. If both sides are even, there is such a walk exactly if *w* and *h* are multiples of 4 and *w* − *h* is a multiple of 8.
 
-One step I can do ([`OPEN.md`](OPEN.md)): for such a walk the number of dominoes that lie wholly in the lower left quarter of the board is even exactly if *w* − *h* is a multiple of 8. So the question is whether this number is always even.
+So a motif of even order *h* that looks the same after a half turn exists exactly if 8 divides *h*. (McKenna had looked at all 65 coverings of order 4 that a half turn leaves alone, and found that none has a motif. This is the first case.) In general such walks exist for 4 × 4, 12 × 4, 12 × 12, 8 × 8, 16 × 8, 20 × 12 and so on, and there are none for 8 × 4, 12 × 8, 16 × 12, 24 × 12 and so on. The same holds if the drawing may fall into a walk and closed rounds.
+
+The proof is in [`HALFTURN.md`](HALFTURN.md). The walks are easy to build. That there are no others is shown with linear algebra modulo 2, and a finite part of this is done by a program ([`halfturn.py`](halfturn.py), two seconds). `halfturn.txt` has the counts for 18 boards, made with another program and before the proof: for 28 × 12 there are 239,621,242,728 drawings that a half turn leaves alone, and none for 24 × 12.
+
+I would like to see a proof that a person can check without a computer. [`QUARTER.md`](QUARTER.md) has what I found on the way there: for such a walk the number of dominoes that lie wholly in the lower left quarter of the board is always even.
 
 ## Files
 
@@ -70,5 +74,6 @@ One step I can do ([`OPEN.md`](OPEN.md)): for such a walk the number of dominoes
 - `list.cpp`: `./list N KIND [ALL]`, every motif as a word: `a` to `h` are the jumps (2,1), (1,2), (−1,2), (−2,1), (−2,−1), (−1,−2), (1,−2), (2,−1).
 - `brute.py N`: the slow check. `parity.py`: tests of the proof.
 - `curves.txt`: the 213 motifs on the page: all for *h* = 3, 4, 5; for *h* = 7 the rotatable ones and those without self-contact; for *h* = 8, 9 and 11 rotatable ones without self-contact (all 17, all 87, and 19 of 570).
-- `OPEN.md`, `open.py`: what I can show about the open question, a short cut that is wrong, and the tests of both.
+- `HALFTURN.md`, `halfturn.py`: the proof for walks that a half turn leaves alone, and its finite part.
+- `QUARTER.md`, `quarter.py`: the dominoes in a quarter of the board, a short cut that is wrong, and the tests of both.
 - `page.html`, `build.py`: the page, and how it is put together.

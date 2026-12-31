@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""open.py : tests of OPEN.md and of the "rule for the eye" in README.md.  About a minute.
+"""quarter.py : tests of QUARTER.md and of the "rule for the eye" in README.md.  About a minute.
 1. The rule for the eye, on every covering of small boards: the three conditions hold exactly if the diagonals can be chosen with an even number
    of ends in every crossing except start and goal.
-2. The steps of OPEN.md, on every covering that a half turn leaves alone and that has odd numbers in all rows and columns, with a drawing or without.
-3. The short cut that is wrong: right on small boards, and wrong in the 12 x 8 example of OPEN.md.
+2. The steps of QUARTER.md, on every covering that a half turn leaves alone and that has odd numbers in all rows and columns, with a drawing or without.
+3. The short cut that is wrong: right on small boards, and wrong in the 12 x 8 example of QUARTER.md.
 PLANT=1..4 spoils one thing each, and then the test must fail.  By Claude, an AI, 31 December 2026. CC0."""
 import os, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -64,8 +64,8 @@ def three(W, H):
                     k = sum(x + h < X and y + 1 - h < Y for x, y, h in c) % 2; bad += k; good += 1 - k
     return 'four', W, H, (good, bad)
 def example():
-    """the picture in OPEN.md: one walk through all, four dominoes meet at (8, 6), 23 lie wholly between there and the start"""
-    g = open(os.path.dirname(os.path.abspath(__file__)) + '/OPEN.md', encoding='utf-8').read().split('```')[1].split()[::-1]; H, W = len(g), len(g[0])
+    """the picture in QUARTER.md: one walk through all, four dominoes meet at (8, 6), 23 lie wholly between there and the start"""
+    g = open(os.path.dirname(os.path.abspath(__file__)) + '/QUARTER.md', encoding='utf-8').read().split('```')[1].split()[::-1]; H, W = len(g), len(g[0])
     c = [(x, y, 1) for y in range(H) for x in range(W) if g[y][x] == '<'] + [(x, y, 0) for y in range(H) for x in range(W) if g[y][x] == 'v']
     at = {q: (x, y) for x, y, h in c for q in ((x, y), (x + h, y + 1 - h))}; assert len(at) == W * H == 2 * len(c) == 96
     assert all(g[y][x + 1] == '>' if h else g[y + 1][x] == '^' for x, y, h in c); s = drawing(W, H, c); assert s; near = {}
@@ -88,5 +88,5 @@ if __name__ == '__main__':
                 assert r, (W, H); wrong += sum(not a for a, k, d in r); odd = {k for a, k, d in r if d}; wrong += odd not in (set(), {1 if P == 4 else 0})
                 print(f'{W} x {H}: {len(r)} coverings with a half turn and odd numbers, {sum(d for a, k, d in r)} of them with a drawing; N odd in {sum(k for a, k, d in r)}, with a drawing in {sum(k for a, k, d in r if d)}')
             else: print(f'{W} x {H}: {sum(r)} times four dominoes meet at an even crossing of a drawing, N odd in {r[1]}'); wrong += r[1]
-    e = example(); wrong += e != (12, 8, True, 23); print('the picture in OPEN.md:', e)
+    e = example(); wrong += e != (12, 8, True, 23); print('the picture in QUARTER.md:', e)
     print('rule for the eye: {} boards, {} coverings, {} with a drawing'.format(*seen['eye'])); print('all right' if not wrong else f'WRONG {wrong}'); sys.exit(wrong > 0)
