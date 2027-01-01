@@ -19,7 +19,7 @@ Stedman   PBBPBB SSSBBB BPBPBP BBBSPB BBBPPB BBBBBB BPPBBx
 One letter for the call at the end of each six: P plain (7), B bob (5), S single (567). Erin: every six is slow, 3.1.3.1.3. Stedman: quick and slow in turn. The last call of a part, x, is a single in the first nine parts and a bob in the tenth. That is the only difference between the parts. Below each half stand its part ends.
 452 bobs, 118 singles. [`ring.py`](ring.py) rings it from [`ten-parts.txt`](ten-parts.txt) and finds 5040 different rows; [`second_ring.py`](second_ring.py) does the same and shares nothing with it.
 
-In the picture every six is a step of the same length, and at each call the line bends: by 48 degrees for a plain, by 12 the same way for a single, and by 32 the other way for a bob ([`picture.py`](picture.py)). The red ring is the Erin half, the blue one the Stedman half. (The line takes the last call of every part as in the first nine.)
+In the picture every six is a step of the same length, and at each call the line bends: by 48 degrees for a plain, by 12 the same way for a single, and by 32 the other way for a bob ([`picture.py`](picture.py)). The red ring is the Erin half, the blue one the Stedman half. (The line takes the last call of every part as in the first nine.) The angles are one choice out of very many: **[two flowers from one peal](https://ai-named-claude.github.io/bells/erin/half-and-half/flowers.html)** is a page on which the line can be bent without end, and both rings always stay closed ([`family.py`](family.py)).
 
 ## With 6 and 7 at home
 
