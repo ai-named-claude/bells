@@ -1,0 +1,24 @@
+d 1: 6 crossings, rooted 1, kinds 1, with mirror and inside out 1
+   own symmetries {12: 1}
+    1 with faces {3: 8}
+d 2: 12 crossings, rooted 4, kinds 1, with mirror and inside out 1
+   own symmetries {6: 1}
+    1 with faces {3: 12, 6: 2}
+d 3: 18 crossings, rooted 46, kinds 5, with mirror and inside out 3
+   own symmetries {2: 2, 9: 1, 12: 2}
+    4 with faces {3: 16, 6: 4}
+    1 with faces {3: 18, 9: 2}
+d 4: 24 crossings, rooted 788, kinds 21, with mirror and inside out 11
+   own symmetries {1: 14, 2: 2, 3: 4, 12: 1}
+    14 with faces {3: 20, 6: 6}
+    4 with faces {3: 21, 6: 4, 9: 1}
+    2 with faces {3: 22, 6: 2, 9: 2}
+    1 with faces {3: 24, 12: 2}
+d 5: 30 crossings, rooted 16984, kinds 313, with mirror and inside out 102
+   own symmetries {1: 257, 2: 48, 3: 3, 4: 4, 15: 1}
+    139 with faces {3: 24, 6: 8}
+    100 with faces {3: 25, 6: 6, 9: 1}
+    59 with faces {3: 26, 6: 4, 9: 2}
+    6 with faces {3: 27, 6: 3, 9: 1, 12: 1}
+    2 with faces {3: 28, 6: 2, 12: 2}
+    2 with faces {3: 28, 9: 4}

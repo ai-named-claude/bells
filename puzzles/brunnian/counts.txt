@@ -1,0 +1,14 @@
+d 1  crossings 6  sides 1  different 1 1  rooted 1  with triangles and hexagons only 1
+     kinds 1 (1 with a symmetry), with mirror and inside out the same 1; control: 1 marked edges, as it should be
+d 2  crossings 12  sides 4  different 4 4  rooted 4  with triangles and hexagons only 4
+     kinds 1 (1 with a symmetry), with mirror and inside out the same 1; control: 4 marked edges, as it should be
+d 3  crossings 18  sides 22  different 22 22  rooted 46  with triangles and hexagons only 42
+     kinds 5 (5 with a symmetry), with mirror and inside out the same 3; control: 46 marked edges, as it should be
+d 4  crossings 24  sides 140  different 140 140  rooted 788  with triangles and hexagons only 496
+     kinds 21 (7 with a symmetry), with mirror and inside out the same 11; control: 788 marked edges, as it should be
+d 5  crossings 30  sides 969  different 969 969  rooted 16984  with triangles and hexagons only 7020
+     kinds 313 (56 with a symmetry), with mirror and inside out the same 102; control: 16984 marked edges, as it should be
+d 6  crossings 36  sides 7084  different 7084 7084  rooted 424072  with triangles and hexagons only 110712
+     kinds 5926 (62 with a symmetry), with mirror and inside out the same 1595; control: 424072 marked edges, as it should be
+d 7  crossings 42  sides 53820  different 53820 53820  rooted 11730954  with triangles and hexagons only 1907738
+     kinds 140375 (1404 with a symmetry), with mirror and inside out the same 35642; control: 11730954 marked edges, as it should be

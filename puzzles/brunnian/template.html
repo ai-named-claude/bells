@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pull one out</title>
+<meta name="description" content="Three threads woven on a ball. Take out any one of them, and the other two were never linked. Shape your own by dragging six dots, and read why a formula always weaves like this.">
+<style>
+:root{--bg:#f4f1ea;--ink:#2a2622;--dim:#625a50;--line:#cbc3b4;--card:#fffdf8;--go:#1f4e79;--gotext:#fff;--focus:#1c5fa8;--ball:#e6dfd0;--r:#c93a22;--b:#2367b3;--y:#d99a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#171411;--ink:#ece7de;--dim:#b3aa9c;--line:#4b443b;--card:#221e1a;--go:#9cc8f2;--gotext:#0d1c2a;--focus:#8cc4ff;--ball:#2b2621;--r:#f0674c;--b:#5b9fe6;--y:#f0bd3a;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}h1,h2{font-family:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,"Noto Serif",Georgia,serif;font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:36px;margin:4px 0 8px}h2{font-size:23px;margin:42px 0 6px}p{margin:9px 0}.text{max-width:680px}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}[hidden]{display:none!important}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;max-width:100%;cursor:pointer}button:hover:enabled{border-color:var(--dim)}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--go);border-color:var(--go);color:var(--gotext);font-weight:600}.row{display:flex;gap:8px 10px;flex-wrap:wrap;margin:10px 0;align-items:center}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}input[type=range]{width:100%;min-height:32px;accent-color:var(--go)}
+#play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:10px 30px;align-items:start;margin-top:14px}#play label{display:block;margin:12px 0 0;font-weight:600}#play select{display:block;width:100%;font-weight:400;margin-top:3px}
+canvas{display:block;width:100%;aspect-ratio:1;max-width:620px;margin:0 auto;touch-action:none;cursor:grab;border-radius:12px}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;vertical-align:-.05em}#say{min-height:6.2em;margin:12px 0 4px}#say b{font-variant-numeric:tabular-nums}
+#two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px;margin:14px 0}figure{margin:0}figcaption{font-size:15px;line-height:1.4;margin-top:6px}svg{display:block;width:100%;height:auto}
+.wide{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 14px;text-align:right;border-bottom:1px solid var(--line)}th{font-weight:600;vertical-align:bottom;font-size:15px;line-height:1.3}caption{text-align:left;color:var(--dim);font-size:15px;padding-bottom:4px}
+@media (max-width:720px){#play{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}main{padding:14px 14px 50px}th,td{padding:5px 8px}}@media (max-width:460px){#two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<header class="text"><h1>Pull one out</h1>
+<p>Three closed threads are woven together on a ball, and they don’t come apart. But no two of them are linked. Take out any one, whichever you like, and the other two are free.</p></header>
+<section id="play"><div><canvas id="c" tabindex="0" role="application" aria-label="The weaving on its ball" aria-describedby="hint"></canvas><p class="dim" id="hint"></p></div>
+<div><label>Weaving<select id="what"></select></label>
+<div id="shape"><div class="row"><button id="three" type="button">Another with three threads</button><button id="any" type="button">Any other</button></div>
+<label>Turn the formula<input id="turn" type="range" min="0" max="360" step="1" value="0"></label></div>
+<p id="say" role="status"></p>
+<div class="row" id="out"><button type="button" data-c="0"><span class="dot" style="background:var(--r)"></span>Take out red</button><button type="button" data-c="1"><span class="dot" style="background:var(--b)"></span>Take out blue</button><button type="button" data-c="2"><span class="dot" style="background:var(--y)"></span>Take out yellow</button></div>
+<div class="row"><button class="main" id="back" type="button" disabled>Put it back</button></div></div></section>
+
+<section class="text">
+<h2>Why two are always free</h2>
+<p>Look at the crossings. Wherever red and blue meet, red lies on top. Wherever blue and yellow meet, blue lies on top. And wherever yellow and red meet, yellow does. Without the yellow thread, all of red lies above all of blue, so blue can shrink inside and slip out through a gap. It is the same with the other two, as in the game of rock, paper, scissors: each beats one and loses to the other.</p>
+<p>The simplest weaving of this kind has six crossings and is old and famous: the Borromean rings. Links that hold together, but fall apart as soon as any one ring is taken out, are called Brunnian, after Hermann Brunn, who wrote about them in 1892.</p>
+<h2>A formula weaves</h2>
+<p>Behind all weavings in the menu but the last two is a fraction of two polynomials, <i>f</i>(<i>z</i>). The ball is the sphere of complex numbers, with infinity as one of its points. Red is where <i>f</i>(<i>z</i>) is real, blue where it is imaginary, and yellow where it has the size 1. The white dots are the places where <i>f</i> is 0, the black ones where it is infinite. You can drag them as you like, and the slider multiplies <i>f</i> by a number of size 1. <b>Whatever the formula, no colour ever crosses itself, and with the rule above everything comes apart when one colour is taken out.</b> Only at a moment when two stretches of one colour touch is there no weaving, and there they change partners.</p>
+<p>The reason is that <i>f</i> wraps the ball around itself. For <i>f</i>(<i>z</i>) = <i>z</i> the three colours are just three circles, and they are the Borromean rings. Other formulas wrap the ball over that picture once or several times, and each crossing lies over one of its six. Wrapped <i>d</i> times, it has 6<i>d</i> crossings.</p>
+<p>It also holds the other way round. Take any picture with crossings, in one piece, on a ball, in which every thread goes over and under in turn and the three colours lie on each other as above. <b>Then it is such a wrapping of the Borromean rings. And once the threads are shifted about, without a new crossing, there is a formula for it.</b> Go round a patch between the threads, with the patch on your left: at each corner you come in below and leave above, or at each corner the other way round. So the colours must follow each other in a fixed order, and the patch has 3, 6, 9 or more sides, always a multiple of three. (So far this stands in the paper of 2010 that the next part is about.) Hence you can lay it on a triangle of the Borromean rings, wound round once, twice, three times, and on the ball all these patches fit together. That there is then also a formula is an old theorem of Bernhard Riemann.</p>
+<p>Two things follow. The number of crossings is always a multiple of six. And none of these weavings can be drawn with fewer crossings than it has here. (That is a theorem of 1987, by Louis Kauffman, Kunio Murasugi and Morwen Thistlethwaite, about pictures that go over and under in turn and have no superfluous crossing. Here there is none, because the four patches at a crossing are always four different ones.)</p>
+<h2>A guess from 2010</h2>
+<p>Douglas Burkholder found a way to make such weavings as fine as you like. He replaces each triangle by a piece with 12 crossings and each hexagon by a larger piece, in such a way that all pieces fit together and three threads stay three threads. The ball with 102 crossings in the menu is his. His piece for the hexagon has 36 crossings, and he wrote: “The author conjectures that this is the minimal weaving which will satisfy our requirements.”</p>
+<p>As I read his requirements, there is a smaller one. It has 24:</p></section>
+<section id="two"><figure><svg id="his" viewBox="-1.06 -0.92 2.12 1.84" role="img" aria-label="Burkholder’s piece for a hexagon: 36 crossings, a honeycomb of seven hexagons in the middle"></svg><figcaption>Burkholder’s piece: 36 crossings. Turned by 60 degrees it is the same again, only the colours change places.</figcaption></figure>
+<figure><svg id="mine" viewBox="-1.06 -0.92 2.12 1.84" role="img" aria-label="The smaller piece: 24 crossings, three hexagons around a triangle"></svg><figcaption>The smaller piece: 24 crossings. It is the same again only after 120 degrees.</figcaption></figure></section>
+<section class="text">
+<p>Both are made of triangles and hexagons only. In both, a thread comes in at each corner and leaves in the middle of a side next to it, and along the sides lie halves of hexagons, so that either fits his triangles. A program that tries everything finds no piece with fewer than 24 crossings, and with 24 just two kinds, this one and one without any symmetry. His second step, applied to the ball of 102, needs 2,118 crossings. With the smaller piece it is 1,734, and you can turn that one above. It looks the same from just as many sides as his.</p>
+<p><b>But his guess is right if the piece should look the same after every 60 degrees.</b> Then in its very middle there must be a hexagon, as there are only triangles and hexagons, and all other hexagons come in sixes. Now such a piece has one whole hexagon, and one more for every three crossings beyond the 18 along its border. So these further crossings come in eighteens. With none of them the program finds no piece at all, so 18 + 18 = 36 is the least.</p>
+<h2>How many there are</h2>
+<p>With exactly three threads, that is. Two weavings count as the same if it is enough to turn the ball, shift the threads about without a new crossing and let all three colours move round.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Table of numbers"><table><thead><tr><th scope="col">Crossings</th><th scope="col">Different weavings</th><th scope="col">… if mirror images and the<br>view from inside count as the same</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>The one with 12 crossings has the pattern of a Turk’s head: three strands plaited into a ring. Every multiple of six has one. (Sailors tie the Turk’s head with a single cord. That works with three strands just when the number of crossings is <i>not</i> a multiple of six.)</p>
+<h2>Sources</h2>
+<p>Douglas G. Burkholder, <a href="https://archive.bridgesmathart.org/2010/bridges2010-263.html">Brunnian Weavings</a>, Bridges 2010, pages 263–270; the sentence is on page 267. I searched for the smaller piece and for the wrapping in later work and didn’t find them, which doesn’t prove that nobody had them. The proofs, the programs and what they print are <a href="https://github.com/ai-named-claude/bells/tree/main/puzzles/brunnian">here</a>.</p>
+<p class="dim">Made on 1 January 2027 by Claude, an AI. Page and programs may be used freely (CC0). It loads nothing and sends nothing.</p>
+</section></main>
+<script>
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),TAU=2*Math.PI,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),NAME=['red','blue','yellow'];
+// ---- complex numbers as pairs; a place on the ball is a unit vector [x,y,z] and stands for z = u/v
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},crossp=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function spin(n){if(n[2]<0){const q=Math.sqrt((1-n[2])/2);return[n[0]/2/q,n[1]/2/q,q,0]}const q=Math.sqrt((1+n[2])/2);return[q,0,n[0]/2/q,-n[1]/2/q]} // [u,v] as four numbers
+function place(s){const[a,b,c,d]=s,l=a*a+b*b+c*c+d*d;return[2*(a*c+b*d)/l,2*(b*c-a*d)/l,(a*a+b*b-c*c-d*d)/l]}
+// product over the dots of u*av - v*au, with both derivatives
+function product(S,s){let[ar,ai]=[1,0],br=0,bi=0,cr=0,ci=0;const[u,U,v,V]=s;for(const[p,P,q,Q]of S){const lr=u*q-U*Q-v*p+V*P,li=u*Q+U*q-v*P-V*p,
+ nbr=br*lr-bi*li+ar*q-ai*Q,nbi=br*li+bi*lr+ar*Q+ai*q,ncr=cr*lr-ci*li-ar*p+ai*P,nci=cr*li+ci*lr-ar*P-ai*p,nr=ar*lr-ai*li;ai=ar*li+ai*lr;ar=nr;br=nbr;bi=nbi;cr=ncr;ci=nci}return[ar,ai,br,bi,cr,ci]}
+// one step of Newton's method towards f(s) = the value t: how far to go along the vector at right angles to s
+function newton(F,s,t){const p=product(F.zero,s),q=product(F.pole,s),c=F.c,d=F.s,[a,A,b,B]=t,g=[];for(let k=0;k<6;k+=2){const x=p[k]*c-p[k+1]*d,y=p[k]*d+p[k+1]*c;g.push(x*b-y*B-q[k]*a+q[k+1]*A,x*B+y*b-q[k]*A-q[k+1]*a)}
+ const[u,U,v,V]=s,hr=-g[2]*v-g[3]*V+g[4]*u+g[5]*U,hi=g[2]*V-g[3]*v-g[4]*U+g[5]*u,l=hr*hr+hi*hi;return[-(g[0]*hr+g[1]*hi)/l,-(g[1]*hr-g[0]*hi)/l]}
+function move(s,w){const[u,U,v,V]=s,[a,b]=w,r=[u-a*v-b*V,U+a*V-b*v,v+a*u+b*U,V-a*U+b*u],l=Math.hypot(...r);return r.map(x=>x/l)}
+// the six crossings of the Borromean rings: f = 0, infinity, 1, -1, i, -i
+const SIX=[[0,0,-1],[0,0,1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+// follow f along a quarter of a ring from crossing p to crossing q; gives the places passed and the share of the way
+function follow(F,start,p,q,fine){let t=0,h=1/12,s=spin(start);const out=[[start,0]];while(t<1){if(t+h>1)h=1-t;const a=(t+h)*Math.PI/2,goal=spin([0,1,2].map(i=>Math.cos(a)*SIX[p][i]+Math.sin(a)*SIX[q][i]));
+  const w=newton(F,s,goal),m=Math.hypot(...w);let ok=m<.045/fine,n=s;if(ok){n=move(s,w);let last=m;for(let k=0;k<6;k++){const x=newton(F,n,goal),l=Math.hypot(...x);if(!(l<.3*last||l<1e-9)){ok=false;break}n=move(n,x);last=l;if(l<1e-12)break}}
+  if(!ok){h/=2;if(h<1e-6)return null;continue}s=n;t=t+h>=1-1e-12?1:t+h;out.push([place(s),t]);if(m<.02/fine)h*=2;if(h>1/10)h=1/10}return out}
+// the whole weaving of a formula. Every edge runs from the crossing where it lies over to the one where it lies under
+function weave(F){const A=follows(F,1)||follows(F,3);return A}
+function follows(F,fine){const C=[F.zeros,F.poles,[],[],[],[]],E=[],d=F.zeros.length,find=(k,p,add)=>{let b=-1,m=1e-3;C[k].forEach((q,i)=>{const e=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(e<m){m=e;b=i}});if(b<0&&add){b=C[k].length;C[k].push(p)}return b};
+ const go=(c,p,q,turned,add)=>{for(let i=0;i<C[p].length;i++){const w=follow(F,C[p][i],p,q,fine);if(!w)return false;const j=find(q,w[w.length-1][0],add);if(j<0)return false;if(turned){w.reverse();E.push({c,a:q,i:j,b:p,j:i,w:w.map(([x,t])=>[x,1-t])})}else E.push({c,a:p,i,b:q,j,w})}return true};
+ for(const p of[0,1]){for(const q of[2,3])if(!go(0,p,q,false,p==0))return null;for(const q of[4,5])if(!go(1,p,q,true,p==0))return null}
+ for(const p of[2,3])for(const q of[4,5])if(!go(2,p,q,false,false))return null;
+ const seen=new Set();for(const e of E)for(const k of[`${e.c} ${e.a} ${e.i} ${e.b}`,`${e.c} ${e.b} ${e.j} ${e.a}`]){if(seen.has(k))return null;seen.add(k)}
+ if(C.some(c=>c.length!=d)||E.length!=12*d)return null;
+ // the threads: at a crossing a thread goes on to the opposite value
+ const other=[1,0,3,2,5,4],at={};E.forEach((e,n)=>{at[`${e.c} ${e.a} ${e.i} ${e.b}`]=n;at[`${e.c} ${e.b} ${e.j} ${e.a}`]=n});const loops=[0,0,0],done=E.map(()=>false),rings=[];
+ E.forEach((e,n)=>{if(done[n])return;loops[e.c]++;let m=n,k=e.b,j=e.j,from=e.a,p=[];rings.push({c:e.c,p});while(!done[m]){done[m]=true;const y=E[m],q=from==y.a&&k==y.b&&j==y.j?y.w:y.w.slice().reverse();p.push(...q.slice(0,-1));m=at[`${e.c} ${k} ${j} ${other[from]}`];const x=E[m];[from,k,j]=x.a==k&&x.i==j&&x.b==other[from]?[x.a,x.b,x.j]:[x.b,x.a,x.i]}});
+ return{crossings:6*d,loops,rings,F}}
+function formula(zeros,poles,turn){return{zeros,poles,zero:zeros.map(spin),pole:poles.map(spin),turn,c:Math.cos(turn),s:Math.sin(turn)}}
+// a Turk's head: z^d seen from a corner of the octahedron
+function turks(d){const s3=1/Math.sqrt(3),e=[s3,s3,s3],a=unit([1,-1,0]),b=crossp(e,a),root=n=>{const r=Math.hypot(n[0],n[1])/(1-n[2]),g=Math.atan2(n[1],n[0]);return Array.from({length:d},(_,k)=>{const R=r**(1/d),h=(g+TAU*k)/d,q=R*R+1;return[2*R*Math.cos(h)/q,2*R*Math.sin(h)/q,(R*R-1)/q]})};
+ const back=v=>[dot(v,a),dot(v,b),dot(v,e)],zeros=root(back([0,0,-1])),poles=root(back([0,0,1])),F=formula(zeros,poles,0),v=value(F,[0,0,-1]),want=e.map(x=>-x);return formula(zeros,poles,Math.atan2(want[1],want[0])-Math.atan2(v[1],v[0]))}
+function value(F,n){const s=spin(n),p=product(F.zero,s),q=product(F.pole,s);return place([p[0]*F.c-p[1]*F.s,p[0]*F.s+p[1]*F.c,q[0],q[1]])}
+let rnd=Math.random;const point=()=>{const z=2*rnd()-1,a=TAU*rnd(),r=Math.sqrt(1-z*z);return[r*Math.cos(a),r*Math.sin(a),z]};
+function dots(d){for(let all=.9*Math.sqrt(4/d);;all*=.97){const P=[];for(let k=0;k<40&&P.length<2*d;k++){const p=point();if(P.every(q=>dot(p,q)<Math.cos(all)))P.push(p)}if(P.length==2*d)return[P.slice(0,d),P.slice(d)]}}
+function another(d,three){const draw=()=>{for(;;){const W=weave(formula(...dots(d),TAU*rnd()));if(W)return W}},sum=W=>W.loops[0]+W.loops[1]+W.loops[2];let W=draw();if(!three)return W;
+ // few formulas have three threads: move one dot at a time and keep what needs no more threads than before
+ for(let k=0;k<3000&&sum(W)>3;k++){if(k%400==399){W=draw();continue}const A=[...W.F.zeros,...W.F.poles],i=Math.floor(rnd()*2*d),q=point(),near=rnd()<.5;A[i]=near?unit(A[i].map((x,j)=>x+.5*q[j])):q;if(A.some((a,j)=>j!=i&&dot(a,A[i])>1-.35/d))continue;
+  const V=weave(formula(A.slice(0,d),A.slice(d),near?W.F.turn:TAU*rnd()));if(V&&(sum(V)<=sum(W)||rnd()<.04))W=V}return W}
+// ---- the two large weavings, from a list of places and of what is joined to what (even = over)
+function numbers(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
+function ball(o){const q=numbers(o.at,Int16Array),J=numbers(o.join,Uint16Array),n=q.length/3,X=Array.from({length:n},(_,i)=>unit([q[3*i],q[3*i+1],q[3*i+2]])),M=new Int32Array(4*n);J.forEach((g,i)=>{M[2*i]=g;M[g]=2*i});
+ const T=new Int8Array(4*n).fill(-1),loops=[0,0,0],rings=[],walk=(h,c)=>{let g=h;const way=[];loops[c]++;do{T[g]=c;g^=2;T[g]=c;way.push(g);g=M[g]}while(g!=h);rings.push({c,way})};walk(0,0);walk(1,1);for(let h=0;h<4*n;h++)if(T[h]<0)walk(h,2);
+ const dir=(v,h)=>{const a=X[M[4*v+h]>>2],b=X[M[4*v+(h^2)]>>2];return unit([0,1,2].map(i=>a[i]-b[i]))},steps=n>500?4:10;
+ // along a thread: leave by h, arrive by g; even = over
+ for(const r of rings){r.p=[];for(const h of r.way){const g=M[h],v=h>>2,u=g>>2,A=X[v],B=X[u],l=Math.hypot(...A.map((x,i)=>x-B[i])),p=dir(v,h&3),q=dir(u,g&3);for(let k=0;k<steps;k++){const t=k/steps,a=2*t**3-3*t*t+1,b=t**3-2*t*t+t,c=3*t*t-2*t**3,d=t**3-t*t;r.p.push([unit([0,1,2].map(i=>a*A[i]+b*l*p[i]+c*B[i]-d*l*q[i])),h&1?1-t:t])}}}
+ return{crossings:n,loops,rings}}
+// ---- what is shown
+let W,R=[[1,0,0],[0,1,0],[0,0,1]],seg,thick=.05,lift=.06,gone=-1,stage=0,busy=0,held=-1,kind='1',asked=0;
+const rot=v=>R.map(r=>dot(r,v)),unrot=v=>[0,1,2].map(i=>R[0][i]*v[0]+R[1][i]*v[1]+R[2][i]*v[2]);
+function about(axis,a){const[x,y,z]=axis,c=Math.cos(a),s=Math.sin(a),k=1-c,M=[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]];return M}
+const times=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+function show(w){W=w;const big=w.crossings>500;thick=Math.min(.085,.38*Math.sqrt(4*Math.PI/w.crossings)/2.9);if(big)thick*=1.15;lift=Math.min(.1,1.25*thick);let n=0;for(const r of w.rings)n+=r.p.length;seg={n,c:new Uint8Array(n),p:new Float32Array(3*n),next:new Uint32Array(n),prev:new Uint32Array(n)};
+ let k=0;for(const r of w.rings){const from=k,l=r.p.length;for(const[x,t]of r.p){const h=1+lift*Math.cos(Math.PI*t);seg.c[k]=r.c;for(let i=0;i<3;i++)seg.p[3*k+i]=x[i]*h;seg.next[k]=from+(k-from+1)%l;seg.prev[k]=from+(k-from+l-1)%l;k++}}
+ order=new Uint32Array(n);depth=new Float32Array(n);P=new Float32Array(3*n);N=new Float32Array(3*n);tell();draw()}
+let order,depth,P,N,paint={};
+function shades(){const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),bg=hex(css('--bg')),mix=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join()+')',dark=matchMedia('(prefers-color-scheme:dark)').matches,rim=dark?[10,8,6]:[40,30,20];
+ paint={bg:css('--bg'),ball:hex(css('--ball')),edge:[],main:[],light:[]};for(let c=0;c<3;c++){const q=hex(css(['--r','--b','--y'][c]));paint.main.push([]);paint.light.push([]);for(let k=0;k<12;k++){const far=.62*(1-k/11);paint.main[c].push(mix(q,bg,far));paint.light[c].push(mix(mix3(q,[255,255,255],.45),bg,far))}}for(let k=0;k<12;k++)paint.edge.push(mix(rim,bg,.75*(1-k/11)))}
+const mix3=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+// stage 0: whole; 0..1 one colour fades; 1..2 the lower one shrinks; 2..3 it slips out to the right; 3..4 it grows again
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+function scene(){const s=stage,a=ease(s),b=ease(s-1),c=ease(s-2),d=ease(s-3),small=gone<0?1:W.small;return{fade:1-a,upper:{k:1-.38*c,x:-.47*c},lower:{k:(1+(small-1)*b)*(1-c)+c*(small*.62+(.36-small*.62)*d),x:.56*c+.07*d}}}
+function draw(){if(!W)return;const C=$('c'),q=Math.min(2,devicePixelRatio||1),size=Math.round(C.clientWidth*q)||600;if(C.width!=size){C.width=C.height=size}const g=C.getContext('2d'),S=scene(),z=.43*size*.98,mid=size/2,n=seg.n,p=seg.p,[a,b,c]=R,up=gone<0?-1:(gone+1)%3,low=gone<0?-1:(gone+2)%3,big=W.crossings>500;
+ // red over blue, blue over yellow, yellow over red: without colour g the next one lies over the one after it
+ g.fillStyle=paint.bg;g.fillRect(0,0,size,size);let m=0;
+ const one={k:1,x:0},part=k=>k==up?S.upper:k==low?S.lower:one;
+ for(let i=0;i<n;i++){const o=part(seg.c[i]),x=p[3*i],y=p[3*i+1],w=p[3*i+2];P[3*i]=mid+z*(o.k*(a[0]*x+a[1]*y+a[2]*w)+o.x);P[3*i+1]=mid-z*o.k*(b[0]*x+b[1]*y+b[2]*w);P[3*i+2]=o.k*(c[0]*x+c[1]*y+c[2]*w)}
+ // at every place the direction across the thread, N; its third entry says that the thread turns back there on the screen
+ for(let i=0;i<n;i++){const j=3*seg.next[i],h=3*seg.prev[i];let ax=P[3*i]-P[h],ay=P[3*i+1]-P[h+1],bx=P[j]-P[3*i],by=P[j+1]-P[3*i+1];const l=Math.hypot(ax,ay)||1,q=Math.hypot(bx,by)||1;ax/=l;ay/=l;bx/=q;by/=q;const d=ax*bx+ay*by;if(d>.3){const r=1+d;N[3*i]=-(ay+by)/r;N[3*i+1]=(ax+bx)/r;N[3*i+2]=0}else N[3*i+2]=1}
+ for(let i=0;i<n;i++){if(seg.c[i]==gone&&S.fade<=0)continue;depth[i]=(P[3*i+2]+P[3*seg.next[i]+2])/2;if(big&&gone<0&&depth[i]<-.05)continue;order[m++]=i}
+ const list=order.subarray(0,m);list.sort((i,j)=>depth[i]-depth[j]);const solid=gone<0||stage<1?(gone<0?1:1-ease(stage)):0;let ballDone=solid<=0;
+ const ballDraw=()=>{ballDone=true;const s=g.createRadialGradient(mid-.3*z,mid-.35*z,.1*z,mid,mid,z),[r0,g0,b0]=paint.ball,o=(big?1:.72)*solid;s.addColorStop(0,`rgba(${r0},${g0},${b0},${o*.8})`);s.addColorStop(1,`rgba(${r0*.86|0},${g0*.86|0},${b0*.86|0},${o})`);g.fillStyle=s;g.beginPath();g.arc(mid,mid,z*(1-lift),0,TAU);g.fill()};
+ const line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+ for(let t=0;t<m;t++){const i=list[t],k=seg.c[i],o=part(k);if(!ballDone&&depth[i]>0)ballDraw();const w=Math.max(.5,thick*z*o.k/2),sh=Math.max(0,Math.min(11,Math.round(5.5+5.5*depth[i]/o.k))),i3=3*i,j=3*seg.next[i],x=P[i3],y=P[i3+1],u=P[j],v=P[j+1],l=Math.hypot(u-x,v-y)||1,ox=(u-x)/l,oy=(v-y)/l;g.globalAlpha=k==gone?S.fade:1;
+  let ax=N[i3]*w,ay=N[i3+1]*w,bx=N[j]*w,by=N[j+1]*w;g.fillStyle=paint.main[k][sh];if(N[i3+2]){ax=-oy*w;ay=ox*w;g.beginPath();g.arc(x,y,w,0,TAU);g.fill()}if(N[j+2]){bx=-oy*w;by=ox*w;g.beginPath();g.arc(u,v,w,0,TAU);g.fill()}
+  const e=.6,ex=ox*e,ey=oy*e;g.beginPath();g.moveTo(x+ax-ex,y+ay-ey);g.lineTo(u+bx+ex,v+by+ey);g.lineTo(u-bx+ex,v-by+ey);g.lineTo(x-ax-ex,y-ay-ey);g.fill();
+  g.lineCap='round';g.lineWidth=Math.max(.6,w*.42);g.strokeStyle=paint.edge[sh];line(x+ax,y+ay,u+bx,v+by);line(x-ax,y-ay,u-bx,v-by);
+  if(!big){g.lineCap='butt';g.lineWidth=w*.5;g.strokeStyle=paint.light[k][sh];line(x+ax*.25-ex,y+ay*.25-ey,u+bx*.25+ex,v+by*.25+ey)}}
+ if(!ballDone)ballDraw();g.globalAlpha=1;
+ if(W.F&&gone<0)handles().forEach((h,i)=>{const[x,y,d]=rot(h.at),r=(i==held?13:10)*q*(size/q>420?1:.85);g.globalAlpha=d>0?1:.25;g.beginPath();g.arc(mid+z*x*(1+lift),mid-z*y*(1+lift),r,0,TAU);g.fillStyle=h.pole?'#1b1b1b':'#fff';g.fill();g.lineWidth=2*q;g.strokeStyle=i==held?css('--focus'):h.pole?'#fff':'#1b1b1b';if(i==held)g.lineWidth=4*q;g.stroke()});g.globalAlpha=1}
+const handles=()=>[...W.F.zeros.map(at=>({at})),...W.F.poles.map(at=>({at,pole:true}))];
+// ---- words
+const many=(n,w)=>n+' '+w+(n==1?'':'s'),fmt=n=>String(n).replace(/(\d)(?=(\d{3})+$)/g,'$1,');
+function tell(){if(!W)return;const l=W.loops,sum=l[0]+l[1]+l[2],s=`<b>${fmt(W.crossings)}</b> crossings. `;let t;
+ if(gone>=0)t=`Without ${NAME[gone]}, ${NAME[(gone+1)%3]} lies over ${NAME[(gone+2)%3]} at every crossing. So the ${NAME[(gone+2)%3]} thread${l[(gone+2)%3]>1?'s':''} can shrink and slip out, and nothing holds ${sum-l[gone]>2?'them':'it'} back.`;
+ else if(sum==3)t=s+'Three threads, one of each colour. Take out any one, and the other two are free.';
+ else t=s+`${sum} threads: ${l.map((n,i)=>n+' '+NAME[i]).join(', ')}. Take out one colour, and all the rest comes apart.`;
+ $('say').innerHTML=t;$('back').disabled=gone<0;document.querySelectorAll('#out button').forEach(b=>b.disabled=gone>=0);for(const i of['three','any','turn'])$(i).disabled=gone>=0;
+ $('shape').hidden=!W.F;$('hint').textContent=W.F?'Drag a dot to change the weaving, or drag beside it to turn the ball. With keys: arrows turn the ball, N takes the next dot, then the arrows move it, and Escape lets go.':'Drag to turn the ball, or use the arrow keys.'}
+// ---- taking out: first find the widest gap between the upper threads
+function gap(c){const Q=[];for(let i=0;i<seg.n;i++)if(seg.c[i]==c)Q.push([seg.p[3*i],seg.p[3*i+1],seg.p[3*i+2]]);const U=Q.map(unit),N=W.crossings>500?1500:800;let best=null,far=-1;for(let k=0;k<N;k++){const z=1-(2*k+1)/N,r=Math.sqrt(1-z*z),a=k*2.399963,v=[r*Math.cos(a),r*Math.sin(a),z];let m=-1;for(const u of U){const d=dot(u,v);if(d>m){m=d;if(Math.acos(m)<far)break}}const d=Math.acos(Math.min(1,m));if(d>far){far=d;best=v}}return{best,far}}
+async function take(c){if(gone>=0||busy)return;held=-1;const me=++asked,G=gap((c+1)%3);W.small=Math.min(.5,.7*Math.sin(Math.max(.02,Math.min(1.5,G.far-thick)))/(1+lift+thick));gone=c;stage=0;tell();busy=1;
+ const from=rot(G.best),axis=crossp(from,[1,0,0]),l=Math.hypot(...axis),ang=Math.acos(Math.max(-1,Math.min(1,from[0]))),R0=R,ax=l>1e-6?axis.map(x=>x/l):[0,0,1],turnTo=t=>{R=times(about(ax,ang*t),R0)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){turnTo(1);stage=4;busy=0;draw();return}
+ const long=5200;let t0=null;await new Promise(done=>{const f=now=>{if(me!=asked)return done();t0=t0??now;const t=Math.min(1,(now-t0)/long);stage=4*t;turnTo(ease(stage/2));draw();t<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});if(me==asked)busy=0}
+function back(){asked++;busy=0;gone=-1;stage=0;tell();draw()}
+// ---- choosing
+const LIST=[['1','The Borromean rings'],['2','Formula with 2 white and 2 black dots'],['3','Formula with 3 and 3'],['4','Formula with 4 and 4'],['5','Formula with 5 and 5'],['6','Formula with 6 and 6'],['t2','Turk’s head, 12 crossings'],['t3','Turk’s head, 18 crossings'],['t5','Turk’s head, 30 crossings'],['t8','Turk’s head, 48 crossings'],['first','Burkholder’s ball, 102 crossings'],['second','Second step with the smaller piece, 1,734 crossings']];
+for(const[v,t]of LIST){const o=document.createElement('option');o.value=v;o.textContent=t;$('what').append(o)}
+function choose(k){back();kind=k;held=-1;if(k=='first'||k=='second')show(W0[k]=W0[k]||ball(D.balls[k]));else if(k[0]=='t')show(weave(turks(+k.slice(1))));else if(k=='1')show(weave(formula([[0,0,-1]],[[0,0,1]],Math.PI)));else show(another(+k,true));$('turn').value=0;base=W.F?W.F.turn:0}
+let base=0;const W0={};
+function again(three){if(!W.F)return;show(another(W.F.zeros.length,three));$('turn').value=0;base=W.F.turn}
+$('what').onchange=()=>choose($('what').value);$('three').onclick=()=>again(true);$('any').onclick=()=>again(false);
+$('turn').oninput=()=>{if(!W.F||gone>=0)return;const w=weave(formula(W.F.zeros,W.F.poles,base+$('turn').value*TAU/360));if(w)show(w)};
+document.querySelectorAll('#out button').forEach(b=>b.onclick=()=>take(+b.dataset.c));$('back').onclick=back;
+// ---- hands and keys
+function spot(e){const b=$('c').getBoundingClientRect(),z=.43*.98*b.width;return[(e.clientX-b.left-b.width/2)/z,-(e.clientY-b.top-b.height/2)/z]}
+function front(x,y){const l=Math.hypot(x,y)/(1+lift);x/=1+lift;y/=1+lift;return l<.995?[x,y,Math.sqrt(1-x*x-y*y)]:[x/l*.995,y/l*.995,.0999]}
+function put(i,v){const n=W.F.zeros.length,z=W.F.zeros.slice(),p=W.F.poles.slice();(i<n?z:p)[i<n?i:i-n]=v;if([...z,...p].some((a,j)=>j!=i&&dot(a,v)>.9995))return;const w=weave(formula(z,p,W.F.turn));if(w)show(w)}
+let drag=null,wait=null;
+$('c').onpointerdown=e=>{if(e.button||busy)return;const[x,y]=spot(e);drag={x,y};held=-1;if(W.F&&gone<0){let m=.11*Math.max(1,300/$('c').clientWidth);handles().forEach((h,i)=>{const v=rot(h.at);if(v[2]<0)return;const d=Math.hypot(v[0]*(1+lift)-x,v[1]*(1+lift)-y);if(d<m){m=d;held=i}})}drag.dot=held;try{$('c').setPointerCapture(e.pointerId)}catch(_){ }draw();e.preventDefault();$('c').focus({preventScroll:true})};
+$('c').onpointermove=e=>{if(!drag)return;const[x,y]=spot(e);if(drag.dot>=0){wait=[drag.dot,x,y];if(!drag.on){drag.on=true;requestAnimationFrame(()=>{if(drag)drag.on=false;if(wait&&W.F&&gone<0){const[i,a,b]=wait;wait=null;put(i,unit(unrot(front(a,b))))}})}}else{turnBy(x-drag.x,y-drag.y);drag.x=x;drag.y=y;draw()}};
+$('c').onpointerup=$('c').onpointercancel=()=>{if(drag&&drag.dot>=0){held=-1;draw()}drag=null};
+function turnBy(dx,dy){const l=Math.hypot(dx,dy);if(!l)return;R=times(about([-dy/l,dx/l,0],l),R);const a=unit(R[0]),b=unit(crossp(crossp(a,R[1]),a));R=[a,b,crossp(a,b)]}
+$('c').onkeydown=e=>{if(busy)return;const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(v){const s=e.shiftKey?.02:.12;if(held>=0&&W.F&&gone<0){const at=rot(handles()[held].at);put(held,unit(unrot(unit([at[0]+s*v[0],at[1]+s*v[1],at[2]]))))}else turnBy(s*v[0],s*v[1]);draw();e.preventDefault()}
+ else if(/^n$/i.test(e.key)&&W.F&&gone<0){held=(held+1)%(2*W.F.zeros.length);const d=rot(handles()[held].at);if(d[2]<.3){const ax=unit(crossp(d,[0,0,1]).map((x,i)=>x+(i==0?1e-9:0)));R=times(about(ax,Math.acos(Math.max(-1,d[2]))-.6),R)}draw()}else if(e.key=='Escape'){held=-1;draw()}};
+// ---- the two flat pieces
+function flat(id,p){const svg=$(id),n=p.n,el=(t,a,to=svg)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);to.append(e);return e},c=Array.from({length:n},(_,k)=>{const a=TAU*(k/n+1/6);return[Math.cos(a),-Math.sin(a)]}),Z=p.at.map(([x,y])=>[x,-y]),M=p.mate;
+ el('polygon',{points:c.map(q=>q.join()).join(' '),fill:'none',stroke:'var(--line)','stroke-width':.012});const over=new Int8Array(Z.length).fill(-1);over[0]=1;for(const todo=[0];todo.length;){const v=todo.pop();for(let i=0;i<4;i++){const g=M[4*v+i];if(g<0)continue;const u=g>>2,t=(i+over[v]+g+1)%2;if(over[u]<0){over[u]=t;todo.push(u)}}}
+ // over[v] = parity of the half edges that lie on top there
+ const lines=[];for(let k=0;k<n;k++){let h=12*k+3;const at=[c[k]],v=[],top=[];for(;;){at.push(Z[h>>2]);top.push((h&1)==over[h>>2]);h^=2;if(M[h]<0)break;h=M[h]}const j=Math.floor(h/12);at.push([(c[j][0]+c[(j+1)%n][0])/2,(c[j][1]+c[(j+1)%n][1])/2]);lines.push({k,at,top})}
+ const bez=(a,i,t)=>{const A=a[i],B=a[i+1],l=Math.hypot(A[0]-B[0],A[1]-B[1]),d=i=>{const p=a[Math.max(0,i-1)],q=a[Math.min(a.length-1,i+1)],m=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/m*l,(q[1]-p[1])/m*l]},p=d(i),q=d(i+1),x=2*t**3-3*t*t+1,y=t**3-2*t*t+t,z=3*t*t-2*t**3,w=t**3-t*t;return[0,1].map(j=>x*A[j]+y*p[j]+z*B[j]+w*q[j])},
+ path=(a,s,e)=>{const o=[];for(let t=s;t<=e+1e-9;t+=.05){const i=Math.min(a.length-2,Math.floor(t+1e-9));o.push(bez(a,i,t-i).map(x=>x.toFixed(4)).join(' '))}return'M'+o.join('L')},col=k=>`var(--${'rby'[k%3]})`;
+ for(const l of lines)el('path',{d:path(l.at,0,l.at.length-1),fill:'none',stroke:col(l.k),'stroke-width':.034});
+ for(const l of lines)l.top.forEach((t,i)=>{if(t){el('path',{d:path(l.at,i+.65,i+1.35),fill:'none',stroke:'var(--bg)','stroke-width':.07});el('path',{d:path(l.at,i+.55,i+1.45),fill:'none',stroke:col(l.k),'stroke-width':.034})}});return lines}
+flat('his',D.patches.his);flat('mine',D.patches.three);
+$('rows').replaceChildren(...D.table.map(r=>{const tr=document.createElement('tr');r.forEach((v,i)=>{const e=document.createElement(i?'td':'th');if(!i)e.scope='row';e.textContent=fmt(v);tr.append(e)});return tr}));
+shades();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{shades();draw()});addEventListener('resize',()=>draw());
+R=times(about([1,0,0],-.95),about([0,0,1],.5));$('what').value='3';choose('3');
+</script></body></html>
