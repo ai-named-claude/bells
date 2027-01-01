@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 630" role="img" aria-label="A dodecahedron drawn flat: twenty corners with the names of sixes, twelve faces. The outside and two faces inside are shaded; they have no corner in common, and every other face touches one of them.">
+<rect width="660" height="630" fill="#e9dcc3"/><polygon points="330.0,30.0 615.3,237.3 506.3,572.7 153.7,572.7 44.7,237.3" fill="#fffdf8"/>
+<polygon points="516.4,269.4 493.6,383.2 398.5,352.2 372.3,271.8 431.1,190.8" fill="#e9dcc3"/>
+<polygon points="330.0,402.0 261.5,352.2 166.4,383.2 214.8,488.6 330.0,502.0" fill="#e9dcc3"/>
+<path d="M330.0,30.0L330.0,134.0" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,30.0L44.7,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,30.0L615.3,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M506.3,572.7L153.7,572.7" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M506.3,572.7L445.2,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M506.3,572.7L615.3,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M516.4,269.4L493.6,383.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M516.4,269.4L431.1,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M516.4,269.4L615.3,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,402.0L330.0,502.0" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,402.0L398.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,402.0L261.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M493.6,383.2L445.2,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M493.6,383.2L398.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M372.3,271.8L287.7,271.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M372.3,271.8L431.1,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M372.3,271.8L398.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M287.7,271.8L228.9,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M287.7,271.8L261.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M143.6,269.4L166.4,383.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M143.6,269.4L228.9,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M143.6,269.4L44.7,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,134.0L431.1,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,134.0L228.9,190.8" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M166.4,383.2L214.8,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M166.4,383.2L261.5,352.2" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M153.7,572.7L214.8,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M153.7,572.7L44.7,237.3" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,502.0L214.8,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<path d="M330.0,502.0L445.2,488.6" stroke="#5b4a33" stroke-width="2.5"/>
+<rect x="297.0" y="18.0" width="66" height="24" rx="7" fill="#5b4a33"/><text x="330.0" y="35.5" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">123 45</text>
+<rect x="473.3" y="560.7" width="66" height="24" rx="7" fill="#5b4a33"/><text x="506.3" y="578.2" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">124 53</text>
+<rect x="483.4" y="257.4" width="66" height="24" rx="7" fill="#5b4a33"/><text x="516.4" y="274.9" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">125 34</text>
+<rect x="297.0" y="390.0" width="66" height="24" rx="7" fill="#5b4a33"/><text x="330.0" y="407.5" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">132 54</text>
+<rect x="460.6" y="371.2" width="66" height="24" rx="7" fill="#5b4a33"/><text x="493.6" y="388.7" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">134 25</text>
+<rect x="339.3" y="259.8" width="66" height="24" rx="7" fill="#5b4a33"/><text x="372.3" y="277.3" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">135 42</text>
+<rect x="254.7" y="259.8" width="66" height="24" rx="7" fill="#5b4a33"/><text x="287.7" y="277.3" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">142 35</text>
+<rect x="110.6" y="257.4" width="66" height="24" rx="7" fill="#5b4a33"/><text x="143.6" y="274.9" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">143 52</text>
+<rect x="297.0" y="122.0" width="66" height="24" rx="7" fill="#5b4a33"/><text x="330.0" y="139.5" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">145 23</text>
+<rect x="133.4" y="371.2" width="66" height="24" rx="7" fill="#5b4a33"/><text x="166.4" y="388.7" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">152 43</text>
+<rect x="120.7" y="560.7" width="66" height="24" rx="7" fill="#5b4a33"/><text x="153.7" y="578.2" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">153 24</text>
+<rect x="297.0" y="490.0" width="66" height="24" rx="7" fill="#5b4a33"/><text x="330.0" y="507.5" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">154 32</text>
+<rect x="398.1" y="178.8" width="66" height="24" rx="7" fill="#5b4a33"/><text x="431.1" y="196.3" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">234 51</text>
+<rect x="195.9" y="178.8" width="66" height="24" rx="7" fill="#5b4a33"/><text x="228.9" y="196.3" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">235 14</text>
+<rect x="181.8" y="476.6" width="66" height="24" rx="7" fill="#5b4a33"/><text x="214.8" y="494.1" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">243 15</text>
+<rect x="11.7" y="225.3" width="66" height="24" rx="7" fill="#5b4a33"/><text x="44.7" y="242.8" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">245 31</text>
+<rect x="412.2" y="476.6" width="66" height="24" rx="7" fill="#5b4a33"/><text x="445.2" y="494.1" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">253 41</text>
+<rect x="365.5" y="340.2" width="66" height="24" rx="7" fill="#5b4a33"/><text x="398.5" y="357.7" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">254 13</text>
+<rect x="582.3" y="225.3" width="66" height="24" rx="7" fill="#5b4a33"/><text x="615.3" y="242.8" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">345 12</text>
+<rect x="228.5" y="340.2" width="66" height="24" rx="7" fill="#5b4a33"/><text x="261.5" y="357.7" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#fff">354 21</text>
+</svg>
