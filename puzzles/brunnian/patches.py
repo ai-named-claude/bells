@@ -87,11 +87,11 @@ if __name__ == '__main__':
         assert len(by) == 2
         for m in by.values(): out['three' if sym(m, 6) == 3 else 'plain'] = list(min(turns(m, 6)))
         even = [m for m in L[2] if strands(m, 6) == [12] * 6]; print(len(even), 'with 12 crossings on every strand, symmetries', [sym(m, 6) for m in even])
-        for m in even:                               # his: a whole hexagon in the middle, each of its corners is a corner of another whole hexagon
+        for m in even:                               # Figure 3.6: a whole hexagon in the middle, each of its corners is a corner of another whole hexagon
             hexa = [{h // 4 for h in f} for f in faces_of(m) if len(f) == 6]
-            if any(all(len(a & b) == 1 for b in hexa if b is not a) and len(hexa) == 7 for a in hexa): print('   seven hexagons as in Figure 3.6, symmetry', sym(m, 6)); out.setdefault('his', []).append(m)
-        print('   the same up to turning:', len({min(turns(m, 6)) for m in out['his']}), ' whole faces', [sorted(Counter(map(len, faces_of(m))).items()) for m in out['his']])
-        two = sorted(min(turns(m, 6)) for m in out['his']); assert len(set(two)) == 2
+            if any(all(len(a & b) == 1 for b in hexa if b is not a) and len(hexa) == 7 for a in hexa): print('   seven hexagons as in Figure 3.6, symmetry', sym(m, 6)); out.setdefault('burkholder', []).append(m)
+        print('   the same up to turning:', len({min(turns(m, 6)) for m in out['burkholder']}), ' whole faces', [sorted(Counter(map(len, faces_of(m))).items()) for m in out['burkholder']])
+        two = sorted(min(turns(m, 6)) for m in out['burkholder']); assert len(set(two)) == 2
         # the two differ in where a strand runs first: in Figure 3.6 the strand from a corner takes the row next to the border first and
         # comes back through the inner row. Its crossings in order, by ring (r) or inside (i):
         def way(m):
@@ -100,13 +100,13 @@ if __name__ == '__main__':
                 w += 'r' if h // 4 < 18 else 'i'; h ^= 2
                 if m[h] < 0: return w
                 h = m[h]
-        print('   strand of the two', [way(m) for m in two]); out['his'] = list(two[PICK])
+        print('   strand of the two', [way(m) for m in two]); out['burkholder'] = list(two[PICK])
         json.dump(out, open('patches.json', 'w')); print({k: len(v) // 4 for k, v in out.items()})
     P = json.load(open('patches.json')); T = P['triangle']
     first = step(ROUND, {3: T})
     def tell(name, m):
         f, t, o = check(m); print(name, len(m) // 4, 'crossings, faces', dict(Counter(f)), 'threads', t, 'over', sorted(o.values())); return f, t
     tell('Borromean rings', ROUND); tell('first step', first)
-    for name in ('his', 'three', 'plain'):
-        for m in sorted(set(turns(P[name], 6))) if name != 'his' else [P[name]]: f, t = tell('second step, ' + name, step(first, {3: T, 6: m})); assert len(t) == 3
+    for name in ('burkholder', 'three', 'plain'):
+        for m in sorted(set(turns(P[name], 6))) if name != 'burkholder' else [P[name]]: f, t = tell('second step, ' + name, step(first, {3: T, 6: m})); assert len(t) == 3
     f, t = tell('third step, three', step(step(first, {3: T, 6: P['three']}), {3: T, 6: P['three']})); assert len(t) == 3

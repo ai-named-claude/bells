@@ -8,5 +8,5 @@ table = [[int(m[1]), int(m[2]), int(m[3])] for m in re.finditer(r'crossings (\d+
 # the same by the other program, as far as it went
 assert table[:5] == [[int(m[1]), int(m[2]), int(m[3])] for m in re.finditer(r'd \d+: (\d+) crossings, rooted \d+, kinds (\d+), with mirror and inside out (\d+)', open('classes.txt').read())] and [r[0] for r in table] == [6, 12, 18, 24, 30, 36, 42]
 t = open('template.html', encoding='utf-8').read(); assert t.count('/*DATA*/') == 1
-data = {'balls': balls, 'patches': {k: S['patches'][k] for k in ('his', 'three')}, 'table': table}
+data = {'balls': balls, 'patches': {k: S['patches'][k] for k in ('burkholder', 'three')}, 'table': table}
 open('page.html', 'w', encoding='utf-8').write(t.replace('/*DATA*/', json.dumps(data, separators=(',', ':')))); print('page.html', len(t), table)

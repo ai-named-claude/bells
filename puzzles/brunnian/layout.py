@@ -10,7 +10,7 @@ def regular(m, sense):
 def corner(n, k): return cmath.exp(2j * math.pi * (k / n + (1 / 4 if n == 3 else 1 / 6)))
 def flat(mate, n, side=0.35, spring=0.0):
     """least squares: every face as regular as it can be. Half edges are read clockwise and corners counterclockwise:
-    then a thread goes first into the face on its right, as his do"""
+    then a thread goes first into the face on its right, as in the paper"""
     V = len(mate) // 4; c = [corner(n, k) for k in range(n)]
     mid = [(c[k] + c[(k + 1) % n]) / 2 for k in range(n)]; rows, right = [], []
     for f in faces_of(mate):
@@ -78,6 +78,6 @@ if __name__ == '__main__':
     O = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], float) * [1, 1, -1]
     one, X1 = sphere(ROUND, O, {3: P['triangle']}, 400)
     out['balls']['first'] = (one, X1); out['balls']['round'] = (ROUND, O)
-    for name in ('three', 'his'): out['balls']['second-' + name] = sphere(one, X1, {3: P['triangle'], 6: P[name]}, 300)
+    for name in ('three', 'burkholder'): out['balls']['second-' + name] = sphere(one, X1, {3: P['triangle'], 6: P[name]}, 300)
     out['balls'] = {k: {'mate': list(map(int, m)), 'at': np.round(X, 4).tolist()} for k, (m, X) in out['balls'].items()}
     json.dump(out, open('shapes.json', 'w'))
