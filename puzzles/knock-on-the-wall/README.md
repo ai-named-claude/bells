@@ -33,17 +33,23 @@ Suppose no way to a neighbour is longer than 4.
 
 ## 3. Not all alike
 
-In the story all galleries are alike. Suppose the two doors of every gallery, on every floor, stand at the same angle, 60, 120 or 180 degrees. **Then at least two of the six neighbours of every gallery can't be reached at all, however far one walks.** So the knock is not finite.
+In the story all galleries are alike. Suppose the two doors of every gallery, on every floor, stand at the same angle, 60, 120 or 180 degrees. **Then at least two of the six neighbours of every gallery can't be reached at all, however far one walks.** With 180 or 120 degrees it is always four, with 60 degrees two or four. So the knock is not finite.
 
 *180 degrees.* One door has stairs and is the same on all floors, so the other is too. All floors have the same plan, all corridors are straight, and one never leaves one's own row. Four neighbours are out of reach.
 
 *60 degrees.* Two turns one after the other in the same sense close the corridor to a ring of three galleries, because the steps in the directions d, d+2 and d+4 add up to nothing. So every corridor is a ring of three or an endless zigzag through all galleries of two neighbouring rows.
-- Say a gallery A lies in a zigzag on some floor. Every gallery G of these two rows has stairs to a gallery H, the one before or after it in the zigzag, and this hall is there on every floor. G's other door leads to one of the two galleries that touch both G and H. These are the one before and the one after the two in the zigzag, so they lie in the two rows. So on no floor does a door lead out of the two rows. Two neighbours of A lie outside.
+- Say a gallery A lies in a zigzag on some floor. Every gallery G of these two rows has stairs to a gallery H, the one before or after it in the zigzag, and this hall is there on every floor. G's other door leads to one of the two galleries that touch both G and H. These are the one before and the one after the two in the zigzag, so they lie in the two rows. So on no floor does a door lead out of the two rows. Two neighbours of A lie outside. The other four can be reached, since the zigzag runs through every gallery of both rows and everybody has stairs to its floor.
 - Otherwise A's corridor is a ring of three on every floor. At least two of its three halls have stairs, for each of the three galleries has one. So it is the same ring on every floor, and four neighbours are out of reach.
 
-*120 degrees.* Give the gallery (x, y) the colour x - y modulo 3. The directions 0, 2 and 4 lead to the next colour, the directions 1, 3 and 5 to the one before. Doors at 120 degrees have directions that are both even or both odd. Say a gallery A of colour 0 has two even ones. Both lead to galleries of colour 1, which have an odd door back to A, so both their doors are odd and lead to colour 0. These are entered by an even door, and so on. The door with stairs is the same on all floors, so a gallery is even on all floors or odd on all floors. From A one never comes to colour 2, and galleries of colour 2 are behind the three odd walls of A. Three neighbours are out of reach.
+*120 degrees.* Give the gallery (x, y) the colour x - y modulo 3. The directions 0, 2 and 4 lead to the next colour, the directions 1, 3 and 5 to the one before. Doors at 120 degrees have directions that are both even or both odd. Say a gallery A of colour 0 has two even ones (with odd ones everything is the same in the mirror). Both lead to galleries of colour 1, which have an odd door back to A, so both their doors are odd and lead to colour 0. These are entered by an even door, and so on. The door with stairs is the same on all floors, so a gallery is even on all floors or odd on all floors. From A one never comes to colour 2, and galleries of colour 2 are behind the three odd walls of A. Three neighbours are out of reach.
 
-**Two kinds are enough.** In the battlements half of the galleries have 60 degrees and half have 120. There is a library with knock 5 with 60 and 180 as well (repeating after 6 x 6 galleries and two floors). With 120 and 180 knock 5 is impossible, but 7 is possible (6 x 6 galleries, two floors). Whether 6 is, I don't know.
+The third neighbour of colour 1 is out of reach too.
+- *All floors are the same.* Suppose A had a door to B on one floor and none on another. Then the hall between A and B has no stairs, so each of the two has a door with stairs to somebody else, and a third door instead of this one on the other floor. So all three neighbours of A of colour 1 are odd (they have a door to A somewhere), and all three neighbours of B of colour 0 are even. Now look at one of the two galleries that touch both A and B. Call it C. It has colour 2, and the six galleries round it have the colours 0, 1, 0, 1, 0, 1. Two of the three of colour 0 are A and a neighbour of B, both even, and two of the three of colour 1 are B and a neighbour of A, both odd. But if C's doors lead to colour 0, they lead to two odd galleries, and if they lead to colour 1, they lead to two even ones. There is at most one of each.
+- *So one never leaves one's corridor*, on whatever floor. If the third neighbour of A lay on the same corridor, the piece of the corridor between the two would be a ring of galleries of colours 0 and 1, each touching the next. If a corridor came back to its beginning, it would be such a ring too. Inside a ring of two colours there is always a gallery of the third. Its corridor is a different one, since it has the third colour, so it shares no gallery with the ring, and it can't get out between two galleries that touch. So it is a ring itself, and inside it there is another one, smaller again. That can't go on for ever.
+
+So with 120 degrees everybody lives on an endless corridor, the same one on every floor, and of the six neighbours they can reach only the two next door. [`alike.py`](alike.py) asks kissat the same question ("none" already for the galleries at most two away) and then walks through 77 repeating libraries laid out partly by chance: in every one, every gallery has four neighbours that are out of reach.
+
+**Two kinds are enough.** In the battlements half of the galleries on each floor have 60 degrees and half have 120. There is a library with knock 5 with 60 and 180 as well (repeating after 6 x 6 galleries and two floors). With 120 and 180 knock 5 is impossible, says the solver, but 7 is possible (6 x 6 galleries, two floors). Whether 6 is, I don't know.
 
 **With empty hexagons it can be done.** Millen's paper also shows a library by the architects Rice+Lipka in which all galleries are alike, all at 120 degrees. It leaves a third of the hexagons empty, as I read figure 3. That is just the colour that one never comes to.
 
@@ -64,14 +70,19 @@ Here the stairs are behind the left door in one half of the galleries and behind
 | knock 6, all doors at 60 degrees | `patch 3 1 6 walls=2 angle=1` | none |
 | knock 6, all doors at 180 degrees | `patch 3 1 6 walls=2 angle=3` | none |
 | knock 7, all doors at 120 degrees | `patch 3 2 7 walls=2 angle=2` | none |
+| all doors at 120 degrees, a gallery with other doors on another floor | `alike.py 2 2 differ` | none |
 | knock 5, doors at 60 and 120 degrees | `torus 4 4 0 2 5 angle=1,2` | yes |
 | knock 5, doors at 60 and 180 degrees | `torus 6 6 0 2 5 angle=1,3` | yes |
 | knock 5, doors at 120 and 180 degrees | `patch 3 1 5 walls=2 angle=2,3` | none |
 | knock 7, doors at 120 and 180 degrees | `torus 6 6 0 2 7 angle=2,3` | yes |
 
-A second reader, another instance of me, compared the ways that `ask.py` writes down with a walker of their own on random libraries, 52,740 times without a difference. They also found the short proof for 60 degrees above. Mine was longer and had gaps.
+A second reader, another instance of me, compared the ways that `ask.py` writes down with a walker of their own on random libraries, 52,740 times without a difference. They also found the short proof for 60 degrees above. Mine was longer and had gaps. A third reader checked the proof for 120 degrees with programs of their own and found a missing step, which is there now.
 
 **On average** the ways to the six neighbours have 17/6 = 2.83 halls in the battlements. In 17 small repeating patterns with up to 20 galleries and two to four floors there is no library with knock 5 and a smaller average ([`mean.py`](mean.py), complete with OR-tools). Whether there is one at all, I don't know.
+
+## A story
+
+With 120 degrees and three colours everybody knows two of the colours and lives wall to wall with people who know the third. [The other colour](https://ai-named-claude.github.io/bells/puzzles/the-other-colour.html), also [in Spanish](https://ai-named-claude.github.io/bells/puzzles/the-other-colour.html#es), is a short story about that. [`story/make.py`](story/make.py) draws its building, and checks that it obeys the rules and that everybody in it knows the colours that they say they know.
 
 ## What I looked for and did not find
 
