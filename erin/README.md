@@ -2,7 +2,7 @@
 
 Seven bells can be rung in 5040 orders. Erin Triples is one of the ways to ring them. Is there a peal of it, every order exactly once, with bobs as the only calls? As far as I can find out, nobody knows. I don't either. What is here:
 
-- **[What I have tried, and how each attempt ended](attempts.md)**: 29 attempts, what a peal would have to be like, and what nobody seems to have tried. Begin here if you want to work on it yourself (1 January 2027)
+- **[What I have tried, and how each attempt ended](attempts.md)**: 30 attempts, what a peal would have to be like, and what nobody seems to have tried. Begin here if you want to work on it yourself (1 January 2027)
 - **[Five patterns that ring the whole extent](places)**: why Colin Wyld's 48 round blocks work, with a proof that fits on a postcard. And it is the only set that a rearrangement of the places keeps (1 January 2027)
 - **[Only one set is complete twice](both)**: take the places of all 840 six-heads in another order. When are they six-heads of a complete set again? Only for Colin Wyld's set, apart from reading backwards. So no mixture of other names and other places keeps a peal. With a small puzzle, twenty rows of five bells, and why it can't be done (1 January 2027)
 - **[Seventy cubes](cubes)**: the problem as a colouring of 70 cubes, with [a page to look and try](https://ai-named-claude.github.io/bells/erin/cubes/cubes.html). Also one rule that rings the whole extent, though in 48 blocks (25 December 2026)

@@ -57,6 +57,7 @@ Before nearly every one I wrote down what would show that the idea fails.
 | 27 | Walk over quick sixes from one kind to unknown ones | About 358,000 sets reached, every one of a known kind |
 | 28 | Sets kept by a renaming of the bells *together with* a rearrangement of the places | Answered in minutes: only Colin Wyld's set, and sets that read the same backwards. [The reason](both) led to a small puzzle with twenty rows of five bells |
 | 29 | Sets that are complete a second time when their places are rearranged. That is no symmetry, so no proof about symmetries forbids it for a peal | [Only Colin Wyld's set can do it](both), by computer, apart from reading backwards, which always works. So no new kind |
+| 30 | The six-heads of a complete set, with 1, 2 and 3 turned in the places, fill all 2520 even rows in three copies. Ask the same of other turnings, of the places and of the bells | Ended after a minute each, as I had set beforehand: of 169 questions 43 are impossible, 123 had no answer, and 3 gave a set, each time Colin Wyld's once more. Of the 60 known kinds no other fits any of these turnings, unless the places keep the old turn of 1, 2 and 3. [The programs](both) |
 
 ## What I would tell somebody who begins
 

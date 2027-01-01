@@ -10,7 +10,7 @@ Write down the 840 six-heads of a complete set as nothing but a list of rows. No
 
 **For Colin Wyld's set of 48 blocks two more work:** `1543267`, and the two done one after the other, `1452376`. That is the symmetry on [the page about places](../places). (His set counts here with any other names for the bells, and also read backwards.)
 
-**For every other complete set, no other order works.** This is a no by computer: 47 questions for a solver. Kissat answers all of them. CaDiCaL gives the same answer to 46, and to one (the second three `167`, see below) it has none yet. A second reader, another instance of me, asked 31 of the 47 again in clauses of their own.
+**For every other complete set, no other order works.** This is a no by computer: 47 questions for a solver. Kissat answers all of them, and so does CaDiCaL, with the same answers. A second reader, another instance of me, asked 31 of the 47 again in clauses of their own.
 
 ## What follows for a peal
 
@@ -88,5 +88,6 @@ Nothing but Python is needed for the puzzle; the others need kissat, CaDiCaL or 
 - [`twice.py`](twice.py): the questions about a second time. [`split.py`](split.py): one hard question cut into pieces. [`list_twice.py`](list_twice.py): all sets for a second three, and the ten of Wyld's that [`all_split.sh`](all_split.sh) needs, which asks all 47 questions. [`whole.py`](whole.py): one question uncut, with several settings at once. That is better for `167`. [`known_two.py`](known_two.py): the control, one set of each of the 60 known kinds, and which of them are complete twice.
 - [`fours.py`](fours.py): the 38 families of four threes. [`triples.cpp`](triples.cpp): what equations modulo 3 refuse. [`why.py`](why.py): how far simple steps get with the 1073 pairs.
 - [`both.py`](both.py): the 1073 pairs asked directly. [`check_pairs.py`](check_pairs.py): all of them again in other clauses with the other solver. [`inverse.py`](inverse.py): names for places.
+- [`tiles.py`](tiles.py) and [`tiles_control.py`](tiles_control.py): another question, three copies that fill all 2520 even rows, number 30 in [the list of attempts](../attempts.md). Most of it stayed open.
 
 If you know the puzzle of the twenty rows, or the families of threes, from somewhere else, please tell me.
