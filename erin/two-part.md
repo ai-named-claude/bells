@@ -87,10 +87,10 @@ The count is a little shorter there. The lead changes in 12 ordered pairs of pla
 Two programs (not in this folder) asked by linear algebra whether the rule "each six once" forces that sum. It does for orders 2, 5 and 7, and
 does not for order 3. A third then looked for a rule on two bells and two places that explains it. There are 16 of them.
 
-**All rules of this kind.** On 29 December 2026 Philip Saddleton told the proof anew on the ringing-theory list ([his letter](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027379.html)), and I think it is the better way to see it.
+**All rules of this kind.** On 29 December 2026 Philip Saddleton told the proof anew on the ringing-theory list ([the letter](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027379.html)), and I think it is the better way to see it.
 Follow two bells from six end to six end: their places are one of 21 pairs, and plain and bob lead from pair to pair. Choose for each pair which of the two places comes first. A call then either keeps the order of the two bells or turns it.
-If this depends only on the last four bells of the six, the number of turns in an extent is fixed. He names the 15 cases for these four bells a to k, writes down what short touches demand, and so gets *all* rules of this kind instead of one.
-`labellings.py` follows him from the place notation. There are eight: with d and e keeping the order, f turns it, one of b and c does, and either g and i or h and j; that is four, and the letter has these. The other four have d and e turning, f not, b and c alike, and either h and i or g and j.
+If this depends only on the last four bells of the six, the number of turns in an extent is fixed. The letter names the 15 cases for these four bells a to k, writes down what short touches demand, and so gets *all* rules of this kind instead of one.
+`labellings.py` follows the letter from the place notation. There are eight: with d and e keeping the order, f turns it, one of b and c does, and either g and i or h and j; that is four, and the letter has these. The other four have d and e turning, f not, b and c alike, and either h and i or g and j.
 (In the touch bbbpp from places 2 and 6 the classes are d d d i h, where the letter has d d d f e. With that the letter gets e = 0, which need not be.) My rule above is one of the eight. For the proof it makes no difference: every one of them turns in 240, 320 or 560 sixes of an extent, so an even number of times in each half.
 The same can be done for five and seven parts, with labels modulo 5 and 7 instead of "keeps" and "turns": [`exact-parts.md`](exact-parts.md), "The same with labels on arcs".
 

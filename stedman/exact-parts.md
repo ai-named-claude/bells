@@ -78,7 +78,7 @@ This section is about bobs only.
 Often one doesn't look for the peal at once, but for several round blocks that together have every row once, and then joins them with Q-sets: three bobs in place of three plains, or the other way round. Turning a Q-set changes the number of round blocks by two or not at all. So the number must be odd, or they will never become one.
 (Mark Davies, in the second message quoted above: "if the Hamiltonian decomposes into a single 4-part block you have a peal immediately, but if not there's not much chance of joining the separate blocks?")
 
-**If such a set of round blocks, with bobs only, is carried into itself by a part end with a cycle of four and a swap, the number of blocks is even.** So Q-sets never make a peal of it. (There are rarer linkages that ring some of the sixes from other rows of theirs, and these can change even to odd. Andrew Johnson explains them on his [page on the three-part](https://ajohnson1.github.io/3part.html). Nothing is said here about those.)
+**If such a set of round blocks, with bobs only, is carried into itself by a part end with a cycle of four and a swap, the number of blocks is even.** So Q-sets never make a peal of it. (There are rarer linkages that ring some of the sixes from other rows of theirs, and these can change even to odd. Andrew Johnson explains them on a [page on the three-part](https://ajohnson1.github.io/3part.html). Nothing is said here about those.)
 
 *Why.* Read each block in the direction in which its sixes start with even rows. The part end carries blocks to blocks. They come in fours, in pairs, or a block is carried into itself. We have to show that the number of the last ones is even. Take one six out of each group of four, as follows.
 
@@ -88,7 +88,7 @@ Often one doesn't look for the peal at once, but for several round blocks that t
 
 Together these are all changing groups, and we know that their number is even. So there is an even number of blocks of the last sort. ∎
 
-An exact four-part would be the case of a single block, carried into itself. In the [paper of Michael Haythorpe and Andrew Johnson](https://arxiv.org/abs/1702.02623) the list of part ends says for this one "1, 2 or 4 round blocks". The 1 never happens. The example that Andrew Johnson had found with it, he writes [on another page](https://ajohnson1.github.io/bobsonly.html), "divides into 4 1-part blocks. This doesn't stop there being an exact 4-part out there."
+An exact four-part would be the case of a single block, carried into itself. In the [paper of Michael Haythorpe and Andrew Johnson](https://arxiv.org/abs/1702.02623) the list of part ends says for this one "1, 2 or 4 round blocks". The 1 never happens. Of the example that Andrew Johnson had found with it, [another page of Johnson's](https://ajohnson1.github.io/bobsonly.html) says: it "divides into 4 1-part blocks. This doesn't stop there being an exact 4-part out there."
 
 ## With singles
 
@@ -129,7 +129,7 @@ The part end of n exact parts comes back after n times and not before. If n is m
 - (c) When one of the pairs and the bell that stays are in the first three places and the two other pairs in 4-5 and 6-7, the part end turns this six into itself. (For the swaps 1-2, 3-4 and 5-6: the slow six from 1273456 has the row 2174365.)
 - (d) Done three times it is three swaps, see (c).
 
-That five, six and seven don't work with bobs only was known. Andrew Johnson wrote so [on the list](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html) for five and seven, after complete computer searches with Michael Haythorpe, and on [his page](https://ajohnson1.github.io/bobsonly.html) for six.
+That five, six and seven don't work with bobs only was known. Andrew Johnson wrote so [on the list](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html) for five and seven, after complete computer searches with Michael Haythorpe, and on [the page about it](https://ajohnson1.github.io/bobsonly.html) for six.
 
 The examples: the bobs-only peals in two and in three parts are Andrew Johnson's. Peals with singles in seven and in ten parts are in [`peals.txt`](../parts/peals.txt). Each of the two in ten is also one in five parts, whose part end is a cycle of five, and one in two parts, whose part end is one swap. A computer made them, and I don't know who was first with such peals.
 

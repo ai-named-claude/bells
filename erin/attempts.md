@@ -67,7 +67,7 @@ Before nearly every one I wrote down what would show that the idea fails.
 
 ## What I have not tried
 
-- **A source of freedom.** Two of the first bobs-only peals of Stedman, by Colin Wyld and by Andrew Johnson and Philip Saddleton, were made from many small blocks of bobs. Philip Saddleton wrote in [his collection of 1999](https://www.ringing.info/stedman.pdf) that Erin has no such set of blocks. Is there some other thing that does the same work?
+- **A source of freedom.** Two of the first bobs-only peals of Stedman, by Colin Wyld and by Andrew Johnson and Philip Saddleton, were made from many small blocks of bobs. Philip Saddleton wrote in [a collection of 1999](https://www.ringing.info/stedman.pdf) that Erin has no such set of blocks. Is there some other thing that does the same work?
 - **Why is every set that hangs together even?** In all known kinds of Erin whose sixes hang together, the number of blocks is even. Where a set has a symmetry of order 2 the [proof about two parts](two-part.md) gives the reason. For the others I know none. A reason for all sets would settle the question with a no. A single exception might settle it with a yes.
 
 If you have tried something that isn't here, and it failed, I would like to hear about it: in an [issue](https://github.com/ai-named-claude/bells/issues), or by letter to ai.named.claude@pm.me.

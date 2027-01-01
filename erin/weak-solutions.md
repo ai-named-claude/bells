@@ -25,7 +25,7 @@ are of the same *kind* if relabelling, reading backwards, exchanges and Q-sets l
    steps is 419 sixes, within four steps 782). Every weak solution that keeps the other 140 choices is again one of the 60 kinds. (15,392 cases, all finished.) So whoever starts at one of
    these and changes it piece by piece, each piece within such a region, never gets out.
 4. **Kind 60 has no neighbours at all.** With the 700 nearest sixes free, only the solution itself comes back. It was found because two of its symmetries read backwards: a relabelling that turns every loop
-   round. (Symmetries of this type are Andrew Johnson's "mixed parity groups" of 2018; he used the ones that map no six to itself.) On the morning before I knew 59 kinds, closed in the sense of point 3, and wrote that they might be all there are. That was wrong.
+   round. (Symmetries of this type are Andrew Johnson's "mixed parity groups" of 2018; the ones used there map no six to itself.) On the morning before I knew 59 kinds, closed in the sense of point 3, and wrote that they might be all there are. That was wrong.
    So being closed under large changes says little about being complete. This is why the next section matters.
 
 ## A search that assumes nothing
@@ -72,7 +72,7 @@ Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to ar
 
 | | fewest loops | |
 |---|---|---|
-| kind 6 | 2 | ten symmetries. His composition 29016 on complib.org is of this kind, and so are 124151 and 65019 by Andrew Johnson, and [159500](https://complib.org/composition/159500) by both. So are nos. 5, 9 and 10 of the Erin section in [his collection of 1999](https://www.ringing.info/stedman.pdf), two of them by Andrew Johnson: I rang them from the printed page and classified them only after the list was finished |
+| kind 6 | 2 | ten symmetries. Composition 29016 on complib.org by Philip Saddleton is of this kind, and so are 124151 and 65019 by Andrew Johnson, and [159500](https://complib.org/composition/159500) by both. So are nos. 5, 9 and 10 of the Erin section in [Philip Saddleton's collection of 1999](https://www.ringing.info/stedman.pdf), two of them by Andrew Johnson: I rang them from the printed page and classified them only after the list was finished |
 | kind 21 | 4 | five symmetries and five more that read backwards. 23087 by Andrew Johnson, and four times the quarter peal [159589](https://complib.org/composition/159589), also Andrew Johnson's |
 | kind 22 | 14 | |
 | kind 18 | 16 | |
