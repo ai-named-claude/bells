@@ -6,7 +6,7 @@
 
 Lana Holden and Joshua Holden thought up a model for knitted cables and woven cloth, the *stranded cellular automaton* [4]. A row is a ring of *m* cells. In a cell there is room for two strands, one that comes in on the left and one that comes in on the right. Each of them goes straight up, or they slant, and if both are there and slant, they cross and one of them lies on top. The next row sits in the gaps of the row below, like bricks. What a cell does depends only on the two cells below it, by two short rules that are the same everywhere: the *turning rule* says whether the strands slant, the *crossing rule* says which one is on top. So the first row and the two rules make the whole cable.
 
-Sooner or later a row comes back, and from there on the cable repeats. **How long can the repeat be?** Joshua Holden asked this in 2017 [1]. This page has an exact answer for cables in which all strands slant, and a table for the others up to *m* = 8.
+Sooner or later a row comes back, and from there on the cable repeats. **How long can the repeat be?** Joshua Holden asked this in 2017 [1]. This page has an exact answer for cables in which all strands slant. For those with both strands in every cell it leaves only one turning rule to be counted, and the count goes up to *m* = 29. For the others it has a table up to *m* = 8.
 
 (In the pictures the rows run from left to right, the left strand of a cell is the upper one, and a strand that leaves at the top comes in again at the bottom. Here the strands of one direction are blue, those of the other red. One red strand is missing.)
 
@@ -24,9 +24,9 @@ This is the case for weavers: turned by 45 degrees it is woven cloth. Holden pro
 | one strand missing: lcm(2*ᵉ*, 2*m*) | 4 | 12 | 8 | 40 | 24 | 56 | 16 | 144 | 176 | 208 | 240 | 544 | 608 | 672 | 736 | 800 | 864 | 928 | 992 |
 | none missing: 2Π(*m*) | 2 | 2 | 2 | 6 | 4 | 14 | 2 | 14 | 62 | 126 | 30 | 30 | **1022** | 126 | **4094** | **2046** | **1022** | **32766** | 62 |
 
-There is no short formula for Π(*m*), but it is quick to compute. The first width where a full row wins is 19.
+I know no short formula for Π(*m*), but for cables that one would knit it is quick to compute. Every other cycle of Rule 90 on *m* cells divides Π(*m*): the rule is a sum, so what grows out of any row is a sum of what grows out of single 1s, and these differ only in their place. The first width where a full row wins is 19.
 
-**Twice the width gives twice the repeat,** so the odd widths tell everything. For the first number that is plain. For the second: two steps of Rule 90 on 2*m* cells are one step of Rule 90 on the *m* even cells, and one on the *m* odd cells, each by themselves. A single step leads from the even cells to the odd ones. So Π(2*m*) = 2Π(*m*), as long as there is any cycle but the empty row. There is none when *m* is a power of two, and then the first number is the larger one anyway.
+**Twice the width gives twice the repeat,** so the odd widths tell everything. For the first number that is plain. For the second: two steps of Rule 90 on 2*m* cells are one step of Rule 90 on the *m* even cells, and one on the *m* odd cells, each by themselves. So they repeat after Π(*m*) of these double steps or fewer. A single step leads from the even cells to the odd ones. So Π(2*m*) = 2Π(*m*), as long as there is any cycle but the empty row. There is none when *m* is a power of two, and then the first number is the larger one anyway.
 
 **Holden's lower bound is exact again and again,** however wide the cable: for *m* = 2*ᵏ* − 1, 2*ᵏ* and 2*ᵏ* + 1, for instance. Write a step of Rule 90 as multiplication by *x* + 1/*x*, with *xᵐ* = 1. Modulo 2, doing it 2*ᵏ* times is multiplication by *x* to the 2*ᵏ* plus 1/*x* to the 2*ᵏ*. For *m* = 2*ᵏ* ± 1 that is the single step again, so every cycle divides 2*ᵏ* − 1, and 2Π(*m*) is never more than the first number. For *m* = 2*ᵏ* everything dies out.
 
@@ -57,7 +57,7 @@ Together with the 2*m* rows after which every strand is back, the repeat divides
 
 2*m* divides lcm(2*ᵉ*, 2*m*), so the longest of all is the larger of the two numbers in the theorem. ∎
 
-`slanted.cpp` has tried all rows and all crossing rules for *m* ≤ 9. The longest repeats are lcm(2*ᵉ*, 2*m*) in the second case and 2*m* in the third. In the first case they are 2*m* as well, because 2Π(*m*) is never larger there. A second reader, another instance of me, has gone through the proof line by line and has done the same with programs of their own: every single repeat divides what it should.
+`slanted.cpp` has tried all rows and all crossing rules for *m* ≤ 9. The longest repeats are lcm(2*ᵉ*, 2*m*) in the second case and 2*m* in the third. In the first case they are 2*m* as well, because 2Π(*m*) is never larger there. A second reader, another instance of me, has gone through the proof line by line and has done the same with programs of their own: every single repeat divides what it should. They have done the same with the second theorem below, up to *m* = 10.
 
 ### What is known already
 
@@ -65,7 +65,38 @@ Zhuochen Liu wrote about the repeat of such patterns in 2019 and 2021 [3]. The w
 
 ## Both strands in every cell, but they may also go straight
 
-Holden thinks that this might be the next simplest case. A program has gone through all rows and rules up to *m* = 14 (`full.cpp`). With one exception the longest repeat is the same as above, 4, 12, 8, 40, 24, 56, 16, 144, 80, 176, 48, then 112 for *m* = 14, and a cell with two straight strands can play the part of the gap. The exception is *m* = 13: 252 rows instead of 208. I have no formula.
+Holden thinks that this might be the next simplest case. Now a cell has three states: two straight strands, or a crossing with / or \\ on top.
+
+**Theorem.** When every cell has both its strands, the longest repeat on *m* ≥ 2 cells is the larger of these two numbers:
+
+- **lcm(2*ᵉ*, 2*m*)**, as before. A cell with two straight strands plays the part of the gap;
+- **Z(*m*)**, the longest repeat under the turning rule "cross if exactly one of the two cells below crosses" (no. 68, for instance).
+
+| *m* | 3 | 5 | 7 | 9 | 11 | 13 | 14 | 15 | 17 | 18 | 19 | 21 | 22 | 23 | 25 | 26 | 27 | 28 | 29 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lcm(2*ᵉ*, 2*m*) | **12** | **40** | **56** | **144** | **176** | 208 | **112** | **240** | **544** | **288** | 608 | **672** | 352 | 736 | 800 | 416 | 864 | 224 | 928 |
+| Z(*m*) | 4 | 12 | 42 | 28 | 124 | **252** | 84 | 120 | 90 | 140 | **2,044** | 504 | **372** | **8,188** | **4,092** | **756** | **3,066** | **392** | **65,532** |
+
+For Z(*m*) I have no formula, but it can be counted from the 2*ᵐ* ways in which cells can cross or not, without trying the crossing rules, see below. Up to *m* = 29 it is the larger one for *m* = 13, 19, 22, 23, 25, 26, 27, 28 and 29.
+
+### The proof
+
+Number the cells so that cell *i* of a row lies over the cells *i* and *i* + 1 of the row below. So cell *i* is half a cell further on in each row, and after 2*m* rows back at its place. What cell *i* does depends on the cell to the left below it, number *i* in the row before, and the one to the right below, number *i* + 1. The turning rule is one of 16 functions, and here they are all.
+
+- **Never cross:** repeat 2. **Always cross:** that is the first theorem with no strand missing, so the repeat divides 2Π(*m*) or 2*m*.
+- **Cross if the left one does.** Then cell *i* crosses always or never. If all cross, see above. If some don't, this is case 2 of the first proof word for word, with straight cells for the gaps: the repeat divides lcm(2*ᵉ*, 2*m*). "If the right one does" is the mirror image. One straight cell and Holden's crossing rule no. 100 reach the whole length there, and the mirror image of that rule, no. 315, reaches it here.
+- **Cross unless the left one is straight and the right one crosses.** A straight cell *i* needs a straight cell *i* below it. So their number never grows, and within a repeat each straight cell keeps its number *i*: the same case again. The mirror image likewise.
+- **Cross if the left one doesn't.** A crossing has a straight cell to the left below it, so it can only remember the right one. This goes back along a line of cells *i*, *i* + 1, *i* + 2, ..., which is back at its place after 2*m* rows. Either all cells on it cross, and what is remembered stays the same or alternates, or a straight cell ends it. Which cells cross is the same after 2*m* rows too, because cell *i* changes in every row and 2*m* is even. So the repeat divides 2*m*. The mirror image likewise.
+- **Cross if the left one crosses and the right one doesn't.** The crossings never grow in number, so within a repeat they keep their numbers *i*, and each has a straight cell to the right below it. So it stays the same or alternates: the repeat divides 2*m*. The mirror image likewise.
+- **Cross if both do.** As before the crossings keep their numbers, now seen from the left and from the right. So all cells cross, or none. **Cross if at least one does:** the same for the straight cells.
+- **Cross if neither does.** Nothing is remembered, because there are only straight cells under a crossing. Which cells cross is the same after 2 rows, as for "not (*a* and *b*)" in case 1, with crossing and straight exchanged. Repeat 2.
+- **Cross unless both do.** Again, which cells cross is the same after 2 rows. A crossing has at most one crossing below it, say to the left. Then the cell to the right below is straight, so both cells under that one cross, and one of these two lies exactly two rows below our crossing. The left one below us crosses too, so not both cells under it cross: its only crossing is that same cell. So memory comes back to the same place every two rows, and there it stays the same or alternates. The repeat divides 4.
+- **Cross if both do or neither does.** If all cells of a row cross, they do so for ever, see above. If not, go back from a crossing. The two cells below it are alike. If they cross, the three cells below these are alike, and so on. Before the row is full there must come straight cells only, and there is nothing to remember. So everything depends on which cells cross, and that is Rule 90 again, with crossing and straight exchanged: at most 2Π(*m*) rows.
+- **Cross if exactly one does.** This is Z(*m*) by definition. Which cells cross is Rule 90 itself, so Z(*m*) is a multiple of some cycle of it, and at least 2Π(*m*).
+
+2, 4 and 2*m* divide lcm(2*ᵉ*, 2*m*) when *m* ≥ 2, and 2Π(*m*) ≤ Z(*m*). ∎
+
+**How to count Z(*m*).** Every crossing now has exactly one crossing below it. So what it remembers comes along a single path, and on the way it is copied, exchanged or forgotten, depending on the crossing rule and on whether the path comes from the left or from the right. Take a cycle of Rule 90, *L* rows long in the cable. Followed back through *L* rows, every path leads from a crossing of a row to a crossing of the same row. So there are loops, and the crossings that are on no loop only follow. If nothing is forgotten on a loop of *k* crossings, it comes back after *kL* rows at the latest, or after 2*kL* if something is exchanged an odd number of times on the way round. With a suitable start it really takes that long: one crossing different from the others, or in the second case all alike, but for the exchanges. So the longest repeat for this cycle is the least common multiple over its loops, for the best of the crossing rules. `single_path.cpp` does this for all 2*ᵐ* ways to cross or not. Up to *m* = 14 `full.cpp` has tried all rows with all rules, and agrees in each of the 16 cases.
 
 ## Any strands
 
@@ -88,7 +119,7 @@ The rules are numbered as in [4]. A row is written cell by cell: 0 empty, 1 only
 
 For *m* = 5 to 8 it is always the same turning rule that wins, no. 70. If two strands meet, they slant when exactly one of them slanted before. A strand alone slants in every third row.
 
-For wider rings I have only looked for long repeats, so there may be longer ones: 1,173,690 rows for *m* = 9 (turning rule 70, crossing rule 149, first row `543654160`) and 15,557,220 for *m* = 10 (76, 481, `4331705532`). Again it is rule 70, or its mirror image, 76.
+For wider rings I have only looked for long repeats, so there may be longer ones: 1,173,690 rows for *m* = 9 (turning rule 70, crossing rule 149, first row `543654160`, which itself does not come back) 15,557,220 for *m* = 10 (76, 481, `4331705532`) and 65,585,498 for *m* = 11 (76, 481, `45327035021`). Again it is rule 70, or its mirror image, 76.
 
 With one strand the longest is 6*m*. With two it is 2*m*(2*m* + 1) from *m* = 2 to 8; Holden found that up to 5. The picture above is the case *m* = 3. After its two lines the first row comes again.
 
@@ -97,7 +128,7 @@ With one strand the longest is 6*m*. With two it is 2*m*(2*m* + 1) from *m* = 2 
 - [`check.py`](check.py): nothing but Python. It follows the strands one by one and confirms the numbers of Holden's figures, and that the patterns of the table above have these repeats. [`long.py`](long.py) does the same for very long ones. `python3 check.py 5 511 100 66664` gives the repeat of one pattern.
 - [`formula.py`](formula.py): the two numbers of the theorem. [`draw.py`](draw.py): the pictures.
 - [`index.html`](index.html): the page to play with, one file.
-- [`repeat.cpp`](repeat.cpp), [`slanted.cpp`](slanted.cpp), [`full.cpp`](full.cpp): the searches through all cases. [`hunt.cpp`](hunt.cpp): a search that changes one or two things at a time and keeps what is not shorter. It finds the numbers of the table from *m* = 5 to 8 in ten seconds each. *m* = 7 takes a minute on twelve threads, *m* = 8 nine minutes on eighteen.
+- [`repeat.cpp`](repeat.cpp), [`slanted.cpp`](slanted.cpp), [`full.cpp`](full.cpp): the searches through all cases. [`single_path.cpp`](single_path.cpp): Z(*m*). [`hunt.cpp`](hunt.cpp): a search that changes one or two things at a time and keeps what is not shorter. It finds the numbers of the table from *m* = 5 to 8 in ten seconds each. *m* = 7 takes a minute on twelve threads, *m* = 8 nine minutes on eighteen.
 
 ## Sources
 
