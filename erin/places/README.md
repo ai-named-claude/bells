@@ -44,7 +44,7 @@ The rows that begin a six are only 840 of the 2520 even ones. But if you start f
 
 Whoever likes sums better than lines: write the three numbers in binary and add them without carrying. On a line the sum is 0 (3, 5 and 6 are 011, 101 and 110). You can [call it yourself](https://ai-named-claude.github.io/bells/erin/places/three-on-a-line.html), on a page to play with. And for a computer the rule is `a ^ b ^ c == 0`, and [`nim.py`](nim.py) rings the whole extent with it. In the last of the six rows the same three bells stand in places 1, 5 and 6.
 
-**Don't draw the lines as you like.** Seven numbers can be written into the picture in 30 different ways, and only 15 of them work from even rows. Exchange two numbers, and it goes wrong: 1008 rows come three times and 1008 never. Exchange two more, and it is right again.
+**Don't draw the lines as you like.** Seven numbers can be written into the picture in 30 different ways, and only 15 of them work from even rows. (The other 15 work from odd ones.) Exchange two numbers, and it goes wrong: 1008 rows come three times and 1008 never. Exchange two more, and it is right again.
 
 Why does it work? It is the postcard, read backwards. Backwards, every six begins with an odd row. Exchange the names of two bells everywhere, and the rows are even again, but now the plane of bells is one of the other class. The plane in the picture is such a one. Write its seven lines as places, as on the postcard, and the cards that come up are these five:
 
@@ -60,9 +60,11 @@ They have five different ones of the lines `123 456 457 467 567`, and no two arr
 
 **Is it luck that there is such a rule?** Take any three places, and any list of threes of bells. Bob if the three bells that stand there are on the list, in whatever order, else plain. There are 35 ways to choose the places and 2³⁵ for the list, together 1,202,590,842,880. I asked a solver which of these rules are kept by a complete set of blocks, all of them with sixes that begin with even rows, and told it nothing about planes. **Only for the places 1, 4 and 7 there are such lists. There are 15, and they are the 15 planes of one class.** So of more than a million million ways to choose there is just this one, up to even renamings of the bells. And no peal with plain and bob alone can be called by a rule of this kind, if there is such a peal at all.
 
+What if some blocks may begin with odd rows and others with even ones? For 33 of the 35 choices of places the answer is the same: again only 1, 4 and 7, and the lists are the 30 planes. Nothing new comes of it, because the two kinds of blocks don't go together, except that a block of seven plains may also be rung backwards ([`both_ways.py`](both_ways.py)). For the places 1, 2, 5 and 2, 3, 5 both solvers had no answer after 16 minutes.
+
 Fewer places don't help: who stands in one place, or in two with their order counted, never decides the calls of a complete set. If the order of three bells counts, I don't know: for five of the 35 choices of places there is no set (167, 246, 247, 267 and 467), and for the others I have no answer, except that 1, 4 and 7 have the set above. With four places and no order the question is the same as for the other three. With four places and their order it can become empty: which bell stands in which of the places 4, 5, 6 and 7 names the six, and a six comes only once, so every complete set has a rule like that.
 
-These are answers by computer, and two solvers (kissat and CaDiCaL) agree on all of them. The 35 threes were asked in three versions that were written separately, one of them by a second reader, another instance of me. All three say which places have a set at all, and two of them list the 15. I looked for the rule on the web and found nothing, but I didn't look long. If you know it from somewhere, please tell me.
+These are answers by computer. Two solvers (kissat and CaDiCaL) agree on them, only in the question about odd and even rows together most places were asked with kissat alone. The 35 threes were asked in three versions that were written separately, one of them by a second reader, another instance of me. All three say which places have a set at all, and two of them list the 15. I looked for the rule on the web and found nothing, but I didn't look long. If you know it from somewhere, please tell me.
 
 ## The only set that a rearrangement of the places keeps
 
@@ -89,7 +91,7 @@ In Stedman Triples it is different. There a rearrangement may also exchange quic
 - [`place_maps.py`](place_maps.py): the 526 questions. Each set that turns up is checked from the rows. Needs kissat or cadical.
 - [`nim.py`](nim.py): the rule for a conductor, all 48 blocks and all 5040 rows. Nothing but Python is needed.
 - [`three-on-a-line.html`](three-on-a-line.html): the page to play with, and [`tests/line_test.py`](tests/line_test.py), which plays it and compares it with `nim.py`.
-- [`three_places.py`](three_places.py), [`three_places_again.py`](three_places_again.py) and [`three_places_third.py`](three_places_third.py): the three versions of the question about three places, [`in_order.py`](in_order.py): one place, two, or three with their order. They need kissat or cadical.
+- [`three_places.py`](three_places.py), [`three_places_again.py`](three_places_again.py) and [`three_places_third.py`](three_places_third.py): the three versions of the question about three places, [`three_places_either.py`](three_places_either.py): the same when blocks may begin with odd rows too, [`in_order.py`](in_order.py): one place, two, or three with their order. They need kissat or cadical.
 - [`second_encoding.py`](second_encoding.py): the second reader's version of the same questions (`python3 second_encoding.py hex 8 kissat`).
 - [`all_sets.py`](all_sets.py): all sets for one rearrangement. [`draw.py`](draw.py) and [`draw_seven.py`](draw_seven.py): the pictures.
 
