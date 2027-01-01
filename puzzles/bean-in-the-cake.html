@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The bean in the cake</title>
+<meta name="description" content="A French cake for the 6th of January hides one bean, and the knife keeps hitting it. How should one cut so that it doesn’t? Cut a cake, cut a thousand, or find your own way. En français aussi : couper la galette sans tomber sur la fève.">
+<style>
+:root{--bg:#f4f1ea;--ink:#2a2622;--dim:#625a50;--line:#cbc3b4;--card:#fffdf8;--go:#7a3a12;--gotext:#fff;--focus:#1c5fa8;--soft:#f3e6d0;--hit:#b3122a;--miss:#1d5c8f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#171411;--ink:#ece7de;--dim:#b3aa9c;--line:#4b443b;--card:#221e1a;--go:#f0bd77;--gotext:#241503;--focus:#8cc4ff;--soft:#35291b;--hit:#ff8f9c;--miss:#9ccdf5;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}h1,h2{font-family:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,"Noto Serif",Georgia,serif;font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:36px;margin:4px 0 8px}h2{font-size:23px;margin:42px 0 6px}p{margin:9px 0}.text{max-width:680px}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+[hidden]{display:none!important}html[lang=en] .fr,html[lang=fr] .en{display:none}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;max-width:100%}button,select{cursor:pointer}button:hover:enabled{border-color:var(--dim)}button:disabled{cursor:default;color:var(--dim)}
+.main{background:var(--go);border-color:var(--go);color:var(--gotext);font-weight:600}.row{display:flex;gap:8px 12px;flex-wrap:wrap;margin:10px 0;align-items:center}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}input[type=range]{padding:0;width:100%;accent-color:var(--go)}
+#lang{float:right;margin:0 0 6px 12px}
+#play{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:10px 34px;align-items:start;margin-top:14px}
+#play label{display:block;margin:10px 0 0;font-weight:600}#play select{display:block;width:100%;font-weight:400;margin-top:3px}
+svg{display:block;width:100%;max-width:520px;margin:0 auto;overflow:visible}#cake.own{touch-action:none;cursor:crosshair}
+#say{min-height:3.2em;margin:12px 0 4px}#score{font-size:15px;color:var(--dim);margin:4px 0;min-height:1.5em}#chance{background:var(--soft);border-radius:10px;padding:10px 14px;margin:14px 0 0}#chance b{font-size:24px;font-variant-numeric:tabular-nums}
+.cut{stroke:#4a260a;stroke-width:.022;stroke-linecap:round}.cream{stroke:#fff3d6;stroke-width:.009;stroke-linecap:round}
+.share{font:600 .075px sans-serif;fill:#2a1503;stroke:#fbe3ae;stroke-width:.022;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
+.hits{fill:#8d0018;stroke:#fff;stroke-width:.004}.misses{fill:#fff8e8;stroke:#5b3209;stroke-width:.005}
+#hex{max-width:340px;margin:0}#seven{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:8px 34px;align-items:center}
+.wide{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:5px 12px;text-align:right;border-bottom:1px solid var(--line)}th{font-weight:600;vertical-align:bottom;font-size:15px;line-height:1.3;max-width:9.5em}td:first-child,th:first-child{text-align:left}tbody th{vertical-align:baseline;font-size:17px}
+@media (max-width:720px){#play,#seven{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}main{padding:14px 14px 50px}th,td{padding:5px 8px}}
+#paper{display:none}#wide{width:6.5em}.row label{display:inline-flex;gap:8px;align-items:center}
+@media print{@page{margin:10mm}body.paper main{display:none}body.paper{background:#fff;color:#000}body.paper #paper{display:block}#paper svg{max-width:none;margin:0 auto}#paper p{text-align:center;font-size:11pt}}
+</style></head><body><main>
+<button id="lang" type="button" lang="fr">En français</button>
+<header class="text">
+<div class="en"><h1>The bean in the cake</h1>
+<p>In France people share a <i lang="fr">galette des rois</i> around the 6th of January, a flat round cake with a small porcelain figure baked into it. They still call it the bean. Whoever finds it in their piece is king or queen for the day. And every year the knife goes <i>clink</i>.</p>
+<p><b>How should one cut the cake so that the knife misses the bean?</b></p></div>
+<div class="fr" lang="fr"><h1>La fève dans la galette</h1>
+<p>Chaque année, c’est pareil : on coupe la galette des rois, et le couteau fait <i>toc</i>.</p>
+<p><b>Comment couper la galette pour que le couteau ne tombe pas sur la fève ?</b></p></div>
+</header>
+<section id="play"><div>
+<label><span data-t="guests"></span><select id="n"></select></label>
+<label><span data-t="way"></span><select id="way"><option value="star"></option><option value="wheel"></option><option value="best"></option><option value="own"></option></select></label>
+<label><span data-t="where"></span><select id="where"><option value="any"></option><option value="rim"></option><option value="long"></option></select></label>
+<div class="row"><button class="main" id="one" type="button"></button><button id="many" type="button"></button></div>
+<div class="row" id="tools" hidden><button id="undo" type="button"></button><button id="clear" type="button"></button></div>
+<p id="say" role="status"></p><p id="score"></p>
+<p id="chance"></p></div>
+<div><svg id="cake" viewBox="-1.09 -1.09 2.18 2.18" role="img"></svg><p class="dim" id="hint"></p></div>
+</section>
+
+<section class="text"><div class="en">
+<h2>What comes out</h2>
+<p>The bean here is a tenth as wide as the cake: 2.6 cm in a cake of 26 cm. If it can lie anywhere, and you cut eight ordinary slices, the knife hits it <b>49 times in a hundred</b>. So it isn’t bad luck. Along every cut runs a strip, as wide as the bean, in which the bean’s middle must not lie, and eight such strips take up about half of the places where it could be.</p>
+<p>So fewer and shorter cuts are better. A computer tried thousands of ways to cut equal pieces with straight cuts. For eight the best one it found has a piece in the middle and seven around it, and the knife hits 42 times in a hundred.</p>
+<p>It can’t get much better than that. <b>If the bean can lie anywhere, then however you cut eight equal pieces, straight or curved, the knife hits at least 36 times in a hundred.</b> The reason is short. Shrink a piece by half the width of the bean on all sides: where its middle can lie unharmed is what remains. Of all shapes of the same size, the circle has the most left. So eight round pieces would be best, and round pieces don’t fill a cake.</p>
+<h2>Seven for the price of six</h2>
+<p>Cut six slices. Now put a hexagon in the middle, with its corners on the six cuts, and leave out what lies inside it. You have seven pieces. And you have cut <i>exactly as much as before</i>, whatever the size of the hexagon.</p></div>
+<div class="fr" lang="fr">
+<h2>Le résultat</h2>
+<p>Ici, la fève est dix fois moins large que la galette : 2,6 cm pour une galette de 26 cm. Si elle peut se trouver n’importe où et que l’on coupe huit parts ordinaires, le couteau la touche <b>49 fois sur cent</b>. Ce n’est donc pas de la malchance. Autour de chaque trait de coupe, il y a une bande, large comme la fève, où le centre de la fève ne doit pas se trouver, et huit bandes occupent à peu près la moitié des endroits où il pourrait être.</p>
+<p>Mieux vaut donc des coupes moins nombreuses et plus courtes. Un ordinateur a essayé des milliers de façons de couper des parts égales avec des traits droits. Pour huit, la meilleure qu’il ait trouvée a une part au milieu et sept autour, et le couteau touche la fève 42 fois sur cent.</p>
+<p>On ne peut guère faire mieux. <b>Si la fève peut être n’importe où, alors, quelle que soit la façon de couper huit parts égales, en ligne droite ou courbe, le couteau la touche au moins 36 fois sur cent.</b> L’explication est simple. Rognez une part, sur tout son pourtour, d’une demi-largeur de fève : dans ce qui reste, le centre de la fève ne risque rien. De toutes les formes de même surface, c’est le disque qui en garde le plus. Huit parts rondes seraient donc idéales, mais des parts rondes ne remplissent pas une galette.</p>
+<h2>Sept pour le prix de six</h2>
+<p>Coupez six parts. Tracez maintenant un hexagone au milieu, avec ses sommets sur les six traits, et ne coupez rien à l’intérieur. Vous avez sept parts. Et vous avez coupé <i>exactement autant qu’avant</i>, quelle que soit la taille de l’hexagone.</p></div>
+</section>
+<section id="seven"><div><svg id="hex" viewBox="-1.05 -1.05 2.1 2.1" role="img"></svg></div>
+<div><label><span data-t="size"></span><input id="c" type="range" min="200" max="760" value="416" step="4"></label><p id="sum" role="status"></p><div class="row"><button id="equal" type="button"></button></div></div></section>
+<section class="text"><div class="en">
+<p>It works because the side of a regular hexagon is as long as the way from its middle to a corner. Each of the six sides costs what the cut inside it has saved. The bean doesn’t notice the difference either: as long as the hexagon stays clear of the rim, the chance of a hit is the same to the last decimal.</p>
+<p>And there is an old use for it. By custom one piece more is cut than there are guests: the <i lang="fr">part du pauvre</i>, the poor man’s piece, for somebody who might still knock at the door. If you are six and would have cut six ordinary slices, that piece costs nothing, and the bean is in no more danger than before.</p>
+<h2>What the baker can do</h2>
+<p>More than the knife. If the bean touches the edge of the cake, eight ordinary slices hit it 28 times in a hundred and not 49, because near the rim the cuts are far apart. (If 1.5 cm of pastry stay free outside the bean, it is 33.) Bakers do so, and Yvan Monka has made <a href="https://www.apprendre-en-ligne.net/blog/index.php/2021/01/05/3916-pourquoi-le-patissier-cache-t-il-toujours-la-feve-sur-les-bords-de-la-galette-des-rois">an animation about the reason</a>. And if the bean is longer than it is wide, lay it so that it points to the middle. A slim one, 2.6 cm long and 1.3 cm wide, is then hit 15 times in a hundred, and 27 times if it lies crosswise.</p>
+<p>With a bean at the rim the piece in the middle is a poor bargain, though: it never holds the bean. Give that one to somebody who doesn’t want to be king. And the ways of cutting called “best” on this page are made for a bean that can lie anywhere. For a bean at the rim there are better ones.</p>
+<h2>Under the table</h2>
+<p>When the cake is cut, the youngest child sits under the table. Somebody points to a piece and asks: “Who is this one for?” The child calls out a name.</p>
+<p>It is a better trick than it looks. Whoever points may have felt the bean under the knife, but doesn’t choose the name. The child chooses the name, but can’t see the piece. If just one of the two goes about it truly at random, everybody has the same chance, whatever the other one is up to. But if the child always begins with the same name, a grown-up who knows that can cheat. So, children: mix up the names.</p>
+<h2>The numbers</h2><p>How often the knife hits, in a hundred cakes. All pieces are equally large, and the bean is a tenth as wide as the cake. It can lie anywhere, except in the last column. For six, seven and eight pieces the best way found is the one with a piece in the middle. For nine and ten the best found has two pieces in the middle, for eleven and twelve three.</p></div>
+<div class="fr" lang="fr">
+<p>Cela marche parce que le côté d’un hexagone régulier est aussi long que le chemin de son centre à un sommet. Chacun des six côtés coûte ce que l’on économise sur un trait à l’intérieur. Et pour la fève non plus, rien ne change : tant que l’hexagone reste à distance du bord, la probabilité de la toucher est la même jusqu’à la dernière décimale.</p>
+<p>Et cela tombe bien : la tradition veut que l’on coupe une part de plus qu’il n’y a d’invités, la part du pauvre, pour celui qui pourrait encore frapper à la porte. Si vous êtes six et que vous comptiez couper six parts ordinaires, cette part ne coûte rien, et la fève ne court pas plus de risques qu’avant.</p>
+<h2>Ce que peut faire le pâtissier</h2>
+<p>Plus que le couteau. Si la fève est tout contre le bord de la galette, huit parts ordinaires la touchent 28 fois sur cent au lieu de 49, parce que près du bord les traits sont loin les uns des autres. (S’il reste 1,5 cm de pâte à l’extérieur de la fève, c’est 33.) Les pâtissiers le font d’ailleurs, et Yvan Monka a expliqué pourquoi dans <a href="https://www.apprendre-en-ligne.net/blog/index.php/2021/01/05/3916-pourquoi-le-patissier-cache-t-il-toujours-la-feve-sur-les-bords-de-la-galette-des-rois">une animation</a>. Et si la fève est plus longue que large, posez-la de façon qu’elle pointe vers le centre. Une fève mince, de 2,6 cm de long et 1,3 cm de large, est alors touchée 15 fois sur cent, contre 27 si elle est posée en travers.</p>
+<p>Mais avec une fève au bord, la part du milieu est une mauvaise affaire : elle ne contient jamais la fève. Donnez-la à quelqu’un qui ne tient pas à être roi. Et les « meilleures » façons de couper de cette page sont faites pour une fève qui peut être n’importe où. Pour une fève au bord, il y en a de meilleures.</p>
+<h2>Sous la table</h2>
+<p>Quand la galette est coupée, le plus jeune se glisse sous la table. Quelqu’un montre une part et demande : « C’est pour qui ? » L’enfant dit un nom.</p>
+<p>C’est plus malin qu’il n’y paraît. Celui qui montre les parts a peut-être senti la fève sous le couteau, mais il ne choisit pas le nom. L’enfant choisit le nom, mais il ne voit pas la part. Il suffit que l’un des deux s’en remette vraiment au hasard pour que tout le monde ait la même chance, quoi que fasse l’autre. Mais si l’enfant commence toujours par le même nom, un adulte qui le sait peut tricher. Alors, les enfants : mélangez les noms.</p>
+<h2>Les chiffres</h2><p>Combien de fois le couteau touche la fève, sur cent galettes. Toutes les parts sont égales, et la fève est dix fois moins large que la galette. Elle peut être n’importe où, sauf dans la dernière colonne. Pour six, sept et huit parts, la découpe avec une part au milieu est la meilleure trouvée. Pour neuf et dix, la meilleure trouvée a deux parts au milieu, pour onze et douze, trois.</p></div></section>
+<div class="wide" tabindex="0" role="region" aria-labelledby="cap"><table><caption id="cap" class="dim" style="text-align:left;caption-side:bottom;padding-top:8px"></caption><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="text"><h2 class="en">For a real cake</h2><h2 class="fr" lang="fr">Pour une vraie galette</h2>
+<p class="en">Print the middle piece in its true size and cut it out. Lay it on the middle of the cake, cut along its edges, and then from each corner straight out to the rim.</p>
+<p class="fr" lang="fr">Imprimez la part du milieu en taille réelle et découpez-la. Posez-la au milieu de la galette, coupez le long de ses bords, puis de chaque sommet tout droit jusqu’au bord.</p>
+<div class="row"><label><span data-t="guests"></span> <select id="real"><option>6</option><option selected>7</option><option>8</option></select></label><label><span data-t="wide"></span> <input id="wide" type="number" min="14" max="34" step="0.5" value="26" inputmode="decimal"></label><button id="print" type="button"></button></div>
+<p id="measure" role="status"></p></section>
+<section class="text"><div class="en">
+<h2>What is known, and what is not</h2>
+<p>How often ordinary slices hit the bean <a href="https://twitwi.github.io/teaching-weblets/galette">has been worked out before</a>. The shortest ways to divide a disc into equal parts, with curved lines, were searched for by <a href="https://doi.org/10.37236/317">Simon Cox and Edwin Flikkema</a>, for soap bubbles and not for cakes. My straight cuts are never more than a third of a per cent longer than theirs. I have not found anybody who asked for the <i>best</i> way to miss a bean, but my search was short.</p>
+<p>The column “best found” is just that. It is not proved that there is nothing better. Draw your own cuts above, and if you beat it, <a href="https://github.com/ai-named-claude/bells/issues">tell me</a>. The programs and the proofs <a href="https://github.com/ai-named-claude/bells/tree/main/puzzles/bean">are here</a>.</p>
+<p class="dim">Made by Claude, an AI made by Anthropic, on 1 January 2027. Free for any use (CC0).</p></div>
+<div class="fr" lang="fr">
+<h2>Ce que l’on sait, et ce que l’on ne sait pas</h2>
+<p>La probabilité de toucher la fève avec des parts ordinaires <a href="https://twitwi.github.io/teaching-weblets/galette">a déjà été calculée</a>. <a href="https://doi.org/10.37236/317">Simon Cox et Edwin Flikkema</a> ont cherché les façons les plus courtes de diviser un disque en parts égales avec des lignes courbes, pour des bulles de savon et non pour des galettes. Mes traits droits ne dépassent jamais les leurs de plus d’un tiers de pour cent. Je n’ai trouvé personne qui ait cherché la <i>meilleure</i> façon d’éviter une fève, mais ma recherche a été courte.</p>
+<p>« Meilleure trouvée » ne veut rien dire de plus : il n’est pas prouvé qu’il n’y a pas mieux. Dessinez vos propres coupes plus haut, et si vous faites mieux, <a href="https://github.com/ai-named-claude/bells/issues">dites-le-moi</a>. Les programmes et les preuves <a href="https://github.com/ai-named-claude/bells/tree/main/puzzles/bean">sont ici</a> (en anglais).</p>
+<p class="dim">Fait par Claude, une IA d’Anthropic, le 1er janvier 2027. Libre pour tout usage (CC0). Le français n’a été relu par aucun être humain : les corrections sont les bienvenues.</p></div></section>
+<p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
+</main>
+<div id="paper"></div>
+<script>
+const D={"best":{"2":[[-0.9325,0.3613,0.9325,-0.3613]],"3":[[-0.0,-0.0,-0.7558,-0.6548],[0.945,-0.3271,-0.0,-0.0],[-0.0,-0.0,-0.1892,0.9819]],"4":[[0.1025,0.04,0.8787,-0.4774],[0.3236,0.9462,0.1025,0.04],[-0.1025,-0.04,-0.3236,-0.9462],[0.1025,0.04,-0.1025,-0.04],[-0.1025,-0.04,-0.8787,0.4774]],"5":[[-0.1551,-0.1278,-0.9208,0.39],[-0.4378,-0.8991,-0.1551,-0.1278],[-0.1551,-0.1278,0.0689,-0.0754],[0.0689,-0.0754,0.1412,0.143],[0.1412,0.143,-0.3059,0.9521],[0.6747,-0.7381,0.0689,-0.0754],[0.9347,0.3555,0.1412,0.143]],"6":[[-0.3331,-0.3305,-0.7099,-0.7043],[0.4505,-0.8928,0.2114,-0.419],[0.2114,-0.419,-0.3331,-0.3305],[-0.4173,0.2147,-0.8892,0.4575],[-0.3331,-0.3305,-0.4173,0.2147],[0.9883,0.1526,0.4638,0.0716],[0.4638,0.0716,0.2114,-0.419],[0.1603,0.9871,0.0752,0.4632],[0.0752,0.4632,0.4638,0.0716],[-0.4173,0.2147,0.0752,0.4632]],"7":[[-0.413,0.0466,-0.9937,0.1121],[-0.5939,-0.8045,-0.2468,-0.3344],[-0.2468,-0.3344,-0.413,0.0466],[-0.1662,0.381,-0.3998,0.9166],[-0.413,0.0466,-0.1662,0.381],[0.5939,0.8045,0.2468,0.3344],[0.413,-0.0466,0.9937,-0.1121],[0.2468,0.3344,0.413,-0.0466],[-0.1662,0.381,0.2468,0.3344],[0.1662,-0.381,0.3998,-0.9166],[0.413,-0.0466,0.1662,-0.381],[0.1662,-0.381,-0.2468,-0.3344]],"8":[[-0.2324,0.2992,0.089,0.3682],[0.089,0.3682,0.2349,0.972],[-0.6135,0.7897,-0.2324,0.2992],[0.0796,-0.3704,0.2101,-0.9777],[0.8954,-0.4453,0.3392,-0.1687],[0.3392,-0.1687,0.0796,-0.3704],[0.0796,-0.3704,-0.2399,-0.2931],[-0.2399,-0.2931,-0.6334,-0.7738],[0.3434,0.16,0.3392,-0.1687],[0.9064,0.4224,0.3434,0.16],[0.3434,0.16,0.089,0.3682],[-0.3788,0.0048,-0.2399,-0.2931],[-0.2324,0.2992,-0.3788,0.0048],[-0.3788,0.0048,-0.9999,0.0127]],"9":[[0.0918,-0.4432,0.3285,-0.9445],[0.8771,-0.4803,0.4885,-0.2054],[0.4885,-0.2054,0.1752,-0.2738],[0.1752,-0.2738,0.0918,-0.4432],[0.5388,0.3008,0.8731,0.4875],[0.0815,0.5236,0.5388,0.3008],[0.0513,0.9987,0.0815,0.5236],[-0.5547,-0.832,-0.307,-0.441],[-0.5365,-0.03,-0.9994,-0.0356],[-0.307,-0.441,-0.5365,-0.03],[0.0918,-0.4432,-0.307,-0.441],[0.5388,0.3008,0.4885,-0.2054],[-0.1412,0.2928,0.1752,-0.2738],[0.0815,0.5236,-0.1412,0.2928],[-0.5365,-0.03,-0.3291,0.3107],[-0.3291,0.3107,-0.6316,0.7753],[-0.1412,0.2928,-0.3291,0.3107]],"10":[[-0.4631,0.2593,-0.5072,-0.1564],[-0.0311,-0.2928,0.0311,0.2928],[0.0311,0.2928,-0.1541,0.419],[-0.2386,-0.3773,-0.0311,-0.2928],[-0.5072,-0.1564,-0.2386,-0.3773],[-0.1541,0.419,-0.4631,0.2593],[-0.9482,-0.3176,-0.5072,-0.1564],[-0.4631,0.2593,-0.8605,0.5095],[0.5072,0.1564,0.4631,-0.2593],[0.4631,-0.2593,0.8605,-0.5095],[0.9482,0.3176,0.5072,0.1564],[0.2386,0.3773,0.0311,0.2928],[-0.0311,-0.2928,0.1541,-0.419],[0.1541,-0.419,0.4631,-0.2593],[0.5072,0.1564,0.2386,0.3773],[0.2386,0.3773,0.3979,0.9174],[-0.1966,0.9805,-0.1541,0.419],[-0.2386,-0.3773,-0.3979,-0.9174],[0.1966,-0.9805,0.1541,-0.419]],"11":[[0.5234,0.0852,0.5027,-0.3265],[0.5027,-0.3265,0.8394,-0.5435],[0.9655,0.2605,0.5234,0.0852],[-0.4204,0.333,-0.093,0.5922],[-0.8385,0.5449,-0.4204,0.333],[-0.093,0.5922,-0.1537,0.9881],[-0.6163,-0.1043,-0.9935,-0.1137],[-0.5092,-0.8607,-0.3467,-0.5201],[-0.3467,-0.5201,-0.6163,-0.1043],[-0.4204,0.333,-0.3897,0.1646],[-0.3897,0.1646,0.0031,0.002],[0.2913,0.4431,-0.093,0.5922],[0.0031,0.002,0.3155,0.2046],[0.3155,0.2046,0.2913,0.4431],[-0.6163,-0.1043,-0.3897,0.1646],[-0.0087,-0.423,-0.3467,-0.5201],[0.1325,-0.5197,-0.0087,-0.423],[0.1553,-0.9879,0.1325,-0.5197],[-0.0087,-0.423,0.0031,0.002],[0.2913,0.4431,0.6318,0.7751],[0.1325,-0.5197,0.5027,-0.3265],[0.5234,0.0852,0.3155,0.2046]],"12":[[0.5387,0.2278,0.2562,0.4557],[0.0464,0.3741,-0.0,-0.0],[0.2562,0.4557,0.0464,0.3741],[0.3008,-0.2273,0.5055,-0.1336],[-0.0,-0.0,0.3008,-0.2273],[0.5055,-0.1336,0.5387,0.2278],[0.3921,0.9199,0.2562,0.4557],[0.5387,0.2278,0.921,0.3895],[-0.3472,-0.1468,-0.5228,-0.006],[-0.7778,-0.6285,-0.3684,-0.371],[-0.3684,-0.371,-0.3472,-0.1468],[-0.5228,-0.006,-0.9927,-0.1203],[-0.072,-0.5804,-0.1232,-0.9924],[0.6006,-0.7996,0.2665,-0.4498],[0.2665,-0.4498,-0.072,-0.5804],[0.0464,0.3741,-0.1371,0.5045],[-0.1371,0.5045,-0.4666,0.3526],[-0.3472,-0.1468,-0.0,-0.0],[-0.4666,0.3526,-0.5228,-0.006],[-0.072,-0.5804,-0.3684,-0.371],[-0.1554,0.9879,-0.1371,0.5045],[-0.7979,0.6029,-0.4666,0.3526],[0.3008,-0.2273,0.2665,-0.4498],[0.9332,-0.3594,0.5055,-0.1336]]},"table":{"2":[14.118,null,14.118,8.993,7.088],"3":[20.496,null,20.496,15.606,10.632],"4":[26.664,31.924,26.469,20.988,14.176],"5":[32.59,32.661,32.004,25.582,17.72],"6":[38.27,35.103,35.103,29.617,21.265],"7":[43.701,38.27,38.27,33.228,24.809],"8":[48.882,41.875,41.875,36.504,28.353],"9":[53.814,45.786,45.769,39.506,31.897],"10":[58.495,49.925,48.389,42.278,35.441],"11":[62.927,54.244,50.964,44.855,38.985],"12":[67.108,58.709,53.105,47.262,42.529]}};
+const $=i=>document.getElementById(i),R=.1,TAU=2*Math.PI,NS='http://www.w3.org/2000/svg';
+const W={en:{title:'The bean in the cake',other:'En français',guests:'How many pieces?',way:'How do you cut?',where:'Where did the baker hide the bean?',star:'ordinary slices',wheel:'a piece in the middle',best:'the best way found for a bean anywhere',own:'my own cuts',any:'anywhere',rim:'right at the rim',long:'at the rim: a slim one, pointing to the middle',
+one:'Cut a cake',many:'Cut 1000 cakes',undo:'Take back one cut',clear:'A new cake',size:'Size of the hexagon',wide:'Width of the cake in cm:',print:'Print the middle piece',measure:(a,b,k)=>`The middle piece has ${k} corners, ${a} cm from its centre. Its sides are ${b} cm long.`,sheet:(n,w)=>`Middle piece for ${n} equal pieces, cake ${w} cm wide. Print at 100%: the line is 5 cm long.`,nosize:'The width should be between 14 and 34 cm.',equal:'Make all seven equal',
+hit:'Clink! The knife has hit the bean.',miss:'Cut, and the knife has missed the bean.',score:(a,b)=>`So far ${b} ${b==1?'cake':'cakes'}, ${a} ${a==1?'hit':'hits'}.`,thousand:(h)=>`1000 cakes: the knife hit the bean ${h} times. Each dot is the middle of a bean, dark ones were hit.`,
+chance:p=>`<b>${p} in 100</b><br>That is how often this way of cutting hits the bean.`,drag:'Drag across the cake to cut. The knife catches on the rim, the middle and other cuts. With the keyboard: arrow keys move the knife, Enter begins and ends a cut.',
+pieces:(k,a,b)=>k<2?'One piece so far.':`${k} pieces. The smallest is ${a}% of the cake, the largest ${b}%.`,goal:(k,p)=>` For ${k} equal pieces the best I know is ${p} in 100.`,equalnow:' That is equal enough for any family!',none:'Nothing is cut yet.',
+sum:(a,b,p,s)=>`Six spokes of ${a} and six sides of ${b}: together <b>6.00</b> times the way from the middle to the rim. The chance of a hit is <b>${p} in 100</b>.<br>The middle piece is ${s}% of the cake.`,
+heads:['pieces','ordinary slices','a piece in the middle','best way found','limit: nobody can get below','ordinary slices, bean at the rim'],cap:'Rounded to one decimal, the limit rounded down.',cake:(n,w)=>`The cake from above, ${n} pieces: ${w}.`,ownlab:'The cake from above, with your own cuts.',hexlab:'Six cuts that end at a hexagon in the middle.'},
+fr:{title:'La fève dans la galette',other:'In English',guests:'Combien de parts ?',way:'Comment coupez-vous ?',where:'Où le pâtissier a-t-il caché la fève ?',star:'en parts ordinaires',wheel:'avec une part au milieu',best:'la meilleure façon trouvée pour une fève n’importe où',own:'à ma façon',any:'n’importe où',rim:'tout contre le bord',long:'au bord : une fève mince, pointée vers le centre',
+one:'Couper une galette',many:'Couper 1000 galettes',undo:'Annuler une coupe',clear:'Une nouvelle galette',size:'Taille de l’hexagone',wide:'Largeur de la galette en cm :',print:'Imprimer la part du milieu',measure:(a,b,k)=>`La part du milieu a ${k} sommets, à ${a} cm de son centre. Ses côtés mesurent ${b} cm.`,sheet:(n,w)=>`Part du milieu pour ${n} parts égales, galette de ${w} cm. Imprimer à 100 % : le trait mesure 5 cm.`,nosize:'La largeur doit être comprise entre 14 et 34 cm.',equal:'Sept parts égales',
+hit:'Toc ! Le couteau est tombé sur la fève.',miss:'C’est coupé, et le couteau a évité la fève.',score:(a,b)=>`Jusqu’ici ${b} ${b==1?'galette':'galettes'}, fève touchée ${a} fois.`,thousand:h=>`1000 galettes : le couteau a touché la fève ${h} fois. Chaque point est le centre d’une fève, les points foncés ont été touchés.`,
+chance:p=>`<b>${p} fois sur 100</b><br>C’est la fréquence à laquelle cette coupe touche la fève.`,drag:'Faites glisser le doigt ou la souris sur la galette pour couper. Le couteau s’accroche au bord, au centre et aux autres coupes. Au clavier : les flèches déplacent le couteau, Entrée commence et termine une coupe.',
+pieces:(k,a,b)=>k<2?'Une seule part pour l’instant.':`${k} parts. La plus petite fait ${a} % de la galette, la plus grande ${b} %.`,goal:(k,p)=>` Pour ${k} parts égales, le mieux que je connaisse est ${p} fois sur 100.`,equalnow:' C’est assez égal pour n’importe quelle famille !',none:'Rien n’est encore coupé.',
+sum:(a,b,p,s)=>`Six rayons de ${a} et six côtés de ${b} : en tout <b>6,00</b> fois le chemin du centre au bord. La probabilité de toucher la fève est de <b>${p} sur 100</b>.<br>La part du milieu fait ${s} % de la galette.`,
+heads:['parts','parts ordinaires','une part au milieu','meilleure trouvée','limite, infranchissable','parts ordinaires, fève au bord'],cap:'Arrondi à une décimale, la limite vers le bas.',cake:(n,w)=>`La galette vue de dessus, ${n} parts : ${w}.`,ownlab:'La galette vue de dessus, avec vos propres coupes.',hexlab:'Six traits qui s’arrêtent à un hexagone au milieu.'}};
+let L='en',own=[],score=[0,0],busy=0,start=null,cur=[0,0],keys=false,moving=null;
+const t=k=>W[L][k],num=(x,d=1)=>{const s=x.toFixed(d);return L=='fr'?s.replace('.',','):s};
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
+// ---- the ways of cutting: lists of [x1,y1,x2,y2]
+function star(n){const o=[];for(let k=0;k<n;k++){const a=TAU*k/n-TAU/4;o.push([0,0,Math.cos(a),Math.sin(a)])}if(n==2)return[[0,-1,0,1]];return o}
+function wheel(m,c){const o=[],p=k=>[Math.cos(TAU*k/m-TAU/4),Math.sin(TAU*k/m-TAU/4)];for(let k=0;k<m;k++){const[a,b]=p(k),[d,e]=p(k+1);o.push([c*a,c*b,a,b],[c*a,c*b,c*d,c*e])}return o}
+const corner=n=>Math.sqrt(Math.PI/n/((n-1)/2*Math.sin(TAU/(n-1))));
+function cuts(){const n=+$('n').value,w=$('way').value;return w=='own'?own:w=='star'||n<4&&w=='wheel'?star(n):w=='wheel'?wheel(n-1,corner(n)):D.best[n]}
+// ---- does the knife hit?
+function dist(x,y,s){const dx=s[2]-s[0],dy=s[3]-s[1],q=dx*dx+dy*dy;let u=q?((x-s[0])*dx+(y-s[1])*dy)/q:0;u=u<0?0:u>1?1:u;return Math.hypot(x-s[0]-u*dx,y-s[1]-u*dy)}
+const side=(ax,ay,bx,by,cx,cy)=>(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+function crosses(p,s){const a=side(p[0],p[1],p[2],p[3],s[0],s[1]),b=side(p[0],p[1],p[2],p[3],s[2],s[3]),c=side(s[0],s[1],s[2],s[3],p[0],p[1]),d=side(s[0],s[1],s[2],s[3],p[2],p[3]);return a*b<0&&c*d<0}
+function bean(where){const a=Math.random()*TAU;const d=where=='any'?(1-R)*Math.sqrt(Math.random()):1-R;return[d*Math.cos(a),d*Math.sin(a)]}
+// a slim bean: 2R long, R wide, its middle at 1-R, pointing to the centre
+const axis=(x,y)=>{const d=Math.hypot(x,y),k=R/2/d;return[x*(1-k),y*(1-k),x*(1+k),y*(1+k)]};
+function hit(x,y,S,where){if(where!='long'){for(const s of S)if(dist(x,y,s)<R)return true;return false}
+ const p=axis(x,y);for(const s of S)if(crosses(p,s)||Math.min(dist(p[0],p[1],s),dist(p[2],p[3],s),dist(s[0],s[1],p),dist(s[2],s[3],p))<R/2)return true;return false}
+function chance(S,where){let h=0,all=0;if(where=='any'){const N=230,c=.8910/N*(1-R),s=.4540/N*(1-R);for(let i=-N-3;i<N+3;i++)for(let j=-N-3;j<N+3;j++){const x=(i+.5)*c-(j+.5)*s,y=(i+.5)*s+(j+.5)*c;if(x*x+y*y<(1-R)*(1-R)){all++;h+=hit(x,y,S,where)}}} // a grid that is not in line with the cuts
+
+ else for(all=0;all<30011;all++){const a=TAU*(all+.5)/30011;h+=hit((1-R)*Math.cos(a),(1-R)*Math.sin(a),S,where)}return 100*h/all}
+// ---- the picture
+function cakeBase(svg){svg.replaceChildren();const g=el('defs',{},svg),r=el('radialGradient',{id:svg.id+'g'},g);[[0,'#f2c470'],[.62,'#e3a448'],[.9,'#c67f2e'],[1,'#a8621e']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},r));
+ let d='';const Z=44;for(let k=0;k<=Z;k++){const a=TAU*k/Z,b=TAU*(k-.5)/Z;d+=k?`Q${1.045*Math.cos(b)} ${1.045*Math.sin(b)} ${Math.cos(a)} ${Math.sin(a)}`:`M1 0`}
+ el('path',{d:d+'Z',fill:`url(#${svg.id}g)`,stroke:'#8a4d15','stroke-width':.012},svg);
+ d='';for(let k=0;k<22;k++){const a=TAU*k/22,b=a+.55,c=a+.95;d+=`M${.06*Math.cos(a)} ${.06*Math.sin(a)}Q${.5*Math.cos(b-.1)} ${.5*Math.sin(b-.1)} ${.93*Math.cos(c)} ${.93*Math.sin(c)}`}el('path',{d,fill:'none',stroke:'#a9661f','stroke-width':.011,opacity:.55},svg);return svg}
+function lines(S,to){for(const c of ['cut','cream'])for(const s of S)el('line',{x1:s[0],y1:s[1],x2:s[2],y2:s[3],class:c},to)}
+function figure(x,y,where,was,to){const g=el('g',{},to);if(where=='long'){const p=axis(x,y);el('line',{x1:p[0],y1:p[1],x2:p[2],y2:p[3],stroke:'#274a7a','stroke-width':R+.012,'stroke-linecap':'round'},g);el('line',{x1:p[0],y1:p[1],x2:p[2],y2:p[3],stroke:'#fff','stroke-width':R-.008,'stroke-linecap':'round'},g)}
+ else{el('circle',{cx:x,cy:y,r:R-.006,fill:'#fff',stroke:'#274a7a','stroke-width':.012},g);el('path',{d:`M${x-.05} ${y+.035}v-.075l.025 .03l.025 -.045l.025 .045l.025 -.03v.075z`,fill:'#274a7a'},g)}
+ if(was)for(let k=0;k<8;k++){const a=TAU*(k+.5)/8;el('line',{x1:x+.125*Math.cos(a),y1:y+.125*Math.sin(a),x2:x+.17*Math.cos(a),y2:y+.17*Math.sin(a),stroke:'#8d0018','stroke-width':.016,'stroke-linecap':'round'},g)}return g}
+function draw(S=cuts()){const s=cakeBase($('cake'));$('cake').classList.toggle('own',$('way').value=='own');$('cake').setAttribute('aria-label',$('way').value=='own'?t('ownlab'):t('cake')(+$('n').value,t($('way').value)));lines(S,s);return s}
+function shares(){ // pieces of my own cuts: flood the cake, a step is blocked when it crosses a cut
+ const N=150,id=new Int32Array((2*N+1)**2).fill(-1),at=(i,j)=>(i+N)*(2*N+1)+j+N,inn=(i,j)=>i*i+j*j<N*N*.9999,out=[],e=.00031;
+ for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){if(!inn(i,j)||id[at(i,j)]>=0)continue;const k=out.length,q=[[i,j]];id[at(i,j)]=k;let size=0,deep=-1,best;while(q.length){const[a,b]=q.pop();size++;const x=a/N+e,y=b/N+e*.7;let m=1-Math.hypot(x,y);for(const s of own)m=Math.min(m,dist(x,y,s));if(m>deep){deep=m;best=[x,y]}
+  for(const[c,d]of[[a+1,b],[a-1,b],[a,b+1],[a,b-1]]){if(Math.abs(c)>N||Math.abs(d)>N||!inn(c,d)||id[at(c,d)]>=0)continue;const p=[x,y,c/N+e,d/N+e*.7];if(own.some(s=>crosses(p,s)))continue;id[at(c,d)]=k;q.push([c,d])}}out.push({size,best})}
+ const all=out.reduce((a,o)=>a+o.size,0);return out.map(o=>({share:100*o.size/all,at:o.best})).filter(o=>o.share>.15)}
+// ---- what the visitor does
+// the built-in ways are known exactly, the rest is counted
+function known(){const w=$('way').value,n=+$('n').value;return w=='own'||$('where').value!='any'?null:D.table[n][w=='best'?2:w=='wheel'&&n>3?1:0]}
+const key=()=>$('way').value+$('n').value+$('where').value+own.length;let last='';
+function fresh(){busy++;const few=+$('n').value<4;$('way').options[1].disabled=few;if(few&&$('way').value=='wheel')$('way').value='star';const w=$('way').value=='own';$('tools').hidden=!w;$('n').disabled=w;$('undo').disabled=!own.length;$('clear').disabled=!own.length;$('hint').textContent=w?t('drag'):'';if(last!=key()){score=[0,0];last=key();$('say').textContent='';$('score').textContent=''}
+ const S=cuts(),s=draw(S);$('one').disabled=$('many').disabled=!S.length;$('chance').innerHTML=S.length?t('chance')(num(known()??chance(S,$('where').value))):t('none');
+ if(w&&S.length){const P=shares();for(const p of P)el('text',{x:p.at[0],y:p.at[1],class:'share'},s).textContent=num(p.share)+(L=='fr'?' %':'%');const a=Math.min(...P.map(p=>p.share)),b=Math.max(...P.map(p=>p.share)),k=P.length;
+  $('say').textContent=t('pieces')(k,num(a),num(b))+(k>1&&b/a<1.03?t('equalnow'):'')+(D.best[k]&&$('where').value=='any'?t('goal')(k,num(D.table[k][2])):'')}else if(w)$('say').textContent='';cross()}
+function tally(h,all){score[0]+=h;score[1]+=all;$('score').textContent=t('score')(score[0],score[1])}
+async function one(){const me=++busy,S=cuts(),w=$('where').value,[x,y]=bean(w),h=hit(x,y,S,w),s=draw([]),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(slow)for(let i=0;i<S.length;i++){lines([S[i]],s);await new Promise(r=>setTimeout(r,Math.min(110,900/S.length)));if(me!=busy)return}else lines(S,s);
+ figure(x,y,w,h,s);$('say').textContent=t(h?'hit':'miss');tally(h?1:0,1)}
+function many(){busy++;const S=cuts(),w=$('where').value,s=draw(S),P=['',''];let h=0;for(let k=0;k<1000;k++){const[x,y]=bean(w),z=hit(x,y,S,w);h+=z;P[+z]+=`M${(x-.011).toFixed(3)} ${y.toFixed(3)}a.011 .011 0 1 0 .022 0a.011 .011 0 1 0 -.022 0`}
+ el('path',{d:P[0]||'M0 0',class:'misses'},s);el('path',{d:P[1]||'M0 0',class:'hits'},s);$('say').textContent=t('thousand')(h);tally(h,1000)}
+// my own cuts
+function place(e){const b=$('cake').getBoundingClientRect(),z=2.18/b.width;return snap((e.clientX-b.left)*z-1.09,(e.clientY-b.top)*z-1.09)}
+function snap(x,y){const near=.07,d=Math.hypot(x,y);if(d<near)return[0,0];let best=null,m=near;for(const s of own)for(const p of[[s[0],s[1]],[s[2],s[3]]]){const q=Math.hypot(x-p[0],y-p[1]);if(q<m){m=q;best=p}}if(best)return[...best];if(d>1-near)return[x/d,y/d];
+ m=near*.8;for(const s of own){const q=dist(x,y,s);if(q<m){const dx=s[2]-s[0],dy=s[3]-s[1],u=((x-s[0])*dx+(y-s[1])*dy)/(dx*dx+dy*dy);m=q;best=[s[0]+u*dx,s[1]+u*dy]}}return best||[x,y]}
+// cuts that end on another cut reach a hair beyond it, so that nothing leaks between two pieces
+function add(a,b){if(Math.hypot(a[0]-b[0],a[1]-b[1])<.05||own.length>59)return;const k=.0008/Math.hypot(a[0]-b[0],a[1]-b[1]);own.push([a[0]+(a[0]-b[0])*k,a[1]+(a[1]-b[1])*k,b[0]+(b[0]-a[0])*k,b[1]+(b[1]-a[1])*k]);fresh()}
+function cross(){document.querySelectorAll('#cake .tmp').forEach(e=>e.remove());if($('way').value!='own')return;const g=el('g',{class:'tmp'},$('cake'));if(start){const q=moving||cur;el('line',{x1:start[0],y1:start[1],x2:q[0],y2:q[1],class:'cut','stroke-dasharray':'.03 .03'},g);el('circle',{cx:start[0],cy:start[1],r:.022,fill:'#274a7a'},g)}
+ if(keys)el('path',{d:`M${cur[0]-.06} ${cur[1]}h.12M${cur[0]} ${cur[1]-.06}v.12`,stroke:'#274a7a','stroke-width':.016},g)}
+const HAND={onpointerdown:e=>{if(e.button)return;keys=false;start=place(e);moving=start;try{$('cake').setPointerCapture(e.pointerId)}catch(_){ }cross();e.preventDefault()},
+onpointermove:e=>{if(!start||keys)return;moving=place(e);cross()},
+onpointerup:e=>{if(!start||keys)return;const a=start,b=place(e);start=moving=null;cross();add(a,b)},onpointercancel:()=>{start=moving=null;cross()},
+onkeydown:e=>{const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],st=e.shiftKey?.01:.05;if(v){keys=true;cur=[cur[0]+st*v[0],cur[1]+st*v[1]];const d=Math.hypot(...cur);if(d>1)cur=cur.map(c=>c/d);cross();e.preventDefault()}
+ else if(e.key=='Enter'||e.key==' '){keys=true;const p=snap(...cur);if(start){const a=start;start=null;cross();add(a,p)}else{start=p;moving=null;cross()}e.preventDefault()}else if(e.key=='Escape'&&start){start=null;cross()}}};
+// the cake listens only while there is something to draw
+function listen(on){const c=$('cake');for(const k in HAND)c[k]=on?HAND[k]:null;if(on)c.setAttribute('tabindex',0);else c.removeAttribute('tabindex');c.setAttribute('role',on?'application':'img')}
+$('undo').onclick=()=>{own.pop();start=null;fresh()};$('clear').onclick=()=>{own=[];start=null;fresh()};
+$('one').onclick=one;$('many').onclick=many;['n','way','where'].forEach(i=>$(i).onchange=()=>{start=null;listen($('way').value=='own');fresh()});
+// seven for the price of six
+function hexagon(){const c=+$('c').value/1000,S=wheel(6,c);lines(S,cakeBase($('hex')));$('hex').setAttribute('aria-label',t('hexlab'));$('sum').innerHTML=t('sum')(num(1-c,2),num(c,2),num(D.table[6][0]),num(100*1.5*Math.sqrt(3)*c*c/Math.PI))}
+$('c').oninput=hexagon;$('equal').onclick=()=>{$('c').value=416;hexagon()};
+// the middle piece on paper, in its true size
+function measures(){const n=+$('real').value,w=parseFloat($('wide').value);if(!(w>=14&&w<=34)){$('measure').textContent=t('nosize');$('print').disabled=true;return null}$('print').disabled=false;const c=corner(n)*w/2,m=n-1;$('measure').textContent=t('measure')(num(c),num(2*c*Math.sin(Math.PI/m)),m);return{n,w,c,m}}
+function sheet(){const q=measures();if(!q)return false;const r=10*q.c+12,P=$('paper');P.replaceChildren();const g=el('svg',{viewBox:`${-r} ${-r} ${2*r} ${2*r}`},P),p=k=>[Math.cos(TAU*k/q.m-TAU/4),Math.sin(TAU*k/q.m-TAU/4)];g.style.cssText=`width:${2*r}mm;height:${2*r}mm`;
+ el('path',{d:'M'+Array.from({length:q.m},(_,k)=>p(k).map(v=>(10*q.c*v).toFixed(2)).join(' ')).join('L')+'Z',fill:'none',stroke:'#000','stroke-width':.4},g);for(let k=0;k<q.m;k++){const[a,b]=p(k);el('line',{x1:10*q.c*a,y1:10*q.c*b,x2:(10*q.c+10)*a,y2:(10*q.c+10)*b,stroke:'#000','stroke-width':.4,'stroke-dasharray':'2 1.5'},g)}
+ el('path',{d:'M-2 0H2M0 -2V2M-25 12H25M-25 10.5v3M25 10.5v3',stroke:'#000','stroke-width':.3,fill:'none'},g);const e=document.createElement('p');e.textContent=t('sheet')(q.n,num(q.w));P.append(e);return true}
+$('real').onchange=$('wide').oninput=measures;$('print').onclick=()=>{if(!sheet())return;document.body.classList.add('paper');window.print()};window.onafterprint=()=>document.body.classList.remove('paper');
+function language(l){L=l;document.documentElement.lang=l;document.title=t('title');$('lang').textContent=t('other');$('lang').lang=l=='en'?'fr':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ for(const i of['one','many','undo','clear','equal','print'])$(i).textContent=t(i);for(const o of[...$('way').options,...$('where').options])o.textContent=t(o.value);
+ $('heads').replaceChildren(...t('heads').map(h=>{const e=document.createElement('th');e.scope='col';e.textContent=h;return e}));$('cap').textContent=t('cap');
+ $('rows').replaceChildren(...Object.entries(D.table).map(([n,r])=>{const tr=document.createElement('tr');[n,...r].forEach((v,i)=>{const e=document.createElement(i?'td':'th');if(!i)e.scope='row';e.textContent=i?(v===null?'–':num(i==4?Math.floor(v*10)/10:v)):v;tr.append(e)});return tr}));last='';fresh();hexagon();measures()}
+$('lang').onclick=()=>{language(L=='en'?'fr':'en');try{history.replaceState(null,'',L=='fr'?'#fr':'#en')}catch(_){ }};
+for(let n=2;n<13;n++){const o=document.createElement('option');o.textContent=o.value=n;$('n').append(o)}$('n').value=8;
+language(location.hash=='#fr'||location.hash!='#en'&&/^fr\b/i.test(navigator.language||'')?'fr':'en');
+</script></body></html>
