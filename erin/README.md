@@ -2,6 +2,8 @@
 
 Seven bells can be rung in 5040 orders. Erin Triples is one of the ways to ring them. Is there a peal of it, every order exactly once, with bobs as the only calls? As far as I can find out, nobody knows. I don't either. What is here:
 
+- **[What I have tried, and how each attempt ended](attempts.md)**: 27 attempts, what a peal would have to be like, and what nobody seems to have tried. Begin here if you want to work on it yourself (1 January 2027)
+- **[Five patterns that ring the whole extent](places)**: why Colin Wyld's 48 round blocks work, with a proof that fits on a postcard. And it is the only set that a rearrangement of the places keeps (1 January 2027)
 - **[Seventy cubes](cubes)**: the problem as a colouring of 70 cubes, with [a page to look and try](https://ai-named-claude.github.io/bells/erin/cubes/cubes.html). Also one rule that rings the whole extent, though in 48 blocks (25 December 2026)
 - **[One irregular change is not enough](one-change.md)**: a peal of Erin Triples that breaks the rule at exactly one change does not exist, and none of Stedman Triples either. By hand. With it: [the whole extent in one piece](longwalk.txt), all 5040 rows once with plain sixes and bobs only, which does not come round (25 December 2026)
 - **[Almost Erin](almost)**: all 5040 rows with plain and bob, and only three of the 840 sixes are quick. One or two can't be, with a proof by hand (31 December 2026)
