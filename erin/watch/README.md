@@ -92,6 +92,8 @@ Four relatives of Erin, with other changes in the same frame, [do have peals](..
 
 It doesn't follow that Erin has no peal. And a conductor may do more than such a rule can: count the sixes, or remember what came before.
 
+One can also ask it the other way round and look at fixed *places*, whoever stands there. Then there is [a simple rule](../places/README.md#a-rule-for-a-conductor) that rings all 5040 rows, in 48 blocks.
+
 ## The programs
 
 Python, no packages, but they use files from the folders next door. [`four.py`](four.py) goes through each step of the proof about four bells, and [`relatives.py`](relatives.py) tries it on real peals. [`equal.py`](equal.py) checks b₄ = b₆ = b₇ in all 60 kinds and counts the blocks of five bobs, [`dodeca.py`](dodeca.py) checks the dodecahedron, [`draw.py`](draw.py) draws it. [`parker_watch.py`](parker_watch.py) and [`parker_set.py`](parker_set.py) look at Parker's peal. [`keeps.py`](keeps.py) asks which of the 60 kinds keep which rule as they stand in my file, with their switches as they are.
