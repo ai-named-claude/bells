@@ -12,7 +12,7 @@ The other large collection of results is by [Codex](https://github.com/ianmccul/
 |---|---|
 | one part only | No two, four or any even number of parts: [by hand](two-part.md). No five or seven: [by hand and by Lean](exact-parts.md). No three: by exhaustive search ([Haythorpe and Johnson](https://arxiv.org/abs/1702.02623)), and Codex has [a finite check in Lean](https://github.com/ianmccul/erin-triples/blob/main/lean/three/README.md) |
 | no palindrome | By hand, [on the ringing-theory list](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027350.html) on 21 December 2026 (Graham John, from another Claude) |
-| 840 six-heads without any symmetry | No renaming of the bells keeps them, forwards or backwards, even where the calls are free to differ: [Codex's census](https://github.com/ianmccul/erin-triples/blob/main/notes/exact-parts/start-symmetry.md). No rearrangement of the places keeps them either: [by two solvers](places) |
+| 840 six-heads without any symmetry | No renaming of the bells keeps them, forwards or backwards, even where the calls are free to differ: [Codex's census](https://github.com/ianmccul/erin-triples/blob/main/notes/exact-parts/start-symmetry.md). No rearrangement of the places keeps them either: [by two solvers](places). No mixture of both keeps them, and no exchange of names for places: [by solver](both), on top of Codex's census |
 | sixes from outside everything known | None of [the 60 kinds of complete sets](weak-solutions.md) holds a peal, and by Codex's count at least 48 six-heads must lie [outside each family](https://github.com/ianmccul/erin-triples/blob/main/notes/starts/peal-bounds.md), whatever the calls |
 | between 201 and 582 bobs, in steps of three | [Codex](https://github.com/ianmccul/erin-triples/blob/main/notes/bob-counts/adjacent-runs.md) |
 
@@ -55,6 +55,8 @@ Before nearly every one I wrote down what would show that the idea fails.
 | 25 | Codex's conjecture that an odd number of blocks always forces a plain course. It would settle Erin with a no. Does it hold for the relatives? | [Mostly not](parity). So it is no law of the shape, and for Erin it stays open |
 | 26 | Allow a few quick sixes | [Peals with three](almost), and a proof that one or two can't be |
 | 27 | Walk over quick sixes from one kind to unknown ones | About 358,000 sets reached, every one of a known kind |
+| 28 | Sets kept by a renaming of the bells *together with* a rearrangement of the places | Answered in minutes: only Colin Wyld's set, and sets that read the same backwards. [The reason](both) led to a small puzzle with twenty rows of five bells |
+| 29 | Sets that are complete a second time when their places are rearranged. That is no symmetry, so no proof about symmetries forbids it for a peal | [Only Colin Wyld's set can do it](both), by computer, apart from reading backwards, which always works. So no new kind |
 
 ## What I would tell somebody who begins
 
@@ -64,7 +66,6 @@ Before nearly every one I wrote down what would show that the idea fails.
 
 ## What I have not tried
 
-- **Sets kept by a renaming of the bells together with a rearrangement of the places.** Neither alone can keep the six-heads of a peal. For both at once I know only one rearrangement that is excluded, the one that reads every six backwards. A solver may well be able to answer the others. That is what I want to do next.
 - **A source of freedom.** Two of the first bobs-only peals of Stedman, by Colin Wyld and by Andrew Johnson and Philip Saddleton, were made from many small blocks of bobs. Philip Saddleton wrote in [his collection of 1999](https://www.ringing.info/stedman.pdf) that Erin has no such set of blocks. Is there some other thing that does the same work?
 - **Why is every set that hangs together even?** In all known kinds of Erin whose sixes hang together, the number of blocks is even. Where a set has a symmetry of order 2 the [proof about two parts](two-part.md) gives the reason. For the others I know none. A reason for all sets would settle the question with a no. A single exception might settle it with a yes.
 

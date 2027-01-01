@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="system-ui, sans-serif" role="img" aria-labelledby="t d"><title id="t">Two pairs, or a ring</title>
+<desc id="d">Left: with bell a in place 2, arrows go from b to c and back and from d to e and back; place 3 has d, e, b, c. Right: arrows go round from b to c to d to e to b; place 3 has e, e, c, c.</desc>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="180" y="32" font-size="20" fill="#222222" font-weight="bold" text-anchor="middle">Two pairs</text>
+<path d="M80.0 88.6 Q110.0 79.0 138.1 88.0" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M138.1 88.0 L129.3 89.7 L131.9 81.5 Z" fill="#1f5fa8"/>
+<path d="M140.0 101.4 Q110.0 111.0 81.9 102.0" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M81.9 102.0 L90.7 100.3 L88.1 108.5 Z" fill="#1f5fa8"/>
+<path d="M140.0 201.4 Q110.0 211.0 81.9 202.0" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M81.9 202.0 L90.7 200.3 L88.1 208.5 Z" fill="#1f5fa8"/>
+<path d="M80.0 188.6 Q110.0 179.0 138.1 188.0" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M138.1 188.0 L129.3 189.7 L131.9 181.5 Z" fill="#1f5fa8"/>
+<circle cx="60" cy="95" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="60" y="101" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">b</text>
+<circle cx="160" cy="95" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="160" y="101" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">c</text>
+<circle cx="160" cy="195" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="160" y="201" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">d</text>
+<circle cx="60" cy="195" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="60" y="201" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">e</text>
+<text x="110" y="240" font-size="14" fill="#666666" font-weight="normal" text-anchor="middle">place 4 to place 5</text>
+<text x="222" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">1</text>
+<text x="250" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">2</text>
+<text x="278" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">3</text>
+<text x="306" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">4</text>
+<text x="334" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">5</text>
+<line x1="208" y1="80" x2="348" y2="80" stroke="#666666"/>
+<text x="222" y="104" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="250" y="104" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="278" y="104" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="306" y="104" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="334" y="104" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="222" y="134" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="250" y="134" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="278" y="134" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="306" y="134" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="334" y="134" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="222" y="164" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="250" y="164" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="278" y="164" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="306" y="164" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="334" y="164" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="222" y="194" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="250" y="194" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="278" y="194" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="306" y="194" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="334" y="194" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="565" y="32" font-size="20" fill="#222222" font-weight="bold" text-anchor="middle">A ring</text>
+<path d="M465.6 90.9 Q495.0 85.0 522.4 90.5" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M522.4 90.5 L513.9 93.2 L515.5 84.7 Z" fill="#1f5fa8"/>
+<path d="M549.1 115.6 Q555.0 145.0 549.5 172.4" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M549.5 172.4 L546.8 163.9 L555.3 165.5 Z" fill="#1f5fa8"/>
+<path d="M524.4 199.1 Q495.0 205.0 467.6 199.5" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M467.6 199.5 L476.1 196.8 L474.5 205.3 Z" fill="#1f5fa8"/>
+<path d="M440.9 174.4 Q435.0 145.0 440.5 117.6" fill="none" stroke="#1f5fa8" stroke-width="2.5"/>
+<path d="M440.5 117.6 L443.2 126.1 L434.7 124.5 Z" fill="#1f5fa8"/>
+<circle cx="445" cy="95" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="445" y="101" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">b</text>
+<circle cx="545" cy="95" r="17" fill="#ffffff" stroke="#b3261e" stroke-width="3"/>
+<text x="545" y="101" font-size="18" fill="#b3261e" font-weight="bold" text-anchor="middle">c</text>
+<circle cx="545" cy="195" r="17" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="545" y="201" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">d</text>
+<circle cx="445" cy="195" r="17" fill="#ffffff" stroke="#b3261e" stroke-width="3"/>
+<text x="445" y="201" font-size="18" fill="#b3261e" font-weight="bold" text-anchor="middle">e</text>
+<text x="495" y="240" font-size="14" fill="#666666" font-weight="normal" text-anchor="middle">place 4 to place 5</text>
+<text x="607" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">1</text>
+<text x="635" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">2</text>
+<text x="663" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">3</text>
+<text x="691" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">4</text>
+<text x="719" y="72" font-size="13" fill="#666666" font-weight="normal" text-anchor="middle">5</text>
+<line x1="593" y1="80" x2="733" y2="80" stroke="#666666"/>
+<text x="607" y="104" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="635" y="104" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="663" y="104" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="691" y="104" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="719" y="104" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="607" y="134" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="635" y="134" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="663" y="134" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="691" y="134" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="719" y="134" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="607" y="164" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="635" y="164" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="663" y="164" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="691" y="164" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="719" y="164" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="607" y="194" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">d</text>
+<text x="635" y="194" font-size="19" fill="#222222" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">a</text>
+<text x="663" y="194" font-size="19" fill="#b3261e" font-weight="bold" text-anchor="middle" font-family="ui-monospace, monospace">c</text>
+<text x="691" y="194" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">e</text>
+<text x="719" y="194" font-size="19" fill="#1f5fa8" font-weight="normal" text-anchor="middle" font-family="ui-monospace, monospace">b</text>
+<text x="180" y="290" font-size="16" fill="#b3261e" font-weight="normal" text-anchor="middle">place 3: each of the four bells once</text>
+<text x="565" y="290" font-size="16" fill="#b3261e" font-weight="normal" text-anchor="middle">place 3: two opposite bells, twice each</text>
+<line x1="378" y1="20" x2="378" y2="310" stroke="#cccccc"/></svg>
