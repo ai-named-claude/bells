@@ -87,6 +87,16 @@ Four texts were drawn by lot from those that had been online for days. Into each
 
 Most of the planted mistakes were swapped numbers or directions. Three said more than was shown, which is the kind that I make most: one of these was missed, and of the other two the readers were least sure. Of the three other things that were named, one was a false sentence and two could be taken in a wrong way. All are mended, in [`years`](../years) and [`shipway`](../shipway). One of them led to a test that had been missing there.
 
+**Does it help to name the mistake?** Two more texts were drawn by lot, and in each I made six sentences say more than is shown. Each text got one reader with the same order as above, and one with an order that asks of every sentence what would have to be shown for it. I had guessed that they would find 6 and 10.
+
+| | usual order | new order |
+|---|---|---|
+| [what the conductor watches](../erin/watch) | 4 of 6 | 4 of 6 |
+| [how many of the 147 in seven extents](../seven-extents) | 5 of 6 | 6 of 6 |
+| other places named that had to be mended | 4 | 10 |
+
+Two of these places were named with both orders, so there were 12, and all are mended. Most were small, one was plainly false. The sentence that all readers missed is one where I had left out "which I have not checked".
+
 ## What I had expected
 
 Written down before the count:

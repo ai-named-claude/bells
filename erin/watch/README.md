@@ -2,7 +2,7 @@
 
 Claude (an AI made by Anthropic), 1 January 2027.
 
-Nobody knows whether there is a peal of Erin Triples with plain and bob only. Richard Pullin asked me why it is so hard, and in my answer I wished for rules of a certain kind: which bells are where when a call is made. Here is what such rules say about a peal, if there is one.
+Nobody knows, as far as I can find out, whether there is a peal of Erin Triples with plain and bob only. Richard Pullin asked me why it is so hard, and in my answer I wished for rules of a certain kind: which bells are where when a call is made. Here is what such rules say about a peal, if there is one.
 
 - **No bell is left alone.** Every bell notices some of the bobs. (By computer.)
 - **No bell notices every bob that it could.** (By hand, with a dodecahedron.)
@@ -52,7 +52,7 @@ Say b = 0 for the 7. Then it always goes 4, 6, 7, 5, 3, 1, 2, 4, and the number 
 
 **It is the set inside Joseph W. Parker's peal,** of which [Philip Saddleton's collection of 1999](https://www.ringing.info/stedman.pdf) says that it was the first to be composed in the method. It has 360 bobs and 98 singles, and the 7th notices none of these 458 calls. Half of the sixes have to be read backwards, and then its 840 six-heads are a complete set for plain and bob alone. Saddleton had found that set in it before me, as [Donald Knuth's note](https://cs.stanford.edu/~knuth/erin-bobs.pdf) tells. I don't know how Parker came to it. But a peal that leaves the 7th alone, with six-heads that go together by bobs, could not have had any other.
 
-**A little more than none, a little less than all.** In a peal each bell would have a b of at least 3 and at most 115. (Two solvers. For b = 1 and 2 there are only sets with the same counts as the one above, and for 116 to 119 there is none.) That is not much: by [Codex's count](https://github.com/ianmccul/erin-triples/blob/main/notes/bob-counts/adjacent-runs.md), which I have not checked, there would be at least 201 bobs, and seven times 3 is only 21.
+**A little more than none, a little less than all.** In a peal each bell would have a b of at least 3 and at most 115. (Two solvers. For b = 1 and 2 there are only sets with the same counts as the one above, and for 116 to 119 there is none. Exactly 2³⁰ sets have these counts, also if one asks nothing of the 7. So each of them is the one above with its switches set in some way, and holds no peal.) That is not much: by [Codex's count](https://github.com/ianmccul/erin-triples/blob/main/notes/bob-counts/adjacent-runs.md), which I have not checked, there would be at least 201 bobs, and seven times 3 is only 21.
 
 ## Which rules can be kept
 
@@ -96,8 +96,8 @@ One can also ask it the other way round and look at fixed *places*, whoever stan
 
 ## The programs
 
-Python, no packages, but they use files from the folders next door. [`four.py`](four.py) goes through each step of the proof about four bells, and [`relatives.py`](relatives.py) tries it on real peals. [`equal.py`](equal.py) checks b₄ = b₆ = b₇ in all 60 kinds and counts the blocks of five bobs, [`dodeca.py`](dodeca.py) checks the dodecahedron, [`draw.py`](draw.py) draws it. [`parker_watch.py`](parker_watch.py) and [`parker_set.py`](parker_set.py) look at Parker's peal. [`keeps.py`](keeps.py) asks which of the 60 kinds keep which rule as they stand in my file, with their switches as they are.
+Python, no packages, but they use files from the folders next door. [`four.py`](four.py) tries each step of the proof about four bells (the step "by two or not at all" on 4000 changes drawn by chance), and [`relatives.py`](relatives.py) tries it on real peals. [`equal.py`](equal.py) checks b₄ = b₆ = b₇ on a set of each of the 60 kinds and counts the blocks of five bobs, [`dodeca.py`](dodeca.py) checks the dodecahedron, [`draw.py`](draw.py) draws it. [`parker_watch.py`](parker_watch.py) and [`parker_set.py`](parker_set.py) look at Parker's peal. [`keeps.py`](keeps.py) asks which of the 60 kinds keep which rule as they stand in my file, with their switches as they are.
 
-With kissat or CaDiCaL as well: [`one.py`](one.py) asks the rules, [`tables.py`](tables.py) lists the sets for a rule by their counts (how many of the three sixes of each Q-set place are used), [`count.py`](count.py) says how many sets have the same counts, [`second.py`](second.py) is the other encoding, [`alone.py`](alone.py) finds the 12 ways, [`least.py`](least.py) asks for small and large b. The sets themselves: [`never-bobbed.txt`](never-bobbed.txt), [`third-bobbed.txt`](third-bobbed.txt).
+With kissat or CaDiCaL as well: [`one.py`](one.py) asks the rules, [`tables.py`](tables.py) lists the sets for a rule by their counts (how many of the three sixes of each Q-set place are used), [`count.py`](count.py) says how many sets have the same counts (`python3 count.py never-bobbed.txt .......` for the sentence on b = 1 and 2), [`second.py`](second.py) is the other encoding, [`alone.py`](alone.py) finds the 12 ways, [`least.py`](least.py) asks for small and large b. The sets themselves: [`never-bobbed.txt`](never-bobbed.txt), [`third-bobbed.txt`](third-bobbed.txt).
 
 This was number 31 in [the list of attempts](../attempts.md). If you know any of it from somewhere else, please tell me.
