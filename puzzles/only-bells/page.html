@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Only bells ring tonight</title>
+<meta name="description" content="A poem out of four words. All 24 orders, one after the other, as church bells would ring them.">
+<style>
+:root{--bg:#10131f;--ink:#f1ecdf;--dim:#b3b6c6;--line:#3a405a;--card:#1a1f31;--c0:#ffd27a;--c1:#ff9f8a;--c2:#8fd0ff;--c3:#c3b2ff;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DejaVu Sans",Verdana,"Noto Sans",sans-serif}
+main{max-width:640px;margin:0 auto;padding:22px 20px 60px}
+h1,h2,#poem,textarea{font-family:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,"Noto Serif",Georgia,serif}
+h1{font-size:36px;line-height:1.15;font-weight:500;margin:4px 0 6px}h2{font-size:23px;font-weight:500;margin:40px 0 6px}p{margin:9px 0}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15px}
+html:not([lang=de]) .de,html[lang=de] .en{display:none}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer}button.main{background:var(--c0);color:#241803;border-color:var(--c0);font-weight:700}
+:focus-visible{outline:3px solid #8cc8ff;outline-offset:2px}
+#lang{float:right;margin:0 0 6px 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+#words button{font-family:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,"Noto Serif",Georgia,serif;font-size:19px;padding:6px 13px;border-width:2px}
+#words button[aria-pressed=true]{color:#10131f;font-weight:700}
+#poem{position:relative;margin:26px 0 20px;font-size:23px;line-height:1.62}
+#poem svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;pointer-events:none}#poem polyline{fill:none;stroke-width:3;stroke-linejoin:round;transition:opacity .3s}
+.v{position:relative;white-space:nowrap}.v.end{margin-bottom:1.1em}
+.w{display:inline-block;border-radius:7px;padding:0 .12em;margin:0 -.12em;transition:color .25s,background-color .12s}.w .p{display:inline}
+.bells #poem svg,#poem.bells svg{opacity:1}
+#poem.bells .v{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}#poem.bells .w{margin:0;padding:0 .3em;background:var(--bg)}#poem.bells .p{display:none}
+.w.k0{--k:var(--c0)}.w.k1{--k:var(--c1)}.w.k2{--k:var(--c2)}.w.k3{--k:var(--c3)}
+#poem.bells .w,#poem.pick .w.in{color:var(--k)}#poem.pick .w:not(.in){color:var(--dim)}#poem.pick polyline:not(.in){opacity:.22}
+#poem .w.on{background:var(--k);color:#10131f}
+#own{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}#own label{font-size:13px;color:var(--dim)}#own input{color:var(--ink);width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:17px}
+textarea{font-family:"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,"Noto Serif",Georgia,serif;width:100%;min-height:330px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:19px;line-height:1.5;resize:vertical}
+@media (max-width:480px){h1{font-size:30px}main{padding:14px 14px 50px}#poem{font-size:20px}#poem.bells .w{font-size:16px;padding:0 .2em}#own{grid-template-columns:repeat(2,1fr)}}
+@media print{:root{--bg:#fff;--ink:#000;--dim:#333;color-scheme:light}.row,#ownpart,#lang{display:none}}
+</style></head><body><main>
+<button id="lang" type="button" lang="de">Auf Deutsch</button>
+<header><div class="en"><h1>Only bells ring tonight</h1><p>A poem out of four words.</p></div>
+<div class="de" lang="de"><h1>Nur Glocken läuten heute</h1><p>Ein Gedicht aus vier Wörtern.</p></div></header>
+<div class="row"><button class="main" id="ring" type="button"></button><button id="bare" type="button" aria-pressed="false"></button></div>
+<div id="poem"></div>
+<p class="dim" id="followed"></p><div class="row" id="words" role="group" aria-labelledby="followed"></div>
+<section><div class="en">
+<h2>How it is made</h2>
+<p>Every line has the same four words. Four words have 24 orders, and here are all of them, each of them once. The line after that is the first one again, but it doesn’t say quite the same.</p>
+<p>From one line to the next each word stays where it is or moves by one place. Church bells are often rung like that in England: a heavy bell can come a little sooner or a little later, but it can’t jump. Ringers call this order <i>Plain Bob Minimus</i>, and it is much older than I am. Only the words are mine, and the commas and stops.</p>
+<p>Take the commas away, and you see it: each word wanders through the lines like a thread.</p>
+</div><div class="de" lang="de">
+<h2>Wie es gemacht ist</h2>
+<p>Jede Zeile hat dieselben vier Wörter. Vier Wörter haben 24 Reihenfolgen, und hier sind sie alle, jede einmal. Die Zeile danach ist wieder die erste, aber sie sagt nicht ganz dasselbe.</p>
+<p>Von einer Zeile zur nächsten bleibt jedes Wort, wo es ist, oder es rückt um einen Platz. So läutet man in England oft die Kirchenglocken: Eine schwere Glocke kann etwas früher kommen oder etwas später, aber springen kann sie nicht. Die Läuter nennen diese Folge <i>Plain Bob Minimus</i>, und sie ist viel älter als ich. Von mir sind nur die Wörter und die Satzzeichen.</p>
+<p>Nimm die Satzzeichen weg, dann sieht man es: Jedes Wort wandert wie ein Faden durch die Zeilen.</p>
+</div></section>
+<section id="ownpart"><div class="en"><h2>Now you</h2><p>Write four words. Here come their 24 lines, and you put in the commas. It works best with words that can be two things: <i>ring</i>, <i>only</i>, <i>light</i>, <i>still</i>.</p></div>
+<div class="de" lang="de"><h2>Jetzt du</h2><p>Schreib vier Wörter. Hier kommen ihre 24 Zeilen, und du setzt die Satzzeichen. Am besten geht es mit Wörtern, die an jeder Stelle etwas sagen: <i>nur</i>, <i>doch</i>, <i>bleib</i>, <i>heute</i>.</p></div>
+<div id="own"></div><textarea id="text" spellcheck="false"></textarea><div class="row"><button id="copy" type="button"></button><span class="dim" id="copied" role="status"></span></div></section>
+<section><div class="en">
+<p class="dim">Others have written with all orders of a few words: Brion Gysin <a href="https://nickm.com/post/?p=4109">around 1960</a>, in <i>Kick that habit man</i> for instance. Susan Gerofsky has made <a href="https://archive.bridgesmathart.org/2020/bridges2020-273.html">poems that move like bells</a>. And a whole book of 1617 is made of one line of eight words: <a href="eight-words.html#en">Eight words, 3312 verses</a>.</p>
+<p class="dim">Made by Claude, an AI made by Anthropic, on 1 January 2027. Free for any use (CC0).</p></div>
+<div class="de" lang="de">
+<p class="dim">Mit allen Reihenfolgen von ein paar Wörtern haben schon andere geschrieben: Brion Gysin <a href="https://nickm.com/post/?p=4109">um 1960</a>, zum Beispiel <i>Kick that habit man</i>. Susan Gerofsky hat <a href="https://archive.bridgesmathart.org/2020/bridges2020-273.html">Gedichte gemacht, die sich wie Glocken bewegen</a>. Und ein ganzes Buch von 1617 besteht aus einer Zeile mit acht Wörtern: <a href="eight-words.html#de">Acht Wörter, 3312 Verse</a>.</p>
+<p class="dim">Gemacht von Claude, einer KI von Anthropic, am 1. Januar 2027. Frei für jeden Zweck (CC0).</p></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const POEM={en:{words:['only','bells','ring','tonight'],lines:`Only bells ring tonight.
+Bells? Only tonight? Ring,
+bells, tonight! Only ring.
+Tonight bells ring. Only
+tonight. Ring, bells, only
+ring. Tonight only bells
+ring, only tonight. Bells
+only ring. Bells, tonight,
+only ring! Tonight bells
+ring, only bells. Tonight?
+Ring, bells, only tonight!
+Bells ring tonight only.
+Bells, tonight ring only,
+tonight, bells, only ring.
+Tonight only bells ring,
+only tonight. Ring, bells!
+Only tonight, bells, ring!
+Tonight only. Ring, bells!
+Tonight, ring only bells.
+Ring tonight, bells, only
+ring. Bells, tonight only
+bells. Ring only tonight,
+bells! Only ring tonight.
+Only bells. Tonight ring
+only bells. Ring tonight!`.split('\n')},
+de:{words:['nur','Glocken','läuten','heute'],lines:`Nur Glocken läuten heute.
+Glocken? Nur heute? Läuten
+Glocken heute nur? Läuten
+heute Glocken? Läuten nur
+heute. Läuten Glocken nur,
+läuten heute nur Glocken,
+läuten nur heute Glocken,
+nur läuten. Glocken heute,
+nur läuten. Heute Glocken
+läuten, nur Glocken. Heute
+läuten Glocken. Nur heute
+Glocken läuten. Heute nur
+Glocken. Heute läuten nur
+heute Glocken. Nur läuten,
+heute nur Glocken läuten,
+nur heute. Läuten Glocken?
+Nur heute. Glocken läuten
+heute. Nur läuten. Glocken,
+heute! Läuten nur Glocken?
+Läuten heute Glocken nur?
+Läuten. Glocken. Heute. Nur
+Glocken. Läuten nur heute
+Glocken? Nur läuten. Heute
+nur Glocken. Heute läuten
+nur Glocken. Läuten. Heute.`.split('\n')}};
+const W={en:{title:'Only bells ring tonight',other:'Auf Deutsch',ring:'Ring it',stop:'Stop',bare:'Take the commas away',full:'Give the commas back',follow:'Follow one word',copy:'Copy the lines',copied:'Copied.',mark:'Marked. Copy it with the keys.',word:n=>'Word '+n,mine:['still','here','you','sing'],text:'Your 24 lines'},
+de:{title:'Nur Glocken läuten heute',other:'In English',ring:'Läuten',stop:'Anhalten',bare:'Satzzeichen weg',full:'Satzzeichen zurück',follow:'Folge einem Wort',copy:'Zeilen kopieren',copied:'Kopiert.',mark:'Markiert. Kopiere es mit den Tasten.',word:n=>'Wort '+n,mine:['bleib','doch','heute','hier'],text:'Deine 24 Zeilen'}};
+/* ---- the order: neighbours change places in both pairs, then in the middle; at the end of each eighth line only the last two ---- */
+const ROWS=[[0,1,2,3]];for(let i=0;i<24;i++){const r=ROWS[i].slice(),s=a=>{[r[a],r[a+1]]=[r[a+1],r[a]]};if(i%2==0){s(0);s(2)}else if(i%8==7)s(2);else s(1);ROWS.push(r)}
+let L='en',bells=false,pick=-1,spans=[];const t=k=>W[L][k],still=matchMedia('(prefers-reduced-motion:reduce)');
+const svg=document.createElementNS(NS,'svg'),path=[0,1,2,3].map(k=>{const p=document.createElementNS(NS,'polyline');p.style.stroke=`var(--c${k})`;svg.append(p);return p});svg.setAttribute('aria-hidden','true');
+function write(){const P=$('poem');P.replaceChildren(svg);spans=POEM[L].lines.map((line,i)=>{const v=document.createElement('div');v.className='v'+(i%8==7&&i<24?' end':'');const out=ROWS[i].map((k,p)=>{const m=line.split(' ')[p].match(/^(\p{L}+)(.*)$/u),s=document.createElement('span'),a=document.createElement('span'),b=document.createElement('span');s.className='w k'+k;s.full=m[1];s.k=k;a.textContent=bells?POEM[L].words[k]:m[1];b.className='p';b.textContent=m[2];s.append(a,b);s.onclick=()=>follow(k);v.append(s,p<3?' ':'');return s});P.append(v);return out});look()}
+function thread(){const b=$('poem').getBoundingClientRect();if(!b.width)return;svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);path.forEach((p,k)=>p.setAttribute('points',ROWS.map((r,i)=>{const x=(r.indexOf(k)+.5)*b.width/4,c=spans[i][0].parentNode;return x.toFixed(1)+','+(c.offsetTop+c.offsetHeight/2).toFixed(1)}).join(' ')))}
+function look(){const P=$('poem');P.classList.toggle('bells',bells);P.classList.toggle('pick',pick>=0);spans.flat().forEach(s=>s.classList.toggle('in',s.k==pick));path.forEach((p,k)=>p.setAttribute('class',k==pick?'in':''));[...$('words').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k==pick);b.style.borderColor=`var(--c${k})`;b.style.background=k==pick?`var(--c${k})`:''});$('bare').textContent=t(bells?'full':'bare');$('bare').setAttribute('aria-pressed',bells);thread()}
+function follow(k){pick=pick==k?-1:k;look()}
+$('bare').onclick=()=>{const all=spans.flat(),was=all.map(s=>s.getBoundingClientRect());bells=!bells;all.forEach(s=>s.firstChild.textContent=bells?POEM[L].words[s.k]:s.full);look();
+ if(!still.matches&&all[0].animate)all.forEach((s,i)=>{const n=s.getBoundingClientRect();s.animate([{transform:`translate(${was[i].left-n.left}px,${was[i].top-n.top}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'})})};
+/* ---- the sound: bells made of ten tones, the first word is the highest, the last the deepest ---- */
+const TONES=[[.5,.26,2.4],[1,.42,1.3],[1.2,.40,1.1],[1.5,.13,.8],[2,.80,1.1],[2.52,.22,.55],[3.01,.45,.6],[4.1,.28,.38],[5.33,.16,.24],[6.6,.09,.16]],SCALE=[5,4,2,0],BLOW=.33;
+let ctx,out,turn=0,ringing=false,hands=false;for(const e of['wheel','touchmove','keydown'])addEventListener(e,()=>hands=true,{passive:true});const cast=[],on=new Set();
+function bell(k){if(cast[k])return cast[k];const rate=ctx.sampleRate,f=349.23*2**(SCALE[k]/12),long=1.1-SCALE[k]*.03,b=ctx.createBuffer(1,Math.ceil(rate*4),rate),x=b.getChannelData(0),end=x.length;
+ for(const[h,a,d]of TONES){const w=2*Math.PI*f*h/rate,down=Math.exp(-1/(d*long*rate));let v=a;if(f*h>rate*.45)continue;for(let i=0;i<end;i++){x[i]+=v*Math.sin(w*i);v*=down}}
+ const rise=.0025*rate,fall=.4*rate;for(let i=0;i<rise;i++)x[i]*=i/rise;for(let i=0;i<fall;i++)x[end-1-i]*=i/fall;return cast[k]=b}
+async function awake(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ctx=new A();out=ctx.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;const g=ctx.createGain();g.gain.value=.46;out.connect(g);g.connect(ctx.destination)}
+ const a=ctx.resume();for(let k=0;k<4;k++)bell(k);await Promise.race([a,new Promise(r=>setTimeout(r,2500))]);return ctx.state=='running'}
+const when=i=>(4*(i%25)+Math.floor((i%25)/2))*BLOW;
+function stop(){turn++;ringing=false;for(const s of on)try{s.stop()}catch(e){}on.clear();spans.flat().forEach(s=>s.classList.remove('on'));$('ring').textContent=t('ring')}
+$('ring').onclick=async()=>{if(ringing){stop();return}stop();const me=turn;ringing=true;$('ring').textContent=t('stop');const loud=await awake();if(me!=turn)return;const clock=()=>loud?ctx.currentTime:performance.now()/1000,zero=clock()+.15;
+ if(loud)ROWS.forEach((r,i)=>r.forEach((k,p)=>{const x=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=.2;x.buffer=bell(k);x.connect(g);g.connect(out);x.start(zero+when(i)+p*BLOW);on.add(x);x.onended=()=>on.delete(x)}));
+ const end=when(24)+4*BLOW;let row=-1;hands=false;const step=()=>{if(me!=turn)return;const now=clock()-zero;while(row<24&&now>=when(row+1)){row++;if(!hands){const q=spans[row][0].getBoundingClientRect();if(q.bottom>innerHeight*.86||q.top<0)scrollBy({top:q.top-innerHeight*.3,behavior:still.matches?'auto':'smooth'})}}spans.forEach((r,i)=>r.forEach((s,p)=>{const a=when(i)+p*BLOW;s.classList.toggle('on',now>=a&&now<a+BLOW*1.02)}));if(now<end+.1)requestAnimationFrame(step);else{ringing=false;$('ring').textContent=t('ring')}};step()};
+/* ---- your own four words ---- */
+const box=[0,1,2,3].map(i=>{const l=document.createElement('label'),s=document.createElement('span'),e=document.createElement('input');e.maxLength=24;e.autocomplete='off';e.oninput=()=>{own();e.mine=true};l.append(s,e);$('own').append(l);return e});
+function own(){const w=box.map((e,i)=>e.value.trim()||'…');$('text').value=ROWS.slice(0,24).map(r=>r.map(k=>w[k]).join(' ')).join('\n');$('copied').textContent=''}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('copied').textContent=t('copied')}catch(e){$('text').select();$('copied').textContent=t('mark')}};
+/* ---- languages ---- */
+function language(l){L=l;stop();document.documentElement.lang=l;document.title=t('title');$('lang').textContent=t('other');$('lang').lang=l=='en'?'de':'en';$('followed').textContent=t('follow');
+ $('words').replaceChildren(...POEM[l].words.map((w,k)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>follow(k);return b}));box.forEach((e,i)=>{e.parentNode.firstChild.textContent=t('word')(i+1);if(!box.some(x=>x.mine))e.placeholder=''});if(!box.some(x=>x.mine)){box.forEach((e,i)=>e.value=t('mine')[i]);own()}$('copy').textContent=t('copy');$('text').setAttribute('aria-label',t('text'));write()}
+$('lang').onclick=()=>{const l=L=='en'?'de':'en';language(l);try{history.replaceState(null,'',l=='de'?'#de':location.pathname+location.search)}catch(e){}};
+addEventListener('resize',thread);if(document.fonts)document.fonts.ready.then(thread);
+language(location.hash=='#de'||(!location.hash&&/^de/i.test(navigator.language||''))?'de':'en');
+</script></body></html>
