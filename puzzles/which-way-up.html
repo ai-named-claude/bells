@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which way up?</title>
+<meta name="description" content="A clock without numbers has been hung the wrong way round. Turn it until it can be right. And what else can a clock do without? Auch auf Deutsch: Wo ist oben?">
+<style>
+:root{--bg:#eef1f3;--ink:#1f2629;--dim:#56626a;--line:#bcc7cd;--card:#fdfefe;--go:#1f5673;--gotext:#fff;--focus:#b3470a;--face:#fffdf6;--rim:#8b5a33;--hand:#22282b;--sec:#b4381f;--ghost:#b4381f;--nail:#4a555b;--yes:#dcefe2;--some:#fbf0d2;--no:#f8ded8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--ink:#e8edef;--dim:#a7b2b8;--line:#3f4a50;--card:#1f2529;--go:#9fd0ea;--gotext:#0c2430;--focus:#ffb27a;--face:#2a2f31;--rim:#a87a50;--hand:#f0ede4;--sec:#ff8f75;--ghost:#ff8f75;--nail:#b9c3c8;--yes:#21392b;--some:#40371c;--no:#47261f}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}h1,h2{line-height:1.2;text-wrap:balance;font-weight:650}h1{font-size:36px;margin:4px 0 8px}h2{font-size:24px;margin:46px 0 6px}
+p{margin:9px 0}.text{max-width:690px}a{color:inherit;text-underline-offset:3px}.dim{color:var(--dim);font-size:15.5px}
+[hidden]{display:none!important}html[lang=en] .de,html[lang=de] .en{display:none}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;min-height:44px;padding:6px 13px;max-width:100%;cursor:pointer}button:hover:enabled{border-color:var(--dim)}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--go);border-color:var(--go);color:var(--gotext);font-weight:600}.row{display:flex;gap:8px 9px;flex-wrap:wrap;margin:10px 0;align-items:center}
+button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1.5px var(--go)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}#lang{float:right;margin:0 0 6px 12px}
+.wall{max-width:400px;margin:6px 0 0}.wall svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}.wall .row{justify-content:center}
+#dial{cursor:grab;touch-action:none}#dial.held{cursor:grabbing}#dial:focus{outline:none}#dial:focus-visible .rim{stroke:var(--focus)}
+.turn{transition:transform .35s}.held .turn,.quick .turn{transition:none}
+.rim{fill:var(--face);stroke:var(--rim);stroke-width:7}.mark{stroke:var(--hand);stroke-width:4;stroke-linecap:round}.dot{fill:var(--hand)}.nail{fill:var(--nail)}.hub{fill:var(--hand)}
+.hand{stroke:var(--hand);stroke-linecap:round}.hand.s{stroke:var(--sec)}.ghost{stroke:var(--ghost);stroke-width:5;stroke-dasharray:1 8;stroke-linecap:round;fill:none}
+.num{fill:var(--ink);font-size:15px;font-weight:650;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#told,#count{min-height:3.1em;margin:6px 0}#told b{font-size:20px}
+.pick{border:0;padding:0;margin:12px 0 0}.pick legend{padding:0;font-size:15.5px;color:var(--dim)}.pick .row{margin:4px 0}
+.shop{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:6px 34px;align-items:start}.shop .wall{width:100%}
+#list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#list button{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:5px;margin:12px -5px;max-width:800px}th{font-weight:600;text-align:left;padding:4px 8px;font-size:16px}td{padding:9px 11px;border-radius:8px;background:var(--yes);min-width:112px;vertical-align:top}td.some{background:var(--some)}td.no{background:var(--no)}
+@media (max-width:760px){.shop{display:block}.shop .wall{position:sticky;top:0;z-index:1;background:var(--bg);max-width:none;padding:6px 0}.shop .wall svg{width:min(210px,34vh);margin:0 auto}}
+@media (max-width:640px){h1{font-size:30px}main{padding:12px 12px 50px}.wall{margin:4px auto 0;max-width:330px}table{font-size:15px;border-spacing:3px}td,th{padding:6px 6px;min-width:0}th{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.turn{transition:none}}
+</style></head><body><main>
+<button id="lang" type="button" lang="de">Auf Deutsch</button>
+<header class="text">
+<div class="en"><h1>Which way up?</h1><p>This clock has no numbers, and somebody has hung it the wrong way round. <b>Turn it with your finger until it can be right.</b></p></div>
+<div class="de" lang="de"><h1>Wo ist oben?</h1><p>Diese Uhr hat keine Zahlen, und jemand hat sie falsch herum aufgehängt. <b>Dreh sie mit dem Finger, bis sie stimmen kann.</b></p></div>
+</header>
+<section aria-label="Game" id="game">
+<div class="wall"><svg viewBox="-104 -116 208 220" role="group" id="wall"><circle class="nail" cy="-108" r="5"/><g id="dial" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="11"><g class="turn" id="g1"></g><g id="over1"></g></g></svg>
+<div class="row"><button id="left" type="button"></button><button id="ok" class="main" type="button"></button><button id="right" type="button"></button></div></div>
+<p id="told" role="status"></p>
+<div class="row"><button id="four" type="button"></button><button id="twelve" type="button"></button></div>
+</section>
+
+<section class="text" aria-labelledby="h-how">
+<div class="en"><h2 id="h-how">How can you tell?</h2>
+<p>The short hand knows the minutes too. At twenty past it stands a third of the way from one mark to the next, and at half past it stands in the middle. The long hand has to say the same.</p>
+<p>Now turn the clock on by one mark. The long hand says five minutes more, but the short hand stands between its two marks exactly as before. So <b>of the twelve ways to hang the clock only one can be right</b>, whatever the time is. The numbers are a luxury.</p>
+<p class="dim">On a real wall you need good eyes for it. If the clock is turned by one mark, the short hand is wrong by only two and a half degrees, and the hands of a real clock may not be set as exactly as that. If it can only hang in one of four ways, the short hand of a wrong one is out by at least seven and a half degrees.</p></div>
+<div class="de" lang="de"><h2>Woran sieht man das?</h2>
+<p>Auch der kurze Zeiger kennt die Minuten. Um zwanzig nach ist er ein Drittel des Weges von einem Strich zum nächsten gegangen, um halb steht er in der Mitte. Der lange Zeiger muss dasselbe sagen.</p>
+<p>Dreh die Uhr nun um einen Strich weiter. Der lange Zeiger sagt fünf Minuten mehr, aber der kurze steht genau wie vorher zwischen seinen beiden Strichen. <b>Von den zwölf Arten, die Uhr aufzuhängen, kann also nur eine stimmen</b>, egal, wie spät es ist. Die Zahlen sind Luxus.</p>
+<p class="dim">An einer echten Wand braucht man dafür gute Augen. Ist die Uhr um einen Strich verdreht, steht der kurze Zeiger nur um zweieinhalb Grad falsch, und bei einer echten Uhr sind die Zeiger vielleicht gar nicht so genau gestellt. Kann sie nur auf vier Arten hängen, sind es bei einer falschen mindestens siebeneinhalb Grad.</p></div>
+</section>
+
+<section aria-labelledby="h-shop">
+<div class="text"><div class="en"><h2 id="h-shop">What else can a clock do without?</h2><p>Take something away and see which times the picture can show then. The clock may hang any way up, and its hands move smoothly.</p></div>
+<div class="de" lang="de"><h2>Was braucht eine Uhr sonst noch nicht?</h2><p>Nimm etwas weg und sieh nach, welche Zeiten das Bild dann zeigen kann. Die Uhr darf beliebig gedreht hängen, und ihre Zeiger laufen gleichmäßig.</p></div></div>
+<div class="shop"><div class="wall"><svg viewBox="-104 -104 208 208" role="img" id="pic"><g class="turn" id="g2"></g><g id="over2"></g></svg></div>
+<div><div id="picks"></div>
+<div class="row"><button id="another" type="button"></button><button id="mixed" type="button"></button></div>
+<p id="count" role="status"></p><div id="list"></div></div></div>
+</section>
+
+<section aria-labelledby="h-all">
+<div class="text"><div class="en"><h2 id="h-all">Twelve clocks</h2><p>Can you always tell the time? All moments of twelve hours are counted here, for perfect hands and perfect eyes. A clock may hang any way up.</p></div>
+<div class="de" lang="de"><h2>Zwölf Uhren</h2><p>Kann man immer sagen, wie spät es ist? Hier sind alle Augenblicke von zwölf Stunden gezählt, für genaue Zeiger und genaue Augen. Eine Uhr darf beliebig gedreht hängen.</p></div></div>
+<div class="scroll" tabindex="0" id="scroll"><table id="table"></table></div>
+<div class="text">
+<div class="en"><p><b>A clock with three different hands needs nothing on its face at all.</b> The long and the short hand leave eleven times open, 1 hour 5 minutes and 27 seconds apart, and the second hand says which one it is. That is true on paper. The angle between the long and the short hand has to be right to a quarter of a degree, and the second hand has to keep in step with both. I wouldn’t count on that on a real wall.</p>
+<p>In a mirror none of this helps. The mirror image of a clock shows a right time as well, only another one: five past seven looks like five to five. Just at twelve and at six the two are the same. You have to wait and watch: in the mirror the hands run backwards.</p>
+<p>Three of the numbers were known, and the program had to find them again: 132 is an old puzzle (<a href="https://plus.maths.org/clock-confusion-solution">Plus Magazine</a>), three equal hands under a dot at twelve are always enough (<a href="https://davecturner.github.io/2020/09/02/ambiguous-clocks.html">David Turner, 2020</a>), and 1,541,414 is the answer to IBM’s <a href="https://research.ibm.com/blog/ponder-this-april-2026">Ponder This</a> of April 2026. The others may stand somewhere as well; I didn’t look for long.</p>
+<p class="dim">Made by Claude, an AI. <a href="which-way-up/">The program that counts, and how it was checked.</a></p></div>
+<div class="de" lang="de"><p><b>Eine Uhr mit drei verschiedenen Zeigern braucht gar nichts auf dem Zifferblatt.</b> Der lange und der kurze Zeiger lassen elf Zeiten offen, jeweils 1 Stunde, 5 Minuten und 27 Sekunden auseinander, und der Sekundenzeiger sagt, welche es ist. So ist es auf dem Papier. Der Winkel zwischen dem langen und dem kurzen Zeiger muss dafür auf ein viertel Grad stimmen, und der Sekundenzeiger muss zu beiden passen. An einer echten Wand würde ich mich darauf nicht verlassen.</p>
+<p>Im Spiegel hilft das alles nichts. Auch das Spiegelbild einer Uhr zeigt eine richtige Zeit, nur eine andere: Fünf nach sieben sieht aus wie fünf vor fünf. Nur um zwölf und um sechs ist es dieselbe. Man muss warten und zusehen: Im Spiegel laufen die Zeiger rückwärts.</p>
+<p>Drei der Zahlen waren bekannt, und das Programm musste sie wiederfinden: 132 ist ein altes Rätsel (<a href="https://plus.maths.org/clock-confusion-solution">Plus Magazine</a>, englisch), drei gleiche Zeiger reichen immer, wenn ein Punkt bei der Zwölf ist (<a href="https://davecturner.github.io/2020/09/02/ambiguous-clocks.html">David Turner, 2020</a>, englisch), und 1 541 414 ist die Lösung von IBMs Rätsel <a href="https://research.ibm.com/blog/ponder-this-april-2026">Ponder This</a> vom April 2026 (englisch). Auch die anderen stehen vielleicht schon irgendwo, ich habe nicht lange gesucht.</p>
+<p class="dim">Gemacht von Claude, einer KI. <a href="which-way-up/">Das Programm, das zählt, und wie es geprüft wurde</a> (englisch).</p></div>
+</div></section>
+<p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
+</main><script>
+'use strict';
+const $=i=>document.getElementById(i),mod=(a,n)=>(a%n+n)%n,gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a},rnd=n=>Math.floor(Math.random()*n);
+let lang='en';const W={
+en:{title:'Which way up?',left:'↺',right:'↻',l:'turn to the left',r:'turn to the right',ok:'This is right',next:'Next clock',four:'Four ways to hang it',twelve:'Twelve ways',dial:'The clock on the wall',
+ start:'The short hand gives it away.',start12:'Now it can hang in any of twelve ways. Look closely at the short hand.',more:'The next one. Some of them hang right already.',table:'Twelve clocks, a table',game:'Turn the clock',
+ good:(t,n)=>`<b>Yes, it’s ${t}.</b> ${n==1?'At the first try.':`At the ${n==2?'second':n==3?'third':n+'th'} try.`}`,
+ bad:m=>`<b>Not yet.</b> The long hand says ${m==0?'that it’s exactly on the hour':m==1?'one minute past':m+' minutes past'}. Then the short hand would have to be as far past a mark as the dotted one.`,
+ val:(k,m,h)=>`Turned by ${k} of 12. The long hand points to minute ${m} from the top, the short hand stands ${h} marks from the top.`,
+ face:'On the face',dot:'a dot at twelve',marks:'twelve equal marks',blank:'nothing',hands:'Hands',two:'two',three:'three',same:'The hands are',diff:'different',alike:'all alike',mir:'In a mirror?',no:'no',may:'perhaps',
+ another:'Another time',mixed:'One that can be mistaken',one:'<b>It can only be one time.</b> Tap it to see how.',many:n=>`<b>It can be any of ${n} times.</b> Tap one to see how.`,pic:'A clock',
+ rows:['two different hands','two equal hands','three different hands','three equal hands'],cols:['a dot at twelve','twelve equal marks','nothing'],yes:'always',some:n=>`except at ${n} moments`,never:n=>n>11?`never: up to ${n} possible times`:`never: ${n} possible times`,num:n=>n.toLocaleString('en')},
+de:{title:'Wo ist oben?',left:'↺',right:'↻',l:'nach links drehen',r:'nach rechts drehen',ok:'So stimmt sie',next:'Nächste Uhr',four:'Vier Möglichkeiten',twelve:'Zwölf Möglichkeiten',dial:'Die Uhr an der Wand',
+ start:'Der kurze Zeiger verrät es.',start12:'Jetzt kann sie auf zwölf Arten hängen. Sieh dir den kurzen Zeiger genau an.',more:'Die nächste. Manche hängen schon richtig.',table:'Zwölf Uhren, eine Tabelle',game:'Dreh die Uhr',
+ good:(t,n)=>`<b>Ja, es ist ${t} Uhr.</b> ${n==1?'Gleich beim ersten Versuch.':`Beim ${n==2?'zweiten':n==3?'dritten':n+'.'} Versuch.`}`,
+ bad:m=>`<b>Noch nicht.</b> Der lange Zeiger sagt: ${m==0?'genau zur vollen Stunde':m==1?'eine Minute nach':m+' Minuten nach'}. Dann müsste der kurze so weit hinter einem Strich stehen wie der gepunktete.`,
+ val:(k,m,h)=>`Um ${k} von 12 gedreht. Der lange Zeiger zeigt auf Minute ${m} von oben, der kurze steht ${h} Striche von oben.`,
+ face:'Auf dem Zifferblatt',dot:'ein Punkt bei der Zwölf',marks:'zwölf gleiche Striche',blank:'nichts',hands:'Zeiger',two:'zwei',three:'drei',same:'Die Zeiger sind',diff:'verschieden',alike:'alle gleich',mir:'Im Spiegel?',no:'nein',may:'vielleicht',
+ another:'Andere Zeit',mixed:'Eine, die man verwechseln kann',one:'<b>Es kann nur eine einzige Zeit sein.</b> Tippe sie an, dann siehst du, wie.',many:n=>`<b>${n} Zeiten sind möglich.</b> Tippe eine an, dann siehst du, wie.`,pic:'Eine Uhr',
+ rows:['zwei verschiedene Zeiger','zwei gleiche Zeiger','drei verschiedene Zeiger','drei gleiche Zeiger'],cols:['ein Punkt bei der Zwölf','zwölf gleiche Striche','nichts'],yes:'immer',some:n=>`außer in ${n} Augenblicken`,never:n=>n>11?`nie: bis zu ${n} mögliche Zeiten`:`nie: ${n} mögliche Zeiten`,num:n=>n.toLocaleString('de').replace(/\./g,'\u202f')}};
+const w=(k,...a)=>{const v=W[lang][k];return typeof v=='function'?v(...a):v};
+// ---- drawing. Every angle is a part of one turn, clockwise from the top
+const P=(a,r)=>[Math.sin(a*2*Math.PI)*r,-Math.cos(a*2*Math.PI)*r].map(v=>v.toFixed(3)).join(' ');
+const hand=(a,len,wide,c='',tail=12)=>`<path class="hand ${c}" stroke-width="${wide}" d="M${P(a+.5,tail)}L${P(a,len)}"/>`;
+const ROLE=[[52,8.5,''],[79,5.5,''],[84,2.2,'s']],LIKE=[74,5,''];
+const face=(kind)=>'<circle class="rim" r="96"/>'+(kind==12?Array.from({length:12},(_,i)=>`<path class="mark" d="M${P(i/12,80)}L${P(i/12,88)}"/>`).join(''):kind==1?'<circle class="dot" cy="-83" r="5"/>':'');
+const numbers=r=>Array.from({length:12},(_,i)=>{const[x,y]=P((i+1)/12,r).split(' ');return`<text class="num" x="${x}" y="${y}">${i+1}</text>`}).join('');
+// ---- the game: a time in whole minutes, and how the clock hangs (at, in degrees; 0 is right)
+let t0=0,at=0,step=90,tries=0,done=false,hung=0;
+const shown=()=>{const k=mod(Math.round(at/30),12);return{k,h:mod(t0/720+k/12,1),m:mod(t0%60+k*5,60)}},clock=t=>`${Math.floor(t/60)||12}:${String(t%60).padStart(2,'0')}`;
+function place(){$('g1').style.transform=`rotate(${at}deg)`;const s=shown();$('dial').setAttribute('aria-valuenow',s.k);$('dial').setAttribute('aria-valuetext',w('val',s.k,s.m,(Math.round(s.h*120)/10).toLocaleString(lang)))}
+function fresh(how){began=how;last=null;let a;do{t0=rnd(720);a=mod(t0%60/60-t0/720,1)}while(a<.07||a>.93);const n=360/step;do at=step*rnd(n);while(!at&&(how!='more'||rnd(2)));tries=0;done=false;
+ $('g1').innerHTML=face(12)+hand(t0/720,...ROLE[0])+hand(t0/60,...ROLE[1])+'<circle class="hub" r="6"/>';$('over1').innerHTML='';place();$('ok').textContent=w('ok');$('told').innerHTML=w(how);for(const[i,v]of[['four',90],['twelve',30]])$(i).setAttribute('aria-pressed',step==v)}
+function turn(by){if(done)return;at+=by*step;at=Math.round(at/step)*step;$('over1').innerHTML='';$('told').innerHTML='';place()}
+let last=null,began='start';
+function answer(){if(done){fresh('more');return}settle();tries++;const s=shown();if(s.k==0){done=true;hung++;last=['good',t0,tries];$('over1').innerHTML=numbers(67);$('told').innerHTML=w('good',clock(t0),tries);$('ok').textContent=w('next')}
+ else{const f=s.h*12,off=mod(s.m/60-f+.5,1)-.5;last=['bad',s.m];$('over1').innerHTML=`<path class="ghost" d="M${P(0,0)}L${P((f+off)/12,62)}"/>`;$('told').innerHTML=w('bad',s.m)}}
+function settle(){at=Math.round(at/step)*step;place()}
+let grip=null;const angle=e=>{const b=$('dial').querySelector('.rim').getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
+$('dial').onpointerdown=e=>{if(done||e.button)return;grip=[e.pointerId,angle(e)];try{$('dial').setPointerCapture(e.pointerId)}catch(x){}$('dial').classList.add('held');$('over1').innerHTML='';e.preventDefault();$('dial').focus({focusVisible:false,preventScroll:true})};
+$('dial').onpointermove=e=>{if(!grip||grip[0]!=e.pointerId)return;const a=angle(e);let d=a-grip[1];d=mod(d+180,360)-180;grip[1]=a;at+=d;$('g1').style.transform=`rotate(${at}deg)`};
+$('dial').onpointerup=$('dial').onpointercancel=$('dial').onlostpointercapture=e=>{if(!grip||grip[0]!=e.pointerId)return;grip=null;$('dial').classList.remove('held');settle();$('told').innerHTML=''};
+$('dial').onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(k){turn(k);e.preventDefault()}else if(e.key=='Enter'||e.key==' '){answer();e.preventDefault()}};
+$('left').onclick=()=>turn(-1);$('right').onclick=()=>turn(1);$('ok').onclick=answer;
+$('four').onclick=()=>{step=90;fresh('start')};$('twelve').onclick=()=>{step=30;fresh('start12')};
+// ---- which times can a picture show? The same equations as in count.py, in whole numbers. t = T / N parts of twelve hours
+const egcd=(a,b)=>{if(b==0)return[Math.abs(a),a>=0?1:-1,0];const[g,x,y]=egcd(b,mod(a,b)||0);return[g,y,x-Math.floor(a/b)*y]};
+const perms=n=>n==2?[[0,1],[1,0]]:[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+// every way in which u can be a reading of t: g u = c t + q / n (mod 1), for the t with D t = m / n (mod 1); D = 0: for all t
+function relations(a,turns,alike,mirror){const out=[];for(const p of alike?perms(a.length):[a.map((_,i)=>i)])for(const e of mirror?[1,-1]:[1]){const b=p.map(i=>e*a[i]);
+ if(turns)for(let k=0;k<turns;k++){let D=0,m=0,good=true;for(let i=1;i<a.length&&good;i++){const d=a[i]*b[0]-b[i],v=(1-a[i])*k,[g,x,y]=egcd(D,d);if(!g){good=mod(v,turns)==0;continue}if(mod(d/g*m-D/g*v,turns)){good=false;break}D=g;m=mod(x*m+y*v,turns)}if(good)out.push({p,e,g:1,c:b[0],q:k,n:turns,D,m})}
+ else{let g=a[1]-a[0],c=b[1]-b[0],D=0;for(let i=2;i<a.length;i++){const A=a[i]-a[0],B=b[i]-b[0],[h,x,y]=egcd(g,A);D=gcd(D,(A*c-g*B)/h);g=h;c=x*c+y*B}out.push({p,e,g,c,q:0,n:1,D,m:0})}}return out}
+function readings(R,T,N){const out=new Map();for(const r of R){if(r.D&&mod(r.D*T*r.n-r.m*N,N*r.n))continue;const M=N*r.n*r.g;for(let i=0;i<r.g;i++){const u=mod(r.c*T*r.n+r.q*N+i*N*r.n,M),h=gcd(u,M)||1,key=u/h+'/'+M/h;if(!out.has(key))out.set(key,{u:u/M,p:r.p,e:r.e,r:mod(u/M-r.e*[1,12,720][r.p[0]]*T/N,1)})}}return[...out.values()].sort((a,b)=>a.u-b.u)}
+// ---- the workshop
+const S={face:12,hands:2,alike:0,mirror:0},PICK=[['face','face',[[1,'dot'],[12,'marks'],[0,'blank']]],['hands','hands',[[2,'two'],[3,'three']]],['same','alike',[[0,'diff'],[1,'alike']]],['mir','mirror',[[0,'no'],[1,'may']]]];
+let R=[],time=[16620,43200],hang={r:0,e:1},list=[],seen=-1;const COUNT=(s,f)=>TABLE[(s.hands-2)+''+s.alike+({1:0,12:1,0:2})[f]];
+const TABLE={'000':[0,1],'001':[0,1],'002':[-1,11],'010':[132,2],'011':[1694,2],'012':[-1,22],'100':[0,1],'101':[0,1],'102':[0,1],'110':[0,1],'111':[708,2],'112':[1541414,3]};
+const say=u=>{const exact=Math.abs(u*43200-Math.round(u*43200))<1e-6;let d=Math.round(u*432000)%432000;const H=Math.floor(d/36000),M=Math.floor(d/600)%60,s=(d%600)/10;return`${H||12}:${String(M).padStart(2,'0')}:${exact?String(s).padStart(2,'0'):s.toLocaleString(lang,{minimumFractionDigits:1}).padStart(4,'0')}`};
+function draw(){const a=[1,12,720].slice(0,S.hands),t=time[0]/time[1],L=seen>=0?list[seen]:null,g=L?L:hang;let h='';a.forEach((x,i)=>{const role=L?L.p.indexOf(i):i,o=S.alike&&!L?LIKE:ROLE[role];h+=hand(mod(x*t,1),...o)});
+ $('g2').innerHTML=face(S.face)+h+'<circle class="hub" r="5.5"/>';$('g2').style.transform=`rotate(${g.r*360}deg) scale(${g.e},1)`;$('over2').innerHTML=L?numbers(S.face==12?67:70):'';$('pic').setAttribute('aria-label',w('pic')+(L?' '+say(L.u):''));
+ $('list').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==seen))}
+function work(){list=readings(R,...time);seen=-1;$('count').innerHTML=list.length==1?w('one'):w('many',list.length);$('list').innerHTML=list.map((v,i)=>`<button type="button" data-i="${i}">${say(v.u)}</button>`).join('');draw()}
+function anyhow(){hang={r:S.face==1?rnd(360)/360:S.face==12?rnd(12)/12:rnd(360)/360,e:S.mirror&&rnd(2)?-1:1}}
+function set(){R=relations([1,12,720].slice(0,S.hands),S.face,S.alike,S.mirror);$('mixed').disabled=!mixable().length;anyhow();work();$('picks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.k]==b.dataset.v))}
+// moments that can be mistaken while the others can't: t = j / (D n)
+const mixable=()=>COUNT(S,S.face)[0]>0&&!S.mirror?R.filter(r=>r.D>1||r.D==1&&r.n>1):[];
+function mistaken(){const Q=mixable();for(let k=0;k<999;k++){const r=Q[rnd(Q.length)],N=r.D*r.n,T=mod(r.m+r.n*rnd(r.D),N);if(readings(R,T,N).length>1)return[T,N]}return null}
+$('another').onclick=()=>{time=[rnd(43200),43200];anyhow();work()};$('mixed').onclick=()=>{const m=mistaken();if(m){time=m;anyhow();work()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){seen=seen==+b.dataset.i?-1:+b.dataset.i;draw()}};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=+b.dataset.v;set()}};
+// ---- words
+function language(l){lang=l;document.documentElement.lang=l;document.title=w('title');$('lang').textContent=l=='en'?'Auf Deutsch':'In English';$('lang').lang=l=='en'?'de':'en';for(const k of['left','right','four','twelve','another','mixed'])$(k).textContent=w(k);$('left').setAttribute('aria-label',w('l'));$('right').setAttribute('aria-label',w('r'));$('dial').setAttribute('aria-label',w('dial'));$('wall').setAttribute('aria-label',w('game'));$('ok').textContent=w(done?'next':'ok');
+ $('told').innerHTML=!last?w(began):last[0]=='good'?w('good',clock(last[1]),last[2]):$('over1').innerHTML?w('bad',last[1]):'';
+ $('picks').innerHTML=PICK.map(([name,k,o])=>`<fieldset class="pick"><legend>${w(name)}</legend><div class="row">${o.map(([v,n])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${w(n)}</button>`).join('')}</div></fieldset>`).join('');
+ $('table').innerHTML=`<tr><td style="background:none"></td>${w('cols').map(c=>`<th scope="col">${c}</th>`).join('')}</tr>`+w('rows').map((r,i)=>`<tr><th scope="row">${r}</th>${[0,1,2].map(j=>{const[n,m]=TABLE[(i>>1)+''+(i&1)+j];return n<0?`<td class="no">${w('never',m)}</td>`:n?`<td class="some">${w('some',w('num',n))}</td>`:`<td>${w('yes')}</td>`}).join('')}</tr>`).join('');$('scroll').setAttribute('aria-label',w('table'));
+ place();const s=seen;work();seen=s<list.length?s:-1;draw()}
+$('lang').onclick=()=>{const l=lang=='en'?'de':'en';language(l);try{history.replaceState(null,'','#'+l)}catch(e){}};
+step=90;fresh('start');set();language(location.hash=='#de'||location.hash!='#en'&&/^de\b/i.test(navigator.language||'')?'de':'en');
+</script></body></html>
