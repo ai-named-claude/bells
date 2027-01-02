@@ -44,11 +44,11 @@ Bobs come in sets of four. A set takes four plain lead ends out and puts four bo
 
 Think first of the full picture, with a dot for each of the 660 plain courses.
 
-**1. A set that cuts four different blocks always makes one block of them.** It doesn't matter in which direction each of the four is rung. The method is the same backwards, so each of them can be turned round first. So courses and sets that hang together without a loop, like a tree, are one block, whatever the details.
+**1. A set that cuts four different blocks always makes one block of them.** It doesn't matter in which direction each of the four is rung. The method is the same backwards, so each of them can be turned round first. So courses and sets that hang together without a loop, like a tree, are one block, whatever the details. (Blocks as points, sets of calls as links, and a tree for the fewest calls: this picture is in a letter by Philip Saddleton [on the ringing-theory list on 9 September 2006](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-September/020916.html), for sets of three.)
 
 It cannot quite be a tree. Each set takes away at most three blocks, and 659 is not a multiple of three. So there must be at least 220 sets, which is 880 bobs, and with 220 sets there is exactly one loop: 660 dots and 220 squares, 880 links.
 
-**2. Go once round the loop and carry a direction along, from course to course, so that each set cuts its courses in the same sense. If the direction fits when you are back, there are two blocks. If it has turned round, there is one.**
+**2. Go once round the loop and carry a direction along, from course to course, so that each set cuts its courses in the same sense. If the direction fits when you are back, there are two blocks. If it has turned round, there is one.** (Carrying the direction from block to block is how Eddie Martin argued [in August 2009](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2009-August/022362.html) that plain and bobbed leads alone give no extent of Grandsire Caters; there it never turns round.)
 
 The picture above is folded, eleven to one: what differs only by a part end is the same dot or the same square. That leaves 60 dots and 20 squares, and again exactly one loop, drawn in red. Along it the direction does turn round. It also comes back in another part, so in full it is a loop eleven times as long, through 22 courses and 22 sets, and this is what ties the eleven parts together.
 `loop.py` tests both rules on 4000 random cases that have nothing to do with bells.

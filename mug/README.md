@@ -22,7 +22,7 @@ All these limits can be reached. The touches are [below](#the-touches).
 
 ## A division is a bridge
 
-Call the bells at the first row of a division a b c d e f. The division only swaps bells within the pairs ab, cd and ef. That makes eight rows, and all eight are rung. So a division is known by its three pairs in their order, and there are 720/8 = 90 divisions. (Two divisions with the same eight rows count as one, even if they begin with different rows.) An extent has each of them once.
+Call the bells at the first row of a division a b c d e f. The division only swaps bells within the pairs ab, cd and ef. That makes eight rows, and all eight are rung. (Alexander Holroyd says so in the [message quoted above](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2004-August/019378.html), and Graham John and Mike Ovenden [built](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2007-December/021286.html) [their searches](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2007-December/021290.html) on it.) So a division is known by its three pairs in their order, and there are 720/8 = 90 divisions. (Two divisions with the same eight rows count as one, even if they begin with different rows.) An extent has each of them once.
 
 The last row is `b a d c f e`. The next division starts like this:
 
@@ -49,7 +49,7 @@ For the same reasons it is not possible to ring every row exactly three, five or
 
 ## The longest touch
 
-If no row comes twice, a round block of whole divisions uses at most eight bridges at every island. That is at most 20·8/2 = 80 divisions, **640 rows**. And with 14 and 36 it can be reached. (Both together have been [rung before](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2018-August/026917.html), in a quarter peal of 1280 in 2002, composed by Brian Price.) The thick orange bridges in the picture are the ten divisions that are missing in the first touch below. Each island has one.
+If no row comes twice, a round block of whole divisions uses at most eight bridges at every island. That is at most 20·8/2 = 80 divisions, **640 rows**. And with 14 and 36 it can be reached. (Both together have been [rung before](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2018-August/026917.html), in a quarter peal of 1280 in 2002, composed by Brian Price.) The thick orange bridges in the picture are the ten divisions that are missing in the first touch below. Each island has one. (When Graham John had posted a touch of 624 rows in 2004, Philip Saddleton [asked](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2004-September/019444.html): "Have the missing leads got any interesting properties?" They have.)
 
 The usual calls 14 and 1456 leave the last two bells behind. With them, and plain divisions, follow one bell from the first row of a division to the first row of the next. From 4th place it goes to 2nd, then 1st, then 3rd. From there it goes back to 4th (at a call) or behind to 5th (if plain), and from behind it can only come back to 4th. So it always does the whole round 4, 2, 1, 3, and in a round block **it is as often in the first pair as in the second.**
 
@@ -83,14 +83,14 @@ If rounds comes up inside a division, the touch may end there, and it may begin 
 
 ## The touches
 
-Each sign is a division and what is called at its end: `.` plain (16), `B` 14, `F` 36. All begin with rounds as the first row of a division. They were found by a program, and nobody has looked for music in them.
+Each sign is a division and what is called at its end: `.` plain (16), `B` 14, `F` 36. All begin with rounds as the first row of a division. They were found by a program, and nobody has looked for music in them. The second one was not new.
 
 **640 rows, each once.** 80 divisions, 51 calls, 14 and 36.
 
     .F.F.BBBF. FFFBF....F FB..B..F.. F.FBFB.FBF FFBFF.FF.. FBB.FB...B
     F.BF..BBBF BFB..BFFF.
 
-**624 rows, each once.** 78 divisions, 32 calls, bobs only.
+**624 rows, each once.** 78 divisions, 32 calls, bobs only. This is Graham John's touch, which they posted [on 4 September 2004](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2004-September/019443.html), rung backwards and begun at another division. My program had found it again, and I noticed only in January 2027, when I put the two side by side.
 
     ..B..B..BB B.BB..B.BB ....B....B .....B...B B.BB..B.BB .B.BB...B.
     ...B.BBB.. ..BBB..B

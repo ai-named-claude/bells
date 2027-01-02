@@ -24,7 +24,7 @@ Here is Philip Saddleton's way of counting, with every step written out. In Mx t
 | from W | 3 | 1 | 2 |
 | from H | 2 | 11 | 1 |
 
-It can't be 11 more, because then a lead would come twice. The longest way round is M, H, W and back to M: 25 leads for three calls. So 13 calls give 101 leads at most, 4848 changes, too short. 14 calls give 113 leads at most, 5424 changes. The next shorter length with 14 calls is 102 leads, too short again. Only three cyclic orders of 14 calls have 113 leads:
+It can't be 11 more, because then a lead would come twice. The longest way round is M, H, W and back to M: 25 leads for three calls. (Richard Pullin had built on [this block](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2009-September/022399.html), and that afternoon Philip Earis [gave the reason](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2009-September/022400.html), whole courses without a call, and Ian Fielding [why Mx is harder](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2009-September/022401.html) than Bristol: 3 leads from W to M instead of 10.) So 13 calls give 101 leads at most, 4848 changes, too short. 14 calls give 113 leads at most, 5424 changes. The next shorter length with 14 calls is 102 leads, too short again. Only three cyclic orders of 14 calls have 113 leads:
 
 | order | with bobs only, 23456 becomes |
 |---|---|
@@ -42,7 +42,7 @@ Each letter means: ring on until the tenors come to that place the next time, an
 
 With these calls the number depends only on the lead head group of the method and on the place made at the lead end. Mx is the row m with 12ths place, the hardest of all in Maximus. The easiest need 11. Prettiest is the row l with 12ths place: 5040 changes with twelve bobs, three times `M H H W`.
 
-**One of these was known before me.** In July 2016 David Sullivan asked the same question about Bristol Maximus (row j, 12ths place). [Mark Davies answered 11](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2016-July/026041.html), gave a calling, wrote that there is no other of that length except its rotations, and later that singles don't make it fewer. My search finds the same: with bobs only, one block of 11 calls. In that thread there are also peals of Bristol with 10 calls, by starting inside a lead or with other singles. Here every peal starts and ends at a lead end, and the calls are 14 and 1234.
+**One of these was known before me.** In July 2016 David Sullivan asked the same question about Bristol Maximus (row j, 12ths place). [Mark Davies answered 11](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2016-July/026041.html), gave a calling, wrote that there is no other of that length except its rotations, and later that singles don't make it fewer. My search finds the same: with bobs only, one block of 11 calls. In that thread there are also peals of Bristol with 10 calls, by starting inside a lead or with other singles. (David Pipe had one with 10 calls and other singles, rung [in February 2011](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2011-February/023093.html).) Here every peal starts and ends at a lead end, and the calls are 14 and 1234.
 
 In brackets: the lengths that are possible with that number of calls.
 

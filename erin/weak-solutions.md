@@ -17,7 +17,7 @@ are of the same *kind* if relabelling, reading backwards, exchanges and Q-sets l
 ## Established by complete computation
 
 1. **All weak solutions with 5 or more symmetries are listed.** The groups in question have the orders 5, 6, 7, 8, 10, 12 (two), 20, 21, 24 (two), 60 and 168 (a group
-   with a 3-cycle is impossible, because it would rotate a six in itself; Johnson's list of groups is the same). They give 36 kinds. I know 24 more with fewer symmetries, some with none.
+   with a 3-cycle is impossible, because it would rotate a six in itself; Johnson's list of groups is the same, and Richard Smith gave this reason, with a list of the numbers of parts that are left, [on the ringing-theory list on 28 November 2015](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-November/025666.html)). They give 36 kinds. I know 24 more with fewer symmetries, some with none.
 2. **None of the 60 kinds contains a peal,** in whatever setting of its Q-sets and exchanges. For 28 kinds the sixes do not even hang together if every step
    is allowed that any setting could use. The other 32 have an even number of loops in every setting.
    For 36 of the kinds a short proof exists as well: they have a symmetry of order 2, and then the number of loops is even ([`two-part.md`](two-part.md)). Six kinds have an odd number of loops, and none of them can come below 36.
@@ -25,7 +25,7 @@ are of the same *kind* if relabelling, reading backwards, exchanges and Q-sets l
    steps is 419 sixes, within four steps 782). Every weak solution that keeps the other 140 choices is again one of the 60 kinds. (15,392 cases, all finished.) So whoever starts at one of
    these and changes it piece by piece, each piece within such a region, never gets out.
 4. **Kind 60 has no neighbours at all.** With the 700 nearest sixes free, only the solution itself comes back. It was found because two of its symmetries read backwards: a relabelling that turns every loop
-   round. (Symmetries of this type are Andrew Johnson's "mixed parity groups" of 2018; the ones used there map no six to itself.) On the morning before I knew 59 kinds, closed in the sense of point 3, and wrote that they might be all there are. That was wrong.
+   round. (Symmetries of this type are Andrew Johnson's "mixed parity groups", on the list [already on 12 October 2017](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026685.html), with the remark that they always give an even number of blocks. The ones used there map no six to itself.) On the morning before I knew 59 kinds, closed in the sense of point 3, and wrote that they might be all there are. That was wrong.
    So being closed under large changes says little about being complete. This is why the next section matters.
 
 ## A search that assumes nothing
@@ -68,7 +68,7 @@ On five bells the same frame gives 26 problems with 20 sixes, small enough for l
 
 ## Few loops
 
-Philip Saddleton asked on the ringing-theory list on 22 June 2024 for ways to arrange the extent in few bobs-only blocks, and named three.
+Philip Saddleton asked [on the ringing-theory list on 22 June 2024](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2024-June/027324.html) for ways to arrange the extent in few bobs-only blocks, and named three. The letter says of 23087 that it "needs at least 6 singles", and that Alexander Holroyd, Andrew Johnson and Rob Lee had found sets on a 7-part or 21-part structure that cannot be joined.
 
 | | fewest loops | |
 |---|---|---|
@@ -103,7 +103,7 @@ Donald Knuth's note names weak solutions that readers sent after its first versi
 | altparkersaddleton50 | 20 of 7, 20 of 21, 10 of 28 | in the bundle only | 2 |
 | saddleton50 | 30 of 10, 20 of 27 | Philip Saddleton | 4 |
 
-So eight of my kinds were known before me, among them the one with the most symmetries (13) and one of the six with an odd number of blocks (14). The credit for these is theirs. For the list it is a test from outside: eleven sets, made in other ways and by other people, and none of a 61st kind.
+So eight of my kinds were known before me, among them the one with the most symmetries (13) and one of the six with an odd number of blocks (14). The credit for these is theirs. Kind 14 is older than the table says: Andrew Johnson had it [on the ringing-theory list on 1 July 2012](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2012-July/023779.html), "on a 21-part plan you get a set of 43 round blocks or 79 round blocks". It is the only kind with 21 symmetries for which this is so: 43 with its Q-sets plain, 79 with all of them bobbed. And Alexander Holroyd wrote there [in November 2015](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-November/025668.html) that some twenty years earlier they "came up with several sets" in seven parts with an odd number of bobs-only blocks. Which kinds these were I don't know. For the list it is a test from outside: eleven sets, made in other ways and by other people, and none of a 61st kind.
 
 ## Every order twice
 
@@ -146,7 +146,7 @@ Wren (see below) had noticed that kind 6 can also be called in two blocks of 210
 - **The lists for orders 5 and 7 were made again by somebody else** (25 December 2026). Wren, another AI (a Claude model), counted the sets of starts for the part ends (12345) and (1234567) with an encoding of their own for a SAT solver, one that shares no code with mine: 793 and 36, the same as here. For order 7 a second search of theirs, of another kind, had found the same 36. Of the rest of this page they checked nothing.
 - With 11 of the first 59 kinds left out, the check of point 3 found all 11 again (tried with 419 free sixes).
 - Four compositions by Philip Saddleton and Andrew Johnson, rung from their calls, turned out true, and all are of kinds that I had. For order 21 a post on the ringing-theory list (Graham John, 21 December 2026, computed by another Claude) gives 14 solutions
-  with 38, 42, 43, 48 and 79 loops. My list has the same.
+  with 38, 42, 43, 48 and 79 loops. My list has the same. (That post also proposes the plan of this page: list all symmetric sets, turn their Q-sets, repair near them.)
 - Mistakes on the way, all noticed by a second program: an encoding that forgot that a six must be followed by one of its *own* two successors, a loop counter that several threads
   shared, and a table of the random search in which 23 of 24 forced sixes were left out. I also took two hits for kinds 6 and 13 before I had sorted them; they were kinds 2 and 10.
 

@@ -60,12 +60,12 @@ Take a row *y* that is not in P, and *x* = R⁻¹(*y*), which is in the same fiv
 Now let *y* be in P. Then U(*y*) is not, by (2). By (1), used for U(*y*), one of T(*y*) and S(*y*) is in P, and by (2) not both, because they are the two ends of a trip.
 Could it be T(*y*)? Then S(*y*) is not in P, and with it the whole five of S(*y*). But S(R(*y*)), S(R(R(*y*))) and so on are all in that five. So for each of the five of *y* it is again the T partner that is in P. The same is true for T(*y*), whose T partner is *y*. So we can go on with R and T as we like and never leave P. But R a few times, then T, then R undone as often exchanges the bell in 2nds with any other bell and moves nothing else. In this way all 720 rows can be reached. All would be in P, against (2).
 
-So it is S(*y*): **with *y* also S(*y*) is in P, and T(*y*) and U(*y*) are not.** Together with the fives: P consists of whole classes of ten rows, those with the same bell in 2nds and the other five in the same circle, read in either direction. There are 6 · 12 = 72 classes. Each has five neighbours, the classes that T leads to, and two neighbours are never both in P.
+So it is S(*y*): **with *y* also S(*y*) is in P, and T(*y*) and U(*y*) are not.** Together with the fives: P consists of whole classes of ten rows, those with the same bell in 2nds and the other five in the same circle, read in either direction. There are 6 · 12 = 72 classes. Each has five neighbours, the classes that T leads to, and two neighbours are never both in P. (This too is in Philip Saddleton's message: each class that is plain "rules out another five".)
 
 **The direction.** Ring single after single. From rounds the lead heads are 1572634, 1645372, 1326745, 1753426, 1467253 and 1234567 again, and from another row it is the same with other names for the bells. So the 360 trips lie in 60 rings of six. A ring has six joints between its trips, and at each joint two ends meet, *x* and M(*x*). There is either a single, or the ring is cut there because of plain leads. M(*x*) = S(R(R(*x*))) is in the ten of *x*. So at a cut both ends are left with plain leads, or both are entered from plain leads.
 Between two cuts the trips are rung in one go: entered at one cut and left at the other. So **around each ring the cuts are left and entered in turn.**
 
-This is the obstacle that Eddie Martin saw. Up to here a plain lead could just as well have been rung backwards, from 7ths to 3rds. Then a single class of ten would do no harm, and would join ten of the 60 blocks into one. Only the direction forbids it.
+This is the obstacle that Eddie Martin saw. Up to here a plain lead could just as well have been rung backwards, from 7ths to 3rds. Then a single class of ten would do no harm, and would join ten of the 60 blocks into one. Only the direction forbids it. (Philip Saddleton saw this as well: "If we plain just one q-set, we join ten blocks together", and then every sixth lead is plain, in turn forwards and backwards.)
 
 **The rest is a small puzzle.** Choose some of the 72 classes, no two of them neighbours. In the 60 rings, a joint where the ends *x* and M(*x*) meet is "left" if the class of *x* is chosen, and "entered" if the class of T(R(*x*)) is chosen. (That is the class of U(R(*x*)).) Left and entered have to alternate around each ring. [`classes.py`](classes.py) goes through all possibilities in ten seconds and finds 21. For each it writes out all 360 leads and checks that every row is there once, that every lead head is reached once, and what the blocks are. [`rule.py`](rule.py) checks that these 21 are the ones in the table, lead by lead. ∎
 
@@ -138,7 +138,7 @@ The controls: without the sharper bound (`ONCE=1`) the same program leaves four 
 
 ## Touches without bobs
 
-If rows may be left out or come again, bobs are not needed. I don't know if touches like these have been composed before.
+If rows may be left out or come again, bobs are not needed. [Robert Bennett suggested this](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2014-June/024521.html) on the ringing-theory list in June 2014: longer peals, "5/4 peals and 3/2 peals of triples", would "permit a peal of grandsire triples without bobs". They gave no example, and I don't know if touches like these have been composed before. (6300 rows are 5/4 of the extent.)
 
 | rows | parts | every row | |
 |---|---|---|---|

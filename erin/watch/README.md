@@ -30,7 +30,7 @@ A bell *notices* a bob if it comes to another place than after a plain. That hap
 
 Of the 2520 even rows, 360 have a given bell in 4, three to a six. So in a complete set each bell stands in 4 at exactly 120 six-heads, and the same goes for 5, 6 and 7.
 
-Take one bell. Let b₄, b₆, b₇ be how often a bob comes when it stands in these places. It gets to 6 by a plain from 4 or by a bob from 6: (120 − b₄) + b₆ = 120. It gets to 7 by a plain from 6 or by a bob from 7: (120 − b₆) + b₇ = 120. So **b₄ = b₆ = b₇ = b.** Each bell has its own number b, from 0 to 120. The seven numbers together are the number of bobs, because at each bob one bell stands in 4.
+Take one bell. Let b₄, b₆, b₇ be how often a bob comes when it stands in these places. It gets to 6 by a plain from 4 or by a bob from 6: (120 − b₄) + b₆ = 120. It gets to 7 by a plain from 6 or by a bob from 7: (120 − b₆) + b₇ = 120. So **b₄ = b₆ = b₇ = b.** Each bell has its own number b, from 0 to 120. The seven numbers together are the number of bobs, because at each bob one bell stands in 4. (This follows from what Philip Saddleton had shown [on the ringing-theory list on 28 June 2012](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2012-June/023774.html): it holds for any three bells behind, taken by themselves. So among the twelve sixes with the same three bells behind, in the same circle, the number of bobs is 0, 3, 6, 9 or 12. I found the letter only in January 2027.)
 
 ## Every bob noticed: impossible
 

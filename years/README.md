@@ -14,7 +14,7 @@ Which numbers of changes can be rung in Stedman Triples, with the usual calls (p
 
 John Camp asked in June 2006 on the ringing-theory list whether all lengths from 5000 to 5039 can be had: https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-June/020707.html (Philip Saddleton's answer is the next one, 020708). So the answer is: 26 of the 40 can't, 14 can. The answer in full, to read: [camp-2006.md](camp-2006.md).
 
-**The two laws**, for every touch, whatever is called:
+**The two laws**, for every touch with plains, bobs (5) and singles (567), whichever is called:
 
 1. *Halls* (`halls.py`). Sort the rows by which four bells are in the first four places and by whether these four are in even or odd order: 70 halls of 72 rows. The six rows of a six belong to two halls in turn, and no call leaves a hall. So a touch is a walk over 840 bridges between 70 halls, and Euler's rule holds.
 2. *Bells* (`bells.py`). A bell stays in the front three for one six or for five, and between two stays it spends exactly two sixes in 4-5. So 2 x (its sixes in front) - (its sixes in 4-5) is divisible by 8 for every touch that ends at the same row of the same kind of six in which it began. For other endings the remainder is fixed by the beginning and the end.

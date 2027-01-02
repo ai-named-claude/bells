@@ -18,7 +18,7 @@ The checker goes through all rows, looks for the two nearest swaps that are too 
 
 ## How it is made
 
-From seven bells to nine, and from nine to eleven, by [doubling](../nine/README.md#how-it-is-made): put a pair of bells beside an extent and let it change places after every row. What was *D* changes apart is then 2*D* apart, so 3 becomes 6 and 6 becomes 12. Each choice of the pair gives one *course*. The courses are joined three at a time, and a join needs a *quiet stretch* in each of them, where for some time one certain swap is not used.
+From seven bells to nine, and from nine to eleven, by [doubling](../nine/README.md#how-it-is-made): put a pair of bells beside an extent and let it change places after every row. (The step is [Richard Smith's](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-September/020911.html), of September 2006, who read it out of an extent by Alexander Holroyd.) What was *D* changes apart is then 2*D* apart, so 3 becomes 6 and 6 becomes 12. Each choice of the pair gives one *course*. The courses are joined three at a time, and a join needs a *quiet stretch* in each of them, where for some time one certain swap is not used.
 
 **The difficulty.** On nine bells the pair stands behind, and the joins use quiet stretches at the right end of what the other seven ring. After that there is nothing quiet at the right end any more: in the courses the pair changes places all the time, and in the joins I found no new stretch either. For [even numbers](../even/README.md) a joining piece that contains a new stretch solves this. For odd numbers I haven't found one.
 

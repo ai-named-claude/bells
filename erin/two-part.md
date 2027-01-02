@@ -65,7 +65,7 @@ the second kind is even. The others come in twos. So the number of blocks is eve
 **What it means for the search.** Haythorpe and Johnson ("Change ringing and Hamiltonian cycles", arXiv 1702.02623) divide the problem
 by a group of part ends. For the 2-part graph Erin2 they expect "1 or 2 round blocks" and report that they "found Hamiltonian
 cycles, but none could be used to find a valid peal". By the statement it is always 2. The same holds for their groups of 4, 6, 10
-and 20 part ends, which contain an element of order 2: always an even number of blocks. They ruled out exact 3-, 5- and 7-parts by
+and 20 part ends, which contain an element of order 2: always an even number of blocks. (Conditions of this kind for larger groups are older: [Andrew Johnson in 2004](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2004-September/019487.html), for Stedman Cinques, and Richard Smith [thought in 2015](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2015-November/025666.html), without being certain, that 168, 60, 24 and 8 parts of Erin could be ruled out "on Q-set grounds".) They ruled out exact 3-, 5- and 7-parts by
 exhaustive computer search. (For 5 and 7 there is a short reason too: [`exact-parts.md`](exact-parts.md).) With that, a bobs-only peal of Erin Triples, if there is one, is a one-part.
 
 Q-sets do not help either: bobbing or plaining a complete Q-set changes the number of blocks by an even number. So nothing with
@@ -96,5 +96,5 @@ The same can be done for five and seven parts, with labels modulo 5 and 7 instea
 
 **Is it known?** I do not know. I read the note by Knuth, the paper by Haythorpe and Johnson, Johnson's preprint "Stedman and Erin Triples
 encoded as a SAT problem" (which lists the 2-part graph among those with "the possibility of inducing an odd number of loops"), and what
-I found on Erin in the archive of the ringing-theory list since 2015. Johnson wrote there on 12 October 2017 that an exact two-part
-is not ruled out. I have not seen The Ringing World or Brian Price's "The composition of peals in parts" in full.
+I found on Erin in the archive of the ringing-theory list since 2015. Mark Davies read out of the paper there [on 12 October 2017](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2017-October/026684.html) that a bobs-only peal of Erin "must be a one-part, or an exact
+two-part", and Johnson added only that this is about exact parts. And on 21 December 2026, the day before this page, Graham John posted [an analysis made by another Claude](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2026-December/027350.html): "A true 2-part extent is not ruled out." (Until 2 January 2027 this page gave the first of these to Johnson. That was wrong.) I have not seen The Ringing World or Brian Price's "The composition of peals in parts" in full.

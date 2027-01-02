@@ -1,4 +1,4 @@
-"""theorem.py [BELLS] : tests every step of the proof in README.md (no numpy).
+"""theorem.py [BELLS] : tests the steps 2, 3 and 4 and the last sentence of the proof in README.md, by counting (no numpy); step 1 is an argument and is not in here.
 Rows with the treble in front: the others stand in places 2, 3, ... At such a row a lead ends or begins. A call joins two of them: plain 12 swaps 3-4, 5-6, ..., bob 14 swaps 2-3, 5-6, ..., single 1234 swaps 5-6, ...
 In an extent every such row has exactly one call, and the call leads there and back. h = the part end of an exact two-part.
 s(i,j) = how many of these rows have a single, with the bells a and b in places i and j."""
@@ -58,6 +58,18 @@ of = {r: i for i, g in enumerate(groups) for r in g}
 def fits(m, H): return all(m[H(r)] == c for r, c in m.items()) and not any(swap(r, CALL[c]) == H(r) for r, c in m.items())   # kept by h, and no call joins a row to its own image
 
 
+def exchanges(free):
+    "all ways to exchange places in pairs, or leave them"
+    if not free: yield {}; return
+    i = free[0]
+    for j in free:
+        for p in exchanges([x for x in free if x not in (i, j)]): yield {**p, i: j, j: i}
+
+
+if N == 7:                                                                            # step 2 for every exchange of places that a lead could make: bells 0 and 1 change their order in a multiple of 24 leads
+    L = [sum((r.index(0) < r.index(1)) != (p[r.index(0)] < p[r.index(1)]) for r in ROWS) for p in exchanges(list(range(W)))]; assert all(x % 48 == 0 for x in L)
+    print(f'leads in which a and b change their order, for each of the {len(L)} exchanges of places: always a multiple of 24 (from {min(L) // 2} to {max(L) // 2})')
+SQ = {tuple(p[x] for x in p) for p in itertools.permutations(range(W))}; assert not any(sum(s[i] != i for i in range(W)) == 2 for s in SQ); print('no square of a part end is a single swap: yes')   # the last step
 for k, h in involutions():
     H = lambda r: tuple(h[x] for x in r)
     a, b = 0, 1; kept = [i for i, g in enumerate(groups) if of[H(g[0])] == i]; can = {i: [m for m in matchings(groups[i]) if fits(m, H)] for i in kept}

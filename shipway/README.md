@@ -78,10 +78,10 @@ Bobs only: I don't know. There are layouts in which every row comes twice, but t
 
 ## What stays open
 
-[Matthew Frye conjectured](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2014-June/024594.html) that an extent with all three calls must have a pair of extremes that is used in an unusual way. The usual way, as a Q-set: two slow eights that start from the same row, except that the two bells behind have changed places, are both rung with 56 in the middle. Each then goes on where the other one would have gone on without the 56. In Holroyd's extent none of the extremes is used like that.
+[Matthew Frye conjectured](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2014-June/024594.html) that an extent with all three calls must have a pair of extremes that is used in an unusual way. The usual way, as a Q-set: two slow eights that start from the same row, except that the two bells behind have changed places, are both rung with 56 in the middle. Each then goes on where the other one would have gone on without the 56. In Holroyd's extent none of the extremes is used like that, as Holroyd saw at once: "The two extremes in the part at first look like a Q-set ... However, they aren't" ([the first message](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2014-June/017853.html)).
 
 Some of this can be said now:
 
-- Without bobs the conjecture is true. In a Q-set the two extremes move the same two clocks, once ahead and once back. So nothing is left of the jumps, and the 4 hours are still missing.
+- Without bobs the conjecture is true. In a Q-set the two extremes move the same two clocks, once ahead and once back. So nothing is left of the jumps, and the 4 hours are still missing. (Frye had supposed a reason of this sort, "some kind of Q-set-like rule" that whole Q-sets of extremes cannot break. The clocks are one.)
 - An extent can only have three or five equal parts, because each part needs as many quick eights as slow ones, and there are 45 of each. With five parts there is none, whatever one does with bobs, singles and extremes. With three parts there is none if the part end moves only three bells, like 231456 ([`parts.cpp`](parts.cpp), complete searches). If it moves all six, like 231564, there are extents, Holroyd's is one, but none with Q-sets only.
 - Without equal parts the conjecture is open.

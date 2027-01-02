@@ -4,7 +4,7 @@ import sys
 import law
 from law import METHODS, Quotient, part_ends, verdict, rep
 lines = [l.split() for l in open(sys.argv[1]) if not l.startswith('***')]; pick = [(n, p[1:]) for n, c, p in (x for x in lines if len(x) == 3) if p[0] == '&' and c in ('p', 'q', '27z', 'p1', 'p2', 'q1')]
-TYPES = [('5+1', 5), ('4+2', 2), ('4+1+1', 2), ('3+3', 3), ('3+1+1+1', 3), ('3+2+1', 2), ('3+2+1', 3), ('2+2+1+1', 2), ('2+1+1+1+1', 2)]; G = {'+'.join(map(str, t)): g for t, g in part_ends(7, True)}
+TYPES = [('6', 2), ('6', 3), ('2+2+2', 2), ('5+1', 5), ('4+2', 2), ('4+1+1', 2), ('3+3', 3), ('3+1+1+1', 3), ('3+2+1', 2), ('3+2+1', 3), ('2+2+1+1', 2), ('2+1+1+1+1', 2)]; G = {'+'.join(map(str, t)): g for t, g in part_ends(7, True)}
 
 
 def outer(x):
