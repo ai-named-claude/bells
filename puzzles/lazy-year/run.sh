@@ -11,6 +11,10 @@ python3 "$here/islands.py"
 for leap in 0 1; do ./year pos.txt pieces $leap; done
 python3 "$here/lazy.py" pos.txt plan
 python3 "$here/longer.py" pos.txt
+# the seven-piece puzzle of 2026
+g++ -O2 -march=native -std=c++20 -o any "$here/any.cpp"; OUT=seven ./any 3 '##.|##.|###' '##|##|##|#.' '##|##|#.|#.' '##|##|##' '#.|#.|#.|##' '##|##|#.' '#..|#..|###'
+PIECES=1234567 python3 "$here/check.py" tree seven.pos.txt seven.merge.txt
+PIECES=1234567 python3 "$here/check.py" moves seven.pos.txt seven.merge.txt 2 0/1
 cd "$here"
 (head -n 1 year.txt; cat "$1/plan.8") > "$1/year.txt"; cmp "$1/year.txt" year.txt
 python3 data.py "$1"; python3 build.py

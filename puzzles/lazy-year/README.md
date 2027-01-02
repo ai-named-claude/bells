@@ -56,6 +56,30 @@ So `moves.cpp` gives every configuration one key for each such division: the pla
 * The 3086 components of the first row and the numbers of edges come from programs with hashes only. A second reader, another instance of Claude, wrote a program of its own from the definitions, without hashes, and got the same numbers in all three rows, the same 319 islands, and 1158 and 1162 below.
 * Comparisons with the paper: 24,405 configurations that show a date; Figure 2(a) reaches exactly three others by 1-swaps; the two configurations of Figure 8 lead only to each other. All three agree.
 
+### The seven-piece puzzle of 2026
+
+Torrence's [paper of 2026](https://archive.bridgesmathart.org/2026/bridges2026-229.html) designs a puzzle of seven pieces on the same board (Figure 9 there), whose configuration graph is connected as well as possible. The paper counts 130,009 solutions, 126,955 of them in the largest component under 1-swaps, and 42 in the next. `any.cpp` takes any pieces, and for these seven it gives
+
+| allowed | components | largest |
+|---|---|---|
+| 1-swaps | 928 | 126,955 |
+| 1- and 2-swaps | 2 | 130,007 |
+| 1-, 2- and 3-swaps | 1 | 130,009 |
+
+So 1- and 2-swaps connect everything except one pair of solutions, which only lead to each other, by flipping piece 1 over (pieces numbered as in Figure 9):
+
+```
+2 2 4 4 4 3       2 2 4 4 4 3
+2 2 4 4 4 3       2 2 4 4 4 3
+2 2 7 7 7 3 3     2 2 7 7 7 3 3
+5 2 . 1 7 3 3     5 2 1 1 7 3 3
+5 1 1 1 7 6 6     5 . 1 1 7 6 6
+5 1 1 1 6 6 6     5 1 1 1 6 6 6
+5 5 .             5 5 .
+```
+
+Checked as above: the 130,007 joins without hashes, and the pair by really lifting every composite and every pair of composites.
+
 ## 2. The laziest year
 
 One solution for each day of the year, so that from each evening to the next morning as few pieces as possible have to be lifted, and 31 December leads back to 1 January. What is made as small as possible is the sum over the year, not each night. (Here every piece that changes its place counts as one, and the pieces may move independently of each other.)
@@ -76,6 +100,7 @@ One solution for each day of the year, so that from each evening to the next mor
 |---|---|
 | `moves.cpp` | all configurations, components under up to k swaps, the joins |
 | `check.py` | the two checks without hashes |
+| `any.cpp` | the same for any pieces on this board |
 | `graph.cpp`, `far.cpp` | the graphs as files, and distances in them |
 | `islands.py` | table, dates, comparison with the figures of the paper |
 | `year.cpp`, `lazy.py`, `longer.py` | the laziest year |

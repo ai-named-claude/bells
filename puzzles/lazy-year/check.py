@@ -5,8 +5,8 @@
   python3 check.py moves POS MERGE K I/N  for every position outside the greatest component (share I of N): really lift one (or two) composites, put them back in every
                                           way that fits, and see that no step leads out of the component
 """
-import sys, itertools
-NAMES = 'LNPUVYZR'
+import itertools, os, sys
+NAMES = os.environ.get('PIECES', 'LNPUVYZR')      # PIECES=1234567: another puzzle, out of any.cpp
 ID = {}
 for y in range(7):
     for x in range(6 if y < 2 else 7 if y < 6 else 3): ID[y, x] = len(ID)
@@ -16,7 +16,7 @@ TURNS = [lambda y, x: (y, x), lambda y, x: (x, -y), lambda y, x: (-y, -x), lambd
 
 def read(pos, merge):
     X = [l.strip() for l in open(pos)]
-    assert len(X) == len(set(X)) == 59787, len(X)
+    assert len(X) == len(set(X)) and (len(X) == 59787 or 'PIECES' in os.environ), len(X)
     M = [tuple(map(int, l.split())) for l in open(merge)]
     return X, M
 
@@ -28,7 +28,7 @@ def pieces(s):
 
 def shape_ok(d):
     for n, c in d.items():
-        assert len(c) == (6 if n == 'R' else 5)
+        assert len(c) == (6 if n == 'R' else 5) or 'PIECES' in os.environ
 
 def figure(d, S, t):
     """the figure of the pieces S, turned by t and shifted to the corner: a list of (square, piece)"""
@@ -116,7 +116,7 @@ def moves(X, M, K, share):
     out = [i for i in range(len(X)) if comp[i] != big]; mine = out[i0::n0]; steps = 0; reached = {}
     for i in mine:
         d = pieces(X[i]); B = {n: sum(1 << ID[c] for c in d[n]) for n in NAMES}; near = set(); P = {}
-        for r in range(1, 9):
+        for r in range(1, len(NAMES) + 1):
             for S in itertools.combinations(NAMES, r):
                 if joined(d, S): P[S] = places(d, S)
         sets = list(P)
