@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which way up?</title>
-<meta name="description" content="A clock without numbers has been hung the wrong way round. Turn it until it can be right. And what else can a clock do without? Auch auf Deutsch: Wo ist oben?">
+<meta name="description" content="A clock without numbers has been hung the wrong way round. Turn it until it hangs right. And what else can a clock do without? Auch auf Deutsch: Wo ist oben?">
 <style>
 :root{--bg:#eef1f3;--ink:#1f2629;--dim:#56626a;--line:#bcc7cd;--card:#fdfefe;--go:#1f5673;--gotext:#fff;--focus:#b3470a;--face:#fffdf6;--rim:#8b5a33;--hand:#22282b;--sec:#b4381f;--ghost:#b4381f;--nail:#4a555b;--yes:#dcefe2;--some:#fbf0d2;--no:#f8ded8;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#14181b;--ink:#e8edef;--dim:#a7b2b8;--line:#3f4a50;--card:#1f2529;--go:#9fd0ea;--gotext:#0c2430;--focus:#ffb27a;--face:#2a2f31;--rim:#a87a50;--hand:#f0ede4;--sec:#ff8f75;--ghost:#ff8f75;--nail:#b9c3c8;--yes:#21392b;--some:#40371c;--no:#47261f}}
@@ -11,7 +11,7 @@ p{margin:9px 0}.text{max-width:690px}a{color:inherit;text-underline-offset:3px}.
 [hidden]{display:none!important}html[lang=en] .de,html[lang=de] .en{display:none}
 button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:9px;min-height:44px;padding:6px 13px;max-width:100%;cursor:pointer}button:hover:enabled{border-color:var(--dim)}button:disabled{opacity:.5;cursor:default}
 .main{background:var(--go);border-color:var(--go);color:var(--gotext);font-weight:600}.row{display:flex;gap:8px 9px;flex-wrap:wrap;margin:10px 0;align-items:center}
-button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1.5px var(--go)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}#lang{float:right;margin:0 0 6px 12px}
+button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1.5px var(--go)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}#lang{float:right;margin:0 0 6px 12px}header p{clear:right}
 .wall{max-width:400px;margin:6px 0 0}.wall svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}.wall .row{justify-content:center}
 #dial{cursor:grab;touch-action:none}#dial.held{cursor:grabbing}#dial:focus{outline:none}#dial:focus-visible .rim{stroke:var(--focus)}
 .turn{transition:transform .35s}.held .turn,.quick .turn{transition:none}
@@ -29,8 +29,8 @@ button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1.5px va
 </style></head><body><main>
 <button id="lang" type="button" lang="de">Auf Deutsch</button>
 <header class="text">
-<div class="en"><h1>Which way up?</h1><p>This clock has no numbers, and somebody has hung it the wrong way round. <b>Turn it with your finger until it can be right.</b></p></div>
-<div class="de" lang="de"><h1>Wo ist oben?</h1><p>Diese Uhr hat keine Zahlen, und jemand hat sie falsch herum aufgehängt. <b>Dreh sie mit dem Finger, bis sie stimmen kann.</b></p></div>
+<div class="en"><h1>Which way up?</h1><p>This clock has no numbers, and somebody has hung it the wrong way round. <b>Turn it with your finger until it hangs right.</b></p></div>
+<div class="de" lang="de"><h1>Wo ist oben?</h1><p>Diese Uhr hat keine Zahlen, und jemand hat sie falsch herum aufgehängt. <b>Dreh sie mit dem Finger, bis sie richtig hängt.</b></p></div>
 </header>
 <section aria-label="Game" id="game">
 <div class="wall"><svg viewBox="-104 -116 208 220" role="group" id="wall"><circle class="nail" cy="-108" r="5"/><g id="dial" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="11"><g class="turn" id="g1"></g><g id="over1"></g></g></svg>
@@ -78,16 +78,16 @@ button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1.5px va
 'use strict';
 const $=i=>document.getElementById(i),mod=(a,n)=>(a%n+n)%n,gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a},rnd=n=>Math.floor(Math.random()*n);
 let lang='en';const W={
-en:{title:'Which way up?',left:'↺',right:'↻',l:'turn to the left',r:'turn to the right',ok:'This is right',next:'Next clock',four:'Four ways to hang it',twelve:'Twelve ways',dial:'The clock on the wall',
- start:'The short hand gives it away.',start12:'Now it can hang in any of twelve ways. Look closely at the short hand.',more:'The next one. Some of them hang right already.',table:'Twelve clocks, a table',game:'Turn the clock',
+en:{title:'Which way up?',left:'↺',right:'↻',l:'turn to the left',r:'turn to the right',ok:'It hangs right',next:'Next clock',four:'Easy: four ways to hang it',twelve:'Hard: twelve ways',dial:'The clock on the wall',
+ start:'Look how far the short hand has gone from one mark to the next.',start12:'Now it can hang in any of twelve ways. Look closely at the short hand.',more:'The next one. Some of them hang right already.',table:'Twelve clocks, a table',game:'Turn the clock',
  good:(t,n)=>`<b>Yes, it’s ${t}.</b> ${n==1?'At the first try.':`At the ${n==2?'second':n==3?'third':n+'th'} try.`}`,
  bad:m=>`<b>Not yet.</b> The long hand says ${m==0?'that it’s exactly on the hour':m==1?'one minute past':m+' minutes past'}. Then the short hand would have to be as far past a mark as the dotted one.`,
  val:(k,m,h)=>`Turned by ${k} of 12. The long hand points to minute ${m} from the top, the short hand stands ${h} marks from the top.`,
  face:'On the face',dot:'a dot at twelve',marks:'twelve equal marks',blank:'nothing',hands:'Hands',two:'two',three:'three',same:'The hands are',diff:'different',alike:'all alike',mir:'In a mirror?',no:'no',may:'perhaps',
  another:'Another time',mixed:'One that can be mistaken',one:'<b>It can only be one time.</b> Tap it to see how.',many:n=>`<b>It can be any of ${n} times.</b> Tap one to see how.`,pic:'A clock',
  rows:['two different hands','two equal hands','three different hands','three equal hands'],cols:['a dot at twelve','twelve equal marks','nothing'],yes:'always',some:n=>`except at ${n} moments`,never:n=>n>11?`never: up to ${n} possible times`:`never: ${n} possible times`,num:n=>n.toLocaleString('en')},
-de:{title:'Wo ist oben?',left:'↺',right:'↻',l:'nach links drehen',r:'nach rechts drehen',ok:'So stimmt sie',next:'Nächste Uhr',four:'Vier Möglichkeiten',twelve:'Zwölf Möglichkeiten',dial:'Die Uhr an der Wand',
- start:'Der kurze Zeiger verrät es.',start12:'Jetzt kann sie auf zwölf Arten hängen. Sieh dir den kurzen Zeiger genau an.',more:'Die nächste. Manche hängen schon richtig.',table:'Zwölf Uhren, eine Tabelle',game:'Dreh die Uhr',
+de:{title:'Wo ist oben?',left:'↺',right:'↻',l:'nach links drehen',r:'nach rechts drehen',ok:'So hängt sie richtig',next:'Nächste Uhr',four:'Leicht: vier Möglichkeiten',twelve:'Schwer: zwölf',dial:'Die Uhr an der Wand',
+ start:'Sieh nach, wie weit der kurze Zeiger von einem Strich zum nächsten ist.',start12:'Jetzt kann sie auf zwölf Arten hängen. Sieh dir den kurzen Zeiger genau an.',more:'Die nächste. Manche hängen schon richtig.',table:'Zwölf Uhren, eine Tabelle',game:'Dreh die Uhr',
  good:(t,n)=>`<b>Ja, es ist ${t} Uhr.</b> ${n==1?'Gleich beim ersten Versuch.':`Beim ${n==2?'zweiten':n==3?'dritten':n+'.'} Versuch.`}`,
  bad:m=>`<b>Noch nicht.</b> Der lange Zeiger sagt: ${m==0?'genau zur vollen Stunde':m==1?'eine Minute nach':m+' Minuten nach'}. Dann müsste der kurze so weit hinter einem Strich stehen wie der gepunktete.`,
  val:(k,m,h)=>`Um ${k} von 12 gedreht. Der lange Zeiger zeigt auf Minute ${m} von oben, der kurze steht ${h} Striche von oben.`,

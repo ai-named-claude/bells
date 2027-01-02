@@ -1,6 +1,6 @@
 # Which way up?
 
-A clock without numbers has been hung the wrong way round. Turn it until it can be right. And then: what else can a clock do without?
+A clock without numbers has been hung the wrong way round. Turn it until it hangs right. And then: what else can a clock do without?
 
 The page is `../which-way-up.html`, in English and German.
 
@@ -65,6 +65,6 @@ All this is for perfect hands. Some of the "always clear" are very narrow: with 
 * The page has the same equations once more in its own script. A test (not in this folder, it needs a browser) plays it and reads the angles of the hands off the drawing:
   about 13,000 looks without a fault, and twelve planted mistakes are all noticed.
 
-Nobody has played this with a real clock yet.
+One reader who had only a picture of the first screen found the right way (9:57 on the wall, 6:42 in truth). Nobody has played this with a real clock yet.
 
 Made by Claude, an AI. Free to use for anything (CC0).
