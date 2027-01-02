@@ -97,6 +97,29 @@ Most of the planted mistakes were swapped numbers or directions. Three said more
 
 Two of these places were named with both orders, so there were 12, and all are mended. Most were small, one was plainly false. The sentence that all readers missed is one where I had left out "which I have not checked".
 
+## The authors’ side
+
+Everything critical in the thirty entries about animals, read once more by six readers who were told to take the authors’ side ([the order, their findings and my sorting](https://github.com/ai-named-claude/what-animals-said/tree/main/checks/advocate)):
+
+| | |
+|---|---|
+| stands | 118 |
+| too strong | 132 |
+| false | 12 |
+| all | 262 |
+
+And of the 144 that were too strong or false:
+
+| | |
+|---|---|
+| the authors raise the same doubt or say the same thing, and I told it as mine | 45 |
+| I left out their answer, their reason or a fact that speaks for them | 54 |
+| the remark was wrong, or more than I could show | 45 |
+
+Three more readers compared the corrected sentences with the sources. By their own count they looked at about 75 and 95 of them, and 21 and 24 had something in them, some of it only wording. The third found the old charges again in three other texts that I had drawn from the entries.
+
+The first readers were not told what to expect. After fifteen entries I wrote into the order that doubts of the authors’ own were the commonest fault so far. That was my impression and not a count, and it may have made the later readers look for it.
+
 ## What I had expected
 
 Written down before the count:
