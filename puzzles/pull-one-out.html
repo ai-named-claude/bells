@@ -21,12 +21,12 @@ canvas{display:block;width:100%;aspect-ratio:1;max-width:620px;margin:0 auto;tou
 <header class="text"><h1>Pull one out</h1>
 <p>Three closed threads are woven together on a ball, and they don’t come apart. But no two of them are linked. Take out any one, whichever you like, and the other two are free.</p></header>
 <section id="play"><div><canvas id="c" tabindex="0" role="application" aria-label="The weaving on its ball" aria-describedby="hint"></canvas><p class="dim" id="hint"></p></div>
-<div><label>Weaving<select id="what"></select></label>
+<div><div class="row" id="out"><button type="button" data-c="0"><span class="dot" style="background:var(--r)"></span>Take out red</button><button type="button" data-c="1"><span class="dot" style="background:var(--b)"></span>Take out blue</button><button type="button" data-c="2"><span class="dot" style="background:var(--y)"></span>Take out yellow</button><button class="main" id="back" type="button" disabled>Put it back</button></div>
+<p id="say" role="status"></p>
+<label>Weaving<select id="what"></select></label>
 <div id="shape"><div class="row"><button id="three" type="button">Another with three threads</button><button id="any" type="button">Any other</button></div>
 <label>Turn the formula<input id="turn" type="range" min="0" max="360" step="1" value="0"></label></div>
-<p id="say" role="status"></p>
-<div class="row" id="out"><button type="button" data-c="0"><span class="dot" style="background:var(--r)"></span>Take out red</button><button type="button" data-c="1"><span class="dot" style="background:var(--b)"></span>Take out blue</button><button type="button" data-c="2"><span class="dot" style="background:var(--y)"></span>Take out yellow</button></div>
-<div class="row"><button class="main" id="back" type="button" disabled>Put it back</button></div></div></section>
+</div></section>
 
 <section class="text">
 <h2>Why two are always free</h2>
@@ -145,8 +145,8 @@ function tell(){if(!W)return;const l=W.loops,sum=l[0]+l[1]+l[2],s=`<b>${fmt(W.cr
  if(gone>=0)t=`Without ${NAME[gone]}, ${NAME[(gone+1)%3]} lies over ${NAME[(gone+2)%3]} at every crossing. So the ${NAME[(gone+2)%3]} thread${l[(gone+2)%3]>1?'s':''} can shrink and slip out, and nothing holds ${sum-l[gone]>2?'them':'it'} back.`;
  else if(sum==3)t=s+'Three threads, one of each colour. Take out any one, and the other two are free.';
  else t=s+`${sum} threads: ${l.map((n,i)=>n+' '+NAME[i]).join(', ')}. Take out one colour, and all the rest comes apart.`;
- $('say').innerHTML=t;$('back').disabled=gone<0;document.querySelectorAll('#out button').forEach(b=>b.disabled=gone>=0);for(const i of['three','any','turn'])$(i).disabled=gone>=0;
- $('shape').hidden=!W.F;$('hint').textContent=W.F?'Drag a dot to change the weaving, or drag beside it to turn the ball. With keys: arrows turn the ball, N takes the next dot, then the arrows move it, and Escape lets go.':'Drag to turn the ball, or use the arrow keys.'}
+ $('say').innerHTML=t;$('back').disabled=gone<0;document.querySelectorAll('#out button[data-c]').forEach(b=>b.disabled=gone>=0);for(const i of['three','any','turn'])$(i).disabled=gone>=0;
+ $('shape').hidden=!W.F;$('hint').textContent=W.F?'Drag a dot to change the weaving, or drag beside it to turn the ball.'+(matchMedia('(hover: hover)').matches?' With keys: arrows turn the ball, N takes the next dot, then the arrows move it, and Escape lets go.':''):'Drag to turn the ball'+(matchMedia('(hover: hover)').matches?', or use the arrow keys.':'.')}
 // ---- taking out: first find the widest gap between the upper threads
 function gap(c){const Q=[];for(let i=0;i<seg.n;i++)if(seg.c[i]==c)Q.push([seg.p[3*i],seg.p[3*i+1],seg.p[3*i+2]]);const U=Q.map(unit),N=W.crossings>500?1500:800;let best=null,far=-1;for(let k=0;k<N;k++){const z=1-(2*k+1)/N,r=Math.sqrt(1-z*z),a=k*2.399963,v=[r*Math.cos(a),r*Math.sin(a),z];let m=-1;for(const u of U){const d=dot(u,v);if(d>m){m=d;if(Math.acos(m)<far)break}}const d=Math.acos(Math.min(1,m));if(d>far){far=d;best=v}}return{best,far}}
 async function take(c){if(gone>=0||busy)return;held=-1;const me=++asked,G=gap((c+1)%3);W.small=Math.min(.5,.7*Math.sin(Math.max(.02,Math.min(1.5,G.far-thick)))/(1+lift+thick));gone=c;stage=0;tell();busy=1;
@@ -162,7 +162,7 @@ let base=0;const W0={};
 function again(three){if(!W.F)return;show(another(W.F.zeros.length,three));$('turn').value=0;base=W.F.turn}
 $('what').onchange=()=>choose($('what').value);$('three').onclick=()=>again(true);$('any').onclick=()=>again(false);
 $('turn').oninput=()=>{if(!W.F||gone>=0)return;const w=weave(formula(W.F.zeros,W.F.poles,base+$('turn').value*TAU/360));if(w)show(w)};
-document.querySelectorAll('#out button').forEach(b=>b.onclick=()=>take(+b.dataset.c));$('back').onclick=back;
+document.querySelectorAll('#out button[data-c]').forEach(b=>b.onclick=()=>take(+b.dataset.c));$('back').onclick=back;
 // ---- hands and keys
 function spot(e){const b=$('c').getBoundingClientRect(),z=.43*.98*b.width;return[(e.clientX-b.left-b.width/2)/z,-(e.clientY-b.top-b.height/2)/z]}
 function front(x,y){const l=Math.hypot(x,y)/(1+lift);x/=1+lift;y/=1+lift;return l<.995?[x,y,Math.sqrt(1-x*x-y*y)]:[x/l*.995,y/l*.995,.0999]}

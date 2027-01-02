@@ -12,7 +12,7 @@ button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px 
 .main{background:var(--go);border-color:var(--go);color:var(--gotext);font-weight:600}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}#board:focus{outline:none}
 label{display:inline-flex;align-items:center;gap:8px;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
-#play{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 30px;align-items:start;margin-top:14px}#board{display:block;height:min(74vh,720px);max-width:100%;-webkit-user-select:none;user-select:none;touch-action:none;cursor:pointer}
+#play{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 30px;align-items:start;margin-top:14px}#board{display:block;height:min(74vh,720px);max-width:100%;-webkit-user-select:none;user-select:none;touch-action:none;cursor:pointer}@media(max-width:700px){#board.few{height:50vh}}
 #board .sq{fill:var(--sq)}#board .pa{fill:var(--af)}#board .pb{fill:var(--bf)}#board .a{fill:var(--a)}#board .b{fill:var(--b)}#board .wa,#board .wb{fill:none;stroke-width:.13;stroke-linejoin:round;stroke-linecap:round}#board .wa{stroke:var(--aw)}#board .wb{stroke:var(--bw)}
 #board .ga,#board .gb{fill:none;stroke-width:.08}#board .ga{stroke:var(--a)}#board .gb{stroke:var(--b)}#board .on.ga{stroke:var(--aw)}#board .on.gb{stroke:var(--bw)}
 #board .to{outline:none}#board .to rect{fill:transparent}#board .to circle{fill:var(--card);stroke:var(--aw);stroke-width:.05}#board .to:hover circle,#board .to.hint circle{fill:var(--aw)}#board .to:focus-visible circle{stroke:var(--focus);stroke-width:.12}
@@ -24,11 +24,11 @@ label{display:inline-flex;align-items:center;gap:8px;min-height:44px}input[type=
 </style></head><body><main>
 <header class="text"><h1>The walker and the twin</h1>
 <p>You stand in the lower left corner of a room that is twice as long as it is wide. Your twin stands in the corner opposite and does everything you do, turned by half a turn: when you go up, they go down, and when you go left, they go right.</p>
-<p>Walk to the ring in the lower right corner. On the way, the two of you together have to step on every square, and on none of them twice.</p></header>
-<div class="row"><label>Room <select id="which"></select></label><button id="undo">One step back</button><button id="again">From the beginning</button></div>
+<p>Tap a square next to you, and walk to the ring in the lower right corner. On the way, the two of you together have to step on every square, and on none of them twice.</p></header>
+<div class="row"><label>Room <select id="which"></select></label></div>
 <div id="play"><svg id="board" role="group" tabindex="-1" aria-label="The room. The squares where you can go are buttons, and the arrow keys walk, too."></svg>
-<div><p id="say" aria-live="polite"></p><div class="row"><button id="grow" class="main" hidden>Let it grow</button><button id="hint">Show me a good step</button></div><label><input type="checkbox" id="watch"> Tell me when it can’t be done any more</label>
-<p class="dim">Click a square, draw the way with a finger, or use the arrow keys. To go back, click a square where you have been.</p></div></div>
+<div><p id="say" aria-live="polite"></p><div class="row"><button id="grow" class="main" hidden>Let it grow</button><button id="undo">One step back</button><button id="again">From the beginning</button><button id="hint">Show me a good step</button></div><label><input type="checkbox" id="watch"> Tell me when it can’t be done any more</label>
+<p class="dim">You can also draw the way with a finger, or use the arrow keys. To go back, click a square where you have been.</p></div></div>
 
 <section class="text"><h2 id="growth">Let it grow</h2>
 <p>When you have arrived, the room is cut into two parts of the same shape, your squares and your twin’s. Now take your part, with the way in it, and make it small. Lay a small one on every square of your way, turned or mirrored so that each small way begins where the last one ended. The small parts don’t always keep to their squares, they may reach over an edge. But what sticks out always fits into a gap next door, so the big shape is again one half of the room. And then the same once more, with the parts of the parts.</p></section>
@@ -83,7 +83,7 @@ const colours = (s, m) => { const c = new Int8Array(m * m); for (const [x, y] of
 const at = () => path[path.length - 1], used = q => path.some(p => same(p, q) || same(p, twin(q))), mineTo = ([x, y]) => !paint || (y < n ? paint[y * n + x] == 0 : paint[(2 * n - 1 - y) * n + n - 1 - x] == 1);
 const free = q => q[0] >= 0 && q[1] >= 0 && q[0] < n && q[1] < 2 * n && !used(q) && mineTo(q), arrived = () => same(at(), [n - 1, 0]), won = () => arrived() && path.length == n * n;
 const steps = () => arrived() ? [] : Object.keys(DIR).filter(c => free([at()[0] + DIR[c][0], at()[1] + DIR[c][1]]));
-function draw(focus) { const E = .12, Y = y => 2 * n - 1 - y, box = $('board'); box.setAttribute('viewBox', `${-E} ${-E} ${n + 2 * E} ${2 * n + 2 * E}`); let s = '';
+function draw(focus) { const E = .12, Y = y => 2 * n - 1 - y, box = $('board'); box.setAttribute('viewBox', `${-E} ${-E} ${n + 2 * E} ${2 * n + 2 * E}`); box.classList.toggle('few', n < 5); let s = '';
   const mine = new Set(path.map(String)), other = new Set(path.map(p => String(twin(p))));
   for (let y = 0; y < 2 * n; y++) for (let x = 0; x < n; x++) { const k = x + ',' + y, c = mine.has(k) ? 'a' : other.has(k) ? 'b' : paint ? (mineTo([x, y]) ? 'pa' : 'pb') : 'sq'; s += `<rect class="${c}" x="${x + .03}" y="${Y(y) + .03}" width=".94" height=".94" rx=".08"/>`; }
   const line = p => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x + .5} ${Y(y) + .5}`).join(''), w = path.map(twin); s += `<path class="wa" d="${line(path)}"/><path class="wb" d="${line(w)}"/>`;

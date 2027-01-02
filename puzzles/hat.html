@@ -23,7 +23,8 @@ button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid v
 #own .hit{stroke:transparent;stroke-width:22;cursor:pointer;outline:none}#own .pair:focus-visible{outline:none}#own .pair:focus-visible .star,#own .pair:focus-visible .side{stroke:var(--focus);stroke-width:8;stroke-dasharray:none}#own .pair{outline:none}
 .told{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#cmp div{position:relative;display:grid;grid-template-columns:8.2em 1fr;gap:8px;align-items:center;margin:8px 0}#cmp .slips{justify-content:flex-start}td{position:relative}
 .scroll{overflow-x:auto}table{border-collapse:collapse;margin:10px 0}th,td{padding:5px 18px 5px 0;text-align:left;border-bottom:1px solid var(--line)}tr.this td{font-weight:600}tr.this td:first-child::before{content:"→ "}summary{cursor:pointer;min-height:32px}
-@media (max-width:760px){h1{font-size:29px}.play{grid-template-columns:minmax(0,1fr);gap:12px}main{padding:14px 12px 44px}#say{min-height:0}#fig{max-width:240px;margin:0 auto}}
+#game{grid-template-areas:"room ask" "room fig" "room rest";grid-template-rows:auto auto 1fr;gap:12px 28px}#room{grid-area:room}#ask{grid-area:ask}#figure{grid-area:fig;margin:0}#rest{grid-area:rest}
+@media (max-width:760px){#game{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "ask" "room" "rest";grid-template-rows:none}#figure:not([hidden]){display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}#figure #fig{width:150px}h1{font-size:29px}.play{grid-template-columns:minmax(0,1fr);gap:12px}main{padding:14px 12px 44px}#say{min-height:0}#fig{max-width:240px;margin:0 auto}}
 @media (max-width:430px){.seat{font-size:15px}.seat small{font-size:12px}.slip{width:21px;height:21px}.seat .slip{width:19px;height:19px}}
 @media (prefers-reduced-motion:reduce){.seat{transition:none}}
 </style></head><body>
@@ -36,16 +37,15 @@ button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid v
 <symbol id="i5" viewBox="0 0 20 20"><path fill="none" stroke="var(--s5)" stroke-width="3" stroke-linecap="round" d="M2.500 13q3.750-8 7.500-3t7.500-3"/></symbol></defs></svg>
 <main>
 <header class="text"><h1>Who sits where? Ask the hat</h1>
-<p>Some friends sit down at a round table, in any order. It is so dark that everybody sees only the two neighbours. Each writes one sign on a slip of paper. The slips go into a hat, are mixed and read out. And now everybody knows how the whole table sits.</p>
-<p>They had agreed on a rule for the signs before. You are one of them.</p></header>
-<fieldset id="many"><legend>At the table:</legend><label><input type="radio" name="n" value="5" checked>five</label><label><input type="radio" name="n" value="6">six</label><label><input type="radio" name="n" value="7">seven</label></fieldset>
-<div class="play"><div id="room"><div id="wood"><span id="hat" class="slips"></span><span id="hatsay" style="font-size:15px"></span></div></div>
-<div><p id="say" aria-live="polite"></p>
+<p>It is so dark at this round table that everybody sees only the two neighbours. Each writes one sign on a slip of paper. The slips go into a hat, are mixed and read out. And now everybody knows how the whole table sits. <b>You are one of them. Can you do it too?</b></p></header>
+<div class="play" id="game"><div id="room"><div id="wood"><span id="hat" class="slips"></span><span id="hatsay" style="font-size:15px"></span></div></div>
+<div id="ask"><p id="say" aria-live="polite"></p>
 <div id="cmp" aria-live="polite"></div>
 <div class="row" id="write"><button data-s="0"><svg class="slip" aria-hidden="true"><use href="#i0"/></svg> Star</button><button data-s="1"><svg class="slip" aria-hidden="true"><use href="#i1"/></svg> Ring</button></div>
-<div class="row"><button class="main" id="sure">That is how they sit</button><button id="help">Help me</button><button id="new">Another table</button></div>
-<figure id="figure" style="margin:16px 0 0"><svg id="fig" viewBox="-150 -140 300 290" role="img" aria-label="Five names on a ring. The thick lines join Owl with Hare and Mole, Fox with Mole and Newt, Hare with Newt: a five-pointed star. The dotted lines go round the outside."></svg>
+<div class="row"><button class="main" id="sure">That is how they sit</button><button id="help">Help me</button><button id="new">Another table</button></div></div>
+<figure id="figure"><svg id="fig" viewBox="-150 -140 300 290" role="img" aria-label="Five names on a ring. The thick lines join Owl with Hare and Mole, Fox with Mole and Newt, Hare with Newt: a five-pointed star. The dotted lines go round the outside."></svg>
 <figcaption class="dim">The rule for five: if a thick line joins you and your left neighbour, write a star. If a dotted line does, write a ring.</figcaption></figure>
+<div id="rest"><fieldset id="many"><legend>At the table:</legend><label><input type="radio" name="n" value="5" checked>five</label><label><input type="radio" name="n" value="6">six</label><label><input type="radio" name="n" value="7">seven</label></fieldset>
 <details id="all" hidden><summary id="allsay"></summary><div class="scroll"><table><thead><tr><th scope="col">from the right</th><th scope="col">in the hat</th></tr></thead><tbody id="list"></tbody></table></div></details></div></div>
 
 <section class="text"><h2>Why the star works</h2>
@@ -89,7 +89,7 @@ function tap(x) { const i = G.indexOf(x);
   if (N > 5 && same(bag(G), bag(P))) finish(); else { speak(''); draw(); } }
 function finish() { phase = 'done'; held = -1; const k = orders(P).length - 1; speak(`Yes, that is how they sit. ${k == 1 ? 'The other order' : `Each of the other ${k} orders`} would have filled the hat differently. Everybody else has found it out as well: tap somebody and be them.`); draw(); }
 function speak(t) { const me = NAMES[P[0]], l = NAMES[P[N - 1]], r = NAMES[P[1]], o = P.slice(2, -1).sort((a, b) => a - b).map(x => NAMES[x]);
-  $('say').textContent = t || (phase == 'write' ? `You are ${me}. On your left sits ${l}, on your right ${r}. Look at the picture below: does a thick line join ${me} and ${l}? Then write a star, otherwise a ring.`
+  $('say').textContent = t || (phase == 'write' ? `You are ${me}. On your left sits ${l}, on your right ${r}. Look at the star picture: does a thick line join ${me} and ${l}? Then write a star, otherwise a ring.`
     : N == 5 ? `The hat holds ${words(bag(P))}. There is a star for every two neighbours who are joined by a thick line. So how do ${and(o)} sit? Tap one of them to swap them.` 
     : `You are ${me}, between ${l} and ${r}. So how do ${and(o)} sit? Tap two of them to swap them, until the hat would hold what it does hold.`); }
 function draw() {

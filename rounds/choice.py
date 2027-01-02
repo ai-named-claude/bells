@@ -96,7 +96,7 @@ ROUNDS = [
  dict(id="row", ring=(ROW, 1, 4), t=["Row, Row, Row Your Boat"], s="USA. This one is known as a round", a=f"To compare: {W('en', ROW[4:], 'a round')} that everybody knows as one."),
 ]
 INTRO = """<p>Some songs can be sung at the same time, although nobody planned it. Music teachers call them partner songs. I let a program compare old songs, PAIRCOUNT pairs of scores, and these are the ones I liked best. Most of them come from two countries. I looked especially for songs that also have something to say to each other.</p>
-<p>You hear the first song alone, then the second, then both. Sing along with one of them: that is what the words are for.</p>"""
+<p><b>Tap a pair, then press “Play”.</b> You hear the first song alone, then the second, then both. Sing along with one of them: that is what the words are for.</p>"""
 ROUNDTEXT = "These songs go together with themselves when a second voice begins a few bars later. For the first six, none of the articles I read says that this tune can be sung as a round. The last one everybody knows as a round, to compare."
 MORE = "A longer list, not chosen by me: all songs with at least one good partner, except some that I left out, and up to eight partners for each. They stand in the order that the program gives them."
 GAME = """<section class="text" id="game"><h2>Can you hear it?</h2>

@@ -32,19 +32,20 @@ footer{margin-top:54px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:600px){main{padding:20px 12px 48px}h1{font-size:34px}h2{font-size:23px}.box{padding:13px 11px}#tower{gap:3px}#tower .keep,#tower .ear{font-size:12px}}
 </style></head><body><main>
 <header><h1>One bell or two?</h1>
-<p>Some bells are rung, one after another, in an order that you don’t know. Your own bells ring at the same time, in the order that you choose. Where both have the same bell in the same place, you hear one bell. Everywhere else you hear two.</p>
-<p>Find the hidden order, with as few rings as you can.</p>
-<p>This is a game for the ears. It goes just as well with closed eyes, and everything works from the keyboard. If you can’t hear the difference, or can’t hear, let the page tell you in words, and choose how much.</p></header>
+<p>A row of bells is rung in an order that you don’t know, and at the same time your own row, in the order that you choose. Where both have the same bell in the same place, you hear one bell. Everywhere else you hear two.</p>
+<p><b>Find the hidden order.</b> Press “Ring both” and listen. Then press two of your bells, and they change places.</p></header>
 <section class="box" aria-label="The game">
-<fieldset id="how"><legend>Tell me</legend><label><input type="radio" name="how" value="ear" checked>by sound only</label><label><input type="radio" name="how" value="words">in words: right or not</label><label><input type="radio" name="how" value="more">in words: right, higher or lower</label><label><input type="radio" name="how" value="late">in words, and the other order is decided as late as possible</label></fieldset>
-<fieldset id="many"><legend>Bells</legend><label><input type="radio" name="many" value="4">4</label><label><input type="radio" name="many" value="5" checked>5</label><label><input type="radio" name="many" value="6">6</label><label><input type="radio" name="many" value="7">7</label></fieldset>
-<div class="do"><button id="one">What one bell sounds like</button><button id="two">What two bells sound like</button></div>
 <div id="tower" role="group" aria-label="Your order"></div>
 <p id="say" aria-live="polite"></p>
 <div class="do"><button class="main" id="ring">Ring both</button><button id="again" disabled>Ring the last one again</button><button id="new">New order</button><button id="show">I give up</button></div>
+<div class="do"><button id="one">What one bell sounds like</button><button id="two">What two bells sound like</button></div>
 <ol id="rings" aria-label="What you have rung"></ol>
+<details id="set"><summary>More bells, or an answer in words</summary>
+<fieldset id="how"><legend>Tell me</legend><label><input type="radio" name="how" value="ear" checked>by sound only</label><label><input type="radio" name="how" value="words">in words: right or not</label><label><input type="radio" name="how" value="more">in words: right, higher or lower</label><label><input type="radio" name="how" value="late">in words, and the other order is decided as late as possible</label></fieldset>
+<fieldset id="many"><legend>Bells</legend><label><input type="radio" name="many" value="4">4</label><label><input type="radio" name="many" value="5" checked>5</label><label><input type="radio" name="many" value="6">6</label><label><input type="radio" name="many" value="7">7</label></fieldset>
+<p>If you can’t hear the difference, or can’t hear, the page can tell you in words. “As late as possible” is explained further down: there nobody has hidden anything yet.</p></details>
 <details><summary>How to change your order</summary>
-<p>Press one of your bells, then another: they change places. With the keyboard: the arrows go from place to place, and a number puts that bell where you are. A bell that you move rings alone, so that you get to know it. Bell 1 is the highest, so a higher bell has a smaller number.</p>
+<p>This is a game for the ears. It goes just as well with closed eyes, and everything works from the keyboard. Press one of your bells, then another: they change places. With the keyboard: the arrows go from place to place, and a number puts that bell where you are. A bell that you move rings alone, so that you get to know it. Bell 1 is the highest, so a higher bell has a smaller number.</p>
 <p><i>Keep</i> is a note to yourself: here I heard one bell. <i>Hear</i> rings one place of the last ring once more. That and ringing the last one again cost nothing.</p></details>
 <details id="best"><summary>The best plan</summary>
 <p id="plan"></p>

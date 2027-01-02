@@ -21,7 +21,7 @@ label { display: grid; grid-template-columns: 7.2em 1fr 4.6em; gap: 10px; align-
 </style>
 <main>
 <h1>Odd solids</h1>
-<p>Each of these solids is made of copies of one piece, five cubes stuck together. Each is symmetric. And the number of pieces is odd, which is what makes it hard: with an even number you could lay a piece and then its mirror image.</p>
+<p>Each of these solids is built from copies of one piece, five cubes stuck together. Each is symmetric, and the number of pieces is odd. That is hard: with an even number you could lay a piece and then its mirror image. There is nothing to solve here. <b>Turn a solid with your finger, pull it apart, and see how it goes together.</b></p>
 <div class="bar" id="few"></div>
 <div class="bar"><button id="prev" aria-label="Previous solid">‹</button><select id="pick" aria-label="Choose a solid"></select><button id="next" aria-label="Next solid">›</button></div>
 <canvas id="view" tabindex="0" role="img" aria-label="The solid. Drag to turn it, or use the arrow keys"></canvas>
@@ -120,14 +120,14 @@ function stop() { playing = 0; $('play').textContent = 'Build it'; }
 function play() { if (playing) return stop(); const s = S[cur]; if (+$('build').value >= s.n) $('build').value = 1; $('play').textContent = 'Stop'; const me = playing = Date.now(); let last = performance.now();
   const step = t => { if (playing !== me) return; const b = $('build'), v = Math.min(s.n, +b.value + Math.min(.05, (t - last) / 900)); last = t; b.value = v; draw(); if (v >= s.n) stop(); else requestAnimationFrame(step); }; requestAnimationFrame(step); }
 
-const sel = $('pick'); for (const c in G) { const I = S.map((s, i) => [s, i]).filter(([s]) => s.c === c); if (!I.length) continue; const o = document.createElement('optgroup'); o.label = SAY[c]; for (const [s, i] of I) { const t = document.createElement('option'); t.value = i; t.textContent = `${s.p[0]}${s.p[1] === '-' ? ' (none mirrored)' : ''}, ${s.n} pieces${s.b && s.b !== 'none' ? `, before ${s.b}` : s.b ? ', none before' : ''}`; o.append(t); } sel.append(o); }
+const sel = $('pick'); for (const c in G) { const I = S.map((s, i) => [s, i]).filter(([s]) => s.c === c); if (!I.length) continue; const o = document.createElement('optgroup'); o.label = SAY[c]; for (const [s, i] of I) { const t = document.createElement('option'); t.value = i; t.textContent = `${s.p[0]}${s.p[1] === '-' ? ' (none mirrored)' : ''}, ${s.n} pieces${s.b && s.b !== 'none' ? ` (the record was ${s.b})` : s.b ? ' (the first one known)' : ''}`; o.append(t); } sel.append(o); }
 const FEW = [['C4', 'L'], ['K6', 'F'], ['H12', 'Z'], ['CJ6', 'M'], ['CD10', 'S-'], ['BFF8', 'Q'], ['AB16', 'W']];
 for (const [c, p] of FEW) { const i = S.findIndex(s => s.c === c && s.p === p); if (i < 0) continue; const b = document.createElement('button'); b.textContent = `${S[i].n} × ${p[0]}`; b.title = SAY[c]; b.onclick = () => load(i); $('few').append(b); }
 sel.onchange = () => load(+sel.value); $('prev').onclick = () => load(cur - 1); $('next').onclick = () => load(cur + 1); $('play').onclick = play;
 $('build').oninput = () => { stop(); draw(); }; $('pull').oninput = draw; $('sym').onclick = () => { showSym = !showSym; $('sym').setAttribute('aria-pressed', showSym); draw(); };
 $('front').onclick = () => { along = !along; along ? straight() : front(); label(); draw(); };
 const turn = (dx, dy) => { M = mul(rotX(dy), mul(rotY(dx), M)); for (let i = 0; i < 2; i++) M[i] = unit(M[i]); M[2] = cross(M[0], M[1]); M[1] = cross(M[2], M[0]); draw(); };
-const hold = new Map(); cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); hold.set(e.pointerId, [e.clientX, e.clientY]); }; cv.onpointerup = cv.onpointercancel = e => hold.delete(e.pointerId);
+const hold = new Map(); cv.onpointerdown = e => { try{cv.setPointerCapture(e.pointerId)}catch{}; hold.set(e.pointerId, [e.clientX, e.clientY]); }; cv.onpointerup = cv.onpointercancel = e => hold.delete(e.pointerId);
 cv.onpointermove = e => { const p = hold.get(e.pointerId); if (!p) return; turn((e.clientX - p[0]) * .008, (e.clientY - p[1]) * .008); hold.set(e.pointerId, [e.clientX, e.clientY]); };
 cv.onkeydown = e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] }[e.key]; if (k) { e.preventDefault(); turn(...k); } };
 new ResizeObserver(draw).observe(cv); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);

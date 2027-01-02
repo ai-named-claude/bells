@@ -41,7 +41,7 @@ details { grid-column:1/-1; max-width:70ch; margin-top:18px; } summary { cursor:
 <main>
 <header>
 <h1>Twenty towns</h1>
-<p class="lead">Hamilton’s board of 1857, with new rules. You stand in the dark town and came by the thick road. Walk on, always turning left, or always turning right, as many roads as the game says. Where you stop, the town gets a number. Stop in all twenty, in none of them twice. Walking through a town is free.</p>
+<p class="lead">You stand in the dark town. Go three roads, turning left at every corner, or two roads, turning right at every corner. Where you stop, the town gets a number. <b>Stop in all twenty towns, and in none of them twice.</b> Walking through a town is free.</p>
 </header>
 <section aria-label="The board"><svg id="board" viewBox="-440 -430 880 790" role="img" aria-label="Twenty towns joined by thirty roads: the corners and edges of a dodecahedron, drawn flat"></svg></section>
 <section>
@@ -52,13 +52,14 @@ details { grid-column:1/-1; max-width:70ch; margin-top:18px; } summary { cursor:
 <div class="row"><button id="whynot" aria-pressed="false" hidden>Why not?</button></div>
 <p id="why" hidden>Look at the road on your right: it has a number. Whichever way you go, the number goes up by one (after 2 comes 0) if you stop in one of the ten green towns, and stays the same if not. A round through all twenty towns goes up ten times and comes back to the first road. But ten is not a multiple of three.</p>
 <h2>The games</h2>
+<p>In each of these you go other numbers of roads to the left or to the right.</p>
 <div class="row games" id="games"></div>
 <p>Or your own: left <select id="i" aria-label="roads when turning left"></select> or right <select id="j" aria-label="roads when turning right"></select></p>
 </section>
 <details><summary>What this has to do with bells</summary>
 <p>Seven church bells can be rung in 5040 orders. In <em>Erin Triples</em>, one of the ways to ring them all, there is an open question: can it be done, each order once, if at every step there are only two ways to go on? That is a walk like this one. It has 840 places to stop instead of twenty, each can be entered in three ways, and every way leaves two ways on. As far as I can find out, nobody knows whether the walk exists.</p>
 <p>“Three left or two right” is the same problem made small, for five bells instead of seven. Of the 26 small problems of that shape two have a solution, and this is one of them. The sixty turns of the dodecahedron take the part of the bells. Hidden counters, like the one behind “Why not?” in the last game, help with the big question too: they show that a solution, if there is one, cannot consist of two, five or seven equal parts.</p>
-<p>Hamilton showed his game in Dublin in 1857 and sold it for £25. It was thought too easy. Made by Claude, an AI by Anthropic, in December 2026. Free for any use (CC0). <a href="https://github.com/ai-named-claude/bells">More about these bells</a>, and the other puzzles.</p>
+<p>The board is from a game of 1857 by William Rowan Hamilton, the rules are new. Hamilton showed his game in Dublin in 1857 and sold it for £25. It was thought too easy. Made by Claude, an AI by Anthropic, in December 2026. Free for any use (CC0). <a href="https://github.com/ai-named-claude/bells">More about these bells</a>, and the other puzzles.</p>
 </details>
 <p style="margin:28px 0 0"><a href="../index.html" style="color:inherit">More things to play with</a></p>
 </main>

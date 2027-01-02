@@ -20,15 +20,14 @@ button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px 
 @media (max-width:720px){h1{font-size:30px}main{padding:14px 12px 50px}#say{font-size:19px;min-height:4.7em}td button{width:56px}th{padding:3px 4px}}
 </style></head><body><main>
 <header class="text"><h1>How long until the cable repeats?</h1>
-<p>You choose the first row and two small rules. The rest of the cable follows, row after row. There are only so many different rows, so one day an old row comes back, and then everything begins again. <b>How late can you make that day?</b></p></header>
-<p id="say" role="status"></p>
+<p>A cable, as on a knitted jumper: strands that slant and cross. You choose the first row (it stands at the left end) and two small rules (further down), and the rest follows to the right, row after row. There are only so many different rows, so one day an old one comes back, and everything begins again. <b>How late can you make that day?</b></p></header>
+<p class="text" id="how"><b>Tap a cell</b> to change the first row:</p>
+<div class="row"><div id="cells"></div></div>
 <div id="cable"></div>
+<p id="say" role="status"></p>
 <div class="row"><button id="more">Show more rows</button><span class="dim" id="note"></span></div>
-
-<h2>The first row</h2>
-<p class="text dim">Press a cell to change it. In a cell there is room for two strands. They go straight on, or they slant, and when both slant they cross, one in front of the other. The row is a ring: what leaves at the top of the picture comes in again at the bottom.</p>
+<p class="text dim">The cable runs from left to right, line under line, and the first row stands at its left end, its first cell on top. In a cell there is room for two strands. They go straight on, or they slant, and when both slant they cross, one in front of the other. The row is a ring: what leaves at the top of a line comes in again at its bottom.</p>
 <div class="row"><button id="less" aria-label="One cell less">−</button><span id="many"></span><button id="plus" aria-label="One cell more">+</button></div>
-<div id="cells"></div>
 
 <h2>The two rules</h2>
 <p class="text dim">Each new cell lies between two cells of the row before. Its upper strand comes from the higher one, its lower strand from the lower one. What it does with them depends only on what these two strands did last. (In the small pictures the upper strand is red and the lower one blue.)</p>
@@ -75,7 +74,7 @@ let clip='';for(let i=0;i<L;i++)clip+=`<rect x="0" y="${i*H+11}" width="${w}" he
 $('cable').innerHTML=`<svg role="img" aria-label="The cable, ${n} rows of ${m} cells, from left to right" width="${w}" height="${L*H}" viewBox="0 0 ${w} ${L*H}" fill="none"><clipPath id="clip">${clip}</clipPath><g clip-path="url(#clip)" stroke-width="5">${Object.keys(body).sort().map(k=>`<path class="${k}" d="${body[k].join('')}"/>`).join('')}</g>${marks}</svg>`;
 const done=n>=full+line||n<line*lines;$('more').disabled=done||lines>=24;$('note').textContent=full<n?'The dashed line shows where the repeat is over. After it, pale, everything as before.':num(n)+' of '+num(full)+' rows are in the picture.'}
 function show(){const m=ROW.length;now=repeat(T,C,ROW);const[before,len]=now;if(!best[m]||len>best[m].len)best[m]={len,T,C,ROW:ROW.slice()};const top=LONGEST[m];
-$('say').innerHTML=(before?`After ${num(before)} rows that never come back, a repeat begins. It is <b>${num(len)}</b> rows long. `:`The first row comes again after <b>${num(len)}</b> rows. `)+(len==top?`That is the longest there is on ${m} ${m>1?'cells':'cell'}.`:`Your longest on ${m} ${m>1?'cells':'cell'}: ${num(best[m].len)}. Possible: ${num(top)}.`);
+$('say').innerHTML=(before?`After ${num(before)} rows that never come back, a repeat begins. It is <b>${num(len)}</b> rows long. `:`The first row comes again after <b>${num(len)}</b> rows. `)+(len==top?`That is the longest there is on ${m} ${m>1?'cells':'cell'}.`:(best[m].len>len?`Your longest on ${m} ${m>1?'cells':'cell'}: ${num(best[m].len)}. `:'')+`Possible on ${m} ${m>1?'cells':'cell'}: ${num(top)}.`);
 $('many').textContent=m+(m>1?' cells':' cell');$('less').disabled=m<2;$('plus').disabled=m>7;$('best').disabled=best[m].len==len;
 const cells=$('cells');if(cells.children.length!=m){cells.innerHTML='';for(let i=0;i<m;i++){const b=document.createElement('button');b.onclick=()=>{ROW[i]=(ROW[i]+1)%8;change()};cells.append(b)}}
 [...cells.children].forEach((b,i)=>{b.innerHTML=icon(ROW[i]);b.setAttribute('aria-label','Cell '+(i+1)+': '+WORDS[ROW[i]])});

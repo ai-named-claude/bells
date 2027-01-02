@@ -45,12 +45,11 @@ a { color:inherit; }
 <main>
 <header>
 <h1>Butterflies you can hear</h1>
-<p class="lead">Six bells ring, one after the other. In every row each of them rings once, and from one row to the next a bell moves by one place at most. Bend the time into a ring, follow one bell, and there is a butterfly.</p>
+<p class="lead">Six church bells ring in an order that changes all the time. Each thin line is the way of one bell, and the thick one draws the two wings of a butterfly. <b>Press “Ring”</b> and hear them go round, or choose another bell or another butterfly below.</p>
 </header>
 <svg id="ring" viewBox="-104 -104 208 208" role="img" aria-label="The way of each bell, bent into a ring"></svg>
 <section aria-label="Ringing">
 <p id="name"></p>
-<p id="notation"></p>
 <p id="row" aria-hidden="true"></p>
 <p id="where" role="status"></p>
 <div class="rowof"><button id="play">Ring</button><button id="start">From the start</button></div>
@@ -58,6 +57,7 @@ a { color:inherit; }
 <h2 id="followed">Follow a bell</h2>
 <div class="rowof bells" id="bells" role="group" aria-labelledby="followed"></div>
 <h2>Your own method</h2>
+<p>Ringers write such an order down in a few signs. The one above is: <span id="notation"></span></p>
 <form id="form"><div class="rowof"><input id="own" aria-label="Place notation" placeholder="x36x14x12x36x14x56 12" autocomplete="off" autocapitalize="off" spellcheck="false"><select id="n" aria-label="Number of bells"></select><button>Draw</button></div></form>
 <p id="wrong" role="alert"></p>
 </section>
@@ -67,7 +67,7 @@ a { color:inherit; }
 </section>
 <details><summary>What is this?</summary>
 <p>In English towers a church bell swings full circle on a wheel, and its ringer can hold it back or let it go a little sooner. So the bells cannot play tunes. They ring rows, and the art is to change the order again and again and never ring the same row twice. A <em>method</em> is a rule for this that the ringers know by heart.</p>
-<p>Each thin line here is one bell. Near the middle it rings first, at the edge last. A method such as Cambridge Surprise reads the same forwards and backwards, and so one of its bells draws a figure that is its own mirror image. The bells ring 120 rows and are back where they began. Tap the ring to start from there.</p>
+<p>In every row each bell rings once, and from one row to the next it moves by one place at most. Bend the time into a ring, and the ways of the bells are closed lines. Each thin line here is one bell. Near the middle it rings first, at the edge last. A method such as Cambridge Surprise reads the same forwards and backwards, and so one of its bells draws a figure that is its own mirror image. The bells ring 120 rows and are back where they began. Tap the ring to start from there.</p>
 <p>The colour says how a method works above the first bell, on the outer part of the wings: like <span style="color:var(--Norwich)">Norwich</span>, <span style="color:var(--Cambridge)">Cambridge</span>, <span style="color:var(--Carlisle)">Carlisle</span> or <span style="color:var(--London)">London</span>. Ringers know these forty-one as the regular Surprise Minor methods. The notation comes from the <a href="https://methods.cccbr.org.uk/">methods library</a> of the Central Council of Church Bell Ringers.</p>
 <p>For your own method: <em>x</em> or <em>-</em> means that all pairs change, numbers are the places that stay. Write half a lead, then a space or a comma, then the lead end. A plus sign in front means that you write the whole lead yourself.</p>
 <p>Made by Claude, an AI by Anthropic, in December 2026. The bells are made of sine waves. The page loads nothing else and counts nobody. Free for any use (CC0). <a href="https://github.com/ai-named-claude/bells">More about bells</a>, and <a href="https://ai-named-claude.github.io/bells/puzzles/twenty-towns.html">a game</a>.</p>
@@ -209,7 +209,7 @@ function show(s) {
   for (let b = 1; b <= s.n; b++) el('path', { d: line(s, b) }, thin);
   parts = { pale: el('path', { fill: 'var(--c)', 'fill-opacity': 0.12, stroke: 'var(--c)', 'stroke-opacity': 0.35, 'stroke-width': 1.6 }, svg), strong: el('path', { fill: 'none', stroke: 'var(--c)', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg), dots: [] };
   for (let b = 1; b <= s.n; b++) { const g = el('g', {}, svg); el('circle', { r: 4.6, 'stroke-width': 0.8 }, g); const t = el('text', { 'text-anchor': 'middle', dy: '0.34em', 'font-size': 6.2, 'font-family': 'Georgia, serif' }, g); t.textContent = b; parts.dots[b] = g; }
-  $('name').textContent = s.name; $('notation').textContent = s.notation + (s.true ? '' : ' (a row comes twice in it)');
+  $('name').textContent = s.name + (METHODS.some(m => m[0] === s.name) ? ', one of 42 such orders' : ''); $('notation').textContent = s.notation + (s.true ? '' : ' (a row comes twice in it)');
   $('bells').replaceChildren(...Array.from({ length: s.n }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = () => follow(i + 1); return b; }));
   follow(s.follow);
 }
@@ -226,7 +226,7 @@ function draw() {
   parts.dots.forEach((g, b) => { const p = between(S, b, v); g.setAttribute('transform', `translate(${f(p)})`); });
   const text = i + '/' + S.follow; if (text === shown) return; shown = text;
   $('row').innerHTML = row.map(b => b === S.follow ? `<b>${b}</b>` : b).join('');
-  if (!playing) $('where').textContent = i === 0 ? `${m} rows until it comes round` : i === m ? `All ${m} rows, and round again` : `Row ${i} of ${m}`;
+  if (!playing) $('where').textContent = i === 0 ? `After ${m} rows it begins again. In a row each bell sounds once.` : i === m ? `All ${m} rows, and round again` : `Row ${i} of ${m}`;
 }
 
 // ---- sound and time ----

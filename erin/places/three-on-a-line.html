@@ -23,29 +23,27 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
 svg .w{fill:none;stroke:var(--wire);stroke-width:3}svg .w.lit{stroke:var(--hot);stroke-width:7}
 svg .n circle{fill:var(--card);stroke:var(--ink);stroke-width:2.5}svg .n text{fill:var(--ink);font:bold 21px Ubuntu,"DejaVu Sans",sans-serif;text-anchor:middle}
 svg .n.on circle{fill:var(--cool);stroke:var(--cool)}svg .n.on.bob circle{fill:var(--hot);stroke:var(--hot)}svg .n.on text{fill:var(--card)}svg .n.pick circle{stroke:var(--hot);stroke-width:6}
-#row{position:relative;height:54px;margin:6px 0 0}
+#row{position:relative;height:54px;margin:14px 0 0}
 #row span{position:absolute;top:4px;left:calc(var(--p)*14.2857%);width:14.2857%;text-align:center;font-weight:700;font-size:21px;transition:left .22s}
 #row i{display:inline-flex;font-style:normal;width:min(42px,100%);aspect-ratio:1;border-radius:50%;align-items:center;justify-content:center;background:var(--off)}
 #row .on i{background:var(--cool);color:var(--card)}#row .on.bob i{background:var(--hot)}
 @media (prefers-reduced-motion:reduce){#row span{transition:none}}
-#say{min-height:5em;margin:10px 0 0}
+#say{min-height:3.2em;margin:0}#game .do{margin-top:6px}
 canvas{display:block;width:100%;height:auto;margin-top:12px}
 #count{font-variant-numeric:tabular-nums;min-height:3.3em;margin:10px 0 0}
 #swap{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:370px}#swap button{padding:7px 0;font-weight:700}#swap button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--card)}
 </style></head><body><main>
 <h1>Three bells on a line</h1>
-<p>Seven bells can be rung in 5040 orders. Bell ringers would like to ring every one of them, and none twice. So while they ring, somebody has to call out at the right moments, again and again, and has usually learned it by heart.</p>
-<p>Here is a way with nothing to learn. You look at three bells and at a picture.</p>
-<section><h2>You call</h2>
+<p>Seven church bells can be rung in 5040 orders. To ring every one of them, and none twice, somebody has to call “Bob!” at the right moments.</p>
+<p>You can do that with nothing to learn. <b>Look at the three blue bells: are they together on one of the seven lines?</b> Six lines are straight, the seventh is the circle.</p>
 <div class="box"><div id="game"><div id="pic"></div><div>
-<div id="row" role="img"></div>
 <p id="say" role="status"></p>
 <div class="do"><button class="main" id="yes">On a line</button><button class="main" id="no">Not on a line</button></div>
+<div id="row" role="img"></div>
 <div class="do"><label><input type="checkbox" id="sound"> with the sound of the bells</label></div>
 </div></div>
-<p class="dim">The picture has seven lines of three bells. Six are straight and one is a circle. In words: <span id="words"></span>.</p></div>
+<p class="dim">The row under the buttons is the order in which the bells ring now. The ones that stand first, fourth and seventh are blue. The seven lines in words: <span id="words"></span>.</p></div>
 <p>On a line: you call “Bob!”, and the bells change places in another way than usual, once. Not on a line: you say nothing. Then come six new orders, and the next look.</p>
-</section>
 <section><h2>Let it go on</h2>
 <p>Each little bar is one of the 5040 orders. It gets a colour when it is rung. When the order comes back with which a round began, the round is closed, and the next one starts in another colour.</p>
 <div class="box"><div class="do" style="margin-top:0"><button class="main" id="go">Go on by itself</button><button id="again">From the beginning</button></div>
@@ -108,7 +106,7 @@ function advance() {                                               // ring the s
 const chips = [...ROUNDS].map(b => { const s = document.createElement('span'), i = document.createElement('i'); i.textContent = b; s.append(i); $('row').append(s); return s; });
 function show(r, look, bob) { [...r].forEach((b, p) => { const c = chips[b - 1]; c.style.setProperty('--p', p); c.className = look && p % 3 == 0 ? 'on' + (bob ? ' bob' : '') : ''; }); $('row').setAttribute('aria-label', 'The bells stand in the order ' + [...r].join(' ')); for (const [k, g] of nodes) g.setAttribute('class', 'n' + (look && looked(r).includes(label[k]) ? ' on' + (bob ? ' bob' : '') : '') + (label[k] == chosen ? ' pick' : '')); }
 const light = i => wires.forEach((w, k) => w.setAttribute('class', 'w' + (k % 7 == i ? ' lit' : ''))), and = a => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-const ask = () => open ? `Places 1, 4 and 7: the bells ${and(looked(head))}. Are they on one line of the picture?` : 'That was the last round.';
+const ask = () => open ? `Bells ${and(looked(head))}: are they on one line?` : 'That was the last round.';
 function tell(before = '') { light(-1); show(head, open); $('say').textContent = (before + ' ' + ask()).trim(); $('words').textContent = WIRE.map(w => w.map(s => label[s]).sort().join('\u00a0')).sort().join(', '); for (const b of [$('yes'), $('no')]) b.setAttribute('aria-disabled', !open || !!busy); }
 
 /* ---- the sound: struck bells made of ten tones, eight bells of a scale, the deepest always last ---- */

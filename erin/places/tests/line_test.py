@@ -46,7 +46,7 @@ def faults(L):
     if 'error' in L: return [L['error']]
     ok(L['words'] == words(SQUARE), 'words'); r = (1, 2, 3, 4, 5, 6, 7); seen = ['The bells stand in the order 1 2 3 4 5 6 7']
     for i, (before, wrong, during, head, count) in enumerate(L['turns'][:28]):
-        a, b, c = r[0], r[3], r[6]; hit = a ^ b ^ c == 0; third = f'{a}, {b} and {c}'; ok(before.endswith(f'Places 1, 4 and 7: the bells {third}. Are they on one line of the picture?'), f'question {i}'); ok(during.startswith(third) and ('Bob' in during) == hit, f'call {i}')
+        a, b, c = r[0], r[3], r[6]; hit = a ^ b ^ c == 0; third = f'{a}, {b} and {c}'; ok(before.endswith(f'Bells {third}: are they on one line?'), f'question {i}'); ok(during.startswith(third) and ('Bob' in during) == hit, f'call {i}')
         ok(wrong == ('' if hit else f'Look again: the line through {a} and {b} goes to {a ^ b}, not to {c}.'), f'hint {i}'); seen += [' '.join(map(str, x)) for x in nim.six(r)]; r = nim.after(r); ok(i == 27 or head == ''.join(map(str, r)), f'next {i}'); ok(count.startswith(f'{6 * i + 6} of 5040 orders rung, none of them twice. Rounds closed: {i // 27}.'), f'count {i}')
     ok(r == (1, 2, 3, 4, 5, 6, 7) and 'the round is closed' in L['turns'][28][0], 'closing'); ok(L['other'] == 'Look again: 5, 1 and 4 are on one line.', 'the other hint'); got = {x.replace('The bells stand in the order ', '') for x in L['rows']}; ok(got >= {x.replace('The bells stand in the order ', '') for x in seen}, 'rows that were shown')
     one = swap(SQUARE, 1, 2); two = swap(one, 3, 7)

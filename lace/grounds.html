@@ -27,7 +27,7 @@ button:focus-visible, .button:focus-visible, .thumb:focus-visible { outline: 3px
 #one dl { margin: .4rem 0 .8rem; font: 15px/1.45 system-ui, sans-serif; }
 #one dt { color: var(--soft); float: left; clear: left; width: 7.6rem; }
 #one dd { margin: 0 0 .3rem 7.8rem; }
-#one .row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+main > .row, #one .row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
 #all { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; }
 .thumb { padding: .3rem; border-radius: 8px; text-align: center; line-height: 1.3; }
 .thumb svg { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--bg); }
@@ -42,30 +42,30 @@ code { font-size: .88em; }
 <body>
 <main>
 <h1>All small bobbin lace grounds</h1>
-<p>In a ground, two pairs meet at a stitch, are worked together and part again. Which pairs meet, and in what order, is the net on which the lace is built.
-Here are <b>all possible nets with one to six stitches in the repeat</b> that hang together. There are 94. A net and its mirror image are counted as one; more on that below.</p>
-<div class="controls" id="filters">
-<fieldset><legend>Stitches</legend><span id="fn"></span></fieldset>
-<fieldset><legend>Pairs</legend><span id="fk"></span></fieldset>
-<button id="fnew" aria-pressed="false">Only those I did not find in the collections</button>
-</div>
-
+<p>Bobbin lace is made with threads that hang from bobbins, in pairs. Its open net is called the ground: wherever two pairs meet, they are worked together in a stitch, and part again. <b>Here are all possible nets with one to six stitches in the repeat.</b> There are 94. <b>Press “Next” to see another one.</b> All of them are further down, side by side.</p>
+<div class="row"><button id="prev">&larr; Before</button><button id="next">Next &rarr;</button></div>
 <section id="one" aria-live="polite">
-<div><div id="big"></div><p class="count">Colours of the pairs: as if every pair turned back at each stitch. If pairs cross over at a stitch, they change colour.</p></div>
+<div><div id="big"></div><p class="count">Each line is a pair of threads, each dot a stitch, and the arrows say which way the pair goes. The two colours only help the eye to follow a pair.</p></div>
 <div>
 <h2 id="name"></h2>
 <dl id="facts"></dl>
 <div class="row" id="open"></div>
-<div class="row"><button id="prev">&larr; Before</button><button id="next">Next &rarr;</button></div>
 <div class="row"><button id="croute" aria-pressed="true">Colour the pairs</button><button id="cst" aria-pressed="false">Colour the stitches</button><button id="ctile" aria-pressed="false">Show the repeat</button><button id="cdia" aria-pressed="false">Show the diamond inside</button></div>
 </div>
 </section>
+
+<h2 id="nets">The 94 nets</h2>
+<div class="controls" id="filters">
+<fieldset><legend>Stitches</legend><span id="fn"></span></fieldset>
+<fieldset><legend>Direction</legend><span id="fk"></span></fieldset>
+<button id="fnew" aria-pressed="false">Only those I did not find in the collections</button>
+</div>
 
 <p class="count" id="count"></p>
 <div id="all"></div>
 
 <h2>When are two nets the same?</h2>
-<p>Two nets count as the same if only the pins have moved, or if one is the other in a mirror or upside down.
+<p>Only nets that hang together are counted. Two count as the same if only the pins have moved, or if one is the other in a mirror or upside down.
 A stitch done twice in a row counts once. Some look alike in the small pictures: thirteen of them are the plain square net, worked in different directions. The arrows in the big picture show them. Without the directions there are only 44 different nets. What you do at each stitch (cross, twist, how often) is up to you: every net gives many laces.</p>
 
 <h2>Three kinds of ground</h2>

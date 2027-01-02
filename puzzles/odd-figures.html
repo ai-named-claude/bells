@@ -29,8 +29,6 @@ a { color: inherit; }
 <main>
 <h1>Odd figures</h1>
 <p>Lay copies of one piece so that the whole figure is symmetric. With an even number that is easy: lay a piece, and then its mirror image. <strong>Here the number has to be odd.</strong></p>
-<p class="soft">Every number of pieces below is the smallest that works: a computer has gone through everything smaller. And each puzzle has exactly one figure as its answer.</p>
-<div id="levels"></div>
 <p id="goal"></p>
 <svg id="board" tabindex="0" role="application" aria-label="Board: tap a square to lay the piece, tap a piece to take it up. With the arrow keys you walk, the space bar lays or takes up, R turns, F flips, Z takes back"></svg>
 <div class="tools">
@@ -39,6 +37,9 @@ a { color: inherit; }
 </div>
 <p id="say" role="status" aria-live="polite"></p><div id="here" class="sr" aria-live="polite"></div>
 <div id="text"></div>
+<h2>All the puzzles</h2>
+<p class="soft">Each number of pieces is the smallest that works: a computer has gone through everything smaller. And each puzzle has exactly one figure as its answer. The red signs say how the figure has to be symmetric.</p>
+<div id="levels"></div>
 <h2>How to play</h2>
 <p>Tap an empty square to lay the piece there. Tap a piece to take it up again, or drag it. With a keyboard: the arrow keys walk over the board, the space bar lays the piece or takes one up, R turns, F flips, Z takes back.</p>
 <p>The red line is the mirror, the red dot the centre of a turn. <strong>A dashed square has to be covered</strong>, because its mirror image is covered already. A cross means that no piece fits there any more. When no dashed square is left and the number of pieces is odd, you are done. Holes are allowed.</p>
@@ -138,7 +139,7 @@ function open(i) { cur = i; const p = P[i]; [W, H] = size(p); ops = opsFor(p.y);
   const c = cellsOf(p.s), mx = c.reduce((a, b) => a + b[0], 0) / c.length, my = c.reduce((a, b) => a + b[1], 0) / c.length, a = c.reduce((u, v) => Math.hypot(v[0] - mx, v[1] - my) < Math.hypot(u[0] - mx, u[1] - my) - 1e-9 ? v : u); hand = c.map(v => [v[0] - a[0], v[1] - a[1]]);
   $('goal').textContent = p.n ? `${p.n} pieces, ${NAME[p.y]}` : `An odd number of pieces, ${NAME[p.y]}: nobody knows`; $('hint').hidden = $('show').hidden = !p.n; mark(); store.set('last', p.s + p.y); draw(); }
 function spot(e) { const r = $('board').getBoundingClientRect(), s = (W + .2) / r.width; return [Math.floor((e.clientX - r.left) * s - .1), Math.floor((e.clientY - r.top) * s - .1)]; }
-$('board').addEventListener('pointerdown', e => { if (e.button) return; walker = null; e.preventDefault(); $('board').setPointerCapture(e.pointerId); const c = spot(e), i = cover().get(key(c)); grab = {from: c, old: null, moved: false};
+$('board').addEventListener('pointerdown', e => { if (e.button) return; walker = null; e.preventDefault(); try{$('board').setPointerCapture(e.pointerId)}catch{}; const c = spot(e), i = cover().get(key(c)); grab = {from: c, old: null, moved: false};
   if (i !== undefined) { save(); grab.old = pieces[i]; hand = pieces[i].c.map(a => [a[0] - c[0], a[1] - c[1]]); pieces = pieces.filter((_, j) => j !== i); shown = false; } ghost = c; draw(); });
 $('board').addEventListener('pointermove', e => { const c = spot(e); if (ghost && key(c) === key(ghost)) return; if (grab) { if (key(c) !== key(grab.from)) grab.moved = true; ghost = c; draw(); } else if (e.pointerType === 'mouse') { ghost = inside(c) && !cover().has(key(c)) ? c : null; draw(); } });
 $('board').addEventListener('pointerup', e => { if (!grab) return; const c = spot(e), cells = at(c), g = grab; grab = null; ghost = null;
@@ -157,7 +158,7 @@ $('clear').onclick = () => { if (pieces.length) { save(); pieces = []; shown = f
 $('hint').onclick = () => { hinted = !hinted; draw(); };
 $('show').onclick = () => { save(); shown = true; pieces = []; for (const c of answer()) pieces.push({c, k: color(c)}); draw(); };
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === 'r') turn(); else if (k === 'f') flip(); else if (k === 'z') undo(); });
-{ const rows = new Map(); P.forEach((p, i) => { if (!rows.has(p.n)) rows.set(p.n, []); rows.get(p.n).push(i); }); for (const [n, l] of rows) { const r = document.createElement('div'); r.className = 'row'; const s = document.createElement('span'); s.textContent = n ? `${n} pieces` : 'nobody knows'; r.append(s); for (const i of l) { const b = document.createElement('button'); b.className = 'lev'; b.dataset.i = i; b.append(icon(P[i])); b.title = NAME[P[i].y]; b.setAttribute('aria-label', (n ? n + ' pieces, ' : 'open problem, ') + NAME[P[i].y]); b.onclick = () => { open(i); if ($('say').getBoundingClientRect().bottom > innerHeight) $('goal').scrollIntoView({block: 'start', behavior: 'smooth'}); }; r.append(b); } $('levels').append(r); } }
+{ const rows = new Map(); P.forEach((p, i) => { if (!rows.has(p.n)) rows.set(p.n, []); rows.get(p.n).push(i); }); for (const [n, l] of rows) { const r = document.createElement('div'); r.className = 'row'; const s = document.createElement('span'); s.textContent = n ? `${n} pieces` : 'nobody knows'; r.append(s); for (const i of l) { const b = document.createElement('button'); b.className = 'lev'; b.dataset.i = i; b.append(icon(P[i])); b.title = NAME[P[i].y]; b.setAttribute('aria-label', (n ? n + ' pieces, ' : 'open problem, ') + NAME[P[i].y]); b.onclick = () => { open(i); if ($('goal').getBoundingClientRect().top < 0 || $('say').getBoundingClientRect().bottom > innerHeight) $('goal').scrollIntoView({block: 'start', behavior: 'smooth'}); }; r.append(b); } $('levels').append(r); } }
 solved = new Set(store.get('solved') || []); { const l = store.get('last'), i = P.findIndex(p => p.s + p.y === l); open(i < 0 ? 0 : i); }
 </script>
 </html>

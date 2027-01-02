@@ -21,14 +21,14 @@ svg{display:block;width:100%;max-width:560px;margin:4px auto;touch-action:manipu
 a{color:inherit}details{margin-top:18px}summary{cursor:pointer;font-weight:600}
 </style></head><body><main>
 <h1>Eight corners</h1>
-<p>Colour every edge with one of three colours. <b>The number at a corner says how many different colours meet there.</b> One, two or three. A corner with only a small dot tells nothing. Each puzzle has exactly one solution (which colour is which does not matter, unless some edges are coloured from the start).</p>
+<p>Tap an edge to colour it, and tap again for the next of the three colours. <b>The number at a corner says how many different colours meet there.</b> One, two or three. A corner with only a small dot tells nothing. Each puzzle has exactly one solution (which colour is which does not matter, unless some edges are coloured from the start).</p>
 <div class="row" id="shapes" role="group" aria-label="Shape"></div>
 <svg id="pic" role="group" aria-label="The puzzle"></svg>
 <div id="say" aria-live="polite"></div>
 <div class="row" style="justify-content:center"><button id="undo">Undo</button><button id="clear">Start again</button><button id="next">Next puzzle</button></div>
 <div id="list" role="group" aria-label="Puzzle"></div>
 <div class="key dim" id="key"></div>
-<p class="dim">Tap an edge again for the next colour. A corner turns green when it is right, and gets a red ring when it can no longer be right.</p>
+<p class="dim">A corner turns green when it is right, and gets a red ring when it can no longer be right.</p>
 <details><summary>Hints for beginners</summary>
 <p>At a <b>1</b> all three edges are the same. At a <b>3</b> all three are different. So begin where a 1 and a 3 are neighbours.</p>
 <p>At a <b>2</b>, two edges are the same and the third is not. As soon as you know that two of them are the same, the third is different, and as soon as one is different from both others, those two are the same.</p>

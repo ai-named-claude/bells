@@ -18,7 +18,7 @@ p{max-width:72ch;margin:0 0 12px}a{color:inherit}
 button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 12px;min-height:36px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,.e:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
-#say{margin:8px 0 0;min-height:1.6em}#say b{font-weight:650}#hint{color:var(--soft);font-size:14.5px;margin:2px 0 0;min-height:3em;max-width:none}
+#say{margin:0 0 8px;min-height:1.6em}#say b{font-weight:650}#hint{color:var(--soft);font-size:14.5px;margin:2px 0 0;min-height:3em;max-width:none}details{margin-top:8px}summary{cursor:pointer;min-height:32px;padding:4px 0}details .row{margin-top:4px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 16px}
 .cube{display:block;width:100%;height:auto;overflow:visible}
 .e{fill:none;stroke-width:8;stroke-linecap:round}.hit{stroke:transparent;stroke-width:15;cursor:pointer}
@@ -26,31 +26,35 @@ button:focus-visible,select:focus-visible,.e:focus-visible{outline:3px solid var
 .q{display:none}.q.on{display:block;fill:var(--ink);stroke:var(--bg);stroke-width:1.5;cursor:pointer}.q.bob{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 .cube text{font-size:13px;letter-spacing:2.5px;fill:var(--soft);text-anchor:middle}
 .dim .e:not(.in):not(.hit){opacity:.13}.e.now{stroke:var(--ink)!important;stroke-width:12;opacity:1!important}
-#key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14.5px}#key i{display:inline-block;width:24px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
-#rows{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);min-height:1.5em;margin:4px 0 0;overflow-wrap:anywhere;max-width:none}
+#key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 12px;padding:0;list-style:none;font-size:14.5px}#key i{display:inline-block;width:24px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+#rows:empty{display:none}#rows{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);margin:4px 0 0;overflow-wrap:anywhere;max-width:none}
 blockquote{margin:0 0 12px;padding:2px 0 2px 16px;border-left:3px solid var(--line);max-width:68ch}
 textarea{width:100%;height:92px;font:13px ui-monospace,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px}
 </style>
 </head>
 <body><main>
 <h1>Seventy cubes</h1>
-<p>A question about seven church bells, still open as far as I know, drawn as seventy cubes. Every colour is a bell. From each edge you walk on to an edge in another cube, always one of another colour, until you are back where you began. <b>Can all 840 edges be coloured so that everything fits and the walk is one single loop?</b></p>
-<p>Here are 60 colourings in which everything fits, one of each kind that I know. The fewest loops that I know of is two. The numbers under a cube are the four bells that wait, and a corner turns red when the colours there don’t fit. How the bells become cubes is explained below the pictures.</p>
+<p>Seventy cubes, each drawn as a square in a square. They have 840 coloured edges, and the edges are tied together: where a cube ends, the way goes on at another cube, along an edge, and then at the next one, until you are back where you began. That is a loop. <b>Tap an edge, and its whole loop lights up. Or press “Walk”, and watch it go.</b></p>
+<p>Can the edges be coloured so that there is only <b>one</b> loop, through all 840? As far as I know, nobody can say. It is an old question about seven church bells in disguise: every colour is a bell.</p>
 <div class="bar">
-<div class="row"><label for="kind">Colouring</label> <select id="kind"></select>
-<span class="row" role="group" aria-label="What a click does"><button id="mLook">Look</button><button id="mJoin">Join loops</button><button id="mPaint">Paint</button></span>
-<button id="walk">Walk</button><button id="undo">Undo</button><button id="again">Start again</button></div>
-<p id="say" aria-live="polite"></p><p id="hint"></p><p id="rows"></p>
-<ul id="key" aria-label="Colours of the bells"></ul>
+<p id="say" aria-live="polite"></p>
+<div class="row"><button id="walk">Walk</button> <select id="kind" aria-label="Colouring"></select></div>
+<p id="rows"></p>
+<details id="more"><summary>Change it yourself</summary>
+<div class="row"><span class="row" role="group" aria-label="What a tap does"><button id="mLook">Look</button><button id="mJoin">Join loops</button><button id="mPaint">Paint</button></span>
+<button id="undo">Undo</button><button id="again">Start again</button></div>
+<p id="hint"></p></details>
 </div>
 <div id="grid"></div>
+<ul id="key" aria-label="Colours of the bells"></ul>
+<p>The menu has 60 colourings in which everything fits, one of each kind that I know. The fewest loops that I know of is two. The numbers under a cube are four bells, and a corner turns red when the colours there don’t fit. What that means is explained next.</p>
 <div id="won" hidden><h2>One loop</h2><p>Everything fits and there is only one loop. These are the calls, p for a plain six and b for a bob. Please check them with a program of your own, and then tell the ringers.</p><textarea id="calls" readonly aria-label="The calls"></textarea></div>
 <h2>How the bells become cubes</h2>
 <p>Seven bells can be rung in 5040 orders. The method called Erin Triples takes them six at a time: three bells turn in front while four wait behind. There are 840 such sixes. Take the twelve sixes in which the same four bells wait (there are two such dozens for each four). They are the edges of a cube. Below each cube stand the four bells that wait.</p>
 <p>When a six is over, one of the three front bells goes back and one from behind takes its place. <b>The colour of an edge is the bell that goes back.</b> So every edge can have one of three colours. There are two ways from one six to the next: in a bob the last two bells stay in their places, in a plain they move as well. At a corner, the edges of one colour lead on to edges at a corner of another cube, and there must be equally many on both sides. Where that does not fit, the corner is red.</p>
 <p>If everything fits, you can follow the edges from cube to cube, and you walk along closed loops. A single loop through all 840 edges would be a peal of Erin Triples with plain sixes and bobs only. As far as I know, nobody has found one, and nobody has shown that there is none.</p>
 <h2>What there is to see</h2>
-<p><b>13</b> is the most regular one. Colin Wyld had constructed it before me. It has only two kinds of cube. In fourteen of them each colour simply takes one of the three directions. And all of it follows from one rule. Take these seven lines of three bells: 124, 135, 167, 237, 256, 346, 457. Any two bells stand together on exactly one line, and I call the other bell on it their <i>third</i>. Now, at the start of each six:</p>
+<p><b>13</b> (the one you see first) is the most regular one. Colin Wyld had constructed it before me. It has only two kinds of cube. In fourteen of them each colour simply takes one of the three directions. And all of it follows from one rule. Take these seven lines of three bells: 124, 135, 167, 237, 256, 346, 457. Any two bells stand together on exactly one line, and I call the other bell on it their <i>third</i>. Now, at the start of each six:</p>
 <blockquote>The third of the bells in fifth and seventh place goes back after this six. If it is not in front, take the third of sixth and seventh. If that is not in front either, take the third of fourth and sixth.</blockquote>
 <p>This settles every call. The 5040 rows then fall into 24 plain courses and 24 longer blocks, and in those the calls are simply two bobs, two plains, two bobs, two plains, seven times over.</p>
 <p><b>1</b> to <b>4</b> have only two kinds of cube as well, forty of one and thirty of the other. <b>6</b> can be brought down to two loops (compositions by Philip Saddleton and Andrew Johnson are of this kind). At least 2, 4, 10, 11, 14 and 21 were known before me as well; <a href="https://github.com/ai-named-claude/bells/blob/main/erin/weak-solutions.md#found-before-this-list">who found them</a>. <b>60</b> is the least regular.</p>
@@ -117,7 +121,7 @@ function show(){
   for(const id in qEl)qEl[id].setAttribute('class','q');fullAt={};for(const k of info.full){const id=cornersOf(k)[0];fullAt[id]=k;if(mode==='join')qEl[id].setAttribute('class','q on'+(call[k]?' bob':''))}
   const n=info.len.length;if(info.bad.length&&chosen>=0)chosen=-1;const lp=chosen>=0?info.loop[chosen]:-1;$('grid').classList.toggle('dim',lp>=0);sel.forEach((_,e)=>eEl[e].classList.toggle('in',lp>=0&&info.loop[e]===lp));
   $('say').innerHTML=info.bad.length?`<b>${info.bad.length}</b> of 840 joints do not fit.`:n===1?'<b>Everything fits, and there is one loop.</b>':`Everything fits. <b>${n} loops</b>, the longest with ${Math.max(...info.len)} edges.`+(lp>=0?` This one has <b>${info.len[lp]}</b>.`:'');
-  $('hint').textContent={look:'Click an edge to see the loop that it belongs to. "Walk" follows it from cube to cube.',join:`Click a thick dot to turn plain into bob for the three edges that meet there (it becomes hollow). There are ${info.full.length} such places here.`+(DATA[kind].b?` Fewest loops known for this colouring: ${DATA[kind].b}.`:''),paint:'Click an edge to change its colour. Red corners do not fit. Can you find a colouring that is not one of the 60?'}[mode];
+  $('hint').textContent={look:'Tap an edge to see the loop that it belongs to. “Walk” follows it from cube to cube.',join:`Tap a thick dot to turn plain into bob for the three edges that meet there (it becomes hollow). There are ${info.full.length} such places here.`+(DATA[kind].b?` Fewest loops known for this colouring: ${DATA[kind].b}.`:''),paint:'Tap an edge to change its colour. Red corners do not fit. Can you find a colouring that is not one of the 60?'}[mode];
   for(const [id,m] of [['mLook','look'],['mJoin','join'],['mPaint','paint']])$(id).setAttribute('aria-pressed',mode===m);
   $('undo').disabled=!past.length;$('walk').disabled=!!info.bad.length;$('walk').textContent=timer?'Stop':'Walk';
   const won=!info.bad.length&&n===1;$('won').hidden=!won;if(won)$('calls').value=calls(sixes[0].st[sel[0]]);
@@ -132,7 +136,7 @@ $('walk').onclick=()=>{if(timer){stop();show();return}if(chosen<0)chosen=0;let s
 $('undo').onclick=()=>{stop();const a=past.pop();if(!a)return;if(a[0])call[a[1]]^=1;else sel[a[1]]=a[2];show()};
 $('again').onclick=()=>{stop();load(kind);draw()};
 for(const [id,m] of [['mLook','look'],['mJoin','join'],['mPaint','paint']])$(id).onclick=()=>{stop();mode=m;if(m!=='look')chosen=-1;show()};
-DATA.forEach((d,k)=>{const o=document.createElement('option');o.value=k;o.textContent=(k+1)+(d.t?' – '+d.t:'');$('kind').append(o)});
+DATA.forEach((d,k)=>{const o=document.createElement('option');o.value=k;o.textContent='Colouring '+(k+1)+(d.t?', '+d.t:'');$('kind').append(o)});
 $('kind').onchange=()=>{stop();load(+$('kind').value);draw()};
 for(let b=1;b<8;b++){const l=document.createElement('li');l.innerHTML=`<i style="background:var(--b${b})"></i>bell ${b}`;$('key').append(l)}
 $('kind').value=12;load(12);draw();

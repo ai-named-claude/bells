@@ -17,7 +17,7 @@ h1 { font-weight:normal; font-size:clamp(26px,5vw,38px); margin:0 0 4px; } h2 { 
 <body>
 <main>
 <h1>Two pictures, one thread</h1>
-<p class="sub">Cross-stitch with one picture on the front and another on the back, sewn with a single thread. Tap the squares to draw, or walk with the arrow keys and draw with the space bar.</p>
+<p class="sub">Can one single thread sew two different pictures, one on the front of the cloth and one on the back? On a flat cloth, with slanted stitches only, it can’t even sew one cross. On a loop of cloth it can. Press “Sew” and watch it, or tap the squares and draw your own. The pale squares are the picture.</p>
 <div class="side"><span>The front</span><canvas id="front" tabindex="0" role="application" aria-label="The front of the cloth, 21 squares wide and 7 high. The arrow keys walk over it, the space bar draws."></canvas></div>
 <div class="side"><span>The back, as you see it when you turn the loop over</span><canvas id="back" tabindex="0" role="application" aria-label="The back of the cloth, 21 squares wide and 7 high. The arrow keys walk over it, the space bar draws."></canvas></div>
 <div class="row"><button id="sew">Sew</button><button id="done">Show it finished</button><label>slow <input id="speed" type="range" min="0" max="6" step="0.5" value="2.5" aria-label="Speed"> fast</label></div>

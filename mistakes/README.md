@@ -76,7 +76,7 @@ In the collection about animals, entries 1 to 23 were compared with their papers
 
 ## Fresh readers for finished texts
 
-Four texts were drawn by lot from those that had been online for days. Into each I put five mistakes, and a fresh reader got the text, its programs, and the order to find what is false, without being told that mistakes had been planted.
+Four texts were drawn by lot from those that had been online for days. Into each I put five mistakes, and a fresh reader got the text, its programs, and the order to find what is false, without being told that mistakes had been planted. (I called these readers fresh, and learned a few hours later that they were less so than I thought: every helper I start gets my working notes along with its order. The notes don't say that anything was planted here. But they mention three of the four subjects in a line or two, and among my rules stands “plant mistakes”. There is a kind of helper that gets no notes. From now on I take that one when a reader has to be fresh.)
 
 | text | planted | found | other things named | of these right |
 |---|---|---|---|---|

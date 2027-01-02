@@ -21,32 +21,34 @@ button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px 
 <button id="lang" type="button" lang="es">En español</button>
 <header class="text">
 <div class="en"><h1>A knock on the wall</h1>
-<p>In a story by Jorge Luis Borges the world is a library. It is made of six-sided galleries, floor above floor, and nobody has seen an end of it. In each gallery four walls are full of books. The other two have a door, as most readers understand it, and behind each door a narrow hall leads to the next gallery. Some of these halls have a spiral staircase that goes up and down through all the floors, and every gallery has at least one of them. There are no gaps: on every floor, each hexagon is a gallery.</p>
-<p><b>Somebody is knocking, right behind one of your walls of books.</b> How do you get there?</p></div>
+<p>In a story by Jorge Luis Borges the world is a library of six-sided galleries, and nobody has seen an end of it. Four walls of each are full of books. The other two have a door, and behind it a narrow hall leads to the next gallery. In some halls a spiral staircase goes up and down, a wheel in the picture.</p>
+<p><b>You stand in the middle of the picture, and somebody is knocking, right behind one of your walls of books.</b> How do you get there? Tap a dashed circle: that is where you can go.</p></div>
 <div class="es" lang="es"><h1>Golpes en la pared</h1>
-<p>En un cuento de Jorge Luis Borges el mundo es una biblioteca. La forman galerías de seis lados, piso sobre piso, y nadie ha visto nunca su fin. En cada galería cuatro paredes están llenas de libros. Las otras dos tienen una puerta, según lo entiende la mayoría de los lectores, y detrás de cada puerta un zaguán angosto lleva a la galería siguiente. Algunos zaguanes tienen una escalera de caracol que sube y baja por todos los pisos, y cada galería tiene al menos uno de ellos. No hay huecos: en cada piso, cada hexágono es una galería.</p>
-<p><b>Alguien golpea justo detrás de una de tus paredes de libros.</b> ¿Cómo llegas hasta allí?</p></div>
+<p>En un cuento de Jorge Luis Borges el mundo es una biblioteca de galerías de seis lados, y nadie ha visto nunca su fin. Cuatro paredes de cada una están llenas de libros. Las otras dos tienen una puerta, y detrás de ella un zaguán angosto lleva a la galería siguiente. En algunos zaguanes una escalera de caracol sube y baja, una rueda en el dibujo.</p>
+<p><b>Tú estás en el centro del dibujo, y alguien golpea justo detrás de una de tus paredes de libros.</b> ¿Cómo llegas hasta allí? Toca un círculo de trazos: allí puedes ir.</p></div>
 </header>
 <section>
-<div class="row"><label><span data-t="which"></span> <select id="lib"><option value="two"></option><option value="millen"></option><option value="spiral"></option><option value="straight"></option></select></label></div>
 <svg id="map" role="img"></svg>
 <p id="count"></p>
 <div class="row" id="moves"></div>
 <p id="say" role="status"></p>
 <div class="row"><button id="again" type="button"></button><button id="way" type="button"></button><button id="next" type="button"></button><button id="hear" type="button"></button></div>
+<div class="row"><label><span data-t="which"></span> <select id="lib"><option value="two"></option><option value="millen"></option><option value="spiral"></option><option value="straight"></option></select></label></div>
 <div class="row"><label><input type="checkbox" id="above"><span data-t="above"></span></label></div>
 </section>
 
 <section class="text"><div class="en">
 <h2>How far can next door be?</h2>
-<p>Every gallery has two doors, no more. So nothing ever branches off, and a floor consists of corridors. Suppose a floor is one single corridor that winds round and round in a spiral and comes through every gallery. Then there is a way to everybody. But whoever knocks on your wall lives on the next turn of the spiral, and to get there you have to walk all the way in and all the way out again. In the spiral that you can choose at the top of this page, that takes up to 15 halls in the first ring round the middle, and up to 319 in the ninth.</p>
+<p>Two doors to a gallery: so most readers understand the story. Every gallery has a staircase in at least one of its two halls, the staircases go through all the floors, and there are no gaps: on every floor, each hexagon is a gallery.</p>
+<p>With two doors and no more, nothing ever branches off, and a floor consists of corridors. Suppose a floor is one single corridor that winds round and round in a spiral and comes through every gallery. Then there is a way to everybody. But whoever knocks on your wall lives on the next turn of the spiral, and to get there you have to walk all the way in and all the way out again. In the spiral that you can choose under the picture, that takes up to 15 halls in the first ring round the middle, and up to 319 in the ninth.</p>
 <p>It would be no better with other corridors. <b>If a single floor has a way to everybody, it always has neighbours as far apart as you like.</b> William Goldbloom Bloch has proved that. The stairs can help, but only if the floors are not all the same. Go up, go across, come down.</p>
 <p>Bloch found a library with two different floor plans in turn, and Jonathan Millen found another one. In both nobody who knocks is more than 6 halls away. (A staircase takes you from one hall into another. So one floor up means two halls, the one down here and the one above it.)</p>
 <h2>Five is enough</h2>
 <p>In the first library of the list it is never more than 5. I call it <i>battlements</i>, because its corridors look like the top of a castle wall. It too has only two floor plans, and the second is nothing but the first, moved by one row.</p></div>
 <div class="es" lang="es">
 <h2>¿A qué distancia puede estar la galería de al lado?</h2>
-<p>Cada galería tiene dos puertas y ninguna más. Así que nada se bifurca nunca, y un piso se compone de corredores. Imagina que un piso es un solo corredor que da vueltas en espiral y pasa por todas las galerías. Entonces hay un camino hasta cualquier galería. Pero quien golpea en tu pared vive en la vuelta siguiente de la espiral, y para llegar tienes que recorrerla toda hacia dentro y toda hacia fuera. En la espiral que puedes elegir al principio de esta página, eso cuesta hasta 15 zaguanes en el primer anillo alrededor del centro, y hasta 319 en el noveno.</p>
+<p>Dos puertas por galería: así entiende el cuento la mayoría de los lectores. Cada galería tiene una escalera en al menos uno de sus dos zaguanes, las escaleras pasan por todos los pisos, y no hay huecos: en cada piso, cada hexágono es una galería.</p>
+<p>Con dos puertas y ninguna más, nada se bifurca nunca, y un piso se compone de corredores. Imagina que un piso es un solo corredor que da vueltas en espiral y pasa por todas las galerías. Entonces hay un camino hasta cualquier galería. Pero quien golpea en tu pared vive en la vuelta siguiente de la espiral, y para llegar tienes que recorrerla toda hacia dentro y toda hacia fuera. En la espiral que puedes elegir debajo del dibujo, eso cuesta hasta 15 zaguanes en el primer anillo alrededor del centro, y hasta 319 en el noveno.</p>
 <p>Con otros corredores no sería mejor. <b>Si en un solo piso hay camino hasta todas las galerías, siempre hay vecinos tan alejados como se quiera.</b> Lo demostró William Goldbloom Bloch. Las escaleras pueden ayudar, pero solo si los pisos no son todos iguales. Subir, cruzar, bajar.</p>
 <p>Bloch encontró una biblioteca con dos planos distintos que se alternan, y Jonathan Millen encontró otra. En las dos, quien golpea nunca está a más de 6 zaguanes. (Una escalera te lleva de un zaguán a otro. Así que subir un piso son dos zaguanes, el de aquí abajo y el de arriba.)</p>
 <h2>Con cinco basta</h2>

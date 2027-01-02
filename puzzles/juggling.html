@@ -14,13 +14,15 @@ canvas{display:block;width:100%;height:auto;margin:6px auto;border-radius:12px;b
 a{color:inherit}details{margin-top:18px}summary{cursor:pointer;font-weight:600}
 </style></head><body><main>
 <h1>Juggling Erin</h1>
-<p>Erin Triples is a way to ring seven church bells in all their 5040 orders. Three bells are always in front, and the one that has been there longest goes back when a new one comes. So let the bells be balls: <b>coming to the front is being thrown.</b> Then every composition is a juggling pattern.</p>
+<p>This juggler keeps seven balls in the air, and every ball is a church bell. <b>Press “Hear the bells”, and each throw sounds.</b> The numbers on the other buttons say how high the balls fly: 9 is high, 5 is low.</p>
+<div class="row"><button id="play">Stop</button><button id="sound" aria-pressed="false">Hear the bells</button><label class="dim">Speed <input type="range" id="speed" min="1" max="8" step="0.5" value="3"></label></div>
 <div class="row" id="pats" role="group" aria-label="Pattern"></div>
 <canvas id="c" width="1300" height="1060" role="img" aria-label="A juggler with seven balls"></canvas>
 <div id="strip" aria-hidden="true"></div>
 <div id="what" aria-live="polite"></div>
-<div class="row"><button id="play">Stop</button><button id="sound" aria-pressed="false">Bells</button><label class="dim">Speed <input type="range" id="speed" min="1" max="8" step="0.5" value="3"></label></div>
 <div class="row"><label class="dim" for="own">Your own calls, p and b:</label><input type="text" id="own" maxlength="60" placeholder="for instance bpbbp" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="try">Juggle it</button></div>
+<details open><summary>Who is Erin?</summary>
+<p>Not a person, but a way to ring seven church bells in all their 5040 orders. Three bells are always in front, and the one that has been there longest goes back when a new one comes. Here coming to the front is being thrown.</p></details>
 <details open><summary>What the numbers say</summary>
 <p>Jugglers write down a pattern as a row of numbers: after how many beats the same ball is thrown again. A 5 is low, a 9 is high. An odd number crosses to the other hand, an even one comes back to the same hand. The mean of the numbers is the number of balls.</p>
 <p>After each throw there are two calls. <b>Plain:</b> next comes the ball that has not been thrown for the longest time. <b>Bob:</b> next comes the ball that was thrown five beats earlier. That is all. A throw is 5 or at least 7, never 6.</p>
@@ -39,7 +41,7 @@ const step=(s,c)=>s[2]+s[0]+s[4]+s[1]+(c==='p'?s[6]+s[3]+s[5]:c==='b'?s[3]+s[5]+
 /** The round block that the calls make when they are said again and again: balls in the order of the throws, heights, calls. */
 function block(calls){let s='1234567';const q=[],k=[];do{for(const c of calls){q.push(s[4]);k.push(c);s=step(s,c)}}while(s!=='1234567');const n=q.length,h=q.map((b,i)=>{let j=1;while(q[(i+j)%n]!==b)j++;return j});return{q,h,k,n}}
 const period=a=>{const n=a.length;for(let p=1;p<=n;p++)if(n%p===0&&a.every((x,i)=>x===a[i%p]))return a.slice(0,p)};
-const PATS=[['Cascade','p','Only plains: the cascade of seven balls. In a tower this is the plain course.'],['9 9 5 5','bbpp','Two bobs, two plains, seven times over: 28 throws until all balls are home.'],['8 8 5','bpp','Bob, plain, plain. The eights go up and come down on the same side.'],['9 5','bp','Bob, plain, in turn.'],['Five','b','Only bobs: five balls go round, and two are never thrown.'],['The long one',WALK+'m','All 840 throws, each moment only once, 424 bobs, and one flaw at the very end.']];
+const PATS=[['Cascade','p','Only plains: the cascade of seven balls. In a tower this is the plain course.'],['9 9 5 5','bbpp','28 throws until all balls are home: two bobs, two plains, seven times over. (What these are is explained below.)'],['8 8 5','bpp','Bob, plain, plain. The eights go up and come down on the same side.'],['9 5','bp','Bob, plain, in turn.'],['Five','b','Only bobs: five balls go round, and two are never thrown.'],['The long one',WALK+'m','All 840 throws, each moment only once, 424 bobs, and one flaw at the very end.']];
 // ---- where everything is, as a function of the time in beats. Hand 0 throws on even beats, hand 1 on odd ones.
 const DW=1.25;let P=block('p');
 /** Hand h at time t: x from -1 (outer left) to 1, y = height over the hands' level. Throws inside at t = h, h+2, ... ; catches outside DW earlier. */

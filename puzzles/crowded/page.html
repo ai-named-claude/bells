@@ -115,7 +115,7 @@ function tap(i){at=i;if(won===true)return;
 function open(i){lev=i;const f=i>=FREE;[n,kinds,given,ways]=f?[8,i>FREE?'QRBNK':'QRBN','.'.repeat(64),[]]:[L[i][0],L[i][1][4]?'QRBNK':'QRBN',L[i][2],L[i][3]];
  [...KIND].forEach((k,j)=>box[k]=f?(kinds.includes(k)?64:0):L[i][1][j]);for(const k of KIND)HIT[k]=Array.from({length:n*n},(_,a)=>[...Array(n*n).keys()].filter(b=>b!=a&&fight(k,a,b)));
  g=[...given];hist=[];pick='Q';at=mark=-1;won=false;
- $('rule').innerHTML=f?'The great board, 8 by 8, '+(i>FREE?'with kings, ':'')+'and as many men as you like. <b>No man may attack another of his own kind.</b> How many can you place?':'Put every man of the box on the board, so that every square is taken. <b>No man may attack another of his own kind.</b> A queen never minds a rook, and nobody blocks anybody.';
+ $('rule').innerHTML=f?'The great board, 8 by 8, '+(i>FREE?'with kings, ':'')+'and as many men as you like. <b>No man may attack another of his own kind.</b> How many can you place?':'Choose a man, then tap a square. Put all of them on the board, so that every square is taken. <b>No man may attack another of his own kind.</b> A queen never minds a rook. And a man between two queens doesn’t help: they attack each other all the same.';
  tell();draw()}
 {const T=[['Four by four, only the box',0,9],['Five by five',9,17],['Six by six',17,25],['Seven by seven',25,33],['One box, one board',33,36]],R=$('levels');for(const [t,a,b] of T){const d=document.createElement('div');d.className='lev';d.innerHTML='<h2>'+t+'</h2><div class="set"></div>';for(let i=a;i<b;i++){const e=document.createElement('button');e.dataset.i=i;e.textContent=i>=33?L[i][0]**2+' men':(i+1)+(L[i][4]?'\u00B7':'');e.onclick=()=>open(i);d.lastChild.append(e)}
   R.append(d)}

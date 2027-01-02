@@ -21,17 +21,17 @@ label{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:1
 @media (max-width:760px){#play{grid-template-columns:minmax(0,1fr)}#pic{max-height:62vh}#say{min-height:6em}h1{font-size:30px}main{padding:14px 14px 50px}th,td{padding-left:9px}td button{padding:6px 9px}}
 </style></head><body><main>
 <header class="text"><h1>The hole in the middle</h1>
-<p>A solid is cut into pieces, one for each of its faces, all meeting at a point inside. Rods between neighbours allow only one thing: to slide straight apart. No piece can go alone. But pull, and all of them move at once, and a hole opens in the middle.</p></header>
-<div class="row"><label>Solid <select id="solid"></select></label><label>Glued <select id="glued"></select></label></div>
+<p>This solid is cut into pieces, one for each of its faces. None of them can go alone. But pull, and all of them move at once, and a hole opens in the middle. <b>Then glue some of them together. How few pieces can you make of it, so that it still comes apart?</b></p></header>
 <div id="play"><svg id="pic" viewBox="-1.3 -1.3 2.6 2.6" tabindex="0" role="group" aria-label="The solid and its pieces. Arrow keys turn it. The seams in front are buttons that glue two pieces together."><g id="shapes" aria-hidden="true"></g><g id="seams"></g></svg>
 <div><p id="say" aria-live="polite"></p>
 <div class="row"><button id="pull" class="main">Pull apart</button><label>Open <input type="range" id="open" min="0" max="100" value="0"></label></div>
+<div class="row"><label>Solid <select id="solid"></select></label><label>Glue <select id="glued"></select></label></div>
 <div class="row"><button id="mix">Another mix</button><label><input type="checkbox" id="front"> Without the pieces in front</label></div>
 <div class="row turn"><span>Turn</span><button id="tl" aria-label="turn to the left">←</button><button id="tr" aria-label="turn to the right">→</button><button id="tu" aria-label="turn up">↑</button><button id="td" aria-label="turn down">↓</button></div>
-<p class="dim">Drag to turn. Click a seam between two pieces to glue them together, and again to take the glue away.</p></div></div>
+<p class="dim">Drag to turn. Tap a seam between two pieces to glue them together, and again to take the glue away.</p></div></div>
 
 <section class="text"><h2>Glue as much as you can</h2>
-<p>With glue, two pieces move as one. If you glue badly, nothing moves any more. Take the icosahedron with its 20 pieces: how few can you make of them, so that it still comes apart? Eight is the least, and there are two ways to get there.</p>
+<p>All the pieces meet at a point inside. Between neighbours there are rods, not drawn here, and they allow only one thing: to slide straight apart. With glue, two pieces move as one. If you glue badly, nothing moves any more. Take the icosahedron with its 20 pieces: how few can you make of them, so that it still comes apart? Eight is the least, and there are two ways to get there.</p>
 <p>There is a real puzzle like this, invented by Nan Ma: the <i>Dodecahedron Assembly Kit</i>. Its pieces sit at the corners of a dodecahedron, but they move just like these. It has 6 single pieces, 10 doubles and 3 fives, and out of them you choose a set that makes up 20. Here are all the sets that work on paper, if every piece is to move on its own. I have not tried them with real pieces:</p>
 <div class="wide" tabindex="0" role="region" aria-label="Table: sets of pieces that come apart"><table id="kits"><thead><tr><th scope="col">fives</th><th scope="col">doubles</th><th scope="col">singles</th><th scope="col">pieces</th><th scope="col">ways</th><th scope="col"><span class="dim">look</span></th></tr></thead><tbody></tbody></table></div>
 <p>Ways that differ only by turning or mirroring count once. <span id="star">*</span> These two sets are not in the makers’ own table. It has the other six sets, with eight ways: just those with a single motion. In all the ways for the two new sets there are two independent motions, and in one of them three, so these would be looser.</p>

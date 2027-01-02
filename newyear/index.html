@@ -24,11 +24,12 @@ details{margin:10px 0}summary{cursor:pointer;min-height:32px}
 @media (max-width:760px){h1{font-size:32px}main{padding:16px 12px 48px}#scene{grid-template-columns:1fr}#night{height:400px}#rows{height:150px;border-left:0;border-top:1px solid var(--line)}}
 </style></head><body><main>
 <header class="text"><h1>Ring out the old, ring in the new</h1>
-<p>A tower for New Year’s Eve. It rings 2026 changes with muffled backstrokes until just before midnight, twelve strokes on the biggest bell, and then 2027 changes on open bells. On the night itself it goes by your own clock. You needn’t wait: any minute of the ringing can be heard now.</p></header>
+<p>A church tower for New Year’s Eve. At every change some of the bells swap places, 2026 times with the bells muffled, then the clock strikes twelve, and then 2027 times with open bells. You needn’t wait for the night: <b>any minute of it can be heard now.</b> On the night itself the tower goes by your own clock.</p></header>
+<div class="tools"><button id="play">Ring</button><button data-t="-6">Midnight</button><button data-t="-62">The last minute of 2026</button></div>
 <div id="scene"><canvas id="night" role="img" aria-label="A church tower on a winter night, cut open so that its eight bells can be seen turning full circle"></canvas><canvas id="rows" role="img" aria-label="The rows as they are rung, with the line of one bell"></canvas></div>
 <div id="where"><span id="clock"></span><span id="what"></span></div>
 <input type="range" id="t" step="1" aria-label="Time of the night"><div class="ends"><span id="from"></span><span>midnight</span><span id="to"></span></div>
-<div class="tools"><button id="play">Ring</button><button data-t="begin">From the beginning</button><button data-t="-62">The last minute of 2026</button><button data-t="-6">Midnight</button><button data-t="end">The last minute of all</button><button id="live" aria-pressed="false">Go by my clock</button></div>
+<div class="tools"><button data-t="begin">From the beginning</button><button data-t="end">The last minute of all</button><button id="live" aria-pressed="false">Go by my clock</button></div>
 <p class="dim" id="note"></p>
 <section class="text">
 <h2>The night as a clock</h2>
