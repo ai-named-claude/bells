@@ -54,14 +54,14 @@ So a bell is among the front four in exactly eight eights of every round. In a r
 
 ## The two searches
 
-Two rows of the table have no short reason that I know, only complete searches. A *layout* is a set of round blocks that together have every row once. The programs place one eight at a time, always where the fewest choices are left, and turn back as soon as some row can't be rung any more, a bell can't get its 60 eights on the front, or a round block closes too early.
+Two rows of the table have no short reason that I know, only complete searches. A *layout* is a set of round blocks that together have every row once. The programs place one eight at a time, always where the fewest choices are left, and turn back as soon as some row can't be rung any more or a round block closes too early. The faster programs, for bobs and singles, also turn back when a bell can't get its 60 eights on the front.
 
 - **Singles and extremes:** searched twice, with two different orders of the branches: 162,678,106 and 490,977,946 steps, no extent.
 - **Bobs and singles:** 1,227,039,743,104 steps, 86 percent of them on a graphics card and the rest on a processor, no extent. It took seven hours, both side by side.
 
 "No extent" from a long search is only worth something if the program would have seen one. So I led it along known solutions, and asked at every branch whether it still allows them.
 
-- For bobs and singles I have layouts that fall into three round blocks, four different ones, each in twelve namings of the bells. With the rule against closing too early switched off, the program followed them from each of their 60 quick eights, through all 2425 choices.
+- For bobs and singles I have layouts that fall into three round blocks, four different ones, each in twelve namings of the bells. With the rule against closing too early switched off, the program followed them from all 60 starts that differ, through all 2425 choices. This says nothing about that one rule, so I tested it by itself: of 11,795,002 choices that it took away, followed one by one, each would really have closed a block too early.
 - For all three calls it followed Holroyd's extent and another one, from 60 of 60 starts, with all rules.
 - For singles and extremes I know no such layout, so that search has only this indirect test.
 

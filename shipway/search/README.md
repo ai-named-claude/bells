@@ -25,7 +25,14 @@ A line of the file of finished branches is: number of the branch, steps, extents
     g++ -O3 -march=native -pthread -DROUNDS=1 -o led swift.cpp
     ./led bs.txt 5 follow 0 1 1 order-bs.txt layouts-bs.txt
 
-It says how many of the 60 it kept alive. With `-DPLANT=1`, `2` or `3` a mistake is built in, and then it must lose them. For Holroyd's extent and the other one, with all three calls:
+It says how many of the 60 it kept alive. With `-DPLANT=1`, `2` or `3` a mistake is built in, and then it must lose them. This control has to switch off the rule that no block may close too early. So that rule has a test of its own. With `-DWATCH=1` every choice that the rule takes away is followed along its piece, to see whether it really closes it (`-DWATCH=2` has a planted mistake, and the last number must not be 0):
+
+    g++ -O3 -march=native -pthread -DWATCH=1 -o watch swift.cpp
+    ./watch bs.txt 5 est 200000 2 8 order-bs.txt
+
+It printed "options taken away 11795002, of them not closing their piece 0" (one minute with 8 threads).
+
+For Holroyd's extent and the other one, with all three calls:
 
     python3 minor.py shipway bsx bsx.txt free
     g++ -O3 -march=native -pthread -DWIDE -DNN=2160 -DNAT=360 -DKK=4 -o ledx fast.cpp

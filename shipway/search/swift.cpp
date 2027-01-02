@@ -49,6 +49,10 @@ struct Choice { int16_t e; int8_t k; };                                       //
 static inline bool has(const uint64_t *m, int c) { return m[c >> 6] >> (c & 63) & 1; }
 static inline void clr(uint64_t *m, int c) { m[c >> 6] &= ~(1ull << (c & 63)); }
 static inline void set_(uint64_t *m, int c) { m[c >> 6] |= 1ull << (c & 63); }
+#ifdef WATCH                                                                    // does the rule against closing too early only take away what really closes a piece? Every option it takes away is followed along the piece. WATCH=2: a planted mistake
+#include <atomic>
+static atomic<long> asked{0}, wrong{0}; struct Tell { ~Tell() { printf("options taken away %ld, of them not closing their piece %ld\n", (long)asked, (long)wrong); } } tell_;
+#endif
 struct Search {
     State *s; const uint8_t *forb; int qn = 0, un = 0; uint8_t q[60000]; uint16_t us[2000]; long nodes = 0, tries = 0;
     // a node is gone: out of its two groups; both must be looked at
@@ -68,8 +72,18 @@ struct Search {
     bool windows(int e) {                                                     // the arc out of e is new: is a forbidden window complete? f, b: the last L calls read forwards and backwards. The letter of an arc: from the places in the group
         int at = 0, x = e; while (at < L-1 && !has(s->oi, x >> 4)) { x = s->pv[x >> 4]; at++; if (x == e) return true; } bool qf = quick[x]; int y = x, n = 0, f = 0, b = 0; while (n < at+L && !has(s->oo, y >> 4)) { int z = s->nx[y >> 4], k = letterof[PO[y]][PI_[z]]; y = z; f = (f*3+k) % codes; b = b/3+k*(codes/3); n++; if (n >= L && forb[qf == !((n-L) & 1) ? f : b]) return false; if (y == x) break; } return true; }
     // the ways on from a rung node, as places of the group; the way that would close its piece too early does not count
-    inline int waysout(int e) { int g = GO[e], m = S1[PO[e]] & s->g[g] >> 6; if (!ROUNDS && s->links < 89) { int h = s->other[e >> 4]; if (GI[h] == g) m &= ~(1 << PI_[h]); } if (PLANT == 3 && PO[e] == 4) m &= m-1; return m; }
-    inline int waysin(int f) { int g = GI[f], m = P1[PI_[f]] & s->g[g]; if (!ROUNDS && s->links < 89) { int t = s->other[f >> 4]; if (GO[t] == g) m &= ~(1 << PO[t]); } return m; }
+#ifdef WATCH
+    void watch(int h, int e) { int x = h, k = 0; asked++; while (!has(s->oo, x >> 4) && ++k <= 90) x = s->nx[x >> 4]; if (x != e) wrong++; }
+#else
+    void watch(int, int) {}
+#endif
+#if defined(WATCH) && WATCH == 2
+    int end(int c) { return s->other[s->ch[c ^ 1] >= 0 && has(s->oo, c ^ 1) ? c ^ 1 : c]; }
+#else
+    int end(int c) { return s->other[c]; }
+#endif
+    inline int waysout(int e) { int g = GO[e], m = S1[PO[e]] & s->g[g] >> 6; if (!ROUNDS && s->links < 89) { int h = end(e >> 4); if (GI[h] == g) { if (m >> PI_[h] & 1) watch(h, e); m &= ~(1 << PI_[h]); } } if (PLANT == 3 && PO[e] == 4) m &= m-1; return m; }
+    inline int waysin(int f) { int g = GI[f], m = P1[PI_[f]] & s->g[g]; if (!ROUNDS && s->links < 89) { int t = s->other[f >> 4]; if (GO[t] == g) { if (m >> PO[t] & 1) watch(f, t); m &= ~(1 << PO[t]); } } return m; }
     bool join(int e, int f) { int c = e >> 4, d = f >> 4; if (s->ch[c] == e && !has(s->op, c) && !has(s->oo, c)) return s->nx[c] == f; if (!(s->g[GO[e]] >> PO[e] & 1) || !(s->g[GI[f]] >> (6+PI_[f]) & 1)) return false; if (!use(e) || !use(f)) return false; int g = GO[e];
         if (!(s->g[g] >> PO[e] & 1) || !(s->g[g] >> (6+PI_[f]) & 1)) return false; s->g[g] &= ~(4097u << PO[e] | 262208u << PI_[f]); q[qn++] = g; clr(s->oo, c); clr(s->oi, d); s->nx[c] = f; s->pv[d] = e; s->links++; int h = s->other[c], t = s->other[d]; if (h == f) return (ROUNDS || s->links == 90) && windows(e);
         s->other[h >> 4] = t; s->other[t >> 4] = h; if (GO[t] == GI[h]) q[qn++] = GO[t]; return windows(e); }

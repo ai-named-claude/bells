@@ -1,0 +1,350 @@
+[
+{
+"e": 3,
+"about": "Octopuses had a little acid injected into one arm. Some then also got a local anaesthetic.",
+"a": "All animals with acid bit at the spot for the full 20 minutes.",
+"b": "All animals with acid alone worked at the spot with the beak for the full 20 minutes.",
+"w": "F",
+"why": "Not all. Those that also got the anaesthetic stopped, or hardly began.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 5,
+"about": "A running wheel stood in the wild, with a camera. Mice came and ran in it.",
+"a": "Nobody could tell the mice apart.",
+"b": "The paper says nothing of telling single mice apart.",
+"w": "S",
+"why": "The paper is silent about it. I had read the silence as a no.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 6,
+"about": "Chicks could go from one room to another.",
+"a": "The door was open, or it cost a push of 10, 20 or 30% of the chick’s own weight.",
+"b": "The door was open, or it cost a push of 10, 20 or 30% of what a middling chick in the pen weighed.",
+"w": "F",
+"why": "The weight was the same for the whole pen. So for its size a small chick had to push harder than a big one.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 8,
+"about": "Calves whose horn buds had been burnt were tested at a bottle. The cold iron was for comparison.",
+"a": "Twelve calves had been burnt that morning, twelve three weeks before, twelve only handled in the same way with a cold iron.",
+"b": "Twelve calves had been burnt that morning, with the spot numbed, twelve three weeks before, twelve only handled in the same way with a cold iron.",
+"w": "M",
+"why": "The spot had been numbed. Somebody who reads this wants to know that.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 8,
+"about": "After a fright some calves came back to the bottle, and stayed when it was empty.",
+"a": "Calves with three-week-old burns stayed for comfort.",
+"b": "Calves with three-week-old burns stayed at an empty teat, perhaps for comfort, as the authors think.",
+"w": "S",
+"why": "That they stayed is what was seen. That it was for comfort is what the authors think.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 9,
+"about": "Fruit flies could step onto a small turning disc, or walk past it. What do the authors say about it?",
+"a": "Some flies avoid the carousel, “others actively seek stimulation”, and this may be a simple kind of play.",
+"b": "Some flies avoid the carousel, “others actively seek stimulation”, and this meets all their criteria of “play-like behaviour”.",
+"w": "F",
+"why": "This is what the authors say, and they say more than that: all their criteria are met. I had made them more modest than they are.",
+"sa": 0,
+"sb": 1
+},
+{
+"e": 9,
+"about": "Fruit flies could step onto a small turning disc, or walk past it.",
+"a": "The authors could not rule out that they “felt trapped”.",
+"b": "The authors could not rule out that they “felt trapped”, but think it unlikely, because the flies kept coming back.",
+"w": "M",
+"why": "Half of what the authors say about it. The other half is that they think it unlikely.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 10,
+"about": "Pet parrots could ring a bell to ask for a video call with another bird.",
+"a": "Treats were given only in the week of training.",
+"b": "Treats were given only in training, which was to be repeated for a bird that did not ring in two sessions.",
+"w": "F",
+"why": "The training was to be repeated for a bird that didn’t ring. So treats could come later too.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 11,
+"about": "Cats had food for free on a tray, and the same food in a puzzle that takes work. Four of 17 did work for it, and five more a little.",
+"a": "They note that those four also ate the most.",
+"b": "They note that those four ate most of what they were given.",
+"w": "F",
+"why": "“Ate most of it” became “ate the most”. One small word, and it says something else.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 12,
+"about": "Honeybees had a strip of metal clamped round a leg and could drink sugar water with or without morphine.",
+"a": "The pinch changed nothing.",
+"b": "The pinch made no measurable difference.",
+"w": "S",
+"why": "Nothing was found. That isn’t the same as nothing being there.",
+"sa": 1,
+"sb": 0
+},
+{
+"e": 12,
+"about": "Honeybees with part of a leg cut off drank 15% more than others.",
+"a": "The cut bees need more food for healing.",
+"b": "The cut bees presumably need more energy to deal with the wound.",
+"w": "S",
+"why": "A guess of the authors, told as if it were known.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 14,
+"about": "An old pet gecko got a hamster’s wheel with a counter.",
+"a": "The first night she walked 560 m in the wheel, the second 503, then about 45.",
+"b": "The first night the counter showed 560 m in the wheel, the second 503, then about 45.",
+"w": "S",
+"why": "The wheel rocks, and the author says that the counter may count about 7% too much. I had told what the counter showed as what the gecko did.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 14,
+"about": "An old pet gecko got a hamster’s wheel with a counter.",
+"a": "In the last week the distance grew with every day since the meal: 41, 74, 147, 258, 383, 311 m.",
+"b": "In the last week the distance grew with the days since the meal: 41, 74, 147, 258, 383, then 311 m.",
+"w": "F",
+"why": "This one can be seen without the paper. Look at the last number.",
+"sa": 1,
+"sb": 0
+},
+{
+"e": 14,
+"about": "An old pet gecko walked half a kilometre in a hamster’s wheel in one night.",
+"a": "Nobody had known, because there had been nowhere to do it.",
+"b": "Her owner cannot have known, because there had been nowhere to do it.",
+"w": "S",
+"why": "Nobody? I know of one gecko and one owner.",
+"sa": 1,
+"sb": 0
+},
+{
+"e": 15,
+"about": "Shore crabs under a lamp could go into a dark shelter, and sometimes got an electric shock there.",
+"a": "Light draws crabs in and shock keeps them out, both at once, in the same animal.",
+"b": "Bright light drives crabs in and shock keeps them out, and both count at once.",
+"w": "F",
+"why": "Crabs hide from light. It drives them in, it doesn’t draw them. And “in the same animal” was nowhere shown.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 15,
+"about": "Shore crabs under a lamp could go into a dark shelter, and sometimes got an electric shock there.",
+"a": "In the meantime British law has recognised that these animals can suffer.",
+"b": "In the meantime British law has recognised that these animals are sentient.",
+"w": "F",
+"why": "The word in the law is “sentient”: able to feel. I had put in what I thought it means.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 17,
+"about": "Rats could press one lever for alcohol or another for a minute with a second rat. The price of the alcohol, in presses, was raised up to 16 times.",
+"a": "Rats that lived in a group stayed with alcohol even at 16 times, though they pressed less and less.",
+"b": "Males that lived in a group stayed with alcohol even at 16 times, though they pressed less and less.",
+"w": "F",
+"why": "Only the males. At that price the females had gone over to company.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 18,
+"about": "Is a frightened fish looking for warmth?",
+"a": "A fish cannot make heat, but it can swim to where it is warm.",
+"b": "A zebrafish cannot make heat, but it can swim to where it is warm.",
+"w": "F",
+"why": "Some fish can. The opah, a big fish of the deep sea, keeps its body warmer than the water around it.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 18,
+"about": "Twelve zebrafish swam in a tank with six chambers, some warm and some cool.",
+"a": "Then, for eight hours, someone counted every half hour who was where.",
+"b": "Then, for eight hours, cameras showed every half hour how many fish were in which chamber.",
+"w": "F",
+"why": "The pictures were taken by cameras. I had imagined somebody standing at the tank and counting.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 19,
+"about": "Pigs in a lift were slower to enter when there had been gas in the pit, and it was a different gas on different days.",
+"a": "Whoever hesitated could not know which was waiting.",
+"b": "They were slower with 30% carbon dioxide than with argon, perhaps because they could smell it at the gate.",
+"w": "F",
+"why": "They were slower with one gas than with the other, so perhaps they did know. My fine explanation had forgotten that pigs have noses.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 20,
+"about": "Mink on fur farms worked hard to get to a pool. Do those that never had one miss it?",
+"a": "That a mink which never had water misses it: nobody has shown that.",
+"b": "That a mink which never had water misses it: open.",
+"w": "S",
+"why": "In one study mink without a bath paced up and down more, in others not. “Open” is true. “Nobody has shown” would mean that I know every study.",
+"sa": 1,
+"sb": 1
+},
+{
+"e": 21,
+"about": "Ducks could lay on sawdust or on plastic grass. While there were doors in front of the nests, two of them laid on the plastic side.",
+"a": "When the doors stood open again, both came back to the sawdust for good: for them the flap was the obstacle.",
+"b": "When the doors stood open again both came back to the sawdust side, one of them a night later.",
+"w": "F",
+"why": "I had made up the reason. The plastic side had a flap too.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 21,
+"about": "Ducks wanted to lay on sawdust, but its door was locked.",
+"a": "A free nest stood open, and the ducks chose the floor.",
+"b": "A nest behind a door without a weight was to be had, and most of these ducks chose the floor.",
+"w": "F",
+"why": "The other nest wasn’t open. It had a door, a light one. And it was most of the ducks, not all of them.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 22,
+"about": "Foxes pressed a lever to get to another floor: deep sand, thin sand, concrete or wire mesh.",
+"a": "The order is the one you would expect: deep sand first, mesh last.",
+"b": "The two ends are where you would expect them, deep sand first and mesh last, but concrete comes before thin sand.",
+"w": "F",
+"why": "Concrete came before thin sand. (And with only seven foxes none of these differences is certain.)",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 23,
+"about": "Hens in France had lived in cages or in large aviaries with litter, in which they could bathe in dust. What do the authors say?",
+"a": "Aviaries satisfy the wish, cages do not.",
+"b": "Aviaries satisfy the wish better than cages, and seem to be enough.",
+"w": "S",
+"why": "This is what the authors say, and they say it more carefully.",
+"sa": 0,
+"sb": 0
+},
+{
+"e": 5,
+"about": "A running wheel stood in the wild, in a town and in the dunes, with a camera.",
+"b": "Slugs came second, then rats and shrews, now and then a frog.",
+"why": "It is so. Most of the runs were by mice, and after the mice came the slugs.",
+"sb": 0
+},
+{
+"e": 7,
+"about": "Hens that get little food had to wade through a channel of water, and so did 40 hens that get more. On the other side was litter to scratch in.",
+"b": "Of the 40 better-fed hens 14 never crossed at all, not even 8 mm of water, though all had crossed a shorter stretch of deeper water in training.",
+"why": "It is so. The raw table is public, hen by hen.",
+"sb": 1
+},
+{
+"e": 9,
+"about": "Fruit flies could step onto a small turning disc, or walk past it.",
+"b": "Nothing pushed it onto a disc, and nothing was given for it.",
+"why": "It is so. The disc lay level with the floor, and the food was somewhere else.",
+"sb": 1
+},
+{
+"e": 10,
+"about": "Nine pet parrots could ring a bell for a video call, first with live birds, then with films.",
+"b": "One bird (P3) went from nine calls to none.",
+"why": "It is so. It stands in the table of the paper.",
+"sb": 1
+},
+{
+"e": 11,
+"about": "17 cats had food for free on a tray, and the same food in a puzzle that takes work.",
+"b": "All 17 began at the tray more often than not, 13 of them beyond chance on their own.",
+"why": "It is so. I counted it again from the published data of 166 meals.",
+"sb": 1
+},
+{
+"e": 13,
+"about": "Bumblebees could walk to their food past small wooden balls.",
+"b": "Balls gave nothing and stood in nobody’s way.",
+"why": "It is so. The path between the balls was clear.",
+"sb": 1
+},
+{
+"e": 13,
+"about": "Bumblebees could walk to their food past small wooden balls that roll.",
+"b": "They rolled balls 910 times, some bees once, one 117 times.",
+"why": "It is so.",
+"sb": 0
+},
+{
+"e": 14,
+"about": "An old pet gecko had a hamster’s wheel for 21 nights.",
+"b": "On seven nights nothing: the three nights right after a full meal, and the four in which she shed her skin.",
+"why": "It is so. The paper prints the metres of every night.",
+"sb": 1
+},
+{
+"e": 15,
+"about": "Shore crabs could go into a dark shelter. In every other round there were shocks in it.",
+"b": "A shelter without shocks was entered 606 times, and nobody ever left it before the time was up.",
+"why": "It is so, even with “ever” and “nobody”.",
+"sb": 1
+},
+{
+"e": 17,
+"about": "Rats could press one lever for alcohol or another for a minute with a second rat.",
+"b": "Of 32 rats 28 took mostly alcohol, 2 mostly company, 2 were even.",
+"why": "It is so. With other drugs it was the other way round.",
+"sb": 0
+},
+{
+"e": 19,
+"about": "Pigs put their heads into a box with apples. There was argon in it, a gas that smells of nothing and takes away the oxygen. Nine of 16 swayed or fell down.",
+"b": "They got up and went straight back to the apples.",
+"why": "It is so.",
+"sb": 0
+},
+{
+"e": 20,
+"about": "16 mink could push open a door to a pool, and the door got heavier, up to 1.25 kg. A mink weighs between 1 and 2 kg.",
+"b": "All sixteen pushed even the heaviest door.",
+"why": "It is so, all sixteen.",
+"sb": 1
+},
+{
+"e": 21,
+"about": "A duck had given up on the heavy door to the sawdust and had laid on the floor for a few nights. Then both doors were opened for her.",
+"b": "She stayed with it: 14 eggs in the next 16 nights, all on the floor, with the sawdust open beside her.",
+"why": "It is so. It stands in a table of the paper, and its text doesn’t mention it.",
+"sb": 1
+},
+{
+"e": 22,
+"about": "Foxes from fur farms could press a lever to get to a floor of sand.",
+"b": "They pressed the lever for sand in every season.",
+"why": "It is so.",
+"sb": 1
+}
+]
